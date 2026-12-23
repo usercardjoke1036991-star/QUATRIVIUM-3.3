@@ -16,6 +16,7 @@ function installMock(name, exports) {
 
 let crashOnLiveWrap = false;
 let gateFault = '';
+let attemptsFault = '';
 let boundFault = '';
 let failPasswordWrite = false;
 let walletWriteFault = '';
@@ -89,6 +90,11 @@ installMock('expo-secure-store', {
     if (boundFault && key === 'quatrivium.device.boundWallet') {
       if (boundFault === 'throw') throw new Error('io');
       if (boundFault === 'hang') return new Promise(() => {});
+    }
+    if (attemptsFault && String(key).includes('lock.attempts')) {
+      if (attemptsFault === 'throw') throw new Error('io');
+      if (attemptsFault === 'hang') return new Promise(() => {});
+      if (attemptsFault === 'confirm' && memory.has(key)) throw new Error('io');
     }
     if (gateFault && String(key).includes('lock.gate')) {
       if (gateFault === 'throw') throw new Error('io');
@@ -272,6 +278,7 @@ describe('app lock PBKDF2', function () {
     this.timeout(60000);
     kdf.resetPbkdf2ForTests();
     gateFault = '';
+    attemptsFault = '';
     boundFault = '';
     failPasswordWrite = false;
     walletWriteFault = '';
@@ -498,16 +505,11 @@ describe('app lock PBKDF2', function () {
     expect(kdf.takeKdfCalls()).to.equal(0);
     memory.delete('quatrivium.lock.gate');
     for (let i = 0; i < 6; i += 1) {
-      const gateKey = 'quatrivium.lock.gate';
-      if (memory.has(gateKey)) {
-        const row = JSON.parse(memory.get(gateKey));
-        row.left = 0;
-        memory.set(gateKey, JSON.stringify(row));
-      }
       const miss = await lock.checkPassword('Otra-8z');
       expect(miss.ok).to.equal(false);
+      expect(miss.locked).to.equal(false);
+      expect(miss.remainingMs).to.equal(0);
       expect(memory.get('quatrivium.appWallet.v1')).to.equal('sobre');
-      if (i === 5) expect(miss.remainingMs).to.be.greaterThan(23 * 60 * 60 * 1000);
     }
     expect(JSON.parse(memory.get('quatrivium.lock.attempts')).password).to.equal(6);
   });
@@ -524,12 +526,6 @@ describe('app lock PBKDF2', function () {
     await lock.setPin(PIN);
     memory.set('quatrivium.appWallet.v1', 'sobre');
     for (let i = 0; i < 6; i += 1) {
-      const gateKey = `quatrivium.lock.gate.${walletA}`;
-      if (memory.has(gateKey)) {
-        const row = JSON.parse(memory.get(gateKey));
-        row.left = 0;
-        memory.set(gateKey, JSON.stringify(row));
-      }
       await lock.checkPassword('Otra-8z');
     }
     expect(memory.get('quatrivium.appWallet.v1')).to.equal('sobre');
@@ -538,19 +534,11 @@ describe('app lock PBKDF2', function () {
     await lock.checkPassword('Otra-8z');
     expect(JSON.parse(memory.get(`quatrivium.lock.attempts.${walletB}`)).password).to.equal(1);
     expect(JSON.parse(memory.get(`quatrivium.lock.attempts.${walletA}`)).password).to.equal(6);
-    const gateB = `quatrivium.lock.gate.${walletB}`;
-    const waitingB = JSON.parse(memory.get(gateB));
-    waitingB.left = 0;
-    memory.set(gateB, JSON.stringify(waitingB));
     const opened = await lock.checkPassword(PASSWORD);
     expect(opened.ok).to.equal(true);
     expect(JSON.parse(memory.get(`quatrivium.lock.attempts.${walletB}`)).password).to.equal(0);
     expect(JSON.parse(memory.get(`quatrivium.lock.attempts.${walletA}`)).password).to.equal(6);
     memory.set('quatrivium.device.boundWallet', walletA);
-    const gateA = `quatrivium.lock.gate.${walletA}`;
-    const waiting = JSON.parse(memory.get(gateA));
-    waiting.left = 0;
-    memory.set(gateA, JSON.stringify(waiting));
     const pinOk = await lock.checkPin(PIN);
     expect(pinOk.ok).to.equal(true);
     const cleared = JSON.parse(memory.get(`quatrivium.lock.attempts.${walletA}`));
@@ -711,7 +699,35 @@ describe('app lock PBKDF2', function () {
     expect(memory.get('quatrivium.lock.deviceRetry')).to.equal('1');
   });
 
-  it('does not shorten a wait when the clock jumps forward or backward', async function () {
+  it('never waits after a wrong pin or password and writes no cooldown', async function () {
+    const { sha256 } = require('@noble/hashes/sha2');
+    kdf.setPbkdf2ForTests(async (secret) => sha256(secret));
+    memory.delete('quatrivium.lock.gate');
+    memory.delete('quatrivium.lock.attempts');
+    await lock.setPassword(PASSWORD);
+    await lock.setPin(PIN);
+    const pinMiss = await lock.checkPin('193746');
+    expect(pinMiss.ok).to.equal(false);
+    expect(pinMiss.locked).to.equal(false);
+    expect(pinMiss.remainingMs).to.equal(0);
+    const passwordMiss = await lock.checkPassword('Otra-8z');
+    expect(passwordMiss.ok).to.equal(false);
+    expect(passwordMiss.locked).to.equal(false);
+    expect(passwordMiss.remainingMs).to.equal(0);
+    const gateRaw = memory.get('quatrivium.lock.gate');
+    if (gateRaw) {
+      const gate = JSON.parse(gateRaw);
+      expect(gate.left).to.equal(0);
+      expect(gate.fails).to.equal(0);
+    }
+    const attempts = JSON.parse(memory.get('quatrivium.lock.attempts'));
+    expect(attempts.pin).to.equal(1);
+    expect(attempts.password).to.equal(1);
+    expect(await lock.getPinLockRemaining()).to.equal(0);
+    expect(await lock.tickLockWait()).to.equal(0);
+  });
+
+  it('never shortens or creates a wait when the clocks move', async function () {
     const { sha256 } = require('@noble/hashes/sha2');
     kdf.setPbkdf2ForTests(async (secret) => sha256(secret));
     memory.delete('quatrivium.lock.gate');
@@ -721,108 +737,44 @@ describe('app lock PBKDF2', function () {
     Date.now = () => now;
     try {
       await lock.setPassword(PASSWORD);
-      const first = await lock.checkPassword('Otra-8z');
-      expect(first.remainingMs).to.equal(30_000);
-      now += 60 * 60 * 1000;
-      const jumped = await lock.checkPassword('Otra-8z');
-      expect(jumped.locked).to.equal(true);
-      expect(jumped.remainingMs).to.equal(30_000);
-      now -= 10 * 60 * 1000;
-      const backward = await lock.checkPassword('Otra-8z');
-      expect(backward.locked).to.equal(true);
-      expect(backward.remainingMs).to.equal(30_000);
-      now += 30_000;
-      const exact = await lock.getPinLockRemaining();
-      expect(exact).to.equal(30_000);
-      expect(JSON.parse(memory.get('quatrivium.lock.gate')).left).to.equal(30_000);
+      await lock.setPin(PIN);
+      for (const jump of [0, 60 * 60 * 1000, -10 * 60 * 1000, 30_000]) {
+        now += jump;
+        mono += 60_000;
+        const miss = await lock.checkPin('193746');
+        expect(miss.locked).to.equal(false);
+        expect(miss.remainingMs).to.equal(0);
+        expect(await lock.getPinLockRemaining()).to.equal(0);
+        expect(await lock.tickLockWait()).to.equal(0);
+      }
     } finally {
       Date.now = realNow;
     }
   });
 
-  it('counts only open monotonic steps and opens on an agreed chain time', async function () {
+  it('does not read the chain or wait for any wrong attempt', async function () {
     const { sha256 } = require('@noble/hashes/sha2');
     kdf.setPbkdf2ForTests(async (secret) => sha256(secret));
     memory.delete('quatrivium.lock.gate');
     memory.delete('quatrivium.lock.attempts');
-    const early = 1_700_000_000_000;
-    const other = early + 10 * 60_000;
-    const agreed = early + 60 * 60_000;
-    expect(policy.agreedChainMs([early, other, agreed, agreed + 20_000])).to.equal(agreed);
-    expect(policy.agreedChainMs([early, other])).to.equal(null);
-    lock.setChainStampsForTests(() => [early, other, agreed, agreed + 20_000]);
+    let reads = 0;
+    lock.setChainStampsForTests(() => {
+      reads += 1;
+      return [1_800_000_000_000, 1_800_000_001_000];
+    });
     await lock.setPassword(PASSWORD);
-    const first = await lock.checkPassword('Otra-8z');
-    expect(first.remainingMs).to.equal(30_000);
+    await lock.setPin(PIN);
+    reads = 0;
+    const pinMiss = await lock.checkPin('193746');
+    expect(pinMiss.locked).to.equal(false);
+    expect(pinMiss.remainingMs).to.equal(0);
+    const passwordMiss = await lock.checkPassword('Otra-8z');
+    expect(passwordMiss.locked).to.equal(false);
+    expect(passwordMiss.remainingMs).to.equal(0);
     await lock.whenLockAnchorSettled();
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).chainAt).to.equal(agreed);
-    const realNow = Date.now;
-    let wall = early;
-    Date.now = () => wall;
-    wall += 30_000;
-    expect(await lock.getPinLockRemaining()).to.equal(30_000);
-    mono += 5_000;
-    expect(await lock.getPinLockRemaining()).to.equal(25_000);
-    lock.setChainStampsForTests(() => []);
-    memory.delete('quatrivium.lock.gate');
-    memory.delete('quatrivium.lock.attempts');
-    await lock.checkPassword('Otra-8z');
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).chainAt).to.equal(0);
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).left).to.equal(30_000);
-    wall += 30_000;
-    expect(await lock.getPinLockRemaining()).to.equal(30_000);
-    await lock.pauseLockWait();
-    mono += 60_000;
-    await lock.resumeLockWait();
-    expect(await lock.getPinLockRemaining()).to.equal(30_000);
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).left).to.equal(30_000);
-    for (let step = 0; step < 3; step += 1) {
-      mono += 5_000;
-      expect(await lock.getPinLockRemaining()).to.equal(30_000 - (step + 1) * 5_000);
-    }
-    mono += 15_000;
-    expect(await lock.getPinLockRemaining()).to.equal(0);
-    lock.setChainStampsForTests(() => [agreed, agreed + 1_000]);
-    memory.delete('quatrivium.lock.gate');
-    await lock.checkPassword('Otra-8z');
-    await lock.whenLockAnchorSettled();
-    mono = 40;
-    lock.setChainStampsForTests(() => [agreed + 40_000, agreed + 41_000]);
+    expect(reads).to.equal(0);
     expect(await lock.refreshLockChain(true)).to.equal(0);
-    const opened = await lock.checkPassword(PASSWORD);
-    expect(opened.ok).to.equal(true);
-    Date.now = realNow;
-  });
-
-  it('reads the block time from any two agreeing public RPCs', async function () {
-    const { sha256 } = require('@noble/hashes/sha2');
-    kdf.setPbkdf2ForTests(async (secret) => sha256(secret));
-    memory.delete('quatrivium.lock.gate');
-    memory.delete('quatrivium.lock.attempts');
-    const urls = rpc.publicRpcList();
-    expect(urls.length).to.be.at.least(4);
-    const seconds = [1_800_000_000, 1_800_000_600, 1_800_003_600, 1_800_003_630];
-    lock.setChainStampsForTests(null);
-    const previous = global.fetch;
-    global.fetch = async (url) => {
-      const index = urls.indexOf(String(url));
-      const stamp = seconds[index];
-      return {
-        json: async () => ({
-          result: stamp ? { timestamp: `0x${stamp.toString(16)}` } : null,
-        }),
-      };
-    };
-    try {
-      await lock.setPassword(PASSWORD);
-      const miss = await lock.checkPassword('Otra-8z');
-      expect(miss.remainingMs).to.equal(30_000);
-      await lock.whenLockAnchorSettled();
-      expect(JSON.parse(memory.get('quatrivium.lock.gate')).chainAt).to.equal(seconds[2] * 1000);
-    } finally {
-      global.fetch = previous;
-      lock.setChainStampsForTests(() => []);
-    }
+    expect(reads).to.equal(0);
   });
 
   it('keeps the unlock when the protection retry is cancelled', async function () {
@@ -947,103 +899,63 @@ describe('app lock PBKDF2', function () {
     }
   });
 
-  it('anchors an offline failure to the chain and opens only after that clock covers the wait', async function () {
+  it('clears a legacy wait when the app opens or returns to the foreground', async function () {
     const { sha256 } = require('@noble/hashes/sha2');
     kdf.setPbkdf2ForTests(async (secret) => sha256(secret));
     memory.delete('quatrivium.lock.gate');
     memory.delete('quatrivium.lock.attempts');
-    lock.setChainStampsForTests(() => []);
     await lock.setPassword(PASSWORD);
-    const miss = await lock.checkPassword('Otra-8z');
-    expect(miss.remainingMs).to.equal(30_000);
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).chainAt).to.equal(0);
-    await lock.pauseLockWait();
-    mono += 120_000;
-    await lock.resumeLockWait();
-    expect(await lock.tickLockWait()).to.equal(30_000);
-    const chain = 1_800_000_000_000;
-    lock.setChainStampsForTests(() => [chain, chain + 1_000, chain + 10 * 60_000]);
-    expect(await lock.refreshLockChain(true)).to.equal(30_000);
-    const anchored = JSON.parse(memory.get('quatrivium.lock.gate'));
-    expect(anchored.chainAt).to.equal(chain - (anchored.waitMs - anchored.left));
-    expect(anchored.left).to.equal(30_000);
-    mono += 120_000;
-    expect(await lock.tickLockWait()).to.equal(0);
-    lock.setChainStampsForTests(() => [chain + 30_000, chain + 31_000]);
-    expect(await lock.refreshLockChain(true)).to.equal(0);
-    const opened = await lock.checkPassword(PASSWORD);
-    expect(opened.ok).to.equal(true);
-  });
-
-  it('reads the chain on open and then at most once a minute across five simulated minutes', async function () {
-    const { sha256 } = require('@noble/hashes/sha2');
-    kdf.setPbkdf2ForTests(async (secret) => sha256(secret));
-    memory.delete('quatrivium.lock.gate');
-    memory.delete('quatrivium.lock.attempts');
-    let reads = 0;
-    const chain = 1_700_000_000_000;
-    lock.setChainStampsForTests(() => {
-      reads += 1;
-      return [chain, chain + 1_000];
-    });
-    await lock.setPassword(PASSWORD);
-    reads = 0;
-    await lock.checkPassword('Otra-8z');
-    expect(reads).to.equal(0);
-    await lock.whenLockAnchorSettled();
-    expect(reads).to.equal(1);
-    const row = JSON.parse(memory.get('quatrivium.lock.gate'));
-    row.waitMs = 600_000;
-    row.left = 600_000;
-    memory.set('quatrivium.lock.gate', JSON.stringify(row));
-    reads = 0;
-    await lock.refreshLockChain(true);
-    for (let sec = 1; sec <= 300; sec += 1) {
-      mono += 1_000;
-      await lock.tickLockWait();
-      await lock.refreshLockChain(false);
-    }
-    expect(reads).to.equal(6);
-  });
-
-  it('does not start a second chain read while one is still in flight', async function () {
-    memory.delete('quatrivium.lock.gate');
-    memory.delete('quatrivium.lock.attempts');
+    await lock.setPin(PIN);
     memory.set(
       'quatrivium.lock.gate',
       JSON.stringify({
-        fails: 1,
+        fails: 3,
         until: 0,
-        waitMs: 30_000,
-        left: 30_000,
+        waitMs: policy.lockoutMs(3),
+        left: policy.lockoutMs(3),
         seen: mono,
         chainAt: 0,
+        lastChain: 0,
       })
     );
-    let reads = 0;
-    let release = () => {};
-    const chain = 1_700_000_000_000;
-    lock.setChainStampsForTests(
-      () =>
-        new Promise((resolve) => {
-          reads += 1;
-          release = () => resolve([chain, chain + 1_000]);
-        })
-    );
-    const first = lock.refreshLockChain(true);
-    const second = lock.refreshLockChain(true);
-    try {
-      for (let turn = 0; turn < 20 && reads === 0; turn += 1) {
-        await Promise.resolve();
-      }
-      expect(reads).to.equal(1);
-      release();
-      await first;
-      await second;
-      expect(reads).to.equal(1);
-    } finally {
-      release();
+    expect(await lock.refreshLockChain(true)).to.equal(0);
+    const cleared = JSON.parse(memory.get('quatrivium.lock.gate'));
+    expect(cleared.fails).to.equal(0);
+    expect(cleared.left).to.equal(0);
+    expect((await lock.checkPin(PIN)).ok).to.equal(true);
+    expect((await lock.checkPassword(PASSWORD)).ok).to.equal(true);
+  });
+
+  it('ignores a corrupt gate instead of punishing a day', async function () {
+    const { sha256 } = require('@noble/hashes/sha2');
+    kdf.setPbkdf2ForTests(async (secret) => sha256(secret));
+    memory.delete('quatrivium.lock.gate');
+    memory.delete('quatrivium.lock.attempts');
+    await lock.setPassword(PASSWORD);
+    await lock.setPin(PIN);
+    memory.set('quatrivium.lock.gate', '{');
+    expect(await lock.refreshLockChain(true)).to.equal(0);
+    const cleared = JSON.parse(memory.get('quatrivium.lock.gate'));
+    expect(cleared.fails).to.equal(0);
+    expect(cleared.left).to.equal(0);
+    expect((await lock.checkPin(PIN)).ok).to.equal(true);
+    expect((await lock.checkPassword(PASSWORD)).ok).to.equal(true);
+  });
+
+  it('clears a blocked pin when the password opens', async function () {
+    const { sha256 } = require('@noble/hashes/sha2');
+    kdf.setPbkdf2ForTests(async (secret) => sha256(secret));
+    memory.delete('quatrivium.lock.gate');
+    memory.delete('quatrivium.lock.attempts');
+    await lock.setPassword(PASSWORD);
+    await lock.setPin(PIN);
+    for (let i = 0; i < lock.PIN_FAIL_LIMIT; i += 1) {
+      await lock.checkPin('193746');
     }
+    expect((await lock.checkPin(PIN)).pinBlocked).to.equal(true);
+    const opened = await lock.checkPassword(PASSWORD);
+    expect(opened.ok).to.equal(true);
+    expect((await lock.checkPin(PIN)).ok).to.equal(true);
   });
 
   it('reports an unexpected lock failure only on the lock path', async function () {
@@ -1062,82 +974,38 @@ describe('app lock PBKDF2', function () {
     }
   });
 
-  it('opens an anchored wait on the open clock and keeps counting with no network', async function () {
+  it('ignores a legacy wait so the pin and password open immediately', async function () {
     const { sha256 } = require('@noble/hashes/sha2');
     kdf.setPbkdf2ForTests(async (secret) => sha256(secret));
     memory.delete('quatrivium.lock.gate');
     memory.delete('quatrivium.lock.attempts');
-    const chain = 1_800_000_000_000;
-    let reads = 0;
-    lock.setChainStampsForTests(() => {
-      reads += 1;
-      return [chain, chain + 1_000];
-    });
     await lock.setPassword(PASSWORD);
-    const miss = await lock.checkPassword('Otra-8z');
-    expect(miss.remainingMs).to.equal(30_000);
-    await lock.whenLockAnchorSettled();
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).chainAt).to.equal(chain);
-    reads = 0;
-    for (let step = 0; step < 30; step += 1) {
-      mono += 1_000;
-      await lock.tickLockWait();
-    }
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).left).to.equal(0);
-    expect(reads).to.equal(0);
+    await lock.setPin(PIN);
+    const legacy = JSON.stringify({
+      fails: 6,
+      until: 0,
+      waitMs: policy.lockoutMs(6),
+      left: policy.lockoutMs(6),
+      seen: mono,
+      chainAt: 0,
+      lastChain: 0,
+    });
+    memory.set('quatrivium.lock.gate', legacy);
+    expect((await lock.checkPin(PIN)).ok).to.equal(true);
+    memory.set('quatrivium.lock.gate', legacy);
     expect((await lock.checkPassword(PASSWORD)).ok).to.equal(true);
-
-    memory.delete('quatrivium.lock.gate');
-    memory.delete('quatrivium.lock.attempts');
-    lock.setChainStampsForTests(() => []);
-    await lock.checkPassword('Otra-8z');
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).chainAt).to.equal(0);
-    mono += 5_000;
-    expect(await lock.tickLockWait()).to.equal(25_000);
-
-    lock.setChainStampsForTests(() => [chain, chain + 1_000]);
-    memory.delete('quatrivium.lock.gate');
-    memory.delete('quatrivium.lock.attempts');
-    await lock.checkPassword('Otra-8z');
-    await lock.whenLockAnchorSettled();
-    mono += 10_000;
-    expect(await lock.tickLockWait()).to.equal(20_000);
-    lock.setChainStampsForTests(() => [chain, chain + 500]);
-    expect(await lock.refreshLockChain(true)).to.equal(30_000);
-    lock.setChainStampsForTests(() => [chain + 60_000, chain + 61_000]);
-    expect(await lock.refreshLockChain(true)).to.equal(0);
   });
 
-  it('opens a closed hour wait from two agreeing RPCs and ignores one fast node', async function () {
+  it('ignores a corrupt gate and still opens with the pin', async function () {
     const { sha256 } = require('@noble/hashes/sha2');
     kdf.setPbkdf2ForTests(async (secret) => sha256(secret));
     memory.delete('quatrivium.lock.gate');
     memory.delete('quatrivium.lock.attempts');
-    const chain = 1_900_000_000_000;
-    const hour = 60 * 60 * 1000;
-    lock.setChainStampsForTests(() => [chain, chain + 1_000]);
     await lock.setPassword(PASSWORD);
-    for (let fail = 1; fail <= 5; fail += 1) {
-      if (fail > 1) {
-        mono += JSON.parse(memory.get('quatrivium.lock.gate')).left;
-        expect(await lock.tickLockWait()).to.equal(0);
-      }
-      const miss = await lock.checkPassword('Otra-8z');
-      expect(miss.remainingMs).to.equal(policy.lockoutMs(fail));
-    }
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).waitMs).to.equal(hour);
-    await lock.whenLockAnchorSettled();
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).chainAt).to.equal(chain);
-    await lock.pauseLockWait();
-    mono += 2 * hour;
-    await lock.resumeLockWait();
-    expect(await lock.tickLockWait()).to.equal(hour);
-    lock.setChainStampsForTests(() => [chain + hour, null]);
-    expect(policy.agreedChainMs([chain + hour, null])).to.equal(null);
-    expect(await lock.refreshLockChain(true)).to.equal(hour);
-    lock.setChainStampsForTests(() => [chain + hour, chain + hour + 1_000]);
-    expect(await lock.refreshLockChain(true)).to.equal(0);
-    expect((await lock.checkPassword(PASSWORD)).ok).to.equal(true);
+    await lock.setPin(PIN);
+    memory.set('quatrivium.lock.gate', '{');
+    expect((await lock.checkPin(PIN)).ok).to.equal(true);
+    expect(JSON.parse(memory.get('quatrivium.lock.gate')).fails).to.equal(0);
   });
 
   it('does not read the chain when no wait is active', async function () {
@@ -1167,40 +1035,30 @@ describe('app lock PBKDF2', function () {
     memory.delete('quatrivium.lock.gate');
     memory.delete('quatrivium.lock.attempts');
     await lock.setPassword(PASSWORD);
+    await lock.setPin(PIN);
     lock.setLockPhaseForTests({
       beforeVerify: () => {
         throw new Error('crash-before-verify');
       },
     });
     try {
-      await lock.checkPassword('Otra-8z');
+      await lock.checkPin('193746');
       expect.fail();
     } catch (error) {
       expect(error.message).to.equal('crash-before-verify');
     }
-    expect(JSON.parse(memory.get('quatrivium.lock.attempts')).password).to.equal(1);
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).fails).to.equal(1);
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).left).to.equal(30_000);
+    expect(JSON.parse(memory.get('quatrivium.lock.attempts')).pin).to.equal(1);
     lock.setLockPhaseForTests(null);
-    kdf.takeKdfCalls();
-    const restarted = await lock.checkPassword(PASSWORD);
-    expect(restarted.locked).to.equal(true);
-    expect(kdf.takeKdfCalls()).to.equal(0);
 
-    memory.delete('quatrivium.lock.gate');
     memory.delete('quatrivium.lock.attempts');
+    lock.setVerifyBudgetForTests(50);
     lock.setLockPhaseForTests({ beforeVerify: () => new Promise(() => {}) });
-    const hung = lock.checkPassword('Otra-8z');
-    for (let turn = 0; turn < 50 && !memory.has('quatrivium.lock.gate'); turn += 1) {
-      await new Promise((resolve) => setImmediate(resolve));
-    }
-    expect(JSON.parse(memory.get('quatrivium.lock.attempts')).password).to.equal(1);
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).fails).to.equal(1);
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).left).to.be.greaterThan(0);
-    void hung;
-    lock.setMonoClockForTests(() => mono);
+    const hung = await lock.checkPin('193746');
+    expect(hung.timeout).to.equal(true);
+    expect(JSON.parse(memory.get('quatrivium.lock.attempts')).pin).to.equal(1);
+    lock.setVerifyBudgetForTests(null);
+    lock.setLockPhaseForTests(null);
 
-    memory.delete('quatrivium.lock.gate');
     memory.delete('quatrivium.lock.attempts');
     lock.setLockPhaseForTests({
       afterMatch: () => {
@@ -1208,17 +1066,15 @@ describe('app lock PBKDF2', function () {
       },
     });
     try {
-      await lock.checkPassword(PASSWORD);
+      await lock.checkPin(PIN);
       expect.fail();
     } catch (error) {
       expect(error.message).to.equal('crash-after-match');
     }
-    expect(JSON.parse(memory.get('quatrivium.lock.attempts')).password).to.equal(1);
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).fails).to.equal(1);
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).left).to.equal(30_000);
+    expect(JSON.parse(memory.get('quatrivium.lock.attempts')).pin).to.equal(1);
   });
 
-  it('answers a wrong password before a chain read that never returns', async function () {
+  it('answers a wrong password immediately without reading the chain or waiting', async function () {
     const { sha256 } = require('@noble/hashes/sha2');
     kdf.setPbkdf2ForTests(async (secret) => sha256(secret));
     memory.delete('quatrivium.lock.gate');
@@ -1236,13 +1092,13 @@ describe('app lock PBKDF2', function () {
     const miss = await lock.checkPassword('Otra-8z');
     expect(Date.now() - started).to.be.below(1000);
     expect(reads).to.equal(0);
-    expect(miss.locked).to.equal(true);
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).fails).to.equal(1);
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).left).to.equal(30_000);
+    expect(miss.locked).to.equal(false);
+    expect(miss.remainingMs).to.equal(0);
+    expect(JSON.parse(memory.get('quatrivium.lock.attempts')).password).to.equal(1);
     lock.setMonoClockForTests(() => mono);
   });
 
-  it('does not ask the chain before answering a right or wrong password', async function () {
+  it('never waits after a wrong password and opens with the right one', async function () {
     const { sha256 } = require('@noble/hashes/sha2');
     kdf.setPbkdf2ForTests(async (secret) => sha256(secret));
     memory.delete('quatrivium.lock.gate');
@@ -1255,53 +1111,37 @@ describe('app lock PBKDF2', function () {
     });
     await lock.setPassword(PASSWORD);
     reads = 0;
-    const miss = await lock.checkPassword('Otra-8z');
-    expect(reads).to.equal(0);
-    expect(miss.locked).to.equal(true);
+    for (let i = 0; i < 4; i += 1) {
+      const miss = await lock.checkPassword('Otra-8z');
+      expect(miss.ok).to.equal(false);
+      expect(miss.locked).to.equal(false);
+      expect(miss.remainingMs).to.equal(0);
+    }
     await lock.whenLockAnchorSettled();
-    expect(reads).to.equal(1);
-    mono += 30_000;
-    expect(await lock.tickLockWait()).to.equal(0);
-    reads = 0;
+    expect(reads).to.equal(0);
     const opened = await lock.checkPassword(PASSWORD);
     expect(opened.ok).to.equal(true);
     expect(reads).to.equal(0);
   });
 
-  it('rejects when the lock record cannot be read and does not reset the ladder', async function () {
+  it('rejects when the attempt counter cannot be read and does not reset it', async function () {
     const { sha256 } = require('@noble/hashes/sha2');
     kdf.setPbkdf2ForTests(async (secret) => sha256(secret));
     memory.delete('quatrivium.lock.gate');
     memory.delete('quatrivium.lock.attempts');
     await lock.setPassword(PASSWORD);
     kdf.takeKdfCalls();
-    gateFault = 'hang';
-    const timed = await lock.checkPassword(PASSWORD);
-    expect(timed.storeUnknown).to.equal(true);
+    boundFault = 'throw';
+    const rejected = await lock.checkPassword(PASSWORD);
+    expect(rejected.storeUnknown).to.equal(true);
     expect(kdf.takeKdfCalls()).to.equal(0);
-    gateFault = 'throw';
-    const failed = await lock.checkPassword(PASSWORD);
-    expect(failed.storeUnknown).to.equal(true);
-    expect(kdf.takeKdfCalls()).to.equal(0);
-    gateFault = '';
-    memory.set(
-      'quatrivium.lock.gate',
-      JSON.stringify({
-        fails: 4,
-        until: 0,
-        waitMs: policy.lockoutMs(4),
-        left: 0,
-        seen: mono,
-        chainAt: 0,
-      })
-    );
-    memory.set('quatrivium.lock.attempts', JSON.stringify({ pin: 0, password: 4 }));
-    gateFault = 'throw';
-    const blocked = await lock.checkPassword('Otra-8z');
-    expect(blocked.storeUnknown).to.equal(true);
-    gateFault = '';
+    boundFault = '';
+    memory.set('quatrivium.lock.attempts', JSON.stringify({ pin: 0, password: 4, totp: 0 }));
     const next = await lock.checkPassword('Otra-8z');
-    expect(next.remainingMs).to.equal(policy.lockoutMs(5));
+    expect(next.ok).to.equal(false);
+    expect(next.locked).to.equal(false);
+    expect(next.remainingMs).to.equal(0);
+    expect(JSON.parse(memory.get('quatrivium.lock.attempts')).password).to.equal(5);
   });
 
   it('rejects the attempt when the saved miss cannot be confirmed', async function () {
@@ -1310,11 +1150,15 @@ describe('app lock PBKDF2', function () {
     memory.delete('quatrivium.lock.gate');
     memory.delete('quatrivium.lock.attempts');
     await lock.setPassword(PASSWORD);
+    await lock.setPin(PIN);
+    memory.delete('quatrivium.lock.attempts');
     kdf.takeKdfCalls();
-    gateFault = 'lie';
-    const rejected = await lock.checkPassword('Otra-8z');
+    attemptsFault = 'confirm';
+    const rejected = await lock.checkPin('193746');
     expect(rejected.storeUnknown).to.equal(true);
     expect(kdf.takeKdfCalls()).to.equal(0);
+    attemptsFault = '';
+    expect((await lock.checkPin(PIN)).ok).to.equal(true);
   });
 
   it('relocks when either clock passes the limit or the phone clock goes backwards', function () {
@@ -1348,7 +1192,7 @@ describe('app lock PBKDF2', function () {
     return window.includes('000000') ? '111111' : '000000';
   }
 
-  it('counts authenticator misses on the same ladder as the pin', async function () {
+  it('blocks authenticator after ten wrong codes and opens with the password', async function () {
     const { sha256 } = require('@noble/hashes/sha2');
     kdf.setPbkdf2ForTests(async (secret) => sha256(secret));
     memory.delete('quatrivium.lock.gate');
@@ -1358,23 +1202,22 @@ describe('app lock PBKDF2', function () {
     const secret = totp.bytesToBase32(new Uint8Array(20).fill(3));
     memory.set('qc_totp_secret_v1', secret);
     const bad = badTotp(secret);
-    const first = await auth.unlockWithAuthenticator(bad);
-    expect(first.remainingMs).to.equal(policy.lockoutMs(1));
-    const during = await auth.unlockWithAuthenticator(totp.totpAt(secret, Date.now()));
-    expect(during.locked).to.equal(true);
-    expect(during.ok).to.equal(false);
-    expect(memory.get('qc_totp_step_v1')).to.equal(undefined);
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).fails).to.equal(1);
-    for (let step = 2; step <= 6; step += 1) {
-      const row = JSON.parse(memory.get('quatrivium.lock.gate'));
-      row.left = 0;
-      memory.set('quatrivium.lock.gate', JSON.stringify(row));
+    for (let i = 0; i < lock.TOTP_FAIL_LIMIT; i += 1) {
       const miss = await auth.unlockWithAuthenticator(bad);
-      expect(miss.remainingMs).to.equal(policy.lockoutMs(step));
+      expect(miss.ok).to.equal(false);
+      expect(miss.remainingMs).to.equal(0);
+      expect(miss.locked).to.equal(i === lock.TOTP_FAIL_LIMIT - 1);
+      expect(miss.totpBlocked === true).to.equal(i === lock.TOTP_FAIL_LIMIT - 1);
     }
+    const blocked = await auth.unlockWithAuthenticator(bad);
+    expect(blocked.totpBlocked).to.equal(true);
+    expect(blocked.ok).to.equal(false);
+    const opened = await lock.checkPassword(PASSWORD);
+    expect(opened.ok).to.equal(true);
+    expect(await lock.totpUnlockBlocked()).to.equal(false);
   });
 
-  it('raises the shared ladder when a totp miss is followed by a pin miss', async function () {
+  it('counts totp and pin separately with no shared wait', async function () {
     const { sha256 } = require('@noble/hashes/sha2');
     kdf.setPbkdf2ForTests(async (secret) => sha256(secret));
     memory.delete('quatrivium.lock.gate');
@@ -1384,13 +1227,13 @@ describe('app lock PBKDF2', function () {
     const secret = totp.bytesToBase32(new Uint8Array(20).fill(5));
     memory.set('qc_totp_secret_v1', secret);
     const first = await auth.unlockWithAuthenticator(badTotp(secret));
-    expect(first.remainingMs).to.equal(policy.lockoutMs(1));
-    const row = JSON.parse(memory.get('quatrivium.lock.gate'));
-    row.left = 0;
-    memory.set('quatrivium.lock.gate', JSON.stringify(row));
+    expect(first.ok).to.equal(false);
+    expect(first.locked).to.equal(false);
+    expect(first.remainingMs).to.equal(0);
     const pinMiss = await lock.checkPin('193746');
-    expect(pinMiss.remainingMs).to.equal(policy.lockoutMs(2));
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).fails).to.equal(2);
+    expect(pinMiss.ok).to.equal(false);
+    expect(pinMiss.locked).to.equal(false);
+    expect(pinMiss.remainingMs).to.equal(0);
     const attempts = JSON.parse(memory.get('quatrivium.lock.attempts'));
     expect(attempts.totp).to.equal(1);
     expect(attempts.pin).to.equal(1);
@@ -1426,9 +1269,6 @@ describe('app lock PBKDF2', function () {
     memory.set('qc_totp_wrap_v1', box.sealSecret(wrap, aloneKey));
     memory.delete('quatrivium.lock.deviceSecret');
     memory.delete('quatrivium.lock.deviceAuth');
-    const row = JSON.parse(memory.get('quatrivium.lock.gate'));
-    row.left = 0;
-    memory.set('quatrivium.lock.gate', JSON.stringify(row));
     lock.lockNow();
     const denied = await auth.unlockWithAuthenticator(totp.totpAt(alone, Date.now()));
     expect(denied.ok).to.equal(false);
@@ -1570,7 +1410,7 @@ describe('app lock PBKDF2', function () {
     expect((await lock.checkPassword(PASSWORD)).ok).to.equal(true);
   });
 
-  it('blocks authenticator unlock after the totp fail limit', async function () {
+  it('blocks authenticator after ten wrong codes and password clears the block', async function () {
     const { sha256 } = require('@noble/hashes/sha2');
     kdf.setPbkdf2ForTests(async (secret) => sha256(secret));
     memory.delete('quatrivium.lock.gate');
@@ -1579,25 +1419,16 @@ describe('app lock PBKDF2', function () {
     await lock.setPin(PIN);
     const secret = totp.bytesToBase32(new Uint8Array(20).fill(6));
     memory.set('qc_totp_secret_v1', secret);
-    memory.set('quatrivium.lock.deviceAuth', '1');
-    memory.set('quatrivium.lock.deviceSecret', 'ab'.repeat(32));
-    secretMeta.set('quatrivium.lock.deviceSecret', { requireAuthentication: true });
+    const bad = badTotp(secret);
     for (let i = 0; i < lock.TOTP_FAIL_LIMIT; i += 1) {
-      if (memory.has('quatrivium.lock.gate')) {
-        const row = JSON.parse(memory.get('quatrivium.lock.gate'));
-        row.left = 0;
-        memory.set('quatrivium.lock.gate', JSON.stringify(row));
-      }
-      await auth.unlockWithAuthenticator(badTotp(secret));
+      const miss = await auth.unlockWithAuthenticator(bad);
+      expect(miss.remainingMs).to.equal(0);
     }
-    if (memory.has('quatrivium.lock.gate')) {
-      const row = JSON.parse(memory.get('quatrivium.lock.gate'));
-      row.left = 0;
-      memory.set('quatrivium.lock.gate', JSON.stringify(row));
-    }
-    const blocked = await auth.unlockWithAuthenticator(totp.totpAt(secret, Date.now()));
+    const blocked = await auth.unlockWithAuthenticator(bad);
     expect(blocked.totpBlocked).to.equal(true);
     expect(blocked.ok).to.equal(false);
+    expect((await lock.checkPassword(PASSWORD)).ok).to.equal(true);
+    expect(await lock.totpUnlockBlocked()).to.equal(false);
   });
 
   it('lets one attempt through when pin and password are submitted together', async function () {
@@ -1616,31 +1447,24 @@ describe('app lock PBKDF2', function () {
     ]);
     const processed = results.filter((result) => !result.busy);
     const busy = results.filter((result) => result.busy);
-    const gate = JSON.parse(memory.get('quatrivium.lock.gate'));
+    const attempts = JSON.parse(memory.get('quatrivium.lock.attempts'));
     expect(processed).to.have.length(1);
     expect(busy).to.have.length(2);
-    expect(gate.fails).to.equal(1);
+    expect(attempts.pin + attempts.password).to.equal(1);
   });
 
-  it('turns a corrupt lock record into a day wait and then opens with the password', async function () {
+  it('does not turn a corrupt gate into a day wait', async function () {
     const { sha256 } = require('@noble/hashes/sha2');
     kdf.setPbkdf2ForTests(async (secret) => sha256(secret));
     memory.delete('quatrivium.lock.gate');
     memory.delete('quatrivium.lock.attempts');
     await lock.setPassword(PASSWORD);
+    await lock.setPin(PIN);
     memory.set('quatrivium.lock.gate', '{');
     kdf.takeKdfCalls();
-    const blocked = await lock.checkPassword(PASSWORD);
-    expect(blocked.locked).to.equal(true);
-    expect(blocked.remainingMs).to.equal(policy.lockoutMs(6));
-    expect(kdf.takeKdfCalls()).to.equal(0);
-    const saved = JSON.parse(memory.get('quatrivium.lock.gate'));
-    expect(saved.fails).to.be.at.least(6);
-    expect(saved.left).to.equal(policy.lockoutMs(6));
-    expect(saved.chainAt).to.equal(0);
-    mono += policy.lockoutMs(6);
-    expect(await lock.tickLockWait()).to.equal(0);
-    expect((await lock.checkPassword(PASSWORD)).ok).to.equal(true);
+    const opened = await lock.checkPin(PIN);
+    expect(opened.ok).to.equal(true);
+    expect(JSON.parse(memory.get('quatrivium.lock.gate')).fails).to.equal(0);
     expect(entry.restoreFromLockScreen('lock')).to.equal('restore');
     expect(entry.restoreFromLockScreen('app')).to.equal(null);
   });
@@ -1713,7 +1537,7 @@ describe('app lock PBKDF2', function () {
     ).to.equal('welcome');
   });
 
-  it('counts two urls on the same host as one rpc and ignores an older chain sample', async function () {
+  it('counts two urls on the same host as one rpc and clears a legacy gate', async function () {
     const first = rpc.publicRpcList()[0];
     const host = new URL(first).hostname;
     expect(
@@ -1725,36 +1549,24 @@ describe('app lock PBKDF2', function () {
     kdf.setPbkdf2ForTests(async (secret) => sha256(secret));
     memory.delete('quatrivium.lock.gate');
     memory.delete('quatrivium.lock.attempts');
+    await lock.setPassword(PASSWORD);
     const chain = 1_800_000_000_000;
     memory.set(
       'quatrivium.lock.gate',
       JSON.stringify({
-        fails: 1,
+        fails: 2,
         until: 0,
-        waitMs: 30_000,
-        left: 30_000,
+        waitMs: 60_000,
+        left: 60_000,
         seen: mono,
         chainAt: chain,
         lastChain: chain + 60_000,
       })
     );
-    lock.setChainStampsForTests(() => [chain, chain + 1_000]);
-    mono += 5_000;
-    expect(await lock.refreshLockChain(true)).to.equal(25_000);
-    memory.set(
-      'quatrivium.lock.gate',
-      JSON.stringify({
-        fails: 1,
-        until: 0,
-        waitMs: 30_000,
-        left: 30_000,
-        seen: mono,
-        chainAt: chain,
-        lastChain: chain + 60_000,
-      })
-    );
-    lock.setChainStampsForTests(() => [chain + 70_000, chain + 71_000]);
     expect(await lock.refreshLockChain(true)).to.equal(0);
+    const cleared = JSON.parse(memory.get('quatrivium.lock.gate'));
+    expect(cleared.fails).to.equal(0);
+    expect(cleared.left).to.equal(0);
   });
 
   it('does not open the biometric wrap when the phone cancels, and live mode does not fall back', async function () {
@@ -1898,16 +1710,17 @@ describe('app lock PBKDF2', function () {
     expect(memory.get('qc_totp_step_v1')).to.equal(undefined);
   });
 
-  it('punishes a gate object with fails but no wait fields', async function () {
+  it('does not let a legacy gate block the pin or password', async function () {
     const { sha256 } = require('@noble/hashes/sha2');
     kdf.setPbkdf2ForTests(async (secret) => sha256(secret));
+    memory.delete('quatrivium.lock.gate');
+    memory.delete('quatrivium.lock.attempts');
     await lock.setPassword(PASSWORD);
+    await lock.setPin(PIN);
     memory.set('quatrivium.lock.gate', JSON.stringify({ fails: 5 }));
-    const blocked = await lock.checkPassword(PASSWORD);
-    expect(blocked.locked).to.equal(true);
-    expect(blocked.remainingMs).to.be.at.least(policy.lockoutMs(6) - 1);
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).fails).to.equal(6);
-    expect(JSON.parse(memory.get('quatrivium.lock.gate')).waitMs).to.equal(policy.lockoutMs(6));
+    expect((await lock.checkPin(PIN)).ok).to.equal(true);
+    memory.set('quatrivium.lock.gate', JSON.stringify({ fails: 5 }));
+    expect((await lock.checkPassword(PASSWORD)).ok).to.equal(true);
   });
 
   it('exposes bound wallet unknown without calling it another app', async function () {

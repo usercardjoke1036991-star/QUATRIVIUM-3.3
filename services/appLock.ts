@@ -7,7 +7,6 @@ import {
   isPinLengthOk,
   isWeakPin,
   lockoutMs,
-  startWait,
   type WaitClock,
 } from '../utils/pinPolicy';
 import {
@@ -610,7 +609,13 @@ export function refreshLockChain(force = false): Promise<number> {
   let flight: Promise<number> = Promise.resolve(0);
   flight = withGate(async () => {
     const gate = await readGate();
-    if (gate === STORE_UNKNOWN) return lastLockLeft;
+    if (gate === STORE_UNKNOWN) return rememberLeft(0);
+    // Los intentos ya no crean esperas. Si quedó una puerta de una versión
+    // anterior, se limpia al abrir o volver a primer plano.
+    if (force && (gate.left > 0 || gate.fails > 0)) {
+      await writeGate(emptyGate());
+      return rememberLeft(0);
+    }
     if (gate.left <= 0) return rememberLeft(0);
     const chain = await trustedChainMs();
     lastChainMono = monoNow();
@@ -756,48 +761,28 @@ export type ReserveKind = 'pin' | 'password' | 'totp';
 export type ReserveResult =
   | { status: 'ok'; left: number; fails: number; attempts: AttemptRecord }
   | { status: 'unknown' }
-  | { status: 'wait'; remainingMs: number }
   | { status: 'pin-blocked' }
   | { status: 'totp-blocked' };
 
 /**
- * Una sola pasada dentro de la cola: relee, rechaza o escribe el fallo confirmado.
+ * Una sola pasada dentro de la cola: relee, rechaza o cuenta el intento.
+ * No hay tiempos de espera. El tope duro de PIN y TOTP es la defensa.
  * El registro y el secreto del dispositivo se leen antes de llamar aquí.
  */
 export async function reserveAttempt(kind: ReserveKind): Promise<ReserveResult> {
   return withGate(async () => {
-    const gate = await readGate();
     const attempts = await readAttempts();
-    if (gate === STORE_UNKNOWN || attempts === STORE_UNKNOWN) return { status: 'unknown' };
+    if (attempts === STORE_UNKNOWN) return { status: 'unknown' };
     if (kind === 'pin' && attempts.pin >= PIN_FAIL_LIMIT) return { status: 'pin-blocked' };
     if (kind === 'totp' && attempts.totp >= TOTP_FAIL_LIMIT) return { status: 'totp-blocked' };
-    let current = gate;
-    if (gate.left > 0) {
-      const next = advanceWait(gate, { mono: monoNow(), chain: null });
-      current = { ...gate, ...next, until: 0, lastChain: gate.lastChain };
-      if (next.left !== gate.left || next.seen !== gate.seen || next.chainAt !== gate.chainAt) {
-        await writeGate(current);
-      }
-      if (next.left > 0) return { status: 'wait', remainingMs: rememberLeft(next.left) };
-    }
-    const started = startWait(current.fails + 1, monoNow(), 0);
     const attemptNext: AttemptRecord = {
+      ...attempts,
       pin: attempts.pin + (kind === 'pin' ? 1 : 0),
       password: attempts.password + (kind === 'password' ? 1 : 0),
       totp: attempts.totp + (kind === 'totp' ? 1 : 0),
     };
-    const gateOk = await writeGate({
-      fails: started.fails,
-      until: 0,
-      waitMs: started.waitMs,
-      left: started.left,
-      seen: started.seen,
-      chainAt: 0,
-      lastChain: 0,
-    });
-    const attemptOk = await writeAttempts(attemptNext);
-    if (!gateOk || !attemptOk) return { status: 'unknown' };
-    return { status: 'ok', left: started.left, fails: started.fails, attempts: attemptNext };
+    if (!(await writeAttempts(attemptNext))) return { status: 'unknown' };
+    return { status: 'ok', left: 0, fails: 0, attempts: attemptNext };
   });
 }
 
@@ -1316,9 +1301,6 @@ async function checkPinBody(
   if (reserved.status !== 'ok') {
     if (reserved.status === 'unknown') return storeUnknownResult();
     if (reserved.status === 'pin-blocked') return pinBlockedResult();
-    if (reserved.status === 'wait') {
-      return { ok: false, remainingMs: reserved.remainingMs, locked: true };
-    }
     return { ok: false, remainingMs: 0, locked: true };
   }
   if (beforeVerify) await beforeVerify();
@@ -1351,9 +1333,8 @@ async function checkPinBody(
         }
       }
       if (!openedWithStaged) {
-        scheduleAnchor(reserved.fails);
         if (reserved.attempts.pin >= PIN_FAIL_LIMIT) return pinBlockedResult();
-        return { ok: false, remainingMs: reserved.left, locked: reserved.left > 0 };
+        return { ok: false, remainingMs: 0, locked: false };
       }
     }
   } catch (error) {
@@ -1925,9 +1906,6 @@ async function checkPasswordBody(
   const reserved = await reserveAttempt('password');
   if (reserved.status !== 'ok') {
     if (reserved.status === 'unknown') return storeUnknownResult();
-    if (reserved.status === 'wait') {
-      return { ok: false, remainingMs: reserved.remainingMs, locked: true };
-    }
     if (reserved.status === 'pin-blocked') return pinBlockedResult();
     return { ok: false, remainingMs: 0, locked: true };
   }
@@ -1949,8 +1927,7 @@ async function checkPasswordBody(
       ? await pbkdf2Sha256Hex(password, record.salt, rounds)
       : await hashSecret(password, record.salt, rounds);
   if (!verifierMatches(hash, record.hash)) {
-    scheduleAnchor(reserved.fails);
-    return { ok: false, remainingMs: reserved.left, locked: reserved.left > 0 };
+    return { ok: false, remainingMs: 0, locked: false };
   }
   throwIfAborted(signal);
   if (afterMatch) await afterMatch();

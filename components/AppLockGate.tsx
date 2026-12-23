@@ -109,6 +109,7 @@ import {
 import {
   fetchPublicProfiles,
   hasLockedPublicIdentity,
+  loadOwnProfile,
   saveOwnProfile,
   type UserProfile,
 } from '../services/userProfile';
@@ -292,8 +293,39 @@ export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
     return true;
   };
 
+  const openPublicIdentityIfNeeded = async (
+    wallet?: { address?: string } | null
+  ): Promise<boolean> => {
+    let address = wallet?.address || '';
+    if (!address) {
+      try {
+        address = (await ensureAppWallet())?.address || '';
+      } catch {
+        address = '';
+      }
+    }
+    if (!address) return false;
+    const profile = await loadOwnProfile(address).catch(() => null);
+    if (hasLockedPublicIdentity(profile)) return false;
+    setSetupWallet(address.toLowerCase());
+    setSetupStage('publicIdentity');
+    setNeedsSetup(true);
+    setLocked(false);
+    setAskingSignIn(false);
+    setSignInExtra(false);
+    setSessionReady(false);
+    setSessionTaken(false);
+    setPinDigits('');
+    setPasswordInput('');
+    setAuthCode('');
+    setError('');
+    setLockMs(0);
+    return true;
+  };
+
   const finishAuthenticated = async (persist = true) => {
     if (persist) await raceMs(markSessionSaved(), 2500, undefined);
+    if (await openPublicIdentityIfNeeded()) return;
     setHasPassword(true);
     setNeedsSetup(false);
     setLocked(false);
@@ -350,6 +382,7 @@ export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
         }
         setWalletMiss(false);
         await raceMs(markSessionSaved(), 2500, undefined);
+        if (await openPublicIdentityIfNeeded(wallet)) return;
         setLocked(false);
         setNeedsSetup(!(await isPasswordSet()));
         setSessionTaken(false);

@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
-import { ActivityIndicator, Alert, Image, StyleSheet, TouchableOpacity, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Alert,
+  Image,
+  Platform,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { useI18n } from '../i18n/LanguageContext';
 import { useTheme } from '../theme/ThemeContext';
 import { setPickerActive } from '../utils/pickerHold';
@@ -34,10 +42,13 @@ export const PublicIdentityForm: React.FC<PublicIdentityFormProps> = ({
     setPickerActive(true);
     try {
       const ImagePicker = await import('expo-image-picker');
-      const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-      if (!permission.granted) {
-        Alert.alert(t('publicFaceTitle'), t('profilePhotoDenied'));
-        return;
+      const androidOld = Platform.OS === 'android' && Number(Platform.Version) < 33;
+      if (!androidOld) {
+        const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+        if (!permission.granted) {
+          Alert.alert(t('publicFaceTitle'), t('profilePhotoDenied'));
+          return;
+        }
       }
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ['images'],

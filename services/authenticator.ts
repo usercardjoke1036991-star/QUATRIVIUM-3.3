@@ -6,7 +6,7 @@ import { peekDeviceSecret, readDeviceGuard } from '../utils/deviceSecret';
 import { deriveWrapKeyAsync, isSealedBlob, openSecret, sealSecret } from '../utils/secretBox';
 import { bytesToBase32, matchingTotpStep, otpauthUrl, verifyTotp } from '../utils/totp';
 import {
-  anchorLockAttempt,
+  TOTP_FAIL_LIMIT,
   clearLockAfterSuccess,
   markSystemPromptDone,
   reserveAttempt,
@@ -195,6 +195,13 @@ function stepTooFarAhead(
   return step > allowed;
 }
 
+function totpFail(tries: number): PinCheck {
+  if (tries >= TOTP_FAIL_LIMIT) {
+    return { ok: false, remainingMs: 0, locked: true, totpBlocked: true };
+  }
+  return { ok: false, remainingMs: 0, locked: false };
+}
+
 async function acceptCode(
   code: string,
   secret: string,
@@ -204,9 +211,6 @@ async function acceptCode(
   const reserved = await reserveAttempt('totp');
   if (reserved.status === 'unknown') {
     return { ok: false, remainingMs: 0, locked: false, storeUnknown: true };
-  }
-  if (reserved.status === 'wait') {
-    return { ok: false, remainingMs: reserved.remainingMs, locked: true };
   }
   if (reserved.status === 'pin-blocked') {
     return { ok: false, remainingMs: 0, locked: true, pinBlocked: true };
@@ -225,13 +229,11 @@ async function acceptCode(
     step <= last.step ||
     stepTooFarAhead(step, last, mono, wallStep)
   ) {
-    anchorLockAttempt(reserved.fails);
-    return { ok: false, remainingMs: reserved.left, locked: reserved.left > 0 };
+    return totpFail(reserved.attempts.totp);
   }
   if (signal.aborted) return { ok: false, remainingMs: 0, locked: false, timeout: true };
   if (!(await confirmStep(step, mono, currentRunId()))) {
-    anchorLockAttempt(reserved.fails);
-    return { ok: false, remainingMs: reserved.left, locked: reserved.left > 0 };
+    return totpFail(reserved.attempts.totp);
   }
   return { step, fails: reserved.fails };
 }
@@ -323,13 +325,11 @@ export async function unlockWithAuthenticator(code: string): Promise<PinCheck> {
         return accepted;
       }
       if (guard !== 'bound' || !deviceHex) {
-        anchorLockAttempt(accepted.fails);
         return { ok: false, remainingMs: 0, locked: false };
       }
       if (signal.aborted) return { ok: false, remainingMs: 0, locked: false, timeout: true };
       if (!(await openTotpWrap(secret, deviceHex, signal))) {
         if (signal.aborted) return { ok: false, remainingMs: 0, locked: false, timeout: true };
-        anchorLockAttempt(accepted.fails);
         return { ok: false, remainingMs: 0, locked: false };
       }
       if (signal.aborted) return { ok: false, remainingMs: 0, locked: false, timeout: true };
