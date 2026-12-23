@@ -1,6 +1,8 @@
-# Capturas visuales de pantallas (textos aplicados)
+# Maquetas visuales de pantallas (textos aplicados)
 
-Maquetas PNG de alta resolución (1290 px de ancho, render 3×) con el tema oscuro real de la app y los textos finales en español. Sirven para revisar pantalla por pantalla antes de seguir modificando textos.
+> **Aviso:** estas imágenes NO son capturas reales de la aplicación ni del APK que tienes en tu teléfono. Son maquetas de referencia generadas desde el código y los textos finales, con el tema oscuro aproximado, para revisar los textos pantalla por pantalla. El diseño real puede variar en tu dispositivo.
+
+Maquetas PNG de alta resolución (1290 px de ancho, render 3×) con los textos finales en español.
 
 | Archivo | Pantalla / etapa | Textos principales |
 |---|---|---|
