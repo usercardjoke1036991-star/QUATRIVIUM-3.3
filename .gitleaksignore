@@ -1,0 +1,2 @@
+# Las excepciones viven en .gitleaks.toml (allowlist por expresión).
+# No uses fingerprints de línea: se quedan viejos en cuanto el archivo se mueve.

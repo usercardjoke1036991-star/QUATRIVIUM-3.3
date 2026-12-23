@@ -1,0 +1,27 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "expo.vscode-expo-tools",
+    "NomicFoundation.hardhat-solidity",
+    "lokalise.i18n-ally",
+    "usernamehw.errorlens",
+    "yoavbls.pretty-ts-errors",
+    "mikestead.dotenv",
+    "msjsdiag.vscode-react-native",
+    "tintinweb.solidity-visual-auditor",
+    "tamasfe.even-better-toml",
+    "eamodio.gitlens",
+    "mhutchie.git-graph",
+    "Gruntfuggly.todo-tree",
+    "christian-kohler.path-intellisense",
+    "EditorConfig.EditorConfig",
+    "timonwong.shellcheck",
+    "redhat.vscode-yaml",
+    "ms-azuretools.vscode-docker",
+    "DavidAnson.vscode-markdownlint",
+    "yzhang.markdown-all-in-one",
+    "github.vscode-github-actions",
+    "SonarSource.sonarlint-vscode"
+  ]
+}
