@@ -15,7 +15,7 @@ describe('lock error text', function () {
       'El llavero no responde. Intente de nuevo.'
     );
     expect(errors.passwordFailText(new Error('store-unknown'), t), 'store').to.equal(
-      'Almacenamiento no disponible. Intente de nuevo.'
+      'No se pudo acceder a sus datos de seguridad. Inténtelo de nuevo.'
     );
     expect(errors.passwordFailText(new Error('password-persist'), t), 'persist').to.equal(
       'No se pudo guardar la cuenta en este teléfono. Intente de nuevo.'
@@ -40,7 +40,7 @@ describe('lock error text', function () {
       'El llavero no responde. Intente de nuevo.'
     );
     expect(errors.restoreFailText('store-unknown', t), 'store').to.equal(
-      'Almacenamiento no disponible. Intente de nuevo.'
+      'No se pudo acceder a sus datos de seguridad. Inténtelo de nuevo.'
     );
     expect(errors.restoreFailText('password-persist', t), 'persist').to.equal(
       'No se pudo guardar la cuenta en este teléfono. Intente de nuevo.'
@@ -49,7 +49,7 @@ describe('lock error text', function () {
       'Esa frase pertenece a otra cuenta de este dispositivo.'
     );
     expect(errors.restoreFailText('phrase', t), 'frase').to.equal(
-      'Frase no válida. Use 24 palabras, o 12 si la cuenta es antigua.'
+      'Frase no válida. Use sus 24 palabras.'
     );
     expect(errors.restoreFailText('wallet-persist', t), 'guardar').to.equal(
       'No se pudo guardar la cuenta en este teléfono. Intente de nuevo.'

@@ -93,571 +93,517 @@ export const legalCopy: Record<Lang, LegalDoc> = {
   zh: {
     privacy: sections(
       [
-        '我们是谁',
-        'Quatrivium Finance 是数字信贷机构，在公开网络上提供 LUSD 额度。我们不是银行，也不吸收存款。本政策只说明如何保护您的信息。',
+        '什么是 Quatrivium',
+        'Quatrivium 在 Arbitrum One 这一公开网络上提供 LUSD 信贷额度。每笔信贷的条款在该网络上自动执行。',
       ],
+      ['记录在网络上的信息', '您的信贷、声誉、邀请以及储备锁定会记录在公开网络上，并可见。'],
       [
-        '应用如何运作',
-        '您开立账户，将恢复短语保存在本机，并按等级申请信贷。15 LUSD 开通只支付一次。邮箱和电话用于账户、通知并确认线路属于您。证件照片在本机拍摄，不会存入我们的档案。',
-      ],
-      [
-        '我们处理的信息',
-        '我们使用邮箱、电话和头像来运营账户。信贷、声誉和您邀请的人会记录在网络上，依设计可见。账户密钥与 24 个词在本机加密，我们不保管。',
-      ],
-      [
-        '我们不会做的事',
-        '我们不出售您的数据，不读取通讯录催收，不用定位审批信贷。您可要求我们从通知中删除邮箱和电话。写入网络的内容无法删除。服务仅限 18 岁以上。\n\n隐私：privacidad@quatriviumcredit.app',
+        '权限',
+        '应用可能请求访问图库以设置头像、访问通知以发送付款提醒，以及访问生物识别（指纹或面容）以解锁。',
       ]
     ),
     terms: sections(
       [
-        '您将获得',
-        '无抵押信贷，一千个等级随按时还款提升。可邀请并获得网络奖励，达成里程碑可领取奖金。金额、期限与利息在签署前于应用内展示。没有 la aplicación 内购：资金在网络上流动。',
+        '信贷',
+        '系统设有一千个等级，按时还款即可提升。同一时间可保留一笔有效信贷，从结清一笔到申请下一笔之间需经过 48 小时。确认前，应用会显示金额、期限和利息。15 LUSD 开通费仅支付一次。',
+      ],
+      ['您的钱包', '信贷通过应用钱包收取和偿还。提现会发送到您已关联的地址。'],
+      [
+        '付款与逾期',
+        '如未按时付款，48 小时后信贷可能被关闭为未付。债务仍会保留，结清前无法申请新信贷。自到期日起有 30 天可付款而不影响声誉。之后一次性扣除 200 分，此后每多欠一天，按等级每天扣 10 分。',
       ],
       [
-        '信贷如何运作',
-        '信贷存在于应用账户。准入、基金出资与捐赠由您关联的钱包支付。同一时间一笔信贷，申请之间需等待。共同基金用于放贷，出资不是可赎回产品。捐赠出于自愿，不进入基金。',
+        '邀请、奖金、基金与储备',
+        '您可以邀请他人、获得佣金并在达到里程碑时领取奖金。共同基金的出资用于资助贷款。储备允许从 10 级起锁定 LUSD 30 天，预计年化收益最高 12%。',
       ],
-      [
-        '您同意的内容',
-        '确认年满 18 岁并只使用一个账户。妥善保管恢复短语：没有它无人能重开该账户。接受网络转账不可撤销，并按签署时展示的期限与利息还款。Quatrivium Finance 提供应用，协议在网络上执行。',
-      ],
-      [
-        '若付款延迟',
-        '有一段补缴时间。我们不会通过通讯录或威胁催收。在结清前，网络声誉会受影响。LUSD 价值可能变动，高等级也可能没有足够资金。\n\n支持：soporte@quatriviumcredit.app',
-      ]
+      ['风险', 'LUSD 的价值和网络手续费可能随时间变化。']
     ),
   },
   hi: {
     privacy: sections(
       [
-        'हम कौन हैं',
-        'Quatrivium Finance एक डिजिटल ऋण संस्थान है। हम सार्वजनिक नेटवर्क पर LUSD रेखा देते हैं। हम बैंक नहीं हैं और जमा नहीं लेते। यह नीति केवल आपकी जानकारी की रक्षा बताती है।',
+        'Quatrivium क्या है',
+        'Quatrivium सार्वजनिक नेटवर्क Arbitrum One पर LUSD में ऋण रेखाएँ देता है। हर ऋण की शर्तें उसी नेटवर्क पर अपने-आप निष्पादित होती हैं।',
       ],
       [
-        'ऐप कैसे काम करती है',
-        'आप खाता खोलते हैं, पुनर्प्राप्ति वाक्य इसी फ़ोन पर रखते हैं और अपने स्तर पर ऋण माँगते हैं। 15 LUSD प्रवेश एक बार होता है। ईमेल और फ़ोन खाते, सूचनाओं और यह पुष्टि करने के लिए हैं कि रेखा आपकी है। पहचान फ़ोटो इसी उपकरण पर ली जाती है; हमारी फाइलों में नहीं जाती।',
+        'नेटवर्क पर दर्ज जानकारी',
+        'आपके ऋण, प्रतिष्ठा, आमंत्रण और रिज़र्व लॉक सार्वजनिक नेटवर्क पर दर्ज होते हैं, जहाँ वे दिखते हैं।',
       ],
       [
-        'जो जानकारी हम संभालते हैं',
-        'खाता चलाने के लिए ईमेल, फ़ोन और प्रोफ़ाइल चित्र। ऋण, प्रतिष्ठा और आपके आमंत्रित नेटवर्क पर दर्ज होते हैं और दिखते हैं। कुंजियाँ और 24 शब्द आपके फ़ोन पर सुरक्षित रहते हैं। हम उन्हें नहीं रखते।',
-      ],
-      [
-        'जो हम नहीं करेंगे',
-        'डेटा नहीं बेचते, वसूली के लिए संपर्क नहीं पढ़ते, स्थान से ऋण मंज़ूर नहीं करते। सूचनाओं से ईमेल और फ़ोन हटाने को कह सकते हैं। नेटवर्क पर लिखा मिटता नहीं। सेवा 18 वर्ष या अधिक के लिए है।\n\nगोपनीयता: privacidad@quatriviumcredit.app',
+        'अनुमतियाँ',
+        'ऐप प्रोफ़ाइल फ़ोटो के लिए गैलरी, भुगतान सूचनाओं के लिए नोटिफ़िकेशन और अनलॉक के लिए बायोमेट्रिक्स (फ़िंगरप्रिंट या चेहरा) माँग सकती है।',
       ]
     ),
     terms: sections(
       [
-        'आपको क्या मिलता है',
-        'बिना गारंटी ऋण, एक हज़ार स्तर समय पर चुकाने से बढ़ते हैं। आमंत्रण पर नेटवर्क पुरस्कार और पड़ाव पूरे करने पर बोनस। राशि, अवधि और ब्याज हस्ताक्षर से पहले ऐप में दिखते हैं। la aplicación में खरीदारी नहीं: धन नेटवर्क पर चलता है।',
+        'ऋण',
+        'इसमें एक हज़ार स्तर हैं, जो समय पर भुगतान करने से बढ़ते हैं। एक समय पर एक सक्रिय ऋण रख सकते हैं, और एक ऋण बंद करने वाले भुगतान से अगले अनुरोध के बीच 48 घंटे होने चाहिए। पुष्टि से पहले ऐप राशि, अवधि और ब्याज दिखाती है। 15 LUSD का प्रवेश शुल्क एक बार ही दिया जाता है।',
       ],
       [
-        'ऋण कैसे चलता है',
-        'ऋण ऐप खाते में रहता है। प्रवेश, कोष और दान आपकी जुड़ी वॉलेट से चुकाए जाते हैं। एक समय एक ऋण, अनुरोधों के बीच प्रतीक्षा। साझा कोष उधार देने के लिए रहता है; योगदान निकाला नहीं जाता। दान स्वैच्छिक है और कोष में नहीं जाता।',
+        'आपका बटुआ',
+        'ऋण ऐप बटुए से प्राप्त और चुकाए जाते हैं। निकासी आपके जोड़े गए पते पर भेजी जाती है।',
       ],
       [
-        'आप किस बात से सहमत हैं',
-        '18 वर्ष या अधिक और एक ही खाता। वाक्य संभालकर रखेंगे: उसके बिना वह खाता नहीं खुलता। नेटवर्क अंतरण उल्टे नहीं होते; हस्ताक्षर पर दिखी अवधि और ब्याज चुकाएँगे। Quatrivium Finance ऐप देती है; प्रोटोकॉल नेटवर्क पर चलता है।',
+        'भुगतान और देरी',
+        'समय पर भुगतान न करने पर 48 घंटे बाद ऋण अदत्त के रूप में बंद हो सकता है। कर्ज बना रहता है और उसे चुकाने तक नया ऋण नहीं माँगा जा सकता। देय तिथि से 30 दिन तक बिना प्रतिष्ठा प्रभावित किए भुगतान कर सकते हैं। उसके बाद एक बार 200 अंक घटते हैं और हर अतिरिक्त अदत्त दिन के लिए प्रति स्तर 10 अंक।',
       ],
       [
-        'यदि भुगतान देर हो',
-        'सुधार की अवधि मिलती है। संपर्कों या धमकी से वसूली नहीं। जब तक चालू नहीं होते, नेटवर्क प्रतिष्ठा प्रभावित रहती है। LUSD का मूल्य बदल सकता है और ऊँचे स्तर पर धन न हो।\n\nसहायता: soporte@quatriviumcredit.app',
-      ]
+        'आमंत्रण, बोनस, कोष और रिज़र्व',
+        'आप दूसरों को आमंत्रित कर सकते हैं, कमीशन कमा सकते हैं और पड़ाव पूरे होने पर बोनस माँग सकते हैं। साझा कोष में दिए अंशदान ऋण देने के लिए उपयोग होते हैं। रिज़र्व स्तर 10 से LUSD को 30 दिन बाँधने देता है, अनुमानित प्रतिफल वार्षिक 12% तक।',
+      ],
+      ['जोखिम', 'LUSD का मूल्य और नेटवर्क शुल्क समय के साथ बदल सकते हैं।']
     ),
   },
   ar: {
     privacy: sections(
       [
-        'من نحن',
-        'Quatrivium Finance دار ائتمان رقمية. نقدّم خطاً بـ LUSD على شبكة عامة. لسنا مصرفاً ولا نتلقى ودائع. توضّح هذه السياسة فقط كيف نحمي معلوماتك.',
+        'ما هو Quatrivium',
+        'يقدّم Quatrivium خطوط ائتمان بـ LUSD على Arbitrum One، وهي شبكة عامة. تُنفَّذ شروط كل ائتمان تلقائياً على تلك الشبكة.',
       ],
       [
-        'كيف تعمل التطبيق',
-        'تفتح حسابك وتحفظ عبارة الاسترداد على هذا الهاتف وتطلب الائتمان حسب مستواك. دفع دخول 15 LUSD مرة واحدة. البريد والهاتف للحساب والتنبيهات ولتأكيد أن الخط لك. صورة الهوية تُلتقط على هذا الجهاز ولا تُرسل إلى ملفاتنا.',
+        'المعلومات المسجّلة على الشبكة',
+        'تُسجَّل ائتماناتك وسمعتك ودعواتك وأقفال الاحتياطي على الشبكة العامة، حيث تكون مرئية.',
       ],
       [
-        'المعلومات التي نعالجها',
-        'نستخدم البريد والهاتف وصورة الملف لتشغيل حسابك. الائتمان والسمعة ومن تدعوهم يُسجَّلون على الشبكة ويظهرون بطبيعتها. مفاتيح الحساب وعبارة الـ 24 كلمة تبقى مشفّرة على هاتفك. لا نحتفظ بها.',
-      ],
-      [
-        'ما لن نفعله',
-        'لا نبيع بياناتك. لا نقرأ جهات الاتصال للتحصيل. لا نستخدم موقعك للموافقة على ائتمان. يمكنك طلب حذف البريد والهاتف من تنبيهاتنا. ما يُكتب على الشبكة لا يُمحى. الخدمة لمن أتمّ 18 عاماً.\n\nالخصوصية: privacidad@quatriviumcredit.app',
+        'الأذونات',
+        'قد تطلب التطبيق الوصول إلى المعرض لصورة الملف، والإشعارات لتنبيهات الدفع، والقياسات الحيوية (بصمة أو وجه) لفتح القفل.',
       ]
     ),
     terms: sections(
       [
-        'ماذا تحصل',
-        'ائتمان بلا ضمان، ألف مستوى تنمو بالسداد في موعده. يمكنك الدعوة ومكافآت الشبكة والمكافآت عند الإنجاز. المبلغ والأجل والفائدة تظهر في التطبيق قبل التوقيع. لا مشتريات داخل la aplicación: الأموال تتحرك على الشبكة.',
+        'الائتمان',
+        'يتضمّن النظام ألف مستوى، تتقدّم عند الدفع في الوقت. يمكنك إبقاء ائتمان واحد نشط في كل مرة، ويجب أن تمر 48 ساعة بين الدفعة التي تغلق ائتماناً وطلب التالي. قبل التأكيد تعرض التطبيق المبلغ والمدة والفائدة. تُدفع رسوم الانضمام البالغة 15 LUSD مرة واحدة.',
       ],
       [
-        'كيف يعمل الائتمان',
-        'الائتمان في حساب التطبيق. الدخول والمساهمة في الصندوق والتبرع تُدفع من المحفظة التي تربطها. ائتمان واحد في كل مرة وانتظار بين الطلبات. الصندوق المشترك يبقى للإقراض؛ المساهمة ليست منتج سحب. التبرع اختياري ولا يدخل الصندوق.',
+        'محفظتك',
+        'تُستلم الائتمانات وتُسدَّد من محفظة التطبيق. تُرسَل السحوبات إلى العنوان الذي ربطته.',
       ],
       [
-        'بما توافق',
-        'تؤكد أن عمرك 18 أو أكثر وأنك تستخدم حساباً واحداً. تحفظ عبارة الاسترداد: بدونها لا يُعاد فتح ذلك الحساب. تقبل أن تحويلات الشبكة لا تُعكس وأنك تسدد الأجل والفائدة الظاهرين عند التوقيع. Quatrivium Finance تقدّم التطبيق؛ والبروتوكول يعمل على الشبكة.',
+        'المدفوعات والتأخير',
+        'إذا لم تدفع في الوقت، يمكن بعد 48 ساعة إغلاق الائتمان كمتأخر. يبقى الدين قائماً ولا يمكنك طلب ائتمان جديد حتى تسدّده. لديك 30 يوماً من تاريخ الاستحقاق للدفع دون التأثير على سمعتك. بعد ذلك تُخصم 200 نقطة مرة واحدة، وعن كل يوم إضافي دون دفع 10 نقاط لكل مستوى.',
       ],
       [
-        'إذا تأخر الدفع',
-        'هناك مهلة للتسوية. لا نحصّل عبر جهات الاتصال ولا بالتهديد. حتى تسوية الحساب تتأثر سمعتك على الشبكة. قد يتغير سعر LUSD وقد لا تتوفر أموال لمستوى مرتفع.\n\nالدعم: soporte@quatriviumcredit.app',
-      ]
+        'الدعوات والجوائز والصندوق والاحتياطي',
+        'يمكنك دعوة آخرين والحصول على عمولات والمطالبة بجوائز عند بلوغ المحطات. تُستخدم المساهمات في الصندوق المشترك لتمويل القروض. يتيح الاحتياطي قفل LUSD لمدة 30 يوماً من المستوى 10، بعائد مقدّر حتى 12% سنوياً.',
+      ],
+      ['المخاطر', 'قد يتغيّر سعر LUSD ورسوم الشبكة مع الوقت.']
     ),
   },
   bn: {
     privacy: sections(
       [
-        'আমরা কারা',
-        'Quatrivium Finance একটি ডিজিটাল ঋণপ্রতিষ্ঠান। আমরা পাবলিক নেটওয়ার্কে LUSD সীমা দিই। আমরা ব্যাংক নই, আমানত নিই না। এই নীতি শুধু আপনার তথ্য কীভাবে রক্ষা করি তা বলে।',
+        'Quatrivium কী',
+        'Quatrivium পাবলিক নেটওয়ার্ক Arbitrum One-এ LUSD-এ ঋণের লাইন দেয়। প্রতিটি ঋণের শর্ত সেই নেটওয়ার্কে স্বয়ংক্রিয়ভাবে কার্যকর হয়।',
       ],
       [
-        'অ্যাপ কীভাবে কাজ করে',
-        'আপনি অ্যাকাউন্ট খুলেন, পুনরুদ্ধার বাক্য এই ফোনে রাখেন এবং স্তর অনুযায়ী ঋণ চান। 15 LUSD প্রবেশ একবার। ইমেইল ও ফোন অ্যাকাউন্ট, নোটিশ এবং লাইন আপনার কিনা নিশ্চিত করতে। পরিচয়ের ছবি এই যন্ত্রে তোলা হয়, আমাদের ফাইলে যায় না।',
+        'নেটওয়ার্কে নথিভুক্ত তথ্য',
+        'আপনার ঋণ, সুনাম, আমন্ত্রণ ও রিজার্ভ লক পাবলিক নেটওয়ার্কে নথিভুক্ত হয়, যেখানে তা দেখা যায়।',
       ],
       [
-        'যে তথ্য আমরা ব্যবহার করি',
-        'অ্যাকাউন্ট চালাতে ইমেইল, ফোন ও প্রোফাইল ছবি। ঋণ, সুনাম ও আপনার আমন্ত্রিতরা নেটওয়ার্কে লেখা হয় এবং দেখা যায়। চাবি ও ২৪ শব্দ আপনার ফোনে থাকে। আমরা সেগুলো রাখি না।',
-      ],
-      [
-        'যা আমরা করব না',
-        'ডেটা বেচি না, আদায়ে কন্টাক্ট পড়ি না, অবস্থান দিয়ে ঋণ পাস করি না। নোটিশ থেকে ইমেইল ও ফোন সরাতে বলতে পারেন। নেটওয়ার্কে লেখা মুছে যায় না। সেবা ১৮ বছর বা তার বেশি।\n\nগোপনীয়তা: privacidad@quatriviumcredit.app',
+        'অনুমতি',
+        'অ্যাপটি প্রোফাইল ছবির জন্য গ্যালারি, পেমেন্ট সতর্কতার জন্য নোটিফিকেশন এবং আনলকের জন্য বায়োমেট্রিক্স (ফিঙ্গারপ্রিন্ট বা মুখ) চাইতে পারে।',
       ]
     ),
     terms: sections(
       [
-        'আপনি যা পান',
-        'জামানত ছাড়া ঋণ, হাজার স্তর সময়মতো শোধে বাড়ে। আমন্ত্রণে নেটওয়ার্ক পুরস্কার, মাইলফলকে বোনাস। পরিমাণ, মেয়াদ ও সুদ স্বাক্ষরের আগে অ্যাপে দেখা যায়। la aplicación কেনা নেই: অর্থ নেটওয়ার্কে চলে।',
+        'ঋণ',
+        'ব্যবস্থায় এক হাজার স্তর আছে, সময়মতো পরিশোধে তা এগোয়। একসঙ্গে একটি সক্রিয় ঋণ রাখা যায়, এবং একটি বন্ধ করা পরিশোধ ও পরের আবেদনের মাঝে ৪৮ ঘণ্টা থাকতে হবে। নিশ্চিত করার আগে অ্যাপ পরিমাণ, মেয়াদ ও সুদ দেখায়। ১৫ LUSD প্রবেশ ফি একবারই দিতে হয়।',
       ],
       [
-        'ঋণ কীভাবে চলে',
-        'ঋণ অ্যাপ অ্যাকাউন্টে থাকে। প্রবেশ, তহবিল ও দান আপনার যুক্ত ওয়ালেট থেকে মেটে। এক সময়ে একটি ঋণ, আবেদনের মাঝে অপেক্ষা। সাধারণ তহবিল ধার দিতে থাকে; অবদান তোলা যায় না। দান স্বেচ্ছায়, তহবিলে যায় না।',
+        'আপনার ওয়ালেট',
+        'ঋণ অ্যাপ ওয়ালেট থেকে নেওয়া ও শোধ করা হয়। উত্তোলন আপনার সংযুক্ত ঠিকানায় পাঠানো হয়।',
       ],
       [
-        'আপনি কীতে রাজি',
-        '১৮ বা তার বেশি এবং একটিই অ্যাকাউন্ট। বাক্য সামলাবেন: ছাড়া সেই অ্যাকাউন্ট খোলে না। নেটওয়ার্ক স্থানান্তর ফেরে না; স্বাক্ষরে দেখা মেয়াদ ও সুদ শোধ করবেন। Quatrivium Finance অ্যাপ দেয়; প্রোটোকল নেটওয়ার্কে চলে।',
+        'পরিশোধ ও বিলম্ব',
+        'সময়মতো না দিলে ৪৮ ঘণ্টা পরে ঋণ অপরিশোধিত হিসেবে বন্ধ হতে পারে। ঋণ থাকে এবং শোধ না করা পর্যন্ত নতুন ঋণ চাওয়া যায় না। মেয়াদ থেকে ৩০ দিনের মধ্যে সুনাম অক্ষুণ্ণ রেখে দিতে পারেন। এরপর একবারে ২০০ পয়েন্ট কাটে এবং প্রতিদিন অতিরিক্ত বাকির জন্য প্রতি স্তরে ১০ পয়েন্ট।',
       ],
       [
-        'পরিশোধ দেরি হলে',
-        'নিয়মিত করার সময় আছে। কন্টাক্ট বা হুমকি দিয়ে আদায় নেই। পরিশোধ না হওয়া পর্যন্ত নেটওয়ার্ক সুনাম ক্ষতিগ্রস্ত। LUSD মান বদলাতে পারে, উচ্চ স্তরে তহবিল নাও থাকতে পারে।\n\nসহায়তা: soporte@quatriviumcredit.app',
-      ]
+        'আমন্ত্রণ, বোনাস, তহবিল ও রিজার্ভ',
+        'আপনি অন্যদের আমন্ত্রণ জানাতে, কমিশন পেতে এবং মাইলফলকে বোনাস দাবি করতে পারেন। সাধারণ তহবিলে দেওয়া অংশ ঋণ দিতে ব্যবহৃত হয়। রিজার্ভ স্তর ১০ থেকে ৩০ দিন LUSD লক করতে দেয়, আনুমানিক বার্ষিক রিটার্ন ১২% পর্যন্ত।',
+      ],
+      ['ঝুঁকি', 'LUSD-এর মূল্য ও নেটওয়ার্ক ফি সময়ের সঙ্গে বদলাতে পারে।']
     ),
   },
   pt: {
     privacy: sections(
       [
-        'Quem somos',
-        'A Quatrivium Finance opera crédito digital. Oferecemos uma linha em LUSD numa rede pública. Não somos um banco nem recebemos depósitos. Esta política explica apenas como cuidamos da sua informação.',
+        'O que é a Quatrivium',
+        'A Quatrivium oferece linhas de crédito em LUSD na Arbitrum One, uma rede pública. As condições de cada crédito executam-se automaticamente nessa rede.',
       ],
       [
-        'Como trabalha a aplicação',
-        'Abre a conta, guarda a frase de recuperação neste telefone e pede crédito segundo o seu nível. O acesso de 15 LUSD paga-se uma vez. O correio e o telefone servem a conta, os avisos e a confirmar que a linha é sua. A foto do documento fica neste telefone; não vai para os nossos ficheiros.',
+        'Informação registada na rede',
+        'Os seus créditos, a sua reputação, os seus convites e os bloqueios de Reserva ficam registados na rede pública, onde são visíveis.',
       ],
       [
-        'Informação que tratamos',
-        'Usamos correio, telefone e imagem de perfil para operar a conta. O crédito, a reputação e os convidados ficam na rede, visíveis por desenho. A frase de 24 palavras é a chave da conta: fica neste telefone e no seu respaldo, não na rede. PIN, impressão e palavra-passe só desbloqueiam este telefone.',
-      ],
-      [
-        'O que não faremos',
-        'Não vendemos os seus dados. Não lemos a agenda para cobrar. Não usamos a localização para aprovar crédito. Pode pedir que retiremos correio e telefone dos avisos. O que está na rede não se apaga. O serviço é para maiores de 18 anos.\n\nPrivacidade: privacidad@quatriviumcredit.app',
+        'Permissões',
+        'A aplicação pode pedir acesso à galeria para a foto de perfil, às notificações para os avisos de pagamento e à biometria (impressão digital ou rosto) para a desbloquear.',
       ]
     ),
     terms: sections(
       [
-        'O que obtém',
-        'Crédito sem aval, mil níveis que crescem se pagar a tempo. Pode convidar e receber recompensas de rede, e bónus ao cumprir marcos. Montante, prazo e juro aparecem na aplicação antes de assinar. Não há compras na la aplicación: o dinheiro move-se na rede.',
+        'O crédito',
+        'O sistema tem mil níveis, que avançam à medida que paga a tempo. Pode manter um crédito ativo de cada vez, e entre o pagamento que fecha um e o pedido do seguinte devem passar 48 horas. Antes de confirmar, a aplicação mostra o montante, o prazo e o juro. A adesão de 15 LUSD paga-se uma só vez.',
       ],
       [
-        'Como opera o crédito',
-        'O crédito vive na conta da aplicação. Acesso, aportes ao fundo e donativos saem da carteira que vincular. Um crédito de cada vez e uma espera entre pedidos. O fundo comum permanece para emprestar; aportar não é um produto de levantamento. Doar é voluntário e não entra no fundo.',
+        'A sua carteira',
+        'Os créditos recebem-se e pagam-se a partir da carteira da aplicação. Os levantamentos são enviados para o endereço que tiver vinculado.',
       ],
       [
-        'Com o que concorda',
-        'Declara ter 18 anos ou mais e usar uma só conta. Guardará a frase: sem ela ninguém reabre essa conta. Aceita que as transferências na rede não se desfazem e que pagará o prazo e o juro que viu ao assinar. A Quatrivium Finance oferece a aplicação; o protocolo corre na rede.',
+        'Pagamentos e atrasos',
+        'Se não pagar a tempo, ao fim de 48 horas o crédito pode ser fechado como incumprido. A dívida fica pendente e não poderá pedir novo crédito até a saldar. Dispõe de 30 dias desde o vencimento para pagar sem afetar a sua reputação. Depois descontam-se 200 pontos uma só vez e, por cada dia adicional sem pagar, 10 pontos por nível.',
       ],
       [
-        'Se o pagamento se atrasa',
-        'Há um período para regularizar. Não cobramos pelos contactos nem com ameaças. Até estar em dia, a reputação na rede é afetada. O valor do LUSD pode variar e um nível alto pode não ter fundos.\n\nApoio: soporte@quatriviumcredit.app',
-      ]
+        'Convites, bónus, fundo e Reserva',
+        'Pode convidar outras pessoas, obter comissões e reclamar bónus ao atingir marcos. Os aportes ao fundo comum destinam-se a financiar empréstimos. A Reserva permite bloquear LUSD durante 30 dias a partir do nível 10, com um rendimento estimado até 12 % ao ano.',
+      ],
+      ['Riscos', 'O valor do LUSD e as comissões da rede podem variar com o tempo.']
     ),
   },
   ru: {
     privacy: sections(
       [
-        'Кто мы',
-        'Quatrivium Finance — оператор цифрового кредита. Мы даём линию в LUSD в открытой сети. Мы не банк и не принимаем вклады. Эта политика объясняет лишь, как мы бережём ваши сведения.',
+        'Что такое Quatrivium',
+        'Quatrivium предоставляет кредитные линии в LUSD в сети Arbitrum One, публичной сети. Условия каждого кредита автоматически исполняются в этой сети.',
       ],
       [
-        'Как работает приложение',
-        'Вы открываете счёт, храните фразу восстановления на этом телефоне и запрашиваете кредит по своему уровню. Плата за доступ 15 LUSD вносится один раз. Почта и телефон нужны для счёта, уведомлений и подтверждения, что линия ваша. Фото документа делается на устройстве и не уходит в наши файлы.',
+        'Информация, записанная в сети',
+        'Ваши кредиты, репутация, приглашения и блокировки Резерва записываются в публичную сеть, где они видны.',
       ],
       [
-        'Какие сведения мы обрабатываем',
-        'Почта, телефон и изображение профиля для ведения счёта. Кредит, репутация и приглашённые записываются в сети и видны по её устройству. Ключи и 24 слова остаются зашифрованными на телефоне. Мы их не храним.',
-      ],
-      [
-        'Чего мы не делаем',
-        'Не продаём данные. Не читаем контакты для взыскания. Не используем геолокацию для одобрения кредита. Можно попросить убрать почту и телефон из уведомлений. Записанное в сети нельзя стереть. Сервис для лиц 18 лет и старше.\n\nКонфиденциальность: privacidad@quatriviumcredit.app',
+        'Разрешения',
+        'Приложение может запросить доступ к галерее для фото профиля, к уведомлениям для напоминаний о платежах и к биометрии (отпечаток или лицо) для разблокировки.',
       ]
     ),
     terms: sections(
       [
-        'Что вы получаете',
-        'Кредит без залога, тысяча уровней, растущих при своевременной оплате. Можно приглашать и получать сетевые вознаграждения, бонусы за этапы. Сумма, срок и процент показаны в приложении до подписи. Покупок в la aplicación нет: средства движутся в сети.',
+        'Кредит',
+        'В системе тысяча уровней, которые растут по мере своевременных платежей. Одновременно можно иметь один активный кредит, и между платежом, закрывающим один, и заявкой на следующий должно пройти 48 часов. Перед подтверждением приложение показывает сумму, срок и процент. Вступительный взнос 15 LUSD платится один раз.',
       ],
       [
-        'Как работает кредит',
-        'Кредит живёт в счёте приложения. Доступ, взносы в фонд и пожертвования оплачиваются с привязанного кошелька. Один кредит за раз и пауза между заявками. Общий фонд остаётся для выдачи; взнос нельзя вывести. Пожертвование добровольно и в фонд не входит.',
+        'Ваш кошелёк',
+        'Кредиты получаются и погашаются из кошелька приложения. Выводы отправляются на привязанный вами адрес.',
       ],
       [
-        'С чем вы соглашаетесь',
-        'Вам 18 или больше, и вы используете один счёт. Сохраните фразу: без неё счёт не открыть. Переводы в сети необратимы; вы оплатите срок и процент, показанные при подписи. Quatrivium Finance даёт приложение; протокол исполняется в сети.',
+        'Платежи и просрочки',
+        'При несвоевременной оплате через 48 часов кредит может быть закрыт как неоплаченный. Долг остаётся, и до его погашения нельзя запросить новый кредит. У вас есть 30 дней с даты платежа, чтобы заплатить без влияния на репутацию. После этого один раз списываются 200 баллов, а за каждый дополнительный день просрочки — 10 баллов за уровень.',
       ],
       [
-        'Если платёж задержан',
-        'Есть срок, чтобы погасить. Мы не взыскиваем через контакты и не угрожаем. Пока долг открыт, сетевая репутация страдает. Курс LUSD может измениться, на высокий уровень может не хватить средств.\n\nПоддержка: soporte@quatriviumcredit.app',
-      ]
+        'Приглашения, бонусы, фонд и Резерв',
+        'Вы можете приглашать других, получать комиссии и забирать бонусы на этапах. Взносы в общий фонд идут на финансирование займов. Резерв позволяет блокировать LUSD на 30 дней начиная с уровня 10, с расчётной доходностью до 12 % годовых.',
+      ],
+      ['Риски', 'Стоимость LUSD и комиссии сети могут меняться со временем.']
     ),
   },
   ur: {
     privacy: sections(
       [
-        'ہم کون ہیں',
-        'Quatrivium Finance ایک ڈیجیٹل قرض ادارہ ہے۔ ہم عوامی نیٹ ورک پر LUSD لائن دیتے ہیں۔ ہم بینک نہیں اور جمعہ نہیں لیتے۔ یہ پالیسی صرف یہ بتاتی ہے کہ آپ کی معلومات کیسے سنبھالتے ہیں۔',
+        'Quatrivium کیا ہے',
+        'Quatrivium عوامی نیٹ ورک Arbitrum One پر LUSD میں قرض کی لائنیں دیتا ہے۔ ہر قرض کی شرائط اسی نیٹ ورک پر خودکار طور پر نافذ ہوتی ہیں۔',
       ],
       [
-        'ایپ کیسے کام کرتی ہے',
-        'آپ اکاؤنٹ کھولتے ہیں، بحالی کا جملہ اسی فون پر رکھتے ہیں اور اپنے درجے پر قرض مانگتے ہیں۔ 15 LUSD رسائی ایک بار ادا ہوتی ہے۔ ای میل اور فون اکاؤنٹ، نوٹس اور یہ تصدیق کہ لائن آپ کی ہے۔ شناختی تصویر اسی آلے پر لی جاتی ہے، ہماری فائلوں میں نہیں جاتی۔',
+        'نیٹ ورک پر درج معلومات',
+        'آپ کے قرض، ساکھ، دعوتیں اور ریزرو لاک عوامی نیٹ ورک پر درج ہوتے ہیں، جہاں وہ نظر آتے ہیں۔',
       ],
       [
-        'جو معلومات ہم سنبھالتے ہیں',
-        'اکاؤنٹ چلانے کے لیے ای میل، فون اور پروفائل تصویر۔ قرض، شہرت اور مدعو افراد نیٹ ورک پر درج اور نظر آتے ہیں۔ چابیاں اور 24 الفاظ آپ کے فون پر رہتے ہیں۔ ہم انہیں نہیں رکھتے۔',
-      ],
-      [
-        'جو ہم نہیں کریں گے',
-        'ڈیٹا نہیں بیچتے۔ وصولی کے لیے رابطے نہیں پڑھتے۔ مقام سے قرض منظور نہیں کرتے۔ نوٹس سے ای میل اور فون ہٹانے کو کہہ سکتے ہیں۔ نیٹ ورک پر لکھا مٹتا نہیں۔ خدمت 18 سال یا زیادہ کے لیے ہے۔\n\nرازداری: privacidad@quatriviumcredit.app',
+        'اجازتیں',
+        'ایپ پروفائل تصویر کے لیے گیلری، ادائیگی کی اطلاع کے لیے نوٹیفکیشن اور کھولنے کے لیے بایومیٹرکس (فنگر پرنٹ یا چہرہ) کی اجازت مانگ سکتی ہے۔',
       ]
     ),
     terms: sections(
       [
-        'آپ کیا پاتے ہیں',
-        'بغیر ضمانت قرض، ہزار درجے وقت پر ادائیگی سے بڑھتے ہیں۔ دعوت پر نیٹ ورک انعام، سنگ میل پر بونس۔ رقم، مدت اور سود دستخط سے پہلے ایپ میں دکھتے ہیں۔ la aplicación خرید نہیں: رقم نیٹ ورک پر چلتی ہے۔',
+        'قرض',
+        'نظام میں ایک ہزار درجے ہیں، جو وقت پر ادائیگی سے آگے بڑھتے ہیں۔ ایک وقت میں ایک فعال قرض رکھا جا سکتا ہے، اور ایک قرض بند کرنے والی ادائیگی اور اگلی درخواست کے درمیان 48 گھنٹے ہونا ضروری ہیں۔ تصدیق سے پہلے ایپ رقم، مدت اور سود دکھاتی ہے۔ 15 LUSD کا داخلہ فیس صرف ایک بار ادا ہوتا ہے۔',
       ],
       [
-        'قرض کیسے چلتا ہے',
-        'قرض ایپ اکاؤنٹ میں رہتا ہے۔ رسائی، فنڈ اور عطیہ آپ کے منسلک والیٹ سے ادا ہوتے ہیں۔ ایک وقت ایک قرض، درخواستوں کے درمیان انتظار۔ مشترکہ فنڈ قرض دینے کے لیے رہتا ہے؛ حصہ نکالا نہیں جاتا۔ عطیہ رضاکارانہ ہے اور فنڈ میں نہیں جاتا۔',
+        'آپ کا والیٹ',
+        'قرض ایپ والیٹ سے لیا اور ادا کیا جاتا ہے۔ رقم نکالنے والی ادائیگیاں آپ کے منسلک پتے پر بھیجی جاتی ہیں۔',
       ],
       [
-        'آپ کس بات سے اتفاق کرتے ہیں',
-        '18 سال یا زیادہ اور ایک ہی اکاؤنٹ۔ جملہ سنبھالیں گے: اس کے بغیر وہ اکاؤنٹ نہیں کھلتا۔ نیٹ ورک ترسیل واپس نہیں ہوتیں؛ دستخط پر دکھائی مدت اور سود ادا کریں گے۔ Quatrivium Finance ایپ دیتی ہے؛ پروٹوکول نیٹ ورک پر چلتا ہے۔',
+        'ادائیگی اور تاخیر',
+        'وقت پر ادا نہ کرنے پر 48 گھنٹے بعد قرض نادہندہ کے طور پر بند ہو سکتا ہے۔ قرض برقرار رہتا ہے اور اسے چکائے بغیر نیا قرض نہیں مانگا جا سکتا۔ مقررہ تاریخ سے 30 دن تک ساکھ پر اثر ڈالے بغیر ادائیگی کر سکتے ہیں۔ اس کے بعد ایک بار 200 پوائنٹ کٹتے ہیں اور ہر اضافی نادہندہ دن کے لیے فی درجہ 10 پوائنٹ۔',
       ],
       [
-        'اگر ادائیگی دیر ہو',
-        'درست کرنے کا وقت ہے۔ رابطوں یا دھمکی سے وصولی نہیں۔ جب تک حساب صاف نہ ہو، نیٹ ورک شہرت متاثر رہتی ہے۔ LUSD کی قیمت بدل سکتی ہے اور اونچے درجے پر فنڈ نہ ہو۔\n\nمدد: soporte@quatriviumcredit.app',
-      ]
+        'دعوتیں، بونس، فنڈ اور ریزرو',
+        'آپ دوسروں کو مدعو کر سکتے ہیں، کمیشن کما سکتے ہیں اور سنگ میل پورے کرنے پر بونس لے سکتے ہیں۔ مشترکہ فنڈ میں دی گئی رقم قرض دینے کے لیے استعمال ہوتی ہے۔ ریزرو درجہ 10 سے 30 دن کے لیے LUSD بلاک کرتا ہے، تخمینی سالانہ منافع 12% تک۔',
+      ],
+      ['خطرات', 'LUSD کی قیمت اور نیٹ ورک فیس وقت کے ساتھ بدل سکتی ہے۔']
     ),
   },
   id: {
     privacy: sections(
       [
-        'Siapa kami',
-        'Quatrivium Finance adalah rumah kredit digital. Kami menawarkan jalur LUSD di jaringan publik. Kami bukan bank dan tidak menerima simpanan. Kebijakan ini hanya menjelaskan cara kami menjaga informasi Anda.',
+        'Apa itu Quatrivium',
+        'Quatrivium menawarkan garis kredit dalam LUSD di Arbitrum One, jaringan publik. Ketentuan setiap kredit dijalankan otomatis di jaringan itu.',
       ],
       [
-        'Cara kerja aplikasi',
-        'Anda membuka akun, menyimpan frasa pemulihan di ponsel ini, dan mengajukan kredit sesuai tingkat. Pembayaran akses 15 LUSD sekali. Email dan telepon untuk akun, pemberitahuan, dan memastikan jalur itu milik Anda. Foto identitas diambil di perangkat ini; tidak dikirim ke berkas kami.',
+        'Informasi yang dicatat di jaringan',
+        'Kredit, reputasi, undangan, dan kunci Reserva Anda dicatat di jaringan publik dan dapat dilihat.',
       ],
       [
-        'Informasi yang kami kelola',
-        'Kami memakai email, telepon, dan gambar profil untuk menjalankan akun. Kredit, reputasi, dan undangan tercatat di jaringan dan terlihat secara desain. Kunci dan 24 kata tetap terenkripsi di ponsel. Kami tidak menyimpannya.',
-      ],
-      [
-        'Yang tidak akan kami lakukan',
-        'Kami tidak menjual data. Tidak membaca kontak untuk menagih. Tidak memakai lokasi untuk menyetujui kredit. Anda dapat meminta email dan telepon dihapus dari pemberitahuan. Tulisan di jaringan tidak dapat dihapus. Layanan untuk usia 18 tahun ke atas.\n\nPrivasi: privacidad@quatriviumcredit.app',
+        'Izin',
+        'Aplikasi dapat meminta akses ke galeri untuk foto profil, ke notifikasi untuk pengingat pembayaran, dan ke biometrik (sidik jari atau wajah) untuk membukanya.',
       ]
     ),
     terms: sections(
       [
-        'Yang Anda peroleh',
-        'Kredit tanpa jaminan, seribu tingkat yang naik jika membayar tepat waktu. Anda dapat mengundang dan menerima imbalan jaringan, serta bonus saat mencapai tonggak. Jumlah, jangka, dan bunga tampil di aplikasi sebelum menandatangani. Tidak ada pembelian la aplicación: dana bergerak di jaringan.',
+        'Kredit',
+        'Sistem memiliki seribu level yang naik saat Anda membayar tepat waktu. Anda dapat memiliki satu kredit aktif pada satu waktu, dan harus ada jeda 48 jam antara pembayaran yang menutup satu kredit dan pengajuan berikutnya. Sebelum mengonfirmasi, aplikasi menampilkan jumlah, tenor, dan bunga. Biaya masuk 15 LUSD dibayar sekali saja.',
       ],
       [
-        'Cara kredit beroperasi',
-        'Kredit berada di akun aplikasi. Akses, kontribusi dana, dan donasi dibayar dari dompet yang Anda tautkan. Satu kredit sekaligus dan jeda antar pengajuan. Dana bersama tetap untuk dipinjamkan; kontribusi bukan produk penarikan. Donasi sukarela dan tidak masuk dana.',
+        'Dompet Anda',
+        'Kredit diterima dan dibayar dari dompet aplikasi. Penarikan dikirim ke alamat yang Anda hubungkan.',
       ],
       [
-        'Yang Anda setujui',
-        'Anda berusia 18 tahun atau lebih dan memakai satu akun. Anda menjaga frasa pemulihan: tanpanya akun itu tidak dapat dibuka. Transfer jaringan tidak dapat dibatalkan dan Anda membayar jangka serta bunga yang terlihat saat menandatangani. Quatrivium Finance menyediakan aplikasi; protokol berjalan di jaringan.',
+        'Pembayaran dan keterlambatan',
+        'Jika tidak membayar tepat waktu, setelah 48 jam kredit dapat ditutup sebagai menunggak. Utang tetap ada dan Anda tidak dapat mengajukan kredit baru sampai melunasinya. Anda punya 30 hari sejak jatuh tempo untuk membayar tanpa memengaruhi reputasi. Setelah itu 200 poin dipotong sekali dan untuk setiap hari tambahan menunggak, 10 poin per level.',
       ],
       [
-        'Jika pembayaran terlambat',
-        'Ada masa untuk menuntaskan. Kami tidak menagih lewat kontak atau ancaman. Hingga lunas, reputasi di jaringan terpengaruh. Nilai LUSD dapat berubah dan tingkat tinggi mungkin tidak berdana.\n\nDukungan: soporte@quatriviumcredit.app',
-      ]
+        'Undangan, bonus, dana, dan Reserva',
+        'Anda dapat mengundang orang lain, mendapat komisi, dan mengklaim bonus saat mencapai tonggak. Setoran ke dana bersama dipakai untuk membiayai pinjaman. Reserva memungkinkan penguncian LUSD selama 30 hari mulai level 10, dengan perkiraan imbal hasil hingga 12% per tahun.',
+      ],
+      ['Risiko', 'Nilai LUSD dan biaya jaringan dapat berubah dari waktu ke waktu.']
     ),
   },
   fr: {
     privacy: sections(
       [
-        'Qui nous sommes',
-        'Quatrivium Finance est une maison de crédit numérique. Nous offrons une ligne en LUSD sur un réseau public. Nous ne sommes pas une banque et n’acceptons pas de dépôts. Cette politique explique seulement comment nous protégeons vos informations.',
+        'Ce qu’est Quatrivium',
+        'Quatrivium propose des lignes de crédit en LUSD sur Arbitrum One, un réseau public. Les conditions de chaque crédit s’exécutent automatiquement sur ce réseau.',
       ],
       [
-        'Comment l’application travaille',
-        'Vous ouvrez votre compte, conservez la phrase de reprise sur ce téléphone et demandez un crédit selon votre niveau. L’accès de 15 LUSD se paie une fois. L’e-mail et le téléphone servent le compte, les avis et à confirmer que la ligne est la vôtre. La photo d’identité est prise sur ce téléphone ; elle n’est pas envoyée dans nos dossiers.',
+        'Informations inscrites sur le réseau',
+        'Vos crédits, votre réputation, vos invitations et vos blocages de Réserve sont inscrits sur le réseau public, où ils sont visibles.',
       ],
       [
-        'Informations que nous traitons',
-        'Nous utilisons l’e-mail, le téléphone et une image de profil pour tenir le compte. Le crédit, la réputation et les invités sont inscrits sur le réseau, visibles par conception. Les clés et la phrase de 24 mots restent chiffrées sur votre téléphone. Nous ne les conservons pas.',
-      ],
-      [
-        'Ce que nous ne ferons pas',
-        'Nous ne vendons pas vos données. Nous ne lisons pas l’agenda pour recouvrer. Nous n’utilisons pas la localisation pour accorder un crédit. Vous pouvez demander le retrait de l’e-mail et du téléphone de nos avis. Ce qui est écrit sur le réseau ne s’efface pas. Le service est réservé aux 18 ans et plus.\n\nConfidentialité : privacidad@quatriviumcredit.app',
+        'Autorisations',
+        'L’application peut demander l’accès à la galerie pour la photo de profil, aux notifications pour les rappels de paiement et à la biométrie (empreinte ou visage) pour la déverrouiller.',
       ]
     ),
     terms: sections(
       [
-        'Ce que vous obtenez',
-        'Un crédit sans aval, mille niveaux qui grandissent si vous payez à temps. Vous pouvez inviter et recevoir des récompenses de réseau, et des bonus aux jalons. Montant, durée et intérêt apparaissent dans l’application avant signature. Pas d’achats la aplicación : les fonds circulent sur le réseau.',
+        'Le crédit',
+        'Le système compte mille niveaux, qui avancent à mesure que vous payez à temps. Vous pouvez garder un crédit actif à la fois, et 48 heures doivent s’écouler entre le paiement qui en clôt un et la demande du suivant. Avant de confirmer, l’application affiche le montant, la durée et les intérêts. Les frais d’adhésion de 15 LUSD se paient une seule fois.',
       ],
       [
-        'Comment le crédit opère',
-        'Le crédit vit dans le compte de l’application. Accès, apports au fonds et dons partent du portefeuille que vous liez. Un crédit à la fois et une attente entre demandes. Le fonds commun reste destiné à prêter ; un apport n’est pas un produit de retrait. Le don est volontaire et n’entre pas dans le fonds.',
+        'Votre portefeuille',
+        'Les crédits sont reçus et remboursés depuis le portefeuille de l’application. Les retraits sont envoyés à l’adresse que vous avez associée.',
       ],
       [
-        'Ce à quoi vous consentez',
-        'Vous avez 18 ans ou plus et n’utilisez qu’un compte. Vous garderez la phrase : sans elle, ce compte ne se rouvre pas. Les virements sur le réseau sont irréversibles ; vous paierez la durée et l’intérêt vus à la signature. Quatrivium Finance fournit l’application ; le protocole s’exécute sur le réseau.',
+        'Paiements et retards',
+        'En cas de retard, 48 heures plus tard le crédit peut être clôturé comme impayé. La dette reste due et vous ne pouvez pas demander un nouveau crédit avant de l’avoir réglée. Vous disposez de 30 jours à compter de l’échéance pour payer sans affecter votre réputation. Ensuite, 200 points sont retirés une seule fois et, pour chaque jour supplémentaire impayé, 10 points par niveau.',
       ],
       [
-        'Si le paiement retarde',
-        'Il existe un délai pour régulariser. Nous ne recouvrons pas par vos contacts ni par menaces. Tant que le compte n’est pas à jour, la réputation sur le réseau est affectée. La valeur de l’LUSD peut varier et un niveau élevé peut manquer de fonds.\n\nAssistance : soporte@quatriviumcredit.app',
-      ]
+        'Invitations, bonus, fonds et Réserve',
+        'Vous pouvez inviter d’autres personnes, obtenir des commissions et réclamer des bonus aux étapes. Les apports au fonds commun servent à financer des prêts. La Réserve permet de bloquer des LUSD pendant 30 jours à partir du niveau 10, avec un rendement estimé jusqu’à 12 % par an.',
+      ],
+      ['Risques', 'La valeur du LUSD et les frais du réseau peuvent varier avec le temps.']
     ),
   },
   ja: {
     privacy: sections(
       [
-        '私たちについて',
-        'Quatrivium Finance はデジタル与信を運営します。公開ネットワーク上で LUSD の枠を提供します。銀行ではなく、預金は扱いません。本方針は情報の守り方のみを説明します。',
+        'Quatrivium とは',
+        'Quatrivium は公開ネットワーク Arbitrum One 上で LUSD の与信枠を提供します。各与信の条件はそのネットワーク上で自動的に実行されます。',
       ],
       [
-        'アプリの働き',
-        '口座を開き、復旧フレーズをこの端末に保管し、等級に応じて与信を申込みます。15 LUSD の入場は一度だけです。メールと電話は口座・通知・回線の確認に使います。身分証の写真はこの端末で撮り、当社のファイルには送りません。',
+        'ネットワークに記録される情報',
+        'お客様の与信、評判、招待、リザーブのロックは公開ネットワークに記録され、閲覧できます。',
       ],
       [
-        '取り扱う情報',
-        '口座運営にメール、電話、プロフィール画像を用います。与信・評価・招待先はネットワークに記録され、その性質上見えます。鍵と24語は端末で暗号化され、当社は預かりません。',
-      ],
-      [
-        '行わないこと',
-        'データを販売しません。取立てに連絡先を使いません。位置情報で与信を承認しません。通知からメールと電話の削除を依頼できます。ネットワーク上の記録は消せません。18歳以上向けです。\n\nプライバシー: privacidad@quatriviumcredit.app',
+        '権限',
+        'アプリはプロフィール写真のためにギャラリー、支払い通知のために通知、ロック解除のために生体認証（指紋または顔）へのアクセスを求めることがあります。',
       ]
     ),
     terms: sections(
       [
-        '得られるもの',
-        '担保なしの与信、期限内返済で伸びる千の等級。招待によるネットワーク報酬と節目のボーナス。金額・期限・利息は署名前にアプリで示します。la aplicación 内課金はありません。資金はネットワーク上で動きます。',
+        '与信',
+        'システムには千のレベルがあり、期日どおりの支払いで進みます。同時に一つだけ有効な与信を保持でき、一つを閉じる支払いから次の申請まで48時間必要です。確定前にアプリが金額、期間、利息を表示します。15 LUSD の入会費は一度だけ支払います。',
       ],
       [
-        '与信の運営',
-        '与信はアプリ口座にあります。入場・基金への拠出・寄付は連携ウォレットから支払います。同時に一件、申込の間は待機。共同基金は貸付け用に残り、引出商品ではありません。寄付は任意で基金には入りません。',
+        'お客様のウォレット',
+        '与信はアプリのウォレットで受け取り、返済します。出金は連携したアドレスに送られます。',
       ],
       [
-        '同意する内容',
-        '18歳以上であること、口座は一つであること。復旧フレーズを保管すること。それが無ければその口座は再開できません。ネットワーク送金は取り消せず、署名時に示された期限と利息を支払います。Quatrivium Finance がアプリを提供し、プロトコルはネットワーク上で実行されます。',
+        '支払いと遅延',
+        '期日どおりに支払わない場合、48時間後に与信が未払いとして閉じられることがあります。債務は残り、完済するまで新しい与信を申請できません。満期から30日間は評判に影響させずに支払えます。その後、一度に200ポイントが差し引かれ、追加で未払いの日ごとにレベル当たり10ポイントが差し引かれます。',
       ],
       [
-        '支払が遅れた場合',
-        '是正の期間があります。連絡先や脅迫による取立てはありません。完済までネットワーク上の評価は影響を受けます。LUSD の価値は変動し、高い等級に資金が無い場合があります。\n\nサポート: soporte@quatriviumcredit.app',
-      ]
+        '招待、ボーナス、ファンド、リザーブ',
+        '他の人を招待し、手数料を得て、節目でボーナスを請求できます。共通ファンドへの拠出は貸付資金に充てられます。リザーブはレベル10から LUSD を30日間ロックでき、推定年率最高12%です。',
+      ],
+      ['リスク', 'LUSD の価値とネットワーク手数料は時間とともに変動することがあります。']
     ),
   },
   de: {
     privacy: sections(
       [
-        'Wer wir sind',
-        'Quatrivium Finance betreibt digitalen Kredit. Wir bieten eine LUSD-Linie in einem öffentlichen Netz. Wir sind keine Bank und nehmen keine Einlagen. Diese Richtlinie erklärt nur, wie wir Ihre Angaben schützen.',
+        'Was Quatrivium ist',
+        'Quatrivium bietet LUSD-Kreditlinien auf Arbitrum One, einem öffentlichen Netzwerk. Die Bedingungen jedes Kredits werden automatisch in diesem Netzwerk ausgeführt.',
       ],
       [
-        'Wie die Anwendung arbeitet',
-        'Sie eröffnen Ihr Konto, bewahren die Wiederherstellungsphrase auf diesem Telefon und beantragen Kredit nach Ihrem Niveau. Die Zugangsgebühr von 15 LUSD fällt einmal an. E-Mail und Telefon dienen Konto, Hinweisen und der Bestätigung, dass die Linie Ihnen gehört. Das Ausweisfoto entsteht auf diesem Gerät und geht nicht in unsere Akten.',
+        'Im Netzwerk gespeicherte Informationen',
+        'Ihre Kredite, Ihre Reputation, Ihre Einladungen und Ihre Reserva-Sperren werden im öffentlichen Netzwerk gespeichert und sind dort sichtbar.',
       ],
       [
-        'Angaben, die wir verarbeiten',
-        'Wir nutzen E-Mail, Telefon und ein Profilbild für Ihr Konto. Kredit, Ruf und Eingeladene stehen im Netz und sind so sichtbar. Schlüssel und 24 Wörter bleiben verschlüsselt auf dem Telefon. Wir verwahren sie nicht.',
-      ],
-      [
-        'Was wir nicht tun',
-        'Wir verkaufen Ihre Daten nicht. Wir lesen keine Kontakte zum Einzug. Wir nutzen keinen Standort zur Kreditfreigabe. Sie können E-Mail und Telefon aus den Hinweisen nehmen lassen. Im Netz Geschriebenes lässt sich nicht löschen. Der Dienst ist für Personen ab 18 Jahren.\n\nDatenschutz: privacidad@quatriviumcredit.app',
+        'Berechtigungen',
+        'Die App kann Zugriff auf die Galerie für das Profilfoto, auf Benachrichtigungen für Zahlungshinweise und auf Biometrie (Fingerabdruck oder Gesicht) zum Entsperren anfordern.',
       ]
     ),
     terms: sections(
       [
-        'Was Sie erhalten',
-        'Kredit ohne Sicherheit, tausend Stufen, die bei pünktlicher Zahlung wachsen. Einladungen bringen Netzprämien, Meilensteine bringen Boni. Betrag, Laufzeit und Zins stehen vor der Unterschrift in der App. Keine Käufe über la aplicación: Mittel bewegen sich im Netz.',
+        'Der Kredit',
+        'Das System hat tausend Stufen, die mit pünktlicher Zahlung steigen. Sie können jeweils einen aktiven Kredit halten, und zwischen der Zahlung, die einen schließt, und dem Antrag auf den nächsten müssen 48 Stunden liegen. Vor der Bestätigung zeigt die App Betrag, Laufzeit und Zinsen. Die Aufnahmegebühr von 15 LUSD wird nur einmal gezahlt.',
       ],
       [
-        'Wie der Kredit läuft',
-        'Der Kredit lebt im App-Konto. Zugang, Fondsbeiträge und Zuwendungen kommen aus der verknüpften Wallet. Ein Kredit gleichzeitig und eine Pause zwischen Anträgen. Der gemeinsame Fonds bleibt zum Verleihen; ein Beitrag ist kein Auszahlungsprodukt. Zuwendungen sind freiwillig und fließen nicht in den Fonds.',
+        'Ihre Wallet',
+        'Kredite werden über die App-Wallet empfangen und zurückgezahlt. Auszahlungen gehen an die von Ihnen verbundene Adresse.',
       ],
       [
-        'Womit Sie einverstanden sind',
-        'Sie sind 18 oder älter und nutzen ein Konto. Sie bewahren die Phrase: ohne sie öffnet sich dieses Konto nicht wieder. Netzüberweisungen sind unumkehrbar; Sie zahlen Laufzeit und Zins, die bei der Unterschrift sichtbar waren. Quatrivium Finance stellt die Anwendung; das Protokoll läuft im Netz.',
+        'Zahlungen und Verzögerungen',
+        'Bei nicht rechtzeitiger Zahlung kann der Kredit 48 Stunden später als unbezahlt geschlossen werden. Die Schuld bleibt bestehen und Sie können keinen neuen Kredit beantragen, bis Sie sie beglichen haben. Sie haben 30 Tage ab Fälligkeit, um ohne Auswirkung auf Ihre Reputation zu zahlen. Danach werden einmalig 200 Punkte abgezogen und für jeden weiteren unbezahlten Tag 10 Punkte pro Stufe.',
       ],
       [
-        'Wenn die Zahlung spät ist',
-        'Es gibt eine Frist zum Ausgleich. Wir ziehen nicht über Kontakte ein und drohen nicht. Bis Sie aktuell sind, leidet der Ruf im Netz. Der LUSD-Wert kann schwanken, eine hohe Stufe kann ohne Mittel sein.\n\nSupport: soporte@quatriviumcredit.app',
-      ]
+        'Einladungen, Boni, Fonds und Reserva',
+        'Sie können andere einladen, Provisionen verdienen und Boni bei Meilensteinen beanspruchen. Beiträge zum Gemeinschaftsfonds finanzieren Darlehen. Mit Reserva können Sie ab Stufe 10 LUSD für 30 Tage sperren, mit einer geschätzten Rendite von bis zu 12 % pro Jahr.',
+      ],
+      ['Risiken', 'Der Wert von LUSD und die Netzwerkgebühren können sich mit der Zeit ändern.']
     ),
   },
   ko: {
     privacy: sections(
       [
-        '우리는 누구인가',
-        'Quatrivium Finance는 디지털 신용을 운영합니다. 공개 네트워크에서 LUSD 한도를 제공합니다. 은행이 아니며 예금을 받지 않습니다. 이 방침은 정보 보호 방식만 설명합니다.',
+        'Quatrivium이란',
+        'Quatrivium은 공개 네트워크인 Arbitrum One에서 LUSD 신용 한도를 제공합니다. 각 신용의 조건은 그 네트워크에서 자동으로 실행됩니다.',
       ],
       [
-        '앱이 일하는 방식',
-        '계정을 열고 복구 구문을 이 휴대폰에 두며 등급에 따라 신용을 신청합니다. 15 LUSD 입장은 한 번입니다. 이메일과 전화는 계정, 알림, 회선 확인에 씁니다. 신분증 사진은 이 기기에서 찍으며 당사 파일로 보내지 않습니다.',
+        '네트워크에 기록되는 정보',
+        '귀하의 신용, 평판, 초대, 리저브 잠금은 공개 네트워크에 기록되며 누구나 볼 수 있습니다.',
       ],
       [
-        '다루는 정보',
-        '계정 운영에 이메일, 전화, 프로필 이미지를 씁니다. 신용, 평판, 초대는 네트워크에 기록되어 그 설계상 보입니다. 키와 24단어는 휴대폰에서 암호화되며 당사가 보관하지 않습니다.',
-      ],
-      [
-        '하지 않을 일',
-        '데이터를 팔지 않습니다. 추심을 위해 연락처를 읽지 않습니다. 위치로 신용을 승인하지 않습니다. 알림에서 이메일과 전화 삭제를 요청할 수 있습니다. 네트워크에 적힌 것은 지울 수 없습니다. 만 18세 이상입니다.\n\n개인정보: privacidad@quatriviumcredit.app',
+        '권한',
+        '앱은 프로필 사진을 위해 갤러리, 결제 알림을 위해 알림, 잠금 해제를 위해 생체 인식(지문 또는 얼굴) 접근을 요청할 수 있습니다.',
       ]
     ),
     terms: sections(
       [
-        '받는 것',
-        '담보 없는 신용, 제때 갚으면 오르는 천 개 등급. 초대로 네트워크 보상, 이정표 보너스. 금액, 기간, 이자는 서명 전 앱에 표시됩니다. la aplicación 인앱 구매는 없습니다. 자금은 네트워크에서 움직입니다.',
+        '신용',
+        '시스템에는 천 개의 단계가 있으며 제때 갚을수록 올라갑니다. 한 번에 하나의 활성 신용만 유지할 수 있고, 한 신용을 닫는 결제와 다음 신청 사이에는 48시간이 지나야 합니다. 확인 전에 앱이 금액, 기간, 이자를 보여줍니다. 15 LUSD 가입비는 한 번만 냅니다.',
+      ],
+      ['귀하의 지갑', '신용은 앱 지갑에서 받고 갚습니다. 출금은 연결한 주소로 보내집니다.'],
+      [
+        '결제와 연체',
+        '제때 갚지 않으면 48시간 후 신용이 미납으로 닫힐 수 있습니다. 채무는 남으며 완납할 때까지 새 신용을 신청할 수 없습니다. 만기일부터 30일 동안은 평판에 영향을 주지 않고 갚을 수 있습니다. 그 후 200점이 한 번 차감되고, 추가 미납일마다 단계당 10점이 차감됩니다.',
       ],
       [
-        '신용이 운영되는 방식',
-        '신용은 앱 계정에 있습니다. 입장, 기금 출자, 기부는 연결한 지갑에서 냅니다. 한 번에 한 건, 신청 사이 대기. 공동 기금은 대출용으로 남고 출자는 인출 상품이 아닙니다. 기부는 자발적이며 기금에 들어가지 않습니다.',
+        '초대, 보너스, 기금, 리저브',
+        '다른 사람을 초대하고 수수료를 받으며 이정표에서 보너스를 청구할 수 있습니다. 공동 기금에 넣은 돈은 대출 자금으로 쓰입니다. 리저브는 10단계부터 LUSD를 30일 잠글 수 있으며 예상 연 수익률은 최대 12%입니다.',
       ],
-      [
-        '동의하는 내용',
-        '만 18세 이상이며 계정은 하나입니다. 복구 구문을 보관합니다. 없으면 그 계정을 다시 열 수 없습니다. 네트워크 이체는 되돌릴 수 없으며 서명 때 보인 기간과 이자를 갚습니다. Quatrivium Finance가 앱을 제공하고 프로토콜은 네트워크에서 실행됩니다.',
-      ],
-      [
-        '납부가 늦을 때',
-        '정리할 기간이 있습니다. 연락처나 위협으로 추심하지 않습니다. 정산 전까지 네트워크 평판이 영향을 받습니다. LUSD 가치는 변할 수 있고 높은 등급에 자금이 없을 수 있습니다.\n\n지원: soporte@quatriviumcredit.app',
-      ]
+      ['위험', 'LUSD의 가치와 네트워크 수수료는 시간이 지나며 변할 수 있습니다.']
     ),
   },
   tr: {
     privacy: sections(
       [
-        'Kimiz',
-        'Quatrivium Finance dijital kredi hizmeti sunar. Kamuya açık ağda LUSD hattı sunarız. Banka değiliz, mevduat almayız. Bu politika yalnızca bilgilerinizi nasıl koruduğumuzu anlatır.',
+        'Quatrivium nedir',
+        'Quatrivium, herkese açık bir ağ olan Arbitrum One üzerinde LUSD kredi limitleri sunar. Her kredinin koşulları o ağda otomatik olarak yürütülür.',
       ],
       [
-        'Uygulama nasıl çalışır',
-        'Hesabınızı açar, kurtarma cümlesini bu telefonda tutar ve düzeyinize göre kredi istersiniz. 15 LUSD erişim bir kez ödenir. E-posta ve telefon hesap, bildirim ve hattın size ait olduğunu doğrulamak içindir. Kimlik fotoğrafı bu cihazda çekilir; dosyalarımıza gönderilmez.',
+        'Ağda kayıtlı bilgiler',
+        'Kredileriniz, itibarınız, davetleriniz ve Rezerv kilitleriniz herkese açık ağa kaydedilir ve orada görülebilir.',
       ],
       [
-        'İşlediğimiz bilgi',
-        'Hesabı yürütmek için e-posta, telefon ve profil görseli kullanırız. Kredi, itibar ve davet ettikleriniz ağda kayıtlıdır ve tasarımı gereği görünür. Anahtarlar ve 24 sözcük telefonunuzda şifrelidir. Onları saklamayız.',
-      ],
-      [
-        'Yapmayacaklarımız',
-        'Verilerinizi satmayız. Tahsilat için rehberi okumayız. Konumla kredi onaylamayız. Bildirimlerden e-posta ve telefonun silinmesini isteyebilirsiniz. Ağa yazılan silinmez. Hizmet 18 yaş ve üzeri içindir.\n\nGizlilik: privacidad@quatriviumcredit.app',
+        'İzinler',
+        'Uygulama profil fotoğrafı için galeriye, ödeme hatırlatmaları için bildirimlere ve kilidi açmak için biyometriye (parmak izi veya yüz) erişim isteyebilir.',
       ]
     ),
     terms: sections(
       [
-        'Ne elde edersiniz',
-        'Teminatsız kredi, zamanında ödeyince yükselen bin düzey. Davetle ağ ödülleri, eşiklerde bonus. Tutar, vade ve faiz imzadan önce uygulamada görünür. la aplicación içi satın alma yoktur: fonlar ağda hareket eder.',
+        'Kredi',
+        'Sistemde zamanında ödeme yaptıkça ilerleyen bin seviye vardır. Aynı anda bir etkin kredi tutabilirsiniz ve birini kapatan ödeme ile sonraki talep arasında 48 saat geçmelidir. Onaydan önce uygulama tutarı, süreyi ve faizi gösterir. 15 LUSD giriş ücreti yalnızca bir kez ödenir.',
       ],
       [
-        'Kredi nasıl işler',
-        'Kredi uygulama hesabında durur. Erişim, fona katkı ve bağış bağladığınız cüzdandan ödenir. Aynı anda bir kredi, talepler arasında bekleme. Ortak fon ödünç vermek için kalır; katkı çekilebilir bir ürün değildir. Bağış isteğe bağlıdır ve fona girmez.',
+        'Cüzdanınız',
+        'Krediler uygulama cüzdanından alınır ve ödenir. Çekimler bağladığınız adrese gönderilir.',
       ],
       [
-        'Neyi kabul edersiniz',
-        '18 yaşında veya daha büyüksünüz ve tek hesap kullanırsınız. Cümleyi saklarsınız: onsuz o hesap açılmaz. Ağ transferleri geri alınamaz; imzada gördüğünüz vade ve faizi ödersiniz. Quatrivium Finance uygulamayı sunar; protokol ağda çalışır.',
+        'Ödemeler ve gecikmeler',
+        'Zamanında ödeme yapmazsanız 48 saat sonra kredi ödenmemiş olarak kapatılabilir. Borç kalır ve ödeyene kadar yeni kredi isteyemezsiniz. Vadeden itibaren 30 gün boyunca itibarınızı etkilemeden ödeyebilirsiniz. Sonrasında bir kez 200 puan düşülür ve ödenmeyen her ek gün için seviye başına 10 puan düşülür.',
       ],
       [
-        'Ödeme gecikirse',
-        'Düzeltmek için bir süre vardır. Rehberden veya tehditle tahsilat yapmayız. Güncel olana dek ağ itibarı etkilenir. LUSD değeri değişebilir ve yüksek düzeyde fon olmayabilir.\n\nDestek: soporte@quatriviumcredit.app',
-      ]
+        'Davetler, bonuslar, fon ve Rezerv',
+        'Başkalarını davet edebilir, komisyon kazanabilir ve dönüm noktalarında bonus talep edebilirsiniz. Ortak fona yapılan katkılar kredi vermeyi finanse eder. Rezerv, 10. seviyeden itibaren LUSD’yi 30 gün kilitlemeye izin verir; tahmini yıllık getiri %12’ye kadar.',
+      ],
+      ['Riskler', 'LUSD’nin değeri ve ağ ücretleri zamanla değişebilir.']
     ),
   },
   vi: {
     privacy: sections(
       [
-        'Chúng tôi là ai',
-        'Quatrivium Finance vận hành tín dụng số. Chúng tôi cung cấp hạn mức LUSD trên mạng công khai. Chúng tôi không phải ngân hàng và không nhận tiền gửi. Chính sách này chỉ giải thích cách chúng tôi bảo vệ thông tin của bạn.',
+        'Quatrivium là gì',
+        'Quatrivium cung cấp hạn mức tín dụng bằng LUSD trên Arbitrum One, một mạng công khai. Điều khoản của mỗi khoản tín dụng được thực thi tự động trên mạng đó.',
       ],
       [
-        'Ứng dụng làm việc thế nào',
-        'Bạn mở tài khoản, giữ cụm khôi phục trên điện thoại này và xin tín dụng theo cấp. Phí vào 15 LUSD trả một lần. Email và điện thoại phục vụ tài khoản, thông báo và xác nhận đường dây là của bạn. Ảnh giấy tờ chụp trên máy này, không gửi vào hồ sơ của chúng tôi.',
+        'Thông tin ghi trên mạng',
+        'Tín dụng, uy tín, lời mời và các lần khóa Dự trữ của bạn được ghi trên mạng công khai và có thể nhìn thấy.',
       ],
       [
-        'Thông tin chúng tôi xử lý',
-        'Chúng tôi dùng email, điện thoại và ảnh hồ sơ để vận hành tài khoản. Tín dụng, uy tín và người bạn mời được ghi trên mạng, hiển thị theo thiết kế. Khóa và 24 từ được mã hóa trên điện thoại. Chúng tôi không giữ chúng.',
-      ],
-      [
-        'Điều chúng tôi không làm',
-        'Không bán dữ liệu. Không đọc danh bạ để đòi nợ. Không dùng vị trí để duyệt tín dụng. Bạn có thể yêu cầu gỡ email và điện thoại khỏi thông báo. Nội dung trên mạng không xóa được. Dịch vụ dành cho người từ 18 tuổi.\n\nQuyền riêng tư: privacidad@quatriviumcredit.app',
+        'Quyền truy cập',
+        'Ứng dụng có thể xin quyền thư viện ảnh cho ảnh hồ sơ, thông báo cho nhắc nhở thanh toán và sinh trắc học (vân tay hoặc khuôn mặt) để mở khóa.',
       ]
     ),
     terms: sections(
       [
-        'Bạn nhận được gì',
-        'Tín dụng không thế chấp, một nghìn cấp tăng khi trả đúng hạn. Có thể mời và nhận thưởng mạng, nhận thưởng mốc. Số tiền, kỳ hạn và lãi hiện trong ứng dụng trước khi ký. Không mua trong la aplicación: tiền chuyển trên mạng.',
+        'Tín dụng',
+        'Hệ thống có một nghìn cấp, tăng khi bạn trả đúng hạn. Bạn có thể giữ một khoản tín dụng hoạt động mỗi lần, và phải 48 giờ giữa lần trả đóng một khoản và yêu cầu tiếp theo. Trước khi xác nhận, ứng dụng hiển thị số tiền, kỳ hạn và lãi. Phí vào 15 LUSD chỉ trả một lần.',
       ],
       [
-        'Tín dụng vận hành thế nào',
-        'Tín dụng nằm trong tài khoản ứng dụng. Phí vào, góp quỹ và quyên góp trả từ ví bạn liên kết. Một khoản một lúc và chờ giữa các lần xin. Quỹ chung ở lại để cho vay; góp không phải sản phẩm rút. Quyên góp tự nguyện, không vào quỹ.',
+        'Ví của bạn',
+        'Tín dụng được nhận và trả từ ví của ứng dụng. Rút tiền được gửi đến địa chỉ bạn đã liên kết.',
       ],
       [
-        'Bạn đồng ý điều gì',
-        'Đủ 18 tuổi và dùng một tài khoản. Giữ cụm khôi phục: không có nó không mở lại tài khoản đó. Chuyển trên mạng không hoàn; bạn trả kỳ hạn và lãi đã thấy khi ký. Quatrivium Finance cung cấp ứng dụng; giao thức chạy trên mạng.',
+        'Thanh toán và chậm trễ',
+        'Nếu không trả đúng hạn, sau 48 giờ khoản tín dụng có thể bị đóng là chưa thanh toán. Khoản nợ vẫn còn và bạn không thể yêu cầu tín dụng mới cho đến khi trả xong. Bạn có 30 ngày kể từ ngày đến hạn để trả mà không ảnh hưởng uy tín. Sau đó trừ một lần 200 điểm và mỗi ngày chưa trả thêm trừ 10 điểm cho mỗi cấp.',
       ],
       [
-        'Nếu thanh toán chậm',
-        'Có thời gian để hoàn tất. Chúng tôi không đòi qua danh bạ hay đe dọa. Khi chưa xong, uy tín trên mạng bị ảnh hưởng. Giá LUSD có thể đổi và cấp cao có thể không có quỹ.\n\nHỗ trợ: soporte@quatriviumcredit.app',
-      ]
+        'Lời mời, thưởng, quỹ và Dự trữ',
+        'Bạn có thể mời người khác, nhận hoa hồng và nhận thưởng khi đạt mốc. Phần góp vào quỹ chung dùng để cho vay. Dự trữ cho phép khóa LUSD 30 ngày từ cấp 10, lợi suất ước tính đến 12%/năm.',
+      ],
+      ['Rủi ro', 'Giá trị LUSD và phí mạng có thể thay đổi theo thời gian.']
     ),
   },
   it: {
     privacy: sections(
       [
-        'Chi siamo',
-        'Quatrivium Finance opera credito digitale. Offriamo una linea in LUSD su una rete pubblica. Non siamo una banca e non raccogliamo depositi. Questa informativa spiega soltanto come custodiamo le sue informazioni.',
+        'Cos’è Quatrivium',
+        'Quatrivium offre linee di credito in LUSD su Arbitrum One, una rete pubblica. Le condizioni di ogni credito si eseguono automaticamente su quella rete.',
       ],
       [
-        'Come lavora l’applicazione',
-        'Apre il conto, conserva la frase di ripristino su questo telefono e chiede credito secondo il livello. L’accesso di 15 LUSD si paga una volta. Posta e telefono servono il conto, gli avvisi e a confermare che la linea è sua. La foto del documento resta su questo dispositivo; non va nei nostri fascicoli.',
+        'Informazioni registrate sulla rete',
+        'I suoi crediti, la sua reputazione, i suoi inviti e i blocchi di Riserva vengono registrati sulla rete pubblica, dove sono visibili.',
       ],
       [
-        'Informazioni che trattiamo',
-        'Usiamo posta, telefono e un’immagine di profilo per gestire il conto. Credito, reputazione e invitati restano sulla rete, visibili per disegno. Le chiavi e la frase di 24 parole restano cifrate sul telefono. Non le custodiamo.',
-      ],
-      [
-        'Ciò che non faremo',
-        'Non vendiamo i suoi dati. Non leggiamo la rubrica per riscuotere. Non usiamo la posizione per approvare un credito. Può chiedere di togliere posta e telefono dagli avvisi. Quanto è scritto sulla rete non si cancella. Il servizio è per chi ha 18 anni o più.\n\nPrivacy: privacidad@quatriviumcredit.app',
+        'Permessi',
+        'L’applicazione può chiedere accesso alla galleria per la foto del profilo, alle notifiche per gli avvisi di pagamento e alla biometria (impronta o volto) per sbloccarla.',
       ]
     ),
     terms: sections(
       [
-        'Cosa ottiene',
-        'Credito senza garanzia, mille livelli che crescono se paga in tempo. Può invitare e ricevere ricompense di rete, e bonus al raggiungimento delle tappe. Importo, durata e interesse appaiono nell’app prima della firma. Non ci sono acquisti su la aplicación: i fondi si muovono sulla rete.',
+        'Il credito',
+        'Il sistema ha mille livelli, che avanzano man mano che paga in tempo. Può tenere un credito attivo alla volta, e tra il pagamento che ne chiude uno e la richiesta del successivo devono passare 48 ore. Prima di confermare, l’applicazione mostra importo, durata e interesse. L’adesione di 15 LUSD si paga una sola volta.',
       ],
       [
-        'Come opera il credito',
-        'Il credito vive nel conto dell’app. Accesso, versamenti al fondo e donazioni escono dal portafoglio collegato. Un credito alla volta e un’attesa tra le richieste. Il fondo comune resta destinato a prestare; un versamento non è un prodotto di prelievo. Donare è volontario e non entra nel fondo.',
+        'Il suo portafoglio',
+        'I crediti si ricevono e si pagano dal portafoglio dell’applicazione. I prelievi vengono inviati all’indirizzo che ha collegato.',
       ],
       [
-        'Con che cosa acconsente',
-        'Dichiara di avere 18 anni o più e di usare un solo conto. Custodirà la frase: senza di essa quel conto non si riapre. Accetta che i trasferimenti in rete non si annullano e che pagherà durata e interesse visti alla firma. Quatrivium Finance offre l’applicazione; il protocollo gira sulla rete.',
+        'Pagamenti e ritardi',
+        'Se non paga in tempo, dopo 48 ore il credito può essere chiuso come insoluto. Il debito resta e non può richiedere un nuovo credito finché non lo salda. Ha 30 giorni dalla scadenza per pagare senza incidere sulla reputazione. Dopo vengono detratti 200 punti una sola volta e, per ogni giorno aggiuntivo non pagato, 10 punti per livello.',
       ],
       [
-        'Se il pagamento ritarda',
-        'C’è un periodo per regolarizzare. Non riscuotiamo tramite i contatti né con minacce. Finché non è in regola, la reputazione in rete ne risente. Il valore di LUSD può variare e un livello alto può restare senza fondi.\n\nAssistenza: soporte@quatriviumcredit.app',
-      ]
+        'Inviti, bonus, fondo e Riserva',
+        'Può invitare altre persone, ottenere commissioni e richiedere bonus al raggiungimento delle tappe. I versamenti al fondo comune servono a finanziare prestiti. La Riserva permette di bloccare LUSD per 30 giorni dal livello 10, con un rendimento stimato fino al 12 % annuo.',
+      ],
+      ['Rischi', 'Il valore di LUSD e le commissioni di rete possono variare nel tempo.']
     ),
   },
 };

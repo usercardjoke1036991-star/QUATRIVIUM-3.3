@@ -84,15 +84,15 @@ const docs: Record<Lang, ExtraDoc> = {
   zh: sections(
     [
       '本手机与公开网络上的数据',
-      '24 个词是账户钥匙，留在本手机和您的备份中，不写入网络。PIN、指纹和密码只用于解锁本手机。钱包地址、信贷、声誉、邀请与储备锁定写入公开网络，任何查阅该网络的人都能看见。头像与本地证件照可留在本机；证件照不发送至我们的档案。邮箱与电话用于账户和通知。',
+      '24 个词是账户钥匙，留在本手机和您的备份中，不写入网络。PIN、指纹和密码只用于解锁本手机。钱包地址、信贷、声誉、邀请与储备锁定写入公开网络，任何查阅该网络的人都能看见。头像可留在本手机；不会发送到我们的档案。',
     ],
     [
       '权限与第三方',
-      '应用可能请求相机（证件或头像）、通知（付款与账户提醒）和生物识别（解锁本机）。通知可能由仅按我们指示行事的专业服务商发送。若关联外部钱包，该钱包及其连接层适用其自身政策。我们不出售数据，不读取通讯录催收，不用定位审批信贷。',
+      '应用可能请求访问图库以设置头像、访问通知以发送付款提醒，以及访问生物识别以解锁本机。若关联外部钱包，该钱包服务及其连接层适用其自身政策。我们不出售数据，不读取通讯录催收，也不用定位审批信贷。',
     ],
     [
       '保存期限、未成年人与权利',
-      '网络外数据（邮箱、电话、通知记录）仅在账户需要时保存。您可要求停止通知并删除网络外副本。写入公开网络的内容无法删除。服务仅限 18 岁以上。我们不会在知情情况下向未成年人提供服务。隐私：privacidad@quatriviumcredit.app',
+      '本地数据和通知记录仅在账户需要时保存。您可要求我们停止通知并删除网络外副本。写入公开网络的内容无法删除。服务仅限 18 岁以上。我们不会在知情情况下向未成年人提供服务。隐私：privacidad@quatriviumcredit.app',
     ],
     [
       '本政策的变更',
@@ -100,11 +100,11 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       '储备',
-      '储备可将 LUSD 锁定 30 天。期满后锁定金额退回账户。若另有资金池，可能就这些天数加算最高约每年 12% 的预估收益。该收益不保证，可为零。储备不是银行存款、不是定期、也不是投资产品。自 10 级起可锁定；在真实账户中须完成与信贷相同的身份步骤。',
+      '储备可将 LUSD 锁定 30 天。期满后锁定金额退回账户。若另有资金池，可能就这些天数加算最高约每年 12% 的预估收益。该收益不保证，可为零。储备不是银行存款、不是定期、也不是投资产品。自 10 级起可锁定。',
     ],
     [
       '共同基金与捐赠',
-      '进入共同基金的 LUSD 留作放贷。出资不是可赎回产品。捐赠出于自愿，进入项目钱包，不进入基金。没有 app 内购：价值在公开网络上流动。',
+      '进入共同基金的 LUSD 留作放贷。出资不是可赎回产品。捐赠出于自愿，进入项目钱包，不进入基金。没有应用内购：价值在公开网络上流动。',
     ],
     [
       '风险与所在地法律',
@@ -118,15 +118,15 @@ const docs: Record<Lang, ExtraDoc> = {
   hi: sections(
     [
       'इस उपकरण और सार्वजनिक नेटवर्क पर डेटा',
-      '24 शब्द खाते की कुंजी हैं। ये इस फ़ोन और आपके बैकअप में रहते हैं; नेटवर्क पर नहीं लिखे जाते। पिन, फ़िंगरप्रिंट और पासवर्ड केवल यह फ़ोन खोलते हैं। बटुआ पता, ऋण, प्रतिष्ठा, आमंत्रण और रिज़र्व लॉक सार्वजनिक नेटवर्क पर लिखे जाते हैं और जो उसे पढ़े वह देख सकता है। प्रोफ़ाइल फ़ोटो और स्थानीय पहचान फ़ोटो उपकरण पर रह सकती हैं; पहचान फ़ोटो हमारी फाइलों में नहीं जाती। ईमेल और फ़ोन खाते और सूचनाओं के लिए हैं।',
+      '24 शब्द खाते की कुंजी हैं। ये इस फ़ोन और आपके बैकअप में रहते हैं; नेटवर्क पर नहीं लिखे जाते। पिन, फ़िंगरप्रिंट और पासवर्ड केवल यह फ़ोन खोलते हैं। बटुआ पता, ऋण, प्रतिष्ठा, आमंत्रण और रिज़र्व लॉक सार्वजनिक नेटवर्क पर लिखे जाते हैं और जो उसे पढ़े वह देख सकता है। प्रोफ़ाइल फ़ोटो इस फ़ोन पर रह सकती है; हमारी फाइलों में नहीं भेजी जाती।',
     ],
     [
       'अनुमतियाँ और तृतीय पक्ष',
-      'ऐप कैमरा (दस्तावेज़ या प्रोफ़ाइल), सूचनाएँ (भुगतान और खाता) और बायोमेट्रिक्स (यह फ़ोन खोलने) माँग सकती है। सूचनाएँ केवल हमारे निर्देश पर काम करने वाले सेवा प्रदाता भेज सकते हैं। बाहरी बटुआ जोड़ने पर उस सेवा और उसके कनेक्शन की नीति भी लागू होती है। हम डेटा नहीं बेचते, वसूली के लिए संपर्क नहीं पढ़ते, स्थान से ऋण मंज़ूर नहीं करते।',
+      'ऐप प्रोफ़ाइल फ़ोटो के लिए गैलरी, भुगतान सूचनाओं के लिए नोटिफ़िकेशन और फ़ोन खोलने के लिए बायोमेट्रिक्स माँग सकती है। बाहरी बटुआ जोड़ने पर उस सेवा और उसकी कनेक्शन परत की नीतियाँ भी लागू होती हैं। हम डेटा नहीं बेचते, वसूली के लिए संपर्क नहीं पढ़ते और ऋण मंज़ूर करने के लिए स्थान का उपयोग नहीं करते।',
     ],
     [
       'अवधि, नाबालिग और आपके अधिकार',
-      'नेटवर्क से बाहर डेटा (ईमेल, फ़ोन, सूचना अभिलेख) केवल खाते की आवश्यकता तक रखा जाता है। सूचनाएँ रोकने और बाहरी प्रतियाँ मिटाने को कह सकते हैं। सार्वजनिक नेटवर्क पर लिखा मिटता नहीं। सेवा केवल 18 वर्ष या अधिक के लिए है। हम जानबूझकर बच्चों को सेवा नहीं देते। गोपनीयता: privacidad@quatriviumcredit.app',
+      'स्थानीय डेटा और सूचना अभिलेख केवल तब रखे जाते हैं जब खाते को आवश्यकता हो। आप हमसे सूचनाएँ रोकने और नेटवर्क के बाहर की प्रतियाँ मिटाने को कह सकते हैं। सार्वजनिक नेटवर्क पर लिखा मिटाया नहीं जा सकता। सेवा केवल 18 वर्ष या अधिक के लिए है। हम जानबूझकर बच्चों को सेवा नहीं देते। गोपनीयता: privacidad@quatriviumcredit.app',
     ],
     [
       'इस नीति में परिवर्तन',
@@ -134,11 +134,11 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'रिज़र्व',
-      'रिज़र्व LUSD को 30 दिन बाँधता है। अवधि समाप्त पर राशि खाते में लौटती है। यदि अलग निधि हो तो उन दिनों पर वार्षिक लगभग 12% तक अनुमानित प्रतिफल जुड़ सकता है। वह प्रतिफल गारंटी नहीं और शून्य हो सकता है। रिज़र्व बैंक जमा, सावधि या निवेश उत्पाद नहीं है। स्तर 10 से बाँधा जा सकता है; वास्तविक खाते में ऋण जैसी पहचान चाहिए।',
+      'रिज़र्व LUSD को 30 दिन बाँधता है। अवधि समाप्त पर राशि खाते में लौटती है। यदि अलग निधि हो तो उन दिनों पर वार्षिक लगभग 12% तक अनुमानित प्रतिफल जुड़ सकता है। वह प्रतिफल गारंटी नहीं और शून्य हो सकता है। रिज़र्व बैंक जमा, सावधि या निवेश उत्पाद नहीं है। स्तर 10 से बाँधा जा सकता है।',
     ],
     [
       'साझा कोष और दान',
-      'साझा कोष में गया LUSD उधार देने रहता है। अंशदान निकाला नहीं जाता। दान स्वैच्छिक है, परियोजना बटुए में जाता है, कोष में नहीं। app में खरीदारी नहीं: मूल्य सार्वजनिक नेटवर्क पर चलता है।',
+      'साझा कोष में गया LUSD उधार देने रहता है। अंशदान निकालने योग्य उत्पाद नहीं है। दान स्वैच्छिक है, परियोजना बटुए में जाता है, कोष में नहीं। app में खरीदारी नहीं: मूल्य सार्वजनिक नेटवर्क पर चलता है।',
     ],
     [
       'जोखिम और आपके देश का कानून',
@@ -152,423 +152,423 @@ const docs: Record<Lang, ExtraDoc> = {
   ar: sections(
     [
       'البيانات على هذا الجهاز وعلى الشبكة العامة',
-      'عبارة الـ24 كلمة مفتاح حسابك. تبقى على هذا الهاتف وفي نسختك الاحتياطية؛ لا تُكتب على الشبكة. رمز PIN والبصمة وكلمة المرور تفتح هذا الهاتف فقط. عناوين المحافظ والائتمان والسمعة والدعوات وأقفال الاحتياطي تُكتب على شبكة عامة ويمكن لمن يقرأها أن يراها. قد تبقى صورة الملف وصورة الهوية المحلية على الجهاز؛ وصورة الوثيقة لا تُرسل إلى ملفاتنا. البريد والهاتف للحساب والتنبيهات.',
+      'عبارة الـ24 كلمة مفتاح حسابك. تبقى على هذا الهاتف وفي نسختك الاحتياطية؛ لا تُكتب على الشبكة. رمز PIN والبصمة وكلمة المرور تفتح هذا الهاتف فقط. عناوين المحافظ والائتمان والسمعة والدعوات وأقفال الاحتياطي تُكتب على شبكة عامة ويمكن لمن يقرأها أن يراها. قد تبقى صورة الملف على هذا الهاتف؛ ولا تُرسل إلى ملفاتنا.',
     ],
     [
       'الأذونات والأطراف الثالثة',
-      'قد تطلب التطبيق الكاميرا (وثيقة أو ملف) والإشعارات (تنبيهات الدفع والحساب) والقياسات الحيوية (لفتح هذا الهاتف). قد تُرسل التنبيهات عبر مزوّدين متخصصين يعملون وفق تعليماتنا فقط. إذا ربطت محفظة خارجية تسري أيضاً سياسات تلك الخدمة وطبقة الاتصال. لا نبيع بياناتك ولا نقرأ جهات الاتصال للتحصيل ولا نستخدم الموقع للموافقة على ائتمان.',
+      'قد تطلب التطبيق الوصول إلى المعرض لصورة الملف، والإشعارات لتنبيهات الدفع، والقياسات الحيوية لفتح هذا الهاتف. إذا ربطت محفظة خارجية تسري أيضاً سياسات تلك الخدمة وطبقة اتصالها. لا نبيع بياناتك، ولا نقرأ جهات الاتصال للتحصيل، ولا نستخدم الموقع للموافقة على ائتمان.',
     ],
     [
-      'الاحتفاظ والقُصّر وحقوقك',
-      'تُحفظ البيانات خارج الشبكة (البريد والهاتف وسجلات التنبيه) ما دامت الحساب تحتاجها. يمكنك طلب إيقاف التنبيهات وحذف النسخ خارج الشبكة. ما يُكتب على الشبكة العامة لا يُمحى. الخدمة لمن أتمّ 18 عاماً فقط. لا نقدّم الخدمة للقاصرين عن علم. الخصوصية: privacidad@quatriviumcredit.app',
+      'الاحتفاظ والأطفال وحقوقك',
+      'تُحفظ البيانات المحلية وسجل التنبيهات فقط ما دام الحساب يحتاجها. يمكنك أن تطلب منا إيقاف التنبيهات وحذف النسخ خارج الشبكة. ما يُكتب على الشبكة العامة لا يمكن محوه. الخدمة فقط لمن هم في الـ18 أو أكبر. لا نخدم الأطفال عن علم. الخصوصية: privacidad@quatriviumcredit.app',
     ],
     [
-      'تغييرات هذه السياسة',
-      'إذا تغيّرت هذه السياسة تغيّراً جوهرياً فستطلب منك التطبيق قراءة النسخة الجديدة وقبولها قبل المتابعة. يظهر تاريخ النسخة السارية عند القبول. نسخة 3 أكتوبر 2026.',
+      'التغييرات في هذه السياسة',
+      'إذا تغيّرت هذه السياسة جوهرياً، ستطلب التطبيق قراءة النسخة الجديدة وقبولها قبل المتابعة. يظهر تاريخ النسخة السارية عند القبول. نسخة 3 أكتوبر 2026.',
     ],
     [
       'الاحتياطي',
-      'يتيح الاحتياطي تجميد LUSD لمدة 30 يوماً. يعود المبلغ المجمّد إلى حسابك عند انتهاء المدة. إن توفّر صندوق منفصل فقد يُضاف عائد تقديري حتى 12% سنوياً لتلك الأيام. ذلك العائد غير مضمون وقد يكون صفراً. الاحتياطي ليس وديعة مصرفية ولا أجلاً ثابتاً ولا منتج استثمار. يُتاح التجميد من المستوى 10، وفي الحساب الحقيقي بعد خطوات الهوية نفسها الخاصة بالائتمان.',
+      'يتيح الاحتياطي قفل LUSD لمدة 30 يوماً. يعود المبلغ المقفل إلى حسابك عند انتهاء المدة. إذا كان لدى تخصيص منفصل أموال، فقد يُضاف عائد مقدّر حتى 12% سنوياً لتلك الأيام. هذا العائد غير مضمون وقد يكون صفراً. الاحتياطي ليس وديعة بنكية ولا أجل ثابتاً ولا منتج استثمار. يمكن القفل من المستوى 10.',
     ],
     [
       'الصندوق المشترك والتبرعات',
-      'يبقى LUSD الذي يدخل الصندوق المشترك للإقراض. المساهمة ليست منتج سحب. التبرع اختياري ويذهب إلى محفظة المشروع ولا يدخل الصندوق. لا مشتريات داخل app: القيمة تتحرك على الشبكة العامة.',
+      'يبقى LUSD الذي يدخل الصندوق المشترك فيه للإقراض. المساهمة ليست منتجاً قابلاً للسحب. التبرع تطوعي ويذهب إلى محفظة المشروع ولا يدخل الصندوق. لا مشتريات داخل التطبيق: القيمة تتحرك على الشبكة العامة.',
     ],
     [
       'المخاطر وقانون بلدك',
-      'قد تتغيّر قيمة LUSD ورسوم الشبكة. تحويلات الشبكة لا تُعكس. إن فقدت عبارة الاسترداد لا يُعاد فتح ذلك الحساب. قد لا تتوفر أموال لمستوى مرتفع. تقدّم Quatrivium Finance التطبيق؛ ويعمل البروتوكول على الشبكة. قد يخضع الائتمان والإحالات والاحتياطي للتنظيم حيث تعيش. أنت مسؤول عن استخدام التطبيق حيث يُسمح لك فقط. هذه النصوص معلومات وليست ترخيصاً ولا استشارة قانونية ولا وعداً بأن الخدمة مرخّصة في كل بلد.',
+      'قد يتغيّر سعر LUSD ورسوم الشبكة. تحويلات الشبكة لا تُلغى. إذا فقدت عبارة الاسترداد فلا يُعاد فتح ذلك الحساب. قد لا يتوفر رصيد لمستوى عالٍ. Quatrivium Finance توفّر التطبيق؛ والبروتوكول يعمل على الشبكة. قد يخضع الائتمان والدعوات والاحتياطي للتنظيم حيث تعيش. أنت مسؤول عن استخدام التطبيق فقط حيث يُسمح لك. هذه النصوص معلومات؛ ليست ترخيصاً ولا استشارة قانونية ولا وعداً بأن الخدمة مرخّصة في كل بلد.',
     ],
     [
       'حدود الخدمة',
-      'لا نحصّل عبر جهات الاتصال ولا بالتهديد. التأخير يؤثّر في السمعة على الشبكة حتى التسوية. قد نوقف البروتوكول أو نرفض طلباً إذا اقتضت قواعد الشبكة أو القانون ذلك. الدعم: soporte@quatriviumcredit.app',
+      'لا نحصّل عبر جهات الاتصال ولا عبر التهديد. يؤثر التأخير على السمعة في الشبكة حتى التسوية. يمكننا إيقاف البروتوكول أو رفض طلب إذا اقتضت قواعد الشبكة أو القانون. الدعم: soporte@quatriviumcredit.app',
     ]
   ),
   bn: sections(
     [
-      'এই যন্ত্র ও পাবলিক নেটওয়ার্কের তথ্য',
-      '২৪ শব্দ অ্যাকাউন্টের চাবি। এই ফোন ও আপনার ব্যাকআপে থাকে; নেটওয়ার্কে লেখা হয় না। পিন, আঙুলের ছাপ ও পাসওয়ার্ড শুধু এই ফোন খোলে। ওয়ালেট ঠিকানা, ঋণ, সুনাম, আমন্ত্রণ ও রিজার্ভ লক পাবলিক নেটওয়ার্কে লেখা হয় এবং যিনি পড়েন তিনি দেখতে পারেন। প্রোফাইল ছবি ও স্থানীয় পরিচয় ছবি যন্ত্রে থাকতে পারে; পরিচয় ছবি আমাদের ফাইলে যায় না। ইমেইল ও ফোন অ্যাকাউন্ট ও নোটিশের জন্য।',
+      'এই ফোন ও পাবলিক নেটওয়ার্কের ডেটা',
+      '24 শব্দ অ্যাকাউন্টের চাবি। এগুলো এই ফোনে ও আপনার ব্যাকআপে থাকে; নেটওয়ার্কে লেখা হয় না। পিন, ফিঙ্গারপ্রিন্ট ও পাসওয়ার্ড শুধু এই ফোন খোলে। ওয়ালেট ঠিকানা, ঋণ, সুনাম, আমন্ত্রণ ও রিজার্ভ লক পাবলিক নেটওয়ার্কে লেখা হয় এবং যে পড়ে সে দেখতে পারে। প্রোফাইল ছবি এই ফোনে থাকতে পারে; আমাদের ফাইলে পাঠানো হয় না।',
     ],
     [
       'অনুমতি ও তৃতীয় পক্ষ',
-      'অ্যাপ ক্যামেরা (নথি বা প্রোফাইল), নোটিফিকেশন (পেমেন্ট ও অ্যাকাউন্ট) এবং বায়োমেট্রিক্স (এই ফোন খুলতে) চাইতে পারে। নোটিশ কেবল আমাদের নির্দেশে কাজ করা বিশেষ পরিষেবা পাঠাতে পারে। বাইরের ওয়ালেট যুক্ত করলে সেই সেবা ও সংযোগ স্তরের নীতিও প্রযোজ্য। আমরা ডেটা বেচি না, আদায়ে কন্টাক্ট পড়ি না, অবস্থান দিয়ে ঋণ পাস করি না।',
+      'অ্যাপটি প্রোফাইল ছবির জন্য গ্যালারি, পেমেন্ট সতর্কতার জন্য নোটিফিকেশন এবং ফোন খোলার জন্য বায়োমেট্রিক্স চাইতে পারে। বাইরের ওয়ালেট সংযুক্ত করলে তার সেবা ও সংযোগ স্তরের নীতিও প্রযোজ্য। আমরা ডেটা বিক্রি করি না, আদায়ের জন্য যোগাযোগ পড়ি না, এবং ঋণ অনুমোদনে অবস্থান ব্যবহার করি না।',
     ],
     [
-      'সংরক্ষণ, নাবালক ও আপনার অধিকার',
-      'নেটওয়ার্কের বাইরের তথ্য (ইমেইল, ফোন, নোটিশ রেকর্ড) অ্যাকাউন্টের প্রয়োজন পর্যন্ত রাখা হয়। নোটিশ বন্ধ ও বাইরের কপি মুছতে বলতে পারেন। পাবলিক নেটওয়ার্কে লেখা মুছে যায় না। সেবা শুধু ১৮ বা তার বেশি। আমরা জেনেশুনে শিশুদের সেবা দিই না। গোপনীয়তা: privacidad@quatriviumcredit.app',
+      'সংরক্ষণ, শিশু ও আপনার অধিকার',
+      'স্থানীয় ডেটা ও সতর্কতার রেকর্ড শুধু অ্যাকাউন্টের প্রয়োজন পর্যন্ত রাখা হয়। আপনি সতর্কতা বন্ধ ও নেটওয়ার্কের বাইরের কপি মুছতে বলতে পারেন। পাবলিক নেটওয়ার্কে লেখা মুছে ফেলা যায় না। সেবা শুধু ১৮ বছর বা তার বেশি বয়সীদের জন্য। আমরা জেনে শিশুদের সেবা দিই না। গোপনীয়তা: privacidad@quatriviumcredit.app',
     ],
     [
       'এই নীতির পরিবর্তন',
-      'নীতি গুরুত্বপূর্ণভাবে বদলালে চালিয়ে যাওয়ার আগে নতুন সংস্করণ পড়ে গ্রহণ করতে হবে। গ্রহণের সময় কার্যকর তারিখ দেখা যায়। সংস্করণ: ৩ অক্টোবর ২০২৬।',
+      'নীতিতে গুরুত্বপূর্ণ পরিবর্তন হলে, চালিয়ে যাওয়ার আগে অ্যাপ নতুন সংস্করণ পড়ে গ্রহণ করতে বলবে। গ্রহণের সময় বলবৎ সংস্করণের তারিখ দেখা যায়। সংস্করণ: ৩ অক্টোবর ২০২৬।',
     ],
     [
       'রিজার্ভ',
-      'রিজার্ভ LUSD ৩০ দিন আটকায়। মেয়াদ শেষে অর্থ অ্যাকাউন্টে ফেরে। আলাদা তহবিল থাকলে সেই দিনগুলিতে বার্ষিক সর্বোচ্চ প্রায় ১২% অনুমানিত আয় যোগ হতে পারে। সেই আয় নিশ্চিত নয়, শূন্য হতে পারে। রিজার্ভ ব্যাংক আমানত, মেয়াদি বা বিনিয়োগ পণ্য নয়। স্তর ১০ থেকে আটকানো যায়; আসল অ্যাকাউন্টে ঋণের মতো পরিচয় ধাপ লাগে।',
+      'রিজার্ভ ৩০ দিনের জন্য LUSD লক করতে দেয়। মেয়াদ শেষে লক করা অঙ্ক ফেরত আসে। আলাদা তহবিলে অর্থ থাকলে সেই দিনগুলোর জন্য বছরে আনুমানিক ১২% পর্যন্ত যোগ হতে পারে। তা নিশ্চিত নয় এবং শূন্যও হতে পারে। রিজার্ভ ব্যাংক জমা, নির্দিষ্ট মেয়াদ বা বিনিয়োগ পণ্য নয়। স্তর ১০ থেকে লক করা যায়।',
     ],
     [
       'সাধারণ তহবিল ও দান',
-      'সাধারণ তহবিলে যাওয়া LUSD ধার দিতে থাকে। অবদান তোলা যায় না। দান স্বেচ্ছায়, প্রকল্প ওয়ালেটে যায়, তহবিলে নয়। app কেনা নেই: মূল্য পাবলিক নেটওয়ার্কে চলে।',
+      'সাধারণ তহবিলে ঢোকা LUSD ঋণ দেওয়ার জন্য থাকে। অংশ দেওয়া উত্তোলনযোগ্য পণ্য নয়। দান স্বেচ্ছায়, প্রকল্পের ওয়ালেটে যায়, তহবিলে নয়। অ্যাপে কেনাকাটা নেই: মূল্য পাবলিক নেটওয়ার্কে চলে।',
     ],
     [
       'ঝুঁকি ও আপনার দেশের আইন',
-      'LUSD ও নেটওয়ার্ক ফি বদলাতে পারে। নেটওয়ার্ক স্থানান্তর ফেরে না। বাক্য হারালে সেই অ্যাকাউন্ট খোলে না। উচ্চ স্তরে তহবিল নাও থাকতে পারে। Quatrivium Finance অ্যাপ দেয়; প্রোটোকল নেটওয়ার্কে চলে। ঋণ, আমন্ত্রণ ও রিজার্ভ আপনার দেশে নিয়ন্ত্রিত হতে পারে। আপনি শুধু যেখানে অনুমতি আছে সেখানে ব্যবহারের জন্য দায়ী। এগুলো তথ্য; লাইসেন্স, আইনি পরামর্শ বা সব দেশে অনুমতির প্রতিশ্রুতি নয়।',
+      'LUSD ও নেটওয়ার্ক ফি মান বদলাতে পারে। নেটওয়ার্ক স্থানান্তর ফেরানো যায় না। পুনরুদ্ধার বাক্যাংশ হারালে সেই অ্যাকাউন্ট আর খোলে না। উচ্চ স্তরে অর্থ না থাকতে পারে। Quatrivium Finance অ্যাপ দেয়; প্রোটোকল নেটওয়ার্কে চলে। ঋণ, রেফারেল ও রিজার্ভ আপনার দেশে নিয়ন্ত্রিত হতে পারে। আপনি শুধু অনুমোদিত জায়গায় অ্যাপ ব্যবহারের জন্য দায়ী। এই লেখা তথ্য; লাইসেন্স, আইনি পরামর্শ বা সব দেশে অনুমোদনের প্রতিশ্রুতি নয়।',
     ],
     [
       'সেবার সীমা',
-      'কন্টাক্ট বা হুমকি দিয়ে আদায় নেই। দেরি নেটওয়ার্ক সুনাম ক্ষতিগ্রস্ত করে যতক্ষণ নিয়মিত না হন। নেটওয়ার্ক নিয়ম বা আইন চাইলে আমরা প্রোটোকল থামাতে বা আবেদন প্রত্যাখ্যান করতে পারি। সহায়তা: soporte@quatriviumcredit.app',
+      'আমরা যোগাযোগ বা হুমকির মাধ্যমে আদায় করি না। বিলম্ব নেটওয়ার্ক সুনামে প্রভাব ফেলে যতক্ষণ না নিয়মে ফেরেন। নেটওয়ার্কের নিয়ম বা আইন দাবি করলে প্রোটোকল স্থগিত বা অনুরোধ প্রত্যাখ্যান করতে পারি। সহায়তা: soporte@quatriviumcredit.app',
     ]
   ),
   pt: sections(
     [
       'Dados neste telefone e na rede pública',
-      'A frase de 24 palavras é a chave da conta. Fica neste telefone e no respaldo que fizer; não se escreve na rede. PIN, impressão e palavra-passe só desbloqueiam este telefone. Endereços, crédito, reputação, convites e bloqueios da Reserva ficam numa rede pública e pode vê-los quem a consultar. A foto de perfil e a foto local de identidade podem permanecer neste telefone; a do documento não vai para os nossos ficheiros. O correio e o telefone servem a conta e os avisos.',
+      'A frase de 24 palavras é a chave da sua conta. Fica neste telefone e no backup que fizer; não é escrita na rede. PIN, impressão digital e palavra-passe só desbloqueiam este telefone. Endereços, crédito, reputação, convites e bloqueios de Reserva ficam na rede pública e podem ser vistos por quem a ler. A foto de perfil pode ficar neste telefone; não é enviada para os nossos ficheiros.',
     ],
     [
       'Permissões e terceiros',
-      'A aplicação pode pedir câmara (documento ou perfil), notificações (avisos de pagamento e de conta) e biometria (para desbloquear este telefone). Os avisos podem sair por prestadores especializados que atuam só sob as nossas instruções. Se vincular uma carteira externa, aplicam-se também as políticas desse serviço e da respetiva camada de ligação. Não vendemos os seus dados, não lemos a agenda para cobrar e não usamos a localização para aprovar crédito.',
+      'A aplicação pode pedir acesso à galeria para a foto de perfil, notificações para os avisos de pagamento e biometria para desbloquear este telefone. Se vincular uma carteira externa, aplicam-se também as políticas desse serviço e da sua camada de ligação. Não vendemos os seus dados, não lemos a sua agenda para cobrar e não usamos a localização para aprovar crédito.',
     ],
     [
-      'Conservação, menores e direitos',
-      'Os dados fora da rede (correio, telefone, registo de avisos) guardam-se só enquanto a conta os precisar. Pode pedir que deixemos de avisar e que apaguemos as cópias fora da rede. O que está na rede pública não se apaga. O serviço é só para maiores de 18 anos. Não atendemos menores de propósito. Privacidade: privacidad@quatriviumcredit.app',
+      'Conservação, menores e os seus direitos',
+      'Os dados locais e o registo de avisos guardam-se só enquanto a conta precisar. Pode pedir-nos que paremos os avisos e que apaguemos as cópias fora da rede. O que está escrito na rede pública não se apaga. O serviço é só para maiores de 18 anos. Não atendemos menores de forma consciente. Privacidade: privacidad@quatriviumcredit.app',
     ],
     [
       'Alterações desta política',
-      'Se esta política mudar de forma relevante, a aplicação pedirá que leia e aceite a nova versão antes de continuar. A data da versão em vigor aparece ao aceitar. Versão de 3 de outubro de 2026.',
+      'Se esta política mudar de forma relevante, a aplicação pedirá para ler e aceitar a nova versão antes de continuar. A data da versão em vigor mostra-se ao aceitar. Versão de 3 de outubro de 2026.',
     ],
     [
       'Reserva',
-      'A Reserva permite bloquear LUSD durante 30 dias. O montante bloqueado volta à conta no fim do período. Se uma provisão à parte tiver fundos, pode somar-se um rendimento estimado de até 12% ao ano sobre esses dias. Esse rendimento não é garantido e pode ser zero. A Reserva não é depósito bancário, não é prazo fixo e não é um produto de investimento. Pode bloquear-se a partir do nível 10 e, na Conta Real, com os mesmos passos de identidade do crédito.',
+      'A Reserva permite bloquear LUSD durante 30 dias. O montante bloqueado volta à conta no fim do período. Se uma provisão separada tiver fundos, pode acrescer-se um rendimento estimado até 12% anual sobre esses dias. Esse rendimento não é garantido e pode ser zero. A Reserva não é depósito bancário, não é prazo fixo nem produto de investimento. Pode bloquear desde o nível 10.',
     ],
     [
       'Fundo comum e donativos',
-      'O LUSD que entra no fundo comum permanece para emprestar. Aportar não é um produto de levantamento. Doar é voluntário, vai para a carteira do projeto e não entra no fundo. Não há compras na app: o valor move-se na rede pública.',
+      'O LUSD que entra no fundo comum fica lá para emprestar. Aportar não é um produto que se possa levantar. Donar é voluntário, vai para a carteira do projeto e não entra no fundo. Não há compras dentro da aplicação: o valor move-se na rede pública.',
     ],
     [
       'Riscos e a lei do seu país',
-      'LUSD e as comissões de rede podem mudar de valor. As transferências na rede não se desfazem. Se perder a frase de recuperação, essa conta não se reabre. Um nível alto pode não ter fundos. A Quatrivium Finance oferece a aplicação; o protocolo corre na rede. O crédito, as indicações e a Reserva podem estar regulados onde vive. É responsável por usar a aplicação só onde lhe for permitido. Estes textos informam; não são licença, aconselhamento jurídico nem promessa de autorização em todos os países.',
+      'O LUSD e as comissões de rede podem mudar de valor. As transferências na rede não se desfazem. Se perder a frase de recuperação, essa conta não se reabre. Um nível alto pode não ter fundos. A Quatrivium Finance disponibiliza a aplicação; o protocolo corre na rede. O crédito, os convites e a Reserva podem estar regulados onde vive. É responsável por usar a aplicação só onde lhe é permitido. Estes textos informam; não são uma licença, não são aconselhamento jurídico e não prometem autorização em todos os países.',
     ],
     [
       'Limites do serviço',
-      'Não cobramos pelos contactos nem com ameaças. O atraso afeta a reputação na rede até regularizar. Podemos pausar o protocolo ou recusar um pedido se as regras da rede ou a lei o exigirem. Apoio: soporte@quatriviumcredit.app',
+      'Não cobramos através dos seus contactos nem com ameaças. O atraso afeta a reputação na rede até regularizar. Podemos pausar o protocolo ou recusar um pedido se as regras da rede ou a lei o exigirem. Assistência: soporte@quatriviumcredit.app',
     ]
   ),
   ru: sections(
     [
-      'Данные на устройстве и в открытой сети',
-      'Фраза из 24 слов — ключ к счёту. Она на этом телефоне и в вашей копии, не в сети. PIN, отпечаток и пароль только разблокируют этот телефон. Адреса кошельков, кредит, репутация, приглашения и блокировки Резерва записываются в открытой сети и видны любому, кто её читает. Фото профиля и локальное фото документа могут остаться на устройстве; фото документа в наши файлы не отправляется. Почта и телефон нужны для счёта и уведомлений.',
+      'Данные на этом телефоне и в публичной сети',
+      'Фраза из 24 слов — ключ к вашему счёту. Она остаётся на этом телефоне и в вашей резервной копии; в сеть не записывается. PIN, отпечаток и пароль разблокируют только этот телефон. Адреса кошельков, кредит, репутация, приглашения и блокировки Резерва записываются в публичную сеть, и любой, кто её читает, их видит. Фото профиля может остаться на телефоне; в наши файлы оно не отправляется.',
     ],
     [
-      'Разрешения и третьи лица',
-      'Приложение может запросить камеру (документ или профиль), уведомления (платежи и счёт) и биометрию (чтобы разблокировать этот телефон). Уведомления могут отправлять специализированные поставщики только по нашим указаниям. Если вы привязываете внешний кошелёк, действуют также политики этого сервиса и слоя подключения. Мы не продаём данные, не читаем контакты для взыскания и не используем геолокацию для одобрения кредита.',
+      'Разрешения и третьи стороны',
+      'Приложение может запросить доступ к галерее для фото профиля, к уведомлениям для напоминаний о платежах и к биометрии для разблокировки телефона. Если вы привяжете внешний кошелёк, применяются также политики этого сервиса и его слоя подключения. Мы не продаём ваши данные, не читаем контакты для взыскания и не используем геолокацию для одобрения кредита.',
     ],
     [
-      'Срок хранения, несовершеннолетние и ваши права',
-      'Данные вне сети (почта, телефон, журнал уведомлений) хранятся только пока они нужны счёту. Вы можете просить прекратить уведомления и удалить копии вне сети. Записанное в открытой сети стереть нельзя. Сервис только для лиц 18 лет и старше. Мы сознательно не обслуживаем детей. Конфиденциальность: privacidad@quatriviumcredit.app',
+      'Хранение, дети и ваши права',
+      'Локальные данные и журнал уведомлений хранятся только пока они нужны счёту. Вы можете попросить остановить уведомления и удалить копии вне сети. То, что записано в публичной сети, стереть нельзя. Сервис только для лиц 18 лет и старше. Мы сознательно не обслуживаем детей. Конфиденциальность: privacidad@quatriviumcredit.app',
     ],
     [
       'Изменения этой политики',
-      'Если политика существенно изменится, приложение попросит прочитать и принять новую версию, прежде чем продолжить. Дата действующей версии показывается при принятии. Версия от 3 октября 2026 года.',
+      'Если политика существенно изменится, приложение попросит прочитать и принять новую версию до продолжения. Дата действующей версии показывается при принятии. Версия от 3 октября 2026 года.',
     ],
     [
       'Резерв',
-      'Резерв позволяет заблокировать LUSD на 30 дней. Заблокированная сумма возвращается на счёт по окончании срока. Если отдельное резервное обеспечение имеет средства, за эти дни может начислиться оценочная доходность до 12% годовых. Она не гарантирована и может быть нулевой. Резерв — не банковский вклад, не срочный депозит и не инвестиционный продукт. Блокировка доступна с 10-го уровня и, в реальном счёте, после тех же шагов идентификации, что и кредит.',
+      'Резерв позволяет заблокировать LUSD на 30 дней. Заблокированная сумма возвращается на счёт по окончании срока. Если в отдельном фонде есть средства, за эти дни может начисляться расчётная доходность до 12 % годовых. Эта доходность не гарантирована и может быть нулевой. Резерв не является банковским вкладом, срочным вкладом или инвестиционным продуктом. Блокировка доступна с уровня 10.',
     ],
     [
       'Общий фонд и пожертвования',
-      'LUSD, поступивший в общий фонд, остаётся там для выдачи. Взнос нельзя вывести. Пожертвование добровольно, идёт на кошелёк проекта и в фонд не входит. Покупок в app нет: стоимость движется в открытой сети.',
+      'LUSD, поступающий в общий фонд, остаётся там для займов. Взнос не является продуктом, который можно вывести. Пожертвования добровольны, идут в кошелёк проекта и не входят в фонд. Внутри приложения покупок нет: стоимость движется в публичной сети.',
     ],
     [
       'Риски и закон вашей страны',
-      'LUSD и сетевые комиссии могут менять стоимость. Переводы в сети необратимы. Потеряв фразу восстановления, вы не откроете этот счёт. На высоком уровне может не быть средств. Quatrivium Finance даёт приложение; протокол исполняется в сети. Кредит, приглашения и Резерв могут регулироваться там, где вы живёте. Вы отвечаете за использование приложения только там, где это разрешено. Эти тексты — информация, не лицензия, не юридическая консультация и не обещание разрешения во всех странах.',
+      'Стоимость LUSD и комиссии сети могут меняться. Переводы в сети необратимы. При утрате фразы восстановления этот счёт не открыть снова. На высоком уровне может не быть средств. Quatrivium Finance предоставляет приложение; протокол работает в сети. Кредит, приглашения и Резерв могут регулироваться в стране вашего проживания. Вы отвечаете за использование приложения только там, где это разрешено. Эти тексты — информация, не лицензия, не юридическая консультация и не обещание, что сервис разрешён во всех странах.',
     ],
     [
       'Ограничения сервиса',
-      'Мы не взыскиваем через контакты и не угрожаем. Просрочка влияет на сетевую репутацию, пока вы не погасите. Мы можем приостановить протокол или отказать в заявке, если этого требуют правила сети или закон. Поддержка: soporte@quatriviumcredit.app',
+      'Мы не взыскиваем через контакты или угрозы. Просрочка влияет на репутацию в сети до погашения. Мы можем приостановить протокол или отклонить заявку, если этого требуют правила сети или закон. Поддержка: soporte@quatriviumcredit.app',
     ]
   ),
   ur: sections(
     [
-      'اس آلے اور عوامی نیٹ ورک پر ڈیٹا',
-      '24 الفاظ اکاؤنٹ کی کنجی ہیں۔ اس فون اور آپ کے بیک اپ میں رہتے ہیں؛ نیٹ ورک پر نہیں لکھتے۔ پن، نشان اور پاس ورڈ صرف یہ فون کھولتے ہیں۔ والیٹ پتے، قرض، شہرت، دعوتیں اور ریزرو لاک عوامی نیٹ ورک پر لکھے جاتے ہیں اور جو پڑھے وہ دیکھ سکتا ہے۔ پروفائل تصویر اور مقامی شناختی تصویر آلے پر رہ سکتی ہیں؛ شناختی تصویر ہماری فائلوں میں نہیں جاتی۔ ای میل اور فون اکاؤنٹ اور نوٹس کے لیے ہیں۔',
+      'اس فون اور عوامی نیٹ ورک پر ڈیٹا',
+      '24 الفاظ اکاؤنٹ کی کنجی ہیں۔ یہ اس فون اور آپ کے بیک اپ میں رہتے ہیں؛ نیٹ ورک پر نہیں لکھے جاتے۔ پن، فنگر پرنٹ اور پاس ورڈ صرف یہ فون کھولتے ہیں۔ والیٹ پتے، قرض، ساکھ، دعوتیں اور ریزرو لاک عوامی نیٹ ورک پر لکھے جاتے ہیں اور جو اسے پڑھے وہ دیکھ سکتا ہے۔ پروفائل تصویر اس فون پر رہ سکتی ہے؛ ہماری فائلوں میں نہیں بھیجی جاتی۔',
     ],
     [
-      'اجازتیں اور تیسرے فریق',
-      'ایپ کیمرہ (دستاویز یا پروفائل)، اطلاعات (ادائیگی اور اکاؤنٹ) اور بایومیٹرکس (یہ فون کھولنے) مانگ سکتی ہے۔ نوٹس صرف ہماری ہدایت پر کام کرنے والے خدمات بھیج سکتے ہیں۔ بیرونی والیٹ منسلک کرنے پر اس خدمت اور اس کے کنکشن کی پالیسی بھی لاگو ہوتی ہے۔ ہم ڈیٹا نہیں بیچتے، وصولی کے لیے رابطے نہیں پڑھتے، مقام سے قرض منظور نہیں کرتے۔',
+      'اجازتیں اور فریق ثالث',
+      'ایپ پروفائل تصویر کے لیے گیلری، ادائیگی کی اطلاع کے لیے نوٹیفکیشن اور فون کھولنے کے لیے بایومیٹرکس مانگ سکتی ہے۔ بیرونی والیٹ منسلک کرنے پر اس سروس اور اس کی کنکشن تہہ کی پالیسیاں بھی لاگو ہوتی ہیں۔ ہم ڈیٹا نہیں بیچتے، وصولی کے لیے رابطے نہیں پڑھتے اور قرض منظور کرنے کے لیے لوکیشن استعمال نہیں کرتے۔',
     ],
     [
-      'مدت، نابالغ اور آپ کے حقوق',
-      'نیٹ ورک سے باہر ڈیٹا (ای میل، فون، نوٹس ریکارڈ) صرف اکاؤنٹ کی ضرورت تک رکھا جاتا ہے۔ نوٹس روکنے اور بیرونی نقول مٹانے کو کہہ سکتے ہیں۔ عوامی نیٹ ورک پر لکھا مٹتا نہیں۔ خدمت صرف 18 سال یا زیادہ کے لیے ہے۔ ہم جان بوجھ کر بچوں کو خدمت نہیں دیتے۔ رازداری: privacidad@quatriviumcredit.app',
+      'محفوظ رکھنا، بچے اور آپ کے حقوق',
+      'مقامی ڈیٹا اور اطلاع کا ریکارڈ صرف اس وقت تک رکھا جاتا ہے جب تک اکاؤنٹ کو ضرورت ہو۔ آپ ہم سے اطلاع بند کرنے اور نیٹ ورک سے باہر کی نقلیں مٹانے کو کہہ سکتے ہیں۔ عوامی نیٹ ورک پر لکھا مٹایا نہیں جا سکتا۔ سروس صرف 18 سال یا زیادہ عمر کے لیے ہے۔ ہم جان بوجھ کر بچوں کو سروس نہیں دیتے۔ رازداری: privacidad@quatriviumcredit.app',
     ],
     [
-      'اس پالیسی میں تبدیلی',
-      'اگر پالیسی میں اہم تبدیلی ہو تو ایپ جاری رکھنے سے پہلے نیا نسخہ پڑھ کر قبول کرنے کو کہے گی۔ قبول کرتے وقت مؤثر تاریخ دکھتی ہے۔ نسخہ: 3 اکتوبر 2026۔',
+      'اس پالیسی میں تبدیلیاں',
+      'اگر پالیسی میں اہم تبدیلی ہو، تو جاری رکھنے سے پہلے ایپ نئی نسخہ پڑھ کر قبول کرنے کو کہے گی۔ قبول کرتے وقت نافذ نسخہ کی تاریخ دکھائی جاتی ہے۔ نسخہ: 3 اکتوبر 2026۔',
     ],
     [
       'ریزرو',
-      'ریزرو LUSD کو 30 دن مقفل کرتا ہے۔ مدت ختم پر رقم اکاؤنٹ میں لوٹتی ہے۔ اگر الگ برتن میں وسائل ہوں تو ان دنوں پر سالانہ تقریباً 12% تک تخمینی منافع لگ سکتا ہے۔ وہ منافع ضمانت نہیں اور صفر ہو سکتا ہے۔ ریزرو بینک جمع، میعادی یا سرمایہ کاری مصنوع نہیں۔ درجہ 10 سے مقفل ہو سکتا ہے؛ حقیقی اکاؤنٹ میں قرض جیسے شناخت کے مراحل درکار ہیں۔',
+      'ریزرو 30 دن کے لیے LUSD بلاک کرنے دیتا ہے۔ مدت ختم ہونے پر بلاک رقم واپس اکاؤنٹ میں آتی ہے۔ اگر الگ فنڈ میں رقم ہو تو ان دنوں پر سالانہ تقریباً 12% تک تخمینی منافع شامل ہو سکتا ہے۔ وہ منافع ضمانتی نہیں اور صفر بھی ہو سکتا ہے۔ ریزرو بینک ڈپازٹ، مقررہ مدت یا سرمایہ کاری کی مصنوع نہیں۔ درجہ 10 سے بلاک کیا جا سکتا ہے۔',
     ],
     [
       'مشترکہ فنڈ اور عطیات',
-      'مشترکہ فنڈ میں گیا LUSD قرض دینے رہتا ہے۔ حصہ نہیں نکالا جاتا۔ عطیہ رضاکارانہ ہے، منصوبے کے والیٹ میں جاتا ہے، فنڈ میں نہیں۔ app خرید نہیں: قدر عوامی نیٹ ورک پر چلتی ہے۔',
+      'مشترکہ فنڈ میں آنے والا LUSD قرض دینے کے لیے رہتا ہے۔ حصہ دینا نکالنے والی مصنوع نہیں۔ عطیہ رضاکارانہ ہے، منصوبے کے والیٹ میں جاتا ہے، فنڈ میں نہیں۔ ایپ میں خریداری نہیں: قیمت عوامی نیٹ ورک پر چلتی ہے۔',
     ],
     [
       'خطرات اور آپ کے ملک کا قانون',
-      'LUSD اور نیٹ ورک فیس بدل سکتی ہیں۔ نیٹ ورک ترسیل واپس نہیں ہوتیں۔ جملہ کھوئیں تو وہ اکاؤنٹ نہیں کھلتا۔ اونچے درجے پر فنڈ نہ ہو۔ Quatrivium Finance ایپ دیتی ہے؛ پروٹوکول نیٹ ورک پر چلتا ہے۔ قرض، دعوتیں اور ریزرو آپ کے ملک میں زیر ضابطہ ہو سکتے ہیں۔ آپ صرف جہاں اجازت ہو وہاں استعمال کے ذمہ دار ہیں۔ یہ متن معلومات ہے؛ لائسنس، قانونی مشورہ یا ہر ملک میں اجازت کا وعدہ نہیں۔',
+      'LUSD اور نیٹ ورک فیس قیمت بدل سکتے ہیں۔ نیٹ ورک کی منتقلی واپس نہیں ہوتی۔ ریکوری جملہ کھو جائے تو وہ اکاؤنٹ دوبارہ نہیں کھلتا۔ اعلیٰ درجے پر رقم نہ ہو سکتی ہے۔ Quatrivium Finance ایپ دیتی ہے؛ پروٹوکول نیٹ ورک پر چلتا ہے۔ قرض، ریفرل اور ریزرو آپ کے ملک میں ضابطے کے تحت ہو سکتے ہیں۔ آپ صرف اجازت والی جگہ ایپ استعمال کرنے کے ذمہ دار ہیں۔ یہ تحریریں معلومات ہیں؛ لائسنس، قانونی مشورہ یا ہر ملک میں اجازت کا وعدہ نہیں۔',
     ],
     [
-      'خدمت کی حدیں',
-      'رابطوں یا دھمکی سے وصولی نہیں۔ تاخیر نیٹ ورک شہرت کو متاثر کرتی ہے جب تک حساب صاف نہ ہو۔ نیٹ ورک قواعد یا قانون مانگے تو ہم پروٹوکول روک یا درخواست مسترد کر سکتے ہیں۔ مدد: soporte@quatriviumcredit.app',
+      'سروس کی حدود',
+      'ہم رابطوں یا دھمکی سے وصولی نہیں کرتے۔ تاخیر نیٹ ورک ساکھ پر اثر ڈالتی ہے جب تک باقاعدہ نہ ہوں۔ نیٹ ورک قواعد یا قانون طلب کرے تو ہم پروٹوکول روک یا درخواست رد کر سکتے ہیں۔ معاونت: soporte@quatriviumcredit.app',
     ]
   ),
   id: sections(
     [
-      'Data di perangkat ini dan di jaringan publik',
-      'Frasa 24 kata adalah kunci akun. Tetap di ponsel ini dan di cadangan Anda; tidak ditulis di jaringan. PIN, sidik jari, dan kata sandi hanya membuka ponsel ini. Alamat dompet, kredit, reputasi, undangan, dan kunci Cadangan tertulis di jaringan publik dan dapat dilihat siapa pun yang membacanya. Foto profil dan foto identitas lokal dapat tetap di perangkat; foto identitas tidak dikirim ke berkas kami. Email dan telepon untuk akun dan pemberitahuan.',
+      'Data di ponsel ini dan di jaringan publik',
+      'Frasa 24 kata adalah kunci akun Anda. Frasa itu tetap di ponsel ini dan di cadangan yang Anda buat; tidak ditulis di jaringan. PIN, sidik jari, dan kata sandi hanya membuka ponsel ini. Alamat dompet, kredit, reputasi, undangan, dan kunci Reserva ditulis di jaringan publik dan dapat dilihat siapa pun yang membacanya. Foto profil dapat tetap di ponsel ini; tidak dikirim ke berkas kami.',
     ],
     [
       'Izin dan pihak ketiga',
-      'Aplikasi dapat meminta kamera (dokumen atau profil), notifikasi (peringatan pembayaran dan akun), dan biometrik (untuk membuka ponsel ini). Pemberitahuan dapat dikirim oleh penyedia khusus yang bertindak hanya atas instruksi kami. Jika Anda menautkan dompet eksternal, kebijakan layanan itu dan lapisan koneksinya juga berlaku. Kami tidak menjual data, tidak membaca kontak untuk menagih, dan tidak memakai lokasi untuk menyetujui kredit.',
+      'Aplikasi dapat meminta akses ke galeri untuk foto profil, notifikasi untuk pengingat pembayaran, dan biometrik untuk membuka ponsel ini. Jika Anda menghubungkan dompet eksternal, kebijakan layanan dompet itu dan lapisan koneksinya juga berlaku. Kami tidak menjual data Anda, tidak membaca kontak untuk menagih, dan tidak memakai lokasi untuk menyetujui kredit.',
     ],
     [
-      'Penyimpanan, anak, dan hak Anda',
-      'Data di luar jaringan (email, telepon, catatan pemberitahuan) disimpan hanya selama akun memerlukannya. Anda dapat meminta kami menghentikan pemberitahuan dan menghapus salinan di luar jaringan. Tulisan di jaringan publik tidak dapat dihapus. Layanan hanya untuk usia 18 tahun ke atas. Kami tidak dengan sadar melayani anak. Privasi: privacidad@quatriviumcredit.app',
+      'Penyimpanan, anak-anak, dan hak Anda',
+      'Data lokal dan catatan notifikasi disimpan hanya selama akun membutuhkannya. Anda dapat meminta kami menghentikan notifikasi dan menghapus salinan di luar jaringan. Yang ditulis di jaringan publik tidak dapat dihapus. Layanan hanya untuk usia 18 tahun ke atas. Kami tidak dengan sengaja melayani anak-anak. Privasi: privacidad@quatriviumcredit.app',
     ],
     [
       'Perubahan kebijakan ini',
-      'Jika kebijakan ini berubah secara material, aplikasi akan meminta Anda membaca dan menerima versi baru sebelum lanjut. Tanggal versi yang berlaku tampil saat menerima. Versi 3 Oktober 2026.',
+      'Jika kebijakan ini berubah secara material, aplikasi akan meminta Anda membaca dan menyetujui versi baru sebelum melanjutkan. Tanggal versi yang berlaku ditampilkan saat menyetujui. Versi 3 Oktober 2026.',
     ],
     [
-      'Cadangan',
-      'Cadangan memungkinkan mengunci LUSD selama 30 hari. Jumlah terkunci kembali ke akun saat periode berakhir. Jika provisi terpisah punya dana, imbal hasil perkiraan hingga 12% setahun dapat ditambahkan untuk hari-hari itu. Imbal hasil itu tidak dijamin dan bisa nol. Cadangan bukan simpanan bank, bukan deposito berjangka, dan bukan produk investasi. Penguncian tersedia dari tingkat 10 dan, di Akun Nyata, setelah langkah identitas yang sama dengan kredit.',
+      'Reserva',
+      'Reserva memungkinkan penguncian LUSD selama 30 hari. Jumlah yang dikunci kembali ke akun Anda saat periode berakhir. Jika provisi terpisah memiliki dana, imbal hasil perkiraan hingga 12% per tahun dapat ditambahkan untuk hari-hari itu. Imbal hasil itu tidak dijamin dan bisa nol. Reserva bukan simpanan bank, bukan deposito berjangka, dan bukan produk investasi. Penguncian tersedia mulai level 10.',
     ],
     [
       'Dana bersama dan donasi',
-      'LUSD yang masuk dana bersama tetap untuk dipinjamkan. Kontribusi bukan produk yang dapat ditarik. Donasi sukarela, ke dompet proyek, dan tidak masuk dana. Tidak ada pembelian di app: nilai bergerak di jaringan publik.',
+      'LUSD yang masuk dana bersama tetap di sana untuk dipinjamkan. Setoran bukan produk yang dapat ditarik. Donasi bersifat sukarela, masuk ke dompet proyek, dan tidak masuk dana. Tidak ada pembelian di dalam aplikasi: nilai bergerak di jaringan publik.',
     ],
     [
-      'Risiko dan hukum negara Anda',
-      'LUSD dan biaya jaringan dapat berubah nilainya. Transfer jaringan tidak dapat dibatalkan. Jika frasa pemulihan hilang, akun itu tidak dapat dibuka. Tingkat tinggi mungkin tidak berdana. Quatrivium Finance menyediakan aplikasi; protokol berjalan di jaringan. Kredit, undangan, dan Cadangan dapat diatur di tempat Anda tinggal. Anda bertanggung jawab memakai aplikasi hanya di mana diizinkan. Teks ini informasi, bukan lisensi, bukan nasihat hukum, dan bukan janji izin di setiap negara.',
+      'Risiko dan hukum di tempat Anda tinggal',
+      'Nilai LUSD dan biaya jaringan dapat berubah. Transfer di jaringan tidak dapat dibatalkan. Jika Anda kehilangan frasa pemulihan, akun itu tidak dapat dibuka kembali. Level tinggi mungkin tidak punya dana. Quatrivium Finance menyediakan aplikasi; protokol berjalan di jaringan. Kredit, referensi, dan Reserva dapat diatur di tempat Anda tinggal. Anda bertanggung jawab memakai aplikasi hanya di tempat yang diizinkan. Teks ini informasi, bukan lisensi, bukan nasihat hukum, dan bukan janji bahwa layanan berizin di semua negara.',
     ],
     [
       'Batas layanan',
-      'Kami tidak menagih lewat kontak atau ancaman. Keterlambatan memengaruhi reputasi di jaringan hingga lunas. Kami dapat menjeda protokol atau menolak pengajuan jika aturan jaringan atau hukum menuntutnya. Dukungan: soporte@quatriviumcredit.app',
+      'Kami tidak menagih melalui kontak atau ancaman. Keterlambatan memengaruhi reputasi di jaringan sampai Anda mengejar. Kami dapat menjeda protokol atau menolak permintaan jika aturan jaringan atau hukum mensyaratkannya. Dukungan: soporte@quatriviumcredit.app',
     ]
   ),
   fr: sections(
     [
-      'Données sur cet appareil et sur le réseau public',
-      'La phrase de 24 mots est la clé de votre compte. Elle reste sur ce téléphone et dans la copie que vous faites ; elle n’est pas écrite sur le réseau. Le code PIN, l’empreinte et le mot de passe ne font que déverrouiller ce téléphone. Les adresses, le crédit, la réputation, les invitations et les blocages de Réserve sont inscrits sur un réseau public et visibles par quiconque le consulte. La photo de profil et la photo d’identité locale peuvent rester sur ce téléphone ; celle du document n’est pas envoyée dans nos dossiers. L’e-mail et le téléphone servent le compte et les avis.',
+      'Données sur ce téléphone et sur le réseau public',
+      'La phrase de 24 mots est la clé de votre compte. Elle reste sur ce téléphone et dans la sauvegarde que vous faites ; elle n’est pas inscrite sur le réseau. PIN, empreinte et mot de passe ne déverrouillent que ce téléphone. Les adresses, le crédit, la réputation, les invitations et les blocages de Réserve sont inscrits sur le réseau public et visibles par ceux qui le consultent. La photo de profil peut rester sur ce téléphone ; elle n’est pas envoyée dans nos fichiers.',
     ],
     [
       'Autorisations et tiers',
-      'L’application peut demander la caméra (document ou profil), les notifications (alertes de paiement et de compte) et la biométrie (pour déverrouiller ce téléphone). Les avis peuvent être envoyés par des prestataires spécialisés agissant uniquement sur nos instructions. Si vous liez un portefeuille externe, les politiques de ce service et de sa couche de connexion s’appliquent aussi. Nous ne vendons pas vos données, ne lisons pas l’agenda pour recouvrer et n’utilisons pas la localisation pour accorder un crédit.',
+      'L’application peut demander l’accès à la galerie pour la photo de profil, aux notifications pour les rappels de paiement et à la biométrie pour déverrouiller ce téléphone. Si vous associez un portefeuille externe, les politiques de ce service et de sa couche de connexion s’appliquent aussi. Nous ne vendons pas vos données, ne lisons pas vos contacts pour recouvrer et n’utilisons pas votre position pour approuver un crédit.',
     ],
     [
       'Conservation, mineurs et vos droits',
-      'Les données hors réseau (e-mail, téléphone, registres d’avis) sont conservées seulement tant que le compte en a besoin. Vous pouvez demander l’arrêt des avis et la suppression des copies hors réseau. Ce qui est écrit sur le réseau public ne s’efface pas. Le service est réservé aux 18 ans et plus. Nous ne servons pas sciemment les enfants. Confidentialité : privacidad@quatriviumcredit.app',
+      'Les données locales et le registre des notifications sont conservés seulement le temps nécessaire au compte. Vous pouvez nous demander d’arrêter les notifications et de supprimer les copies hors réseau. Ce qui est inscrit sur le réseau public ne s’efface pas. Le service est réservé aux 18 ans et plus. Nous ne servons pas sciemment les mineurs. Confidentialité : privacidad@quatriviumcredit.app',
     ],
     [
       'Modifications de cette politique',
-      'Si cette politique change de façon substantielle, l’application vous demandera de lire et d’accepter la nouvelle version avant de continuer. La date de la version en vigueur s’affiche à l’acceptation. Version du 3 octobre 2026.',
+      'Si cette politique change de manière importante, l’application vous demandera de lire et d’accepter la nouvelle version avant de continuer. La date de la version en vigueur s’affiche à l’acceptation. Version du 3 octobre 2026.',
     ],
     [
       'Réserve',
-      'Réserve permet de bloquer des LUSD pendant 30 jours. Le montant bloqué revient sur le compte à la fin de la période. Si une provision distincte a des fonds, un rendement estimé jusqu’à 12 % par an peut s’ajouter pour ces jours. Ce rendement n’est pas garanti et peut être nul. Réserve n’est ni un dépôt bancaire, ni un terme fixe, ni un produit d’investissement. Le blocage est possible à partir du niveau 10 et, sur le compte réel, après les mêmes étapes d’identité que le crédit.',
+      'La Réserve permet de bloquer des LUSD pendant 30 jours. Le montant bloqué revient sur votre compte à la fin de la période. Si une provision séparée dispose de fonds, un rendement estimé jusqu’à 12 % par an peut s’ajouter pour ces jours. Ce rendement n’est pas garanti et peut être nul. La Réserve n’est ni un dépôt bancaire, ni un placement à terme, ni un produit d’investissement. Le blocage est possible à partir du niveau 10.',
     ],
     [
       'Fonds commun et dons',
-      'Les LUSD versés au fonds commun y restent pour prêter. Un apport n’est pas un produit de retrait. Le don est volontaire, va au portefeuille du projet et n’entre pas dans le fonds. Pas d’achats app : la valeur circule sur le réseau public.',
+      'Les LUSD entrés dans le fonds commun y restent pour prêter. Un apport n’est pas un produit que l’on peut retirer. Les dons sont volontaires, vont au portefeuille du projet et n’entrent pas dans le fonds. Pas d’achats dans l’application : la valeur circule sur le réseau public.',
     ],
     [
-      'Risques et le droit de votre pays',
-      'L’LUSD et les frais de réseau peuvent changer de valeur. Les virements sur le réseau sont irréversibles. Sans la phrase de reprise, ce compte ne se rouvre pas. Un niveau élevé peut manquer de fonds. Quatrivium Finance fournit l’application ; le protocole s’exécute sur le réseau. Le crédit, les parrainages et Réserve peuvent être réglementés là où vous vivez. Vous êtes responsable d’utiliser l’application seulement là où cela vous est permis. Ces textes informent ; ils ne sont ni une licence, ni un conseil juridique, ni une promesse d’autorisation dans tous les pays.',
+      'Risques et loi de votre pays',
+      'La valeur du LUSD et les frais du réseau peuvent varier. Les transferts sur le réseau ne s’annulent pas. Si vous perdez la phrase de récupération, ce compte ne se rouvre pas. Un niveau élevé peut manquer de fonds. Quatrivium Finance fournit l’application ; le protocole s’exécute sur le réseau. Le crédit, les parrainages et la Réserve peuvent être réglementés là où vous vivez. Vous êtes responsable d’utiliser l’application uniquement là où vous y êtes autorisé. Ces textes sont des informations ; ce ne sont ni une licence, ni un conseil juridique, ni une promesse d’autorisation dans tous les pays.',
     ],
     [
       'Limites du service',
-      'Nous ne recouvrons pas par vos contacts ni par menaces. Le retard affecte la réputation sur le réseau jusqu’à régularisation. Nous pouvons suspendre le protocole ou refuser une demande si les règles du réseau ou la loi l’exigent. Assistance : soporte@quatriviumcredit.app',
+      'Nous ne recouvrons pas par vos contacts ni par des menaces. Le retard affecte la réputation sur le réseau jusqu’à régularisation. Nous pouvons suspendre le protocole ou refuser une demande si les règles du réseau ou la loi l’exigent. Assistance : soporte@quatriviumcredit.app',
     ]
   ),
   ja: sections(
     [
       'この端末と公開ネットワーク上のデータ',
-      '24語は口座の鍵です。この携帯電話とお客様の控えにあり、ネットワークには書きません。PIN・指紋・パスワードはこの携帯電話の解除だけに使います。ウォレット住所、与信、評価、招待、準備のロックは公開ネットワークに記録され、閲覧した人が見られます。プロフィール写真と端末内の身分証写真は端末に残ることがあります。身分証写真は当社のファイルには送りません。メールと電話は口座と通知に用います。',
+      '24語のフレーズは口座の鍵です。この携帯電話とお客様のバックアップに残り、ネットワークには書き込まれません。PIN、指紋、パスワードはこの携帯電話のロック解除にのみ使います。ウォレットアドレス、与信、評判、招待、リザーブのロックは公開ネットワークに書き込まれ、閲覧する誰でも見られます。プロフィール写真はこの携帯電話に残ることがあり、当社のファイルには送られません。',
     ],
     [
       '権限と第三者',
-      'アプリはカメラ（書類またはプロフィール）、通知（支払と口座）、生体認証（この端末の解除）を求めることがあります。通知は当社の指示のみで動く専門事業者から送られることがあります。外部ウォレットを連携すると、そのサービスと接続層の方針も適用されます。データを販売せず、取立てに連絡先を使わず、位置情報で与信を承認しません。',
+      'アプリはプロフィール写真のためにギャラリー、支払い通知のために通知、この携帯電話のロック解除のために生体認証を求めることがあります。外部ウォレットを連携すると、そのサービスの方針と接続層の方針も適用されます。当社はデータを販売せず、回収のために連絡先を読み取らず、与信承認に位置情報を使いません。',
     ],
     [
-      '保存期間、未成年、お客様の権利',
-      'ネットワーク外のデータ（メール、電話、通知記録）は口座が必要とする間だけ保管します。通知停止とネットワーク外コピーの削除を依頼できます。公開ネットワーク上の記録は消せません。サービスは18歳以上のみです。児童に故意に提供しません。プライバシー: privacidad@quatriviumcredit.app',
+      '保存、未成年者、お客様の権利',
+      'ローカルデータと通知の記録は口座が必要とする間だけ保存します。通知の停止とネットワーク外のコピーの削除を求めることができます。公開ネットワークに書かれたものは消せません。サービスは18歳以上のみです。未成年者に故意にサービスを提供しません。プライバシー：privacidad@quatriviumcredit.app',
     ],
     [
-      '本方針の変更',
-      '本方針が実質的に変わる場合、続行前に新しい版を読んで同意するよう求めます。同意時に施行日が表示されます。2026年10月3日版。',
+      'この方針の変更',
+      'この方針に重要な変更がある場合、続行前に新しい版を読み、同意するようアプリが求めます。同意時に有効版の日付が表示されます。2026年10月3日版。',
     ],
     [
-      '準備',
-      '準備は LUSD を30日間ロックできます。期間終了後、ロック額は口座に戻ります。別ポットに資金があれば、その日数につき年率最大約12%の見積収益が加算されることがあります。その収益は保証されず、ゼロになり得ます。準備は銀行預金でも定期でも投資商品でもありません。ロックは等級10から、本番口座では与信と同じ本人確認の後に利用できます。',
+      'リザーブ',
+      'リザーブは LUSD を30日間ロックします。期間終了時にロック額が口座に戻ります。別の準備金に資金があれば、その日数に年率最大12%の推定利回りが加算されることがあります。その利回りは保証されず、ゼロになることもあります。リザーブは銀行預金、定期預金、投資商品ではありません。レベル10からロックできます。',
     ],
     [
-      '共同基金と寄付',
-      '共同基金に入った LUSD は貸付け用に残ります。拠出は引出商品ではありません。寄付は任意でプロジェクトウォレットへ行き、基金には入りません。app 内課金はありません。価値は公開ネットワーク上で動きます。',
+      '共通ファンドと寄付',
+      '共通ファンドに入った LUSD は貸付のために残ります。拠出は引き出せる商品ではありません。寄付は任意で、プロジェクトのウォレットに入り、ファンドには入りません。アプリ内購入はありません：価値は公開ネットワーク上を移動します。',
     ],
     [
-      'リスクとお住まいの国の法令',
-      'LUSD とネットワーク手数料は変動し得ます。ネットワーク送金は取り消せません。復旧フレーズを失うとその口座は再開できません。高い等級に資金が無いことがあります。Quatrivium Finance がアプリを提供し、プロトコルはネットワーク上で実行されます。与信、紹介、準備は居住地で規制されることがあります。許可された場所でのみ利用する責任はお客様にあります。本文は説明であり、許諾でも法律助言でも、すべての国で認可されているという約束でもありません。',
+      'リスクとお住まいの国の法律',
+      'LUSD の価値とネットワーク手数料は変動することがあります。ネットワーク上の送金は取り消せません。復元フレーズを失うとその口座は再開できません。高いレベルでは資金がないことがあります。Quatrivium Finance はアプリを提供し、プロトコルはネットワーク上で動きます。与信、紹介、リザーブはお住まいの国で規制されることがあります。許可された場所でのみアプリを使う責任はお客様にあります。これらの文書は情報であり、許認可、法的助言、すべての国で認められる保証ではありません。',
     ],
     [
       'サービスの限界',
-      '連絡先や脅迫による取立てはありません。遅延は完済までネットワーク上の評価に影響します。ネットワーク規則または法令が求める場合、プロトコルを停止し、申込を拒否することがあります。サポート: soporte@quatriviumcredit.app',
+      '当社は連絡先や脅しによる回収を行いません。遅延は完済までネットワーク上の評判に影響します。ネットワークの規則や法律が求める場合、プロトコルを一時停止したり申請を拒否したりできます。サポート：soporte@quatriviumcredit.app',
     ]
   ),
   de: sections(
     [
-      'Daten auf diesem Gerät und im öffentlichen Netz',
-      'Die 24 Wörter sind der Schlüssel zu Ihrem Konto. Sie bleiben auf diesem Telefon und in Ihrer Sicherung, nicht im Netz. PIN, Fingerabdruck und Passwort entsperren nur dieses Telefon. Wallet-Adressen, Kredit, Ruf, Einladungen und Reserve-Sperren stehen in einem öffentlichen Netz und sind für jeden lesbar, der dieses Netz einsieht. Profilfoto und lokales Ausweisfoto können auf diesem Telefon bleiben; das Ausweisfoto geht nicht in unsere Akten. E-Mail und Telefon dienen Konto und Hinweisen.',
+      'Daten auf diesem Telefon und im öffentlichen Netzwerk',
+      'Die 24-Wort-Phrase ist der Schlüssel zu Ihrem Konto. Sie bleibt auf diesem Telefon und in Ihrer Sicherung; sie wird nicht ins Netzwerk geschrieben. PIN, Fingerabdruck und Passwort entsperren nur dieses Telefon. Adressen, Kredit, Reputation, Einladungen und Reserva-Sperren werden in ein öffentliches Netzwerk geschrieben und sind für jeden lesbar. Das Profilfoto kann auf diesem Telefon bleiben; es wird nicht an unsere Dateien gesendet.',
     ],
     [
       'Berechtigungen und Dritte',
-      'Die App kann Kamera (Dokument oder Profil), Mitteilungen (Zahlungs- und Kontohinweise) und Biometrie (zum Entsperren dieses Telefons) anfordern. Hinweise können über spezialisierte Anbieter gehen, die nur nach unseren Weisungen handeln. Wenn Sie eine externe Wallet verbinden, gelten auch deren Richtlinien und die der Verbindungsschicht. Wir verkaufen Ihre Daten nicht, lesen keine Kontakte zum Einzug und nutzen keinen Standort zur Kreditfreigabe.',
+      'Die App kann Zugriff auf die Galerie für das Profilfoto, auf Benachrichtigungen für Zahlungshinweise und auf Biometrie zum Entsperren dieses Telefons anfordern. Wenn Sie eine externe Wallet verbinden, gelten auch die Richtlinien dieses Dienstes und seiner Verbindungsschicht. Wir verkaufen Ihre Daten nicht, lesen Ihre Kontakte nicht zum Eintreiben und nutzen Ihren Standort nicht zur Kreditgenehmigung.',
     ],
     [
-      'Aufbewahrung, Minderjährige und Ihre Rechte',
-      'Daten außerhalb des Netzes (E-Mail, Telefon, Hinweisprotokolle) werden nur gespeichert, solange das Konto sie braucht. Sie können das Einstellen der Hinweise und das Löschen der Kopien außerhalb des Netzes verlangen. Im öffentlichen Netz Geschriebenes lässt sich nicht löschen. Der Dienst ist nur für Personen ab 18 Jahren. Wir bedienen Minderjährige nicht wissentlich. Datenschutz: privacidad@quatriviumcredit.app',
+      'Aufbewahrung, Kinder und Ihre Rechte',
+      'Lokale Daten und Benachrichtigungsprotokolle werden nur so lange gespeichert, wie das Konto sie braucht. Sie können uns bitten, Benachrichtigungen zu stoppen und Kopien außerhalb des Netzwerks zu löschen. Was im öffentlichen Netzwerk geschrieben ist, kann nicht gelöscht werden. Der Dienst ist nur für Personen ab 18 Jahren. Wir bedienen Kinder nicht wissentlich. Datenschutz: privacidad@quatriviumcredit.app',
     ],
     [
       'Änderungen dieser Richtlinie',
-      'Ändert sich diese Richtlinie wesentlich, fordert die App Sie auf, die neue Fassung zu lesen und anzunehmen, bevor Sie fortfahren. Das Datum der geltenden Fassung erscheint bei der Annahme. Fassung vom 3. Oktober 2026.',
+      'Ändert sich diese Richtlinie wesentlich, fordert die App Sie auf, die neue Version zu lesen und zu akzeptieren, bevor Sie fortfahren. Das Datum der geltenden Version wird bei der Annahme angezeigt. Version vom 3. Oktober 2026.',
     ],
     [
-      'Reserve',
-      'Reserve erlaubt, LUSD 30 Tage zu sperren. Der gesperrte Betrag kehrt am Periodenende auf Ihr Konto zurück. Verfügt eine gesonderte Rückstellung über Mittel, kann für diese Tage eine geschätzte Rendite von bis zu 12 % jährlich hinzukommen. Diese Rendite ist nicht garantiert und kann null sein. Reserve ist keine Bankeinlage, kein Festgeld und kein Anlageprodukt. Sperren ist ab Stufe 10 möglich und, im Echtkonto, nach denselben Identitäts schritten wie der Kredit.',
+      'Reserva',
+      'Mit Reserva können Sie LUSD für 30 Tage sperren. Der gesperrte Betrag kehrt nach Ablauf auf Ihr Konto zurück. Hat eine getrennte Rückstellung Mittel, kann für diese Tage eine geschätzte Rendite von bis zu 12 % pro Jahr hinzukommen. Diese Rendite ist nicht garantiert und kann null sein. Reserva ist keine Bankeinlage, kein Festgeld und kein Anlageprodukt. Sperren ist ab Stufe 10 möglich.',
     ],
     [
-      'Gemeinsamer Fonds und Zuwendungen',
-      'LUSD im gemeinsamen Fonds bleibt dort zum Verleihen. Ein Beitrag ist kein Auszahlungsprodukt. Zuwendungen sind freiwillig, gehen an die Projekt-Wallet und fließen nicht in den Fonds. Keine Käufe über app: der Wert bewegt sich im öffentlichen Netz.',
+      'Gemeinschaftsfonds und Spenden',
+      'LUSD, das in den Gemeinschaftsfonds gelangt, bleibt dort zum Verleihen. Ein Beitrag ist kein Produkt, das man abheben kann. Spenden sind freiwillig, gehen an die Projekt-Wallet und nicht in den Fonds. Es gibt keine Käufe in der App: Der Wert bewegt sich im öffentlichen Netzwerk.',
     ],
     [
       'Risiken und das Recht Ihres Landes',
-      'LUSD und Netzgebühren können im Wert schwanken. Überweisungen im Netz sind unumkehrbar. Ohne Wiederherstellungsphrase öffnet sich dieses Konto nicht wieder. Eine hohe Stufe kann ohne Mittel sein. Quatrivium Finance stellt die Anwendung; das Protokoll läuft im Netz. Kredit, Empfehlungen und Reserve können dort, wo Sie leben, reguliert sein. Sie sind dafür verantwortlich, die App nur dort zu nutzen, wo es Ihnen erlaubt ist. Diese Texte informieren; sie sind keine Lizenz, keine Rechtsberatung und kein Versprechen, dass der Dienst in jedem Land zugelassen ist.',
+      'Der Wert von LUSD und die Netzwerkgebühren können sich ändern. Überweisungen im Netzwerk sind nicht rückgängig zu machen. Verlieren Sie die Wiederherstellungsphrase, kann dieses Konto nicht wieder geöffnet werden. Auf einer hohen Stufe kann es keine Mittel geben. Quatrivium Finance stellt die App bereit; das Protokoll läuft im Netzwerk. Kredit, Empfehlungen und Reserva können dort reguliert sein, wo Sie leben. Sie sind dafür verantwortlich, die App nur dort zu nutzen, wo es erlaubt ist. Diese Texte sind Informationen, keine Lizenz, keine Rechtsberatung und kein Versprechen, dass der Dienst in jedem Land zugelassen ist.',
     ],
     [
       'Grenzen des Dienstes',
-      'Wir ziehen nicht über Kontakte ein und drohen nicht. Verspätung beeinträchtigt den Ruf im Netz, bis Sie aktuell sind. Wir können das Protokoll anhalten oder einen Antrag ablehnen, wenn Netzregeln oder das Recht es verlangen. Support: soporte@quatriviumcredit.app',
+      'Wir treiben nicht über Ihre Kontakte oder mit Drohungen ein. Verspätung beeinflusst die Reputation im Netzwerk bis zum Ausgleich. Wir können das Protokoll pausieren oder eine Anfrage ablehnen, wenn Netzwerkregeln oder Gesetze es verlangen. Unterstützung: soporte@quatriviumcredit.app',
     ]
   ),
   ko: sections(
     [
-      '이 기기와 공개 네트워크의 데이터',
-      '24단어는 계정의 열쇠입니다. 이 휴대폰과 귀하의 백업에 있으며 네트워크에는 기록되지 않습니다. PIN, 지문, 비밀번호는 이 휴대폰만 잠금 해제합니다. 지갑 주소, 신용, 평판, 초대, 준비금 잠금은 공개 네트워크에 기록되며 그 네트워크를 읽는 누구나 볼 수 있습니다. 프로필 사진과 로컬 신분증 사진은 기기에 남을 수 있습니다. 신분증 사진은 당사 파일로 보내지 않습니다. 이메일과 전화는 계정과 알림에 쓰입니다.',
+      '이 휴대폰과 공개 네트워크의 데이터',
+      '24단어 구문은 계정의 열쇠입니다. 이 휴대폰과 귀하가 만든 백업에 남으며 네트워크에는 기록되지 않습니다. PIN, 지문, 비밀번호는 이 휴대폰만 잠금 해제합니다. 지갑 주소, 신용, 평판, 초대, 리저브 잠금은 공개 네트워크에 기록되며 누구나 볼 수 있습니다. 프로필 사진은 이 휴대폰에 남을 수 있으며 우리 파일로 전송되지 않습니다.',
     ],
     [
       '권한과 제3자',
-      '앱은 카메라(서류 또는 프로필), 알림(결제 및 계정), 생체 인식(이 휴대폰 잠금 해제)을 요청할 수 있습니다. 알림은 당사 지시에만 따르는 전문 제공자가 보낼 수 있습니다. 외부 지갑을 연결하면 해당 서비스와 연결 계층의 정책도 적용됩니다. 데이터를 팔지 않고, 추심을 위해 연락처를 읽지 않으며, 위치로 신용을 승인하지 않습니다.',
+      '앱은 프로필 사진을 위해 갤러리, 결제 알림을 위해 알림, 이 휴대폰 잠금 해제를 위해 생체 인식을 요청할 수 있습니다. 외부 지갑을 연결하면 그 서비스와 연결 계층의 정책도 적용됩니다. 우리는 데이터를 판매하지 않고, 추심을 위해 연락처를 읽지 않으며, 신용 승인에 위치를 사용하지 않습니다.',
     ],
     [
-      '보관, 미성년자, 귀하의 권리',
-      '네트워크 밖 데이터(이메일, 전화, 알림 기록)는 계정에 필요한 동안만 보관합니다. 알림 중단과 네트워크 밖 사본 삭제를 요청할 수 있습니다. 공개 네트워크에 적힌 것은 지울 수 없습니다. 서비스는 만 18세 이상만 이용합니다. 아동에게 고의로 서비스를 제공하지 않습니다. 개인정보: privacidad@quatriviumcredit.app',
+      '보관, 아동 및 귀하의 권리',
+      '로컬 데이터와 알림 기록은 계정에 필요한 동안만 보관합니다. 알림 중단과 네트워크 밖 사본 삭제를 요청할 수 있습니다. 공개 네트워크에 기록된 내용은 지울 수 없습니다. 서비스는 18세 이상만 이용할 수 있습니다. 아동에게 고의로 서비스를 제공하지 않습니다. 개인정보: privacidad@quatriviumcredit.app',
     ],
     [
-      '이 방침의 변경',
-      '이 방침이 실질적으로 바뀌면 앱은 계속하기 전에 새 버전을 읽고 수락하도록 요청합니다. 수락 시 시행 버전의 날짜가 표시됩니다. 2026년 10월 3일 버전.',
+      '이 정책의 변경',
+      '정책이 중대하게 바뀌면 계속하기 전에 앱이 새 버전을 읽고 동의하도록 요청합니다. 동의 시 시행 중인 버전의 날짜가 표시됩니다. 2026년 10월 3일 버전.',
     ],
     [
-      '준비금',
-      '준비금은 LUSD를 30일 잠글 수 있습니다. 기간이 끝나면 잠긴 금액이 계정으로 돌아갑니다. 별도 자금이 있으면 그 일수에 대해 연 최대 약 12%의 추정 수익이 더해질 수 있습니다. 그 수익은 보장되지 않으며 0일 수 있습니다. 준비금은 은행 예금, 정기, 투자 상품이 아닙니다. 잠금은 10등급부터, 실제 계정에서는 신용과 같은 신원 단계 후에 가능합니다.',
+      '리저브',
+      '리저브는 LUSD를 30일 동안 잠글 수 있습니다. 잠긴 금액은 기간이 끝나면 계좌로 돌아옵니다. 별도 준비금에 자금이 있으면 그 기간 동안 연 최대 12%의 예상 수익률이 더해질 수 있습니다. 그 수익률은 보장되지 않으며 0일 수 있습니다. 리저브는 은행 예금, 정기 예금, 투자 상품이 아닙니다. 10단계부터 잠글 수 있습니다.',
     ],
     [
       '공동 기금과 기부',
-      '공동 기금에 들어간 LUSD는 대출용으로 남습니다. 출자는 인출 상품이 아닙니다. 기부는 자발적이며 프로젝트 지갑으로 가고 기금에 들어가지 않습니다. app 인앱 구매는 없습니다. 가치는 공개 네트워크에서 움직입니다.',
+      '공동 기금에 들어간 LUSD는 대출을 위해 남습니다. 출자는 인출할 수 있는 상품이 아닙니다. 기부는 자발적이며 프로젝트 지갑으로 가고 기금에는 들어가지 않습니다. 앱 내 구매는 없습니다: 가치는 공개 네트워크에서 이동합니다.',
     ],
     [
       '위험과 거주 국가의 법',
-      'LUSD와 네트워크 수수료는 가치가 변할 수 있습니다. 네트워크 이체는 되돌릴 수 없습니다. 복구 구문을 잃으면 그 계정을 다시 열 수 없습니다. 높은 등급에 자금이 없을 수 있습니다. Quatrivium Finance가 앱을 제공하고 프로토콜은 네트워크에서 실행됩니다. 신용, 추천, 준비금은 거주 국가에서 규제될 수 있습니다. 허용된 곳에서만 앱을 사용할 책임은 귀하에게 있습니다. 이 문구는 정보이며 허가, 법률 자문, 모든 국가에서 인가되었다는 약속이 아닙니다.',
+      'LUSD의 가치와 네트워크 수수료는 변할 수 있습니다. 네트워크 송금은 취소되지 않습니다. 복구 구문을 잃으면 그 계정은 다시 열 수 없습니다. 높은 단계에는 자금이 없을 수 있습니다. Quatrivium Finance는 앱을 제공하고 프로토콜은 네트워크에서 실행됩니다. 신용, 추천, 리저브는 거주 국가에서 규제될 수 있습니다. 허용된 곳에서만 앱을 사용할 책임은 귀하에게 있습니다. 이 문서는 정보이며 라이선스, 법률 자문, 모든 국가에서 허가된다는 약속이 아닙니다.',
     ],
     [
       '서비스의 한계',
-      '연락처나 위협으로 추심하지 않습니다. 연체는 정산될 때까지 네트워크 평판에 영향을 줍니다. 네트워크 규칙이나 법이 요구하면 프로토콜을 일시 중지하거나 신청을 거부할 수 있습니다. 지원: soporte@quatriviumcredit.app',
+      '우리는 연락처나 협박으로 징수하지 않습니다. 연체는 완납할 때까지 네트워크 평판에 영향을 줍니다. 네트워크 규칙이나 법이 요구하면 프로토콜을 일시 중지하거나 요청을 거절할 수 있습니다. 지원: soporte@quatriviumcredit.app',
     ]
   ),
   tr: sections(
     [
-      'Bu cihazdaki ve kamuya açık ağdaki veriler',
-      '24 sözcük hesabınızın anahtarıdır. Bu telefonda ve sizin yedeğinizde kalır; ağa yazılmaz. PIN, parmak izi ve parola yalnızca bu telefonu açar. Cüzdan adresleri, kredi, itibar, davetler ve Rezerv kilitleri kamuya açık ağa yazılır ve o ağı okuyan herkes görebilir. Profil fotoğrafı ve yerel kimlik fotoğrafı cihazda kalabilir; kimlik fotoğrafı dosyalarımıza gönderilmez. E-posta ve telefon hesap ve bildirimler içindir.',
+      'Bu telefondaki ve herkese açık ağdaki veriler',
+      '24 kelimelik ifade hesabınızın anahtarıdır. Bu telefonda ve yaptığınız yedekte kalır; ağa yazılmaz. PIN, parmak izi ve parola yalnızca bu telefonu açar. Cüzdan adresleri, kredi, itibar, davetler ve Rezerv kilitleri herkese açık bir ağa yazılır ve okuyan herkes görebilir. Profil fotoğrafı bu telefonda kalabilir; dosyalarımıza gönderilmez.',
     ],
     [
       'İzinler ve üçüncü taraflar',
-      'Uygulama kamera (belge veya profil), bildirimler (ödeme ve hesap uyarıları) ve biyometri (bu telefonu açmak) isteyebilir. Bildirimler yalnızca talimatlarımızla hareket eden uzman sağlayıcılarca gönderilebilir. Harici bir cüzdan bağlarsanız o hizmetin ve bağlantı katmanının politikaları da uygulanır. Verilerinizi satmayız, tahsilat için rehberi okumayız, konumla kredi onaylamayız.',
+      'Uygulama profil fotoğrafı için galeriye, ödeme hatırlatmaları için bildirimlere ve bu telefonu açmak için biyometriye erişim isteyebilir. Harici bir cüzdan bağlarsanız o hizmetin ve bağlantı katmanının politikaları da geçerlidir. Verilerinizi satmayız, tahsilat için kişilerinizi okumayız ve kredi onayı için konumunuzu kullanmayız.',
     ],
     [
       'Saklama, çocuklar ve haklarınız',
-      'Ağ dışı veriler (e-posta, telefon, bildirim kayıtları) yalnızca hesap ihtiyaç duyduğu sürece tutulur. Bildirimleri durdurmamızı ve ağ dışı kopyaları silmemizi isteyebilirsiniz. Kamuya açık ağa yazılan silinmez. Hizmet yalnızca 18 yaş ve üzeri içindir. Çocuklara bilerek hizmet vermeyiz. Gizlilik: privacidad@quatriviumcredit.app',
+      'Yerel veriler ve bildirim kayıtları yalnızca hesabın ihtiyaç duyduğu süre boyunca tutulur. Bildirimleri durdurmamızı ve ağ dışındaki kopyaları silmemizi isteyebilirsiniz. Herkese açık ağa yazılan silinemez. Hizmet yalnızca 18 yaş ve üzeri içindir. Çocuklara bilerek hizmet vermeyiz. Gizlilik: privacidad@quatriviumcredit.app',
     ],
     [
       'Bu politikanın değişiklikleri',
-      'Bu politika esaslı değişirse uygulama devam etmeden önce yeni sürümü okuyup kabul etmenizi ister. Yürürlükteki sürümün tarihi kabulde gösterilir. 3 Ekim 2026 sürümü.',
+      'Bu politika önemli ölçüde değişirse uygulama devam etmeden önce yeni sürümü okuyup kabul etmenizi ister. Kabulde yürürlükteki sürümün tarihi gösterilir. 3 Ekim 2026 sürümü.',
     ],
     [
       'Rezerv',
-      'Rezerv, LUSD’yi 30 gün kilitlemenizi sağlar. Kilitli tutar dönem bitince hesabınıza döner. Ayrı bir karşılıkta kaynak varsa o günler için yıllık en fazla yaklaşık %12 tahmini getiri eklenebilir. Bu getiri garanti değildir ve sıfır olabilir. Rezerv banka mevduatı, vadeli hesap veya yatırım ürünü değildir. Kilitleme düzey 10’dan itibaren ve Gerçek hesapta krediyle aynı kimlik adımlarından sonra yapılabilir.',
+      'Rezerv, LUSD’yi 30 gün kilitlemeye izin verir. Kilitlenen tutar süre sonunda hesabınıza döner. Ayrı bir karşılıkta fon varsa o günler için yıllık %12’ye kadar tahmini getiri eklenebilir. Bu getiri garanti değildir ve sıfır olabilir. Rezerv banka mevduatı, vadeli hesap veya yatırım ürünü değildir. 10. seviyeden itibaren kilitlenebilir.',
     ],
     [
       'Ortak fon ve bağışlar',
-      'Ortak fona giren LUSD ödünç vermek için kalır. Katkı çekilebilir bir ürün değildir. Bağış isteğe bağlıdır, proje cüzdanına gider ve fona girmez. app içi satın alma yoktur: değer kamuya açık ağda hareket eder.',
+      'Ortak fona giren LUSD ödünç vermek için orada kalır. Katkı çekilebilen bir ürün değildir. Bağışlar gönüllüdür, proje cüzdanına gider ve fona girmez. Uygulama içinde satın alma yoktur: değer herkese açık ağda hareket eder.',
     ],
     [
       'Riskler ve yaşadığınız ülkenin hukuku',
-      'LUSD ve ağ ücretleri değer değiştirebilir. Ağ transferleri geri alınamaz. Kurtarma cümlesini kaybederseniz o hesap açılmaz. Yüksek düzeyde fon olmayabilir. Quatrivium Finance uygulamayı sunar; protokol ağda çalışır. Kredi, davetler ve Rezerv yaşadığınız yerde düzenlenebilir. Uygulamayı yalnızca izinli olduğunuz yerde kullanmaktan siz sorumlusunuz. Bu metinler bilgidir; lisans, hukuki tavsiye veya her ülkede yetki vaadi değildir.',
+      'LUSD’nin değeri ve ağ ücretleri değişebilir. Ağdaki transferler geri alınamaz. Kurtarma ifadesini kaybederseniz o hesap yeniden açılmaz. Yüksek bir seviyede fon olmayabilir. Quatrivium Finance uygulamayı sağlar; protokol ağda çalışır. Kredi, yönlendirmeler ve Rezerv yaşadığınız yerde düzenlenebilir. Uygulamayı yalnızca izin verilen yerlerde kullanmaktan siz sorumlusunuz. Bu metinler bilgidir; lisans, hukuki tavsiye veya her ülkede yetkili olduğuna dair bir söz değildir.',
     ],
     [
       'Hizmetin sınırları',
-      'Rehberden veya tehditle tahsilat yapmayız. Gecikme, güncel olana dek ağ itibarını etkiler. Ağ kuralları veya hukuk gerektirirse protokolü duraklatabilir veya talebi reddedebiliriz. Destek: soporte@quatriviumcredit.app',
+      'Kişileriniz üzerinden veya tehditle tahsilat yapmayız. Gecikme, düzeltene kadar ağdaki itibarı etkiler. Ağ kuralları veya hukuk gerektirirse protokolü duraklatabilir veya bir talebi reddedebiliriz. Destek: soporte@quatriviumcredit.app',
     ]
   ),
   vi: sections(
     [
-      'Dữ liệu trên thiết bị này và trên mạng công khai',
-      'Cụm 24 từ là chìa khóa tài khoản. Ở lại điện thoại này và bản sao của bạn; không ghi trên mạng. PIN, vân tay và mật khẩu chỉ mở điện thoại này. Địa chỉ ví, tín dụng, uy tín, lời mời và khóa Dự trữ được ghi trên mạng công khai và ai đọc mạng đó đều thấy. Ảnh hồ sơ và ảnh giấy tờ cục bộ có thể ở lại thiết bị; ảnh giấy tờ không gửi vào hồ sơ của chúng tôi. Email và điện thoại phục vụ tài khoản và thông báo.',
+      'Dữ liệu trên điện thoại này và trên mạng công khai',
+      'Cụm 24 từ là chìa khóa tài khoản của bạn. Nó ở lại trên điện thoại này và trong bản sao lưu bạn tạo; không được ghi lên mạng. PIN, vân tay và mật khẩu chỉ mở khóa điện thoại này. Địa chỉ ví, tín dụng, uy tín, lời mời và khóa Dự trữ được ghi lên mạng công khai và ai đọc mạng đều thấy. Ảnh hồ sơ có thể ở lại điện thoại này; không gửi vào hồ sơ của chúng tôi.',
     ],
     [
-      'Quyền và bên thứ ba',
-      'Ứng dụng có thể xin máy ảnh (giấy tờ hoặc hồ sơ), thông báo (cảnh báo thanh toán và tài khoản) và sinh trắc học (để mở điện thoại này). Thông báo có thể gửi qua nhà cung cấp chuyên biệt chỉ theo chỉ dẫn của chúng tôi. Nếu liên kết ví ngoài, chính sách của dịch vụ đó và lớp kết nối cũng áp dụng. Chúng tôi không bán dữ liệu, không đọc danh bạ để đòi nợ và không dùng vị trí để duyệt tín dụng.',
+      'Quyền truy cập và bên thứ ba',
+      'Ứng dụng có thể xin quyền thư viện ảnh cho ảnh hồ sơ, thông báo cho nhắc nhở thanh toán và sinh trắc học để mở khóa điện thoại này. Nếu bạn liên kết ví bên ngoài, chính sách của dịch vụ đó và lớp kết nối của nó cũng áp dụng. Chúng tôi không bán dữ liệu của bạn, không đọc danh bạ để thu nợ và không dùng vị trí để duyệt tín dụng.',
     ],
     [
-      'Lưu trữ, trẻ em và quyền của bạn',
-      'Dữ liệu ngoài mạng (email, điện thoại, nhật ký thông báo) chỉ giữ khi tài khoản cần. Bạn có thể yêu cầu dừng thông báo và xóa bản sao ngoài mạng. Nội dung trên mạng công khai không xóa được. Dịch vụ chỉ dành cho người từ 18 tuổi. Chúng tôi không cố ý phục vụ trẻ em. Quyền riêng tư: privacidad@quatriviumcredit.app',
+      'Lưu giữ, trẻ em và quyền của bạn',
+      'Dữ liệu cục bộ và nhật ký thông báo chỉ được giữ khi tài khoản cần. Bạn có thể yêu cầu chúng tôi ngừng thông báo và xóa các bản sao ngoài mạng. Những gì đã ghi trên mạng công khai không thể xóa. Dịch vụ chỉ dành cho người từ 18 tuổi trở lên. Chúng tôi không cố ý phục vụ trẻ em. Quyền riêng tư: privacidad@quatriviumcredit.app',
     ],
     [
       'Thay đổi chính sách này',
-      'Nếu chính sách thay đổi trọng yếu, ứng dụng sẽ yêu cầu bạn đọc và chấp nhận bản mới trước khi tiếp tục. Ngày của bản hiện hành hiện khi chấp nhận. Bản ngày 3 tháng 10 năm 2026.',
+      'Nếu chính sách thay đổi trọng yếu, ứng dụng sẽ yêu cầu bạn đọc và chấp nhận phiên bản mới trước khi tiếp tục. Ngày của phiên bản hiện hành hiện khi chấp nhận. Bản ngày 3 tháng 10 năm 2026.',
     ],
     [
       'Dự trữ',
-      'Dự trữ cho phép khóa LUSD 30 ngày. Số khóa trả về tài khoản khi hết kỳ. Nếu quỹ riêng có nguồn, có thể cộng lợi suất ước tính tối đa 12%/năm cho những ngày đó. Lợi suất đó không bảo đảm và có thể bằng không. Dự trữ không phải tiền gửi ngân hàng, không phải kỳ hạn cố định và không phải sản phẩm đầu tư. Khóa từ cấp 10 và, ở tài khoản thật, sau cùng bước danh tính như tín dụng.',
+      'Dự trữ cho phép khóa LUSD trong 30 ngày. Số tiền khóa trở về tài khoản khi hết kỳ. Nếu quỹ riêng có nguồn, lợi suất ước tính tối đa 12%/năm có thể được cộng cho những ngày đó. Lợi suất đó không được bảo đảm và có thể bằng không. Dự trữ không phải tiền gửi ngân hàng, không phải kỳ hạn cố định và không phải sản phẩm đầu tư. Có thể khóa từ cấp 10.',
     ],
     [
       'Quỹ chung và quyên góp',
-      'LUSD vào quỹ chung ở lại để cho vay. Góp không phải sản phẩm rút. Quyên góp tự nguyện, vào ví dự án, không vào quỹ. Không mua trong app: giá trị chuyển trên mạng công khai.',
+      'LUSD vào quỹ chung ở lại để cho vay. Góp vốn không phải sản phẩm có thể rút. Quyên góp tự nguyện, vào ví dự án và không vào quỹ. Không có mua hàng trong ứng dụng: giá trị chuyển trên mạng công khai.',
     ],
     [
       'Rủi ro và luật nơi bạn sống',
-      'LUSD và phí mạng có thể đổi giá trị. Chuyển trên mạng không hoàn. Mất cụm khôi phục thì không mở lại tài khoản đó. Cấp cao có thể không có quỹ. Quatrivium Finance cung cấp ứng dụng; giao thức chạy trên mạng. Tín dụng, giới thiệu và Dự trữ có thể bị điều tiết nơi bạn sống. Bạn chịu trách nhiệm chỉ dùng ứng dụng nơi được phép. Các văn bản này là thông tin, không phải giấy phép, tư vấn pháp lý hay lời hứa dịch vụ được cấp phép ở mọi quốc gia.',
+      'Giá trị LUSD và phí mạng có thể thay đổi. Chuyển tiền trên mạng không thể hoàn tác. Mất cụm khôi phục thì tài khoản đó không mở lại được. Cấp cao có thể không có tiền. Quatrivium Finance cung cấp ứng dụng; giao thức chạy trên mạng. Tín dụng, giới thiệu và Dự trữ có thể bị điều tiết nơi bạn sống. Bạn chịu trách nhiệm chỉ dùng ứng dụng ở nơi được phép. Các văn bản này là thông tin, không phải giấy phép, không phải tư vấn pháp lý và không phải lời hứa dịch vụ được cấp phép ở mọi quốc gia.',
     ],
     [
       'Giới hạn dịch vụ',
-      'Chúng tôi không đòi qua danh bạ hay đe dọa. Trễ hạn ảnh hưởng uy tín trên mạng đến khi hoàn tất. Chúng tôi có thể tạm dừng giao thức hoặc từ chối yêu cầu nếu quy tắc mạng hoặc luật đòi hỏi. Hỗ trợ: soporte@quatriviumcredit.app',
+      'Chúng tôi không thu qua danh bạ hay đe dọa. Trễ hạn ảnh hưởng uy tín trên mạng đến khi hoàn tất. Chúng tôi có thể tạm dừng giao thức hoặc từ chối yêu cầu nếu quy tắc mạng hoặc luật đòi hỏi. Hỗ trợ: soporte@quatriviumcredit.app',
     ]
   ),
   it: sections(
     [
-      'Dati su questo dispositivo e sulla rete pubblica',
-      'La frase di 24 parole è la chiave del conto. Resta su questo telefono e nel respaldo che fa; non si scrive in rete. PIN, impronta e password sbloccano solo questo telefono. Indirizzi, credito, reputazione, inviti e blocchi di Riserva restano su una rete pubblica e può vederli chi la consulta. La foto del profilo e la foto locale del documento possono restare sul dispositivo; quella del documento non va nei nostri fascicoli. Posta e telefono servono il conto e gli avvisi.',
+      'Dati su questo telefono e sulla rete pubblica',
+      'La frase di 24 parole è la chiave del conto. Resta su questo telefono e nel backup che fa; non viene scritta sulla rete. PIN, impronta e password sbloccano solo questo telefono. Indirizzi, credito, reputazione, inviti e blocchi di Riserva vengono scritti su una rete pubblica e chiunque la legga può vederli. La foto del profilo può restare su questo telefono; non viene inviata ai nostri archivi.',
     ],
     [
       'Permessi e terzi',
-      'L’applicazione può chiedere fotocamera (documento o profilo), notifiche (avvisi di pagamento e di conto) e biometria (per sbloccare questo telefono). Gli avvisi possono uscire da fornitori specializzati che agiscono solo su nostre istruzioni. Se collega un portafoglio esterno, valgono anche le politiche di quel servizio e del relativo strato di connessione. Non vendiamo i suoi dati, non leggiamo la rubrica per riscuotere e non usiamo la posizione per approvare un credito.',
+      'L’applicazione può chiedere accesso alla galleria per la foto del profilo, alle notifiche per gli avvisi di pagamento e alla biometria per sbloccare questo telefono. Se collega un portafoglio esterno, valgono anche le politiche di quel servizio e del relativo strato di connessione. Non vendiamo i suoi dati, non leggiamo la rubrica per riscuotere e non usiamo la posizione per approvare un credito.',
     ],
     [
       'Conservazione, minori e i suoi diritti',
-      'I dati fuori rete (posta, telefono, registro avvisi) si conservano solo finché il conto ne ha bisogno. Può chiedere di interrompere gli avvisi e di cancellare le copie fuori rete. Quanto è scritto sulla rete pubblica non si cancella. Il servizio è solo per chi ha 18 anni o più. Non serviamo consapevolmente i minori. Privacy: privacidad@quatriviumcredit.app',
+      'I dati locali e il registro degli avvisi si conservano solo finché il conto ne ha bisogno. Può chiederci di interrompere gli avvisi e di cancellare le copie fuori rete. Quanto è scritto sulla rete pubblica non si cancella. Il servizio è solo per chi ha 18 anni o più. Non serviamo consapevolmente i minori. Privacy: privacidad@quatriviumcredit.app',
     ],
     [
       'Modifiche di questa informativa',
@@ -576,11 +576,11 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Riserva',
-      'Riserva consente di bloccare LUSD per 30 giorni. L’importo bloccato torna sul conto al termine del periodo. Se un fondo separato ha risorse, può aggiungersi un rendimento stimato fino al 12% annuo per quei giorni. Quel rendimento non è garantito e può essere zero. Riserva non è un deposito bancario, non è un vincolo a termine e non è un prodotto di investimento. Il blocco è disponibile dal livello 10 e, nel Conto reale, dopo gli stessi passi di identità del credito.',
+      'Riserva consente di bloccare LUSD per 30 giorni. L’importo bloccato torna sul conto al termine del periodo. Se un fondo separato ha risorse, può aggiungersi un rendimento stimato fino al 12% annuo per quei giorni. Quel rendimento non è garantito e può essere zero. Riserva non è un deposito bancario, non è un vincolo a termine e non è un prodotto di investimento. Il blocco è disponibile dal livello 10.',
     ],
     [
       'Fondo comune e donazioni',
-      'Gli LUSD che entrano nel fondo comune restano destinati a prestare. Un versamento non è un prodotto di prelievo. Donare è volontario, va al portafoglio del progetto e non entra nel fondo. Non ci sono acquisti su app: il valore si muove sulla rete pubblica.',
+      'Gli LUSD che entrano nel fondo comune restano destinati a prestare. Un versamento non è un prodotto di prelievo. Donare è volontario, va al portafoglio del progetto e non entra nel fondo. Non ci sono acquisti dentro l’applicazione: il valore si muove sulla rete pubblica.',
     ],
     [
       'Rischi e la legge del suo Paese',
