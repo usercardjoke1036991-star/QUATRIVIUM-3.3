@@ -415,7 +415,7 @@
   "lockForgotPassword": "Forgot password",
   "lockRecoverBack": "رجوع",
   "referralRepTitle": "نقاط السمعة",
-  "referralRepLead": "من يدعو مباشرة يحصل على سمعة الإحالة عندما يدفع ذلك الشخص المستوى 1 الأول. الرسوم لا تمنح سمعة الشبكة.",
+  "referralRepLead": "من يدعو مباشرة يحصل على 100 نقطة سمعة عندما يدفع ذلك الشخص المستوى 1 الأول. الرسوم لا تمنح سمعة الشبكة.",
   "referralRepScore": "السمعة {score}",
   "referralRepScoreShort": "الشبكة",
   "liquidarTitle": "تصفية مدين متأخر",

@@ -415,7 +415,7 @@
   "lockForgotPassword": "Forgot password",
   "lockRecoverBack": "वापस",
   "referralRepTitle": "प्रतिष्ठा अंक",
-  "referralRepLead": "सीधे आमंत्रित करने वाले को रेफ़रल प्रतिष्ठा तब मिलती है जब वह व्यक्ति पहला स्तर 1 चुकाता है। पंजीकरण नेटवर्क प्रतिष्ठा नहीं देता।",
+  "referralRepLead": "सीधे आमंत्रित करने वाले को 100 प्रतिष्ठा अंक तब मिलते हैं जब वह व्यक्ति पहला स्तर 1 चुकाता है। पंजीकरण नेटवर्क प्रतिष्ठा नहीं देता।",
   "referralRepScore": "प्रतिष्ठा {score}",
   "referralRepScoreShort": "नेटवर्क",
   "liquidarTitle": "अतिदेय देनदार का परिसमापन",

@@ -16,15 +16,15 @@ const docs: Record<Lang, ExtraDoc> = {
   en: sections(
     [
       'Data on this device and on the public network',
-      'The 24-word phrase is the key to your account. It stays on this phone and in the backup you make; it is not written on the network. PIN, fingerprint and password only unlock this phone. Wallet addresses, credit, reputation, invitations and Reserva locks are written on a public network and can be seen by anyone who reads that network. A profile photo and a local identity photo may stay on this phone; the identity photo is not sent to our files. Email and phone are used for the account and notices.',
+      'The 24-word phrase is the key to your account. It stays on this phone and in the backup you make; it is not written on the network. PIN, fingerprint and password only unlock this phone. Wallet addresses, credit, reputation, invitations and Reserva locks are written on a public network and can be seen by anyone who reads that network. A profile photo may stay on this phone; it is not sent to our files.',
     ],
     [
       'Permissions and third parties',
-      'The app may ask for camera (document or profile), notifications (payment and account alerts) and biometrics (to unlock this phone). Notices may be sent by specialised providers acting only on our instructions. If you link an external wallet, that wallet service and its connection layer apply their own policies. We do not sell your data, do not read your contacts to collect a debt and do not use location to approve credit.',
+      'The app may ask for access to the gallery for the profile photo, notifications for payment alerts and biometrics to unlock this phone. If you link an external wallet, that wallet service and its connection layer apply their own policies. We do not sell your data, do not read your contacts to collect a debt and do not use location to approve credit.',
     ],
     [
       'Retention, children and your rights',
-      'Off-network data (email, phone, notice records) is kept only while the account needs it. You may ask us to stop notices and to delete off-network copies. What is written on the public network cannot be erased. The service is only for people 18 or older. We do not knowingly serve children. Privacy: privacidad@quatriviumcredit.app',
+      'Local data and notice records are kept only while the account needs them. You may ask us to stop notices and to delete off-network copies. What is written on the public network cannot be erased. The service is only for people 18 or older. We do not knowingly serve children. Privacy: privacidad@quatriviumcredit.app',
     ],
     [
       'Changes to this policy',
@@ -32,7 +32,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Reserva',
-      'Reserva lets you lock LUSD for 30 days. The locked amount returns to your account when the period ends. If a separate provision has funds, an estimated yield of up to 12% a year may be added for those days. That yield is not guaranteed and can be zero. Reserva is not a bank deposit, not a fixed term and not an investment product. Locking is available from level 10 and, on the Real account, after the same identity steps as credit.',
+      'Reserva lets you lock LUSD for 30 days. The locked amount returns to your account when the period ends. If a separate provision has funds, an estimated yield of up to 12% a year may be added for those days. That yield is not guaranteed and can be zero. Reserva is not a bank deposit, not a fixed term and not an investment product. Locking is available from level 10.',
     ],
     [
       'Common fund and donations',
@@ -50,15 +50,15 @@ const docs: Record<Lang, ExtraDoc> = {
   es: sections(
     [
       'Datos en este teléfono y en la red pública',
-      'La frase de 24 palabras es la llave de su cuenta. Queda en este teléfono y en el respaldo que usted haga; no se escribe en la red. PIN, huella y contraseña solo desbloquean este teléfono. Las direcciones, el crédito, la reputación, las invitaciones y los bloqueos de Reserva quedan en la red pública. La foto de perfil y la del documento pueden permanecer en este teléfono; la del documento no se envía a nuestros archivos. El correo y el teléfono sirven a la cuenta y a los avisos.',
+      'La frase de 24 palabras es la llave de su cuenta. Queda en este teléfono y en el respaldo que usted haga; no se escribe en la red. PIN, huella y contraseña solo desbloquean este teléfono. Las direcciones, el crédito, la reputación, las invitaciones y los bloqueos de Reserva quedan en la red pública. La foto de perfil puede permanecer en este teléfono; no se envía a nuestros archivos.',
     ],
     [
       'Permisos y terceros',
-      'La aplicación puede pedir cámara (documento o perfil), notificaciones (avisos de pago y de cuenta) y biometría (para desbloquear este teléfono). Los avisos pueden salir por proveedores especializados que actúan solo bajo nuestras instrucciones. Si vincula una billetera externa, rigen también las políticas de ese servicio y de su capa de conexión. No vendemos sus datos, no leemos su agenda para cobrar y no usamos su ubicación para aprobar un crédito.',
+      'La aplicación puede pedir acceso a la galería para la foto de perfil, notificaciones para los avisos de pago y biometría para desbloquear este teléfono. Si vincula una billetera externa, rigen también las políticas de ese servicio y de su capa de conexión. No vendemos sus datos, no leemos su agenda para cobrar y no usamos su ubicación para aprobar un crédito.',
     ],
     [
       'Conservación, menores y derechos',
-      'Los datos fuera de la red (correo, teléfono, registro de avisos) se guardan solo mientras la cuenta los necesite. Puede pedirnos que dejemos de avisar y que borremos las copias fuera de la red. Lo escrito en la red pública no se puede borrar. El servicio es solo para mayores de 18 años. No atendemos a menores a sabiendas. Privacidad: privacidad@quatriviumcredit.app',
+      'Los datos locales y el registro de avisos se guardan solo mientras la cuenta los necesite. Puede pedirnos que dejemos de avisar y que borremos las copias fuera de la red. Lo escrito en la red pública no se puede borrar. El servicio es solo para mayores de 18 años. No atendemos a menores a sabiendas. Privacidad: privacidad@quatriviumcredit.app',
     ],
     [
       'Cambios de esta política',
@@ -66,7 +66,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Reserva',
-      'Reserva permite bloquear LUSD durante 30 días. El monto bloqueado vuelve a su cuenta al terminar el periodo. Si una provisión aparte tiene fondos, puede sumarse un rendimiento estimado de hasta el 12% anual sobre esos días. Ese rendimiento no está garantizado y puede ser cero. Reserva no es un depósito bancario, no es un plazo fijo y no es un producto de inversión. Se puede bloquear desde el nivel 10 y, en la cuenta Real, con los mismos pasos de identidad que el crédito.',
+      'Reserva permite bloquear LUSD durante 30 días. El monto bloqueado vuelve a su cuenta al terminar el periodo. Si una provisión aparte tiene fondos, puede sumarse un rendimiento estimado de hasta el 12% anual sobre esos días. Ese rendimiento no está garantizado y puede ser cero. Reserva no es un depósito bancario, no es un plazo fijo y no es un producto de inversión. Se puede bloquear desde el nivel 10.',
     ],
     [
       'Fondo común y donaciones',

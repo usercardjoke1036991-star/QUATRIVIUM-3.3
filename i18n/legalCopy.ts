@@ -18,78 +18,72 @@ function sections(...pairs: [string, string][]): LegalSection[] {
 const es: LegalDoc = {
   privacy: sections(
     [
-      'Quiénes somos',
-      'Quatrivium Finance opera la aplicación Quatrivium Credit. Ofrecemos una línea de crédito en LUSD sobre Arbitrum One, una red pública. No somos un banco, no captamos depósitos y no estamos cubiertos por un fondo de garantía de depósitos. Esta política describe el tratamiento de su información. Informa; no es un dictamen jurídico ni una licencia.',
+      'Qué es Quatrivium',
+      'Quatrivium ofrece líneas de crédito en LUSD sobre Arbitrum One, una red pública. Las condiciones de cada crédito se ejecutan automáticamente en esa red.',
     ],
     [
-      'Responsable y contacto',
-      'El responsable del tratamiento es Quatrivium Finance. Las solicitudes de privacidad se atienden en privacidad@quatriviumcredit.app. Puede pedir acceso, rectificación o supresión de los datos que no estén escritos en la red pública. Versión vigente: 3 de octubre de 2026.',
+      'Información registrada en la red',
+      'Sus créditos, su reputación, sus invitaciones y sus bloqueos de Reserva quedan registrados en la red pública, donde son visibles.',
     ],
     [
-      'Datos que tratamos y para qué',
-      'Correo y teléfono sirven para operar la cuenta, enviar avisos y recuperar el acceso en este teléfono, sin cargo adicional. La imagen de perfil es opcional. La foto del documento se toma en este teléfono para verificar que la línea es suya; no se envía a nuestros archivos. El alta de 15 LUSD se paga una sola vez. El crédito, la reputación, las invitaciones y los bloqueos de Reserva quedan en la red pública. La frase de 24 palabras es la llave de su cuenta: vive en este teléfono y en el respaldo que usted haga, no en la red. PIN, huella y contraseña solo desbloquean este teléfono. No custodiamos esa frase ni esos desbloqueos.',
-    ],
-    [
-      'Lo que no haremos',
-      'No vendemos sus datos. No leemos su agenda para cobrar. No usamos su ubicación para aprobar un crédito. El servicio es solo para personas de 18 años o más. No atendemos a menores a sabiendas. Lo escrito en la red pública no se puede borrar.\n\nPrivacidad: privacidad@quatriviumcredit.app',
+      'Permisos',
+      'La aplicación puede solicitar acceso a la galería para la foto de perfil, a las notificaciones para los avisos de pago y a la biometría (huella o rostro) para desbloquearla.',
     ]
   ),
   terms: sections(
     [
-      'Naturaleza del servicio',
-      'Quatrivium Finance pone a su disposición crédito en LUSD sobre una red pública, con mil niveles que avanzan si paga a tiempo. Puede invitar, percibir comisiones de red y reclamar bonos al cumplir hitos. Cada monto, plazo e interés se muestran en la aplicación antes de confirmar. No hay compras dentro de la aplicación: el valor se mueve en la red. No somos un banco ni un producto de depósito.',
+      'El crédito',
+      'El sistema cuenta con mil niveles, que avanzan a medida que paga a tiempo. Puede mantener un crédito activo a la vez, y entre el pago que cierra uno y la solicitud del siguiente deben pasar 48 horas. Antes de confirmar, la aplicación le muestra el monto, el plazo y el interés. El alta de 15 LUSD se paga una sola vez.',
     ],
     [
-      'Cómo opera el crédito',
-      'El crédito vive en la cuenta de la aplicación. El alta, los aportes al fondo y las donaciones salen de la billetera que usted vincule. Hay un crédito a la vez y una espera entre solicitudes. El fondo común permanece destinado a prestar; aportar no es un producto de retiro. Donar es voluntario y no entra al fondo.',
+      'Su billetera',
+      'Los créditos se reciben y se pagan desde la billetera de la aplicación. Los retiros se envían a la dirección que haya vinculado.',
     ],
     [
-      'Su cuenta y sus obligaciones',
-      'Declara tener 18 años o más y usar una sola cuenta. La frase de 24 palabras es la llave de su cuenta: sin ella no se reabre. Acepta que las transferencias en la red no se deshacen y que pagará el plazo e interés que vio al confirmar. Quatrivium Finance ofrece la aplicación; el protocolo se ejecuta en la red.',
+      'Pagos y retrasos',
+      'Si no paga a tiempo, a las 48 horas el crédito puede cerrarse como impagado. La deuda queda pendiente y no podrá solicitar un nuevo crédito hasta saldarla. Dispone de 30 días desde el vencimiento para pagar sin afectar su reputación. Después se descuentan 200 puntos una sola vez y, por cada día adicional sin pagar, 10 puntos por nivel.',
     ],
     [
-      'Retraso, riesgos y ley aplicable',
-      'Hay un periodo para regularizar. No cobramos a través de sus contactos ni con amenazas. Hasta ponerse al día, su reputación en la red se ve afectada. El valor de LUSD y las comisiones de red pueden variar. Un nivel alto puede no tener fondos. Usted es responsable de usar el servicio solo donde le esté permitido. Estos textos informan; no son asesoría legal ni prometen autorización en todos los países.\n\nAtención: soporte@quatriviumcredit.app',
-    ]
+      'Invitaciones, bonos, fondo y Reserva',
+      'Puede invitar a otras personas, obtener comisiones y reclamar bonos al alcanzar hitos. Los aportes al fondo común se destinan a financiar préstamos. Reserva permite bloquear LUSD durante 30 días a partir del nivel 10, con un rendimiento estimado de hasta el 12 % anual.',
+    ],
+    ['Riesgos', 'El valor de LUSD y las comisiones de la red pueden variar con el tiempo.']
   ),
 };
 
 const en: LegalDoc = {
   privacy: sections(
     [
-      'Who we are',
-      'Quatrivium Finance operates the Quatrivium Credit application. We offer a LUSD credit line on Arbitrum One, a public network. We are not a bank, we do not take deposits and we are not covered by a deposit-guarantee scheme. This policy describes how your information is handled. It is information, not legal advice and not a licence.',
+      'What Quatrivium is',
+      'Quatrivium offers LUSD credit lines on Arbitrum One, a public network. The terms of each credit execute automatically on that network.',
     ],
     [
-      'Controller and contact',
-      'The data controller is Quatrivium Finance. Privacy requests are handled at privacidad@quatriviumcredit.app. You may ask for access, correction or deletion of data that is not written on the public network. Version in force: 3 October 2026.',
+      'Information recorded on the network',
+      'Your credits, reputation, invitations and Reserva locks are recorded on the public network, where they are visible.',
     ],
     [
-      'Data we handle and why',
-      'Email and phone are used to run the account, send notices and recover access on this phone, with no extra fee. A profile image is optional. The identity photo is taken on this phone to confirm the line is yours; it is not sent to our files. The 15 LUSD access payment is made once. Credit, reputation, invitations and Reserva locks are written on the public network. The 24-word phrase is the key to your account: it stays on this phone and in the backup you make, not on the network. PIN, fingerprint and password only unlock this phone. We do not hold that phrase or those unlock methods.',
-    ],
-    [
-      'What we will not do',
-      'We do not sell your data. We do not read your contacts to collect a debt. We do not use your location to approve credit. The service is only for people 18 or older. We do not knowingly serve children. What is written on the public network cannot be erased.\n\nPrivacy: privacidad@quatriviumcredit.app',
+      'Permissions',
+      'The app may request access to the gallery for the profile photo, to notifications for payment alerts and to biometrics (fingerprint or face) to unlock it.',
     ]
   ),
   terms: sections(
     [
-      'Nature of the service',
-      'Quatrivium Finance provides LUSD credit on a public network, across one thousand levels that advance when you pay on time. You may invite others, receive network commissions and claim bonuses at milestones. Amount, term and interest are shown in the app before you confirm. There are no la aplicación in-app purchases: value moves on the network. We are not a bank and this is not a deposit product.',
+      'Credit',
+      'The system has one thousand levels, which advance as you pay on time. You may keep one active credit at a time, and 48 hours must pass between the payment that closes one and requesting the next. Before confirming, the app shows the amount, term and interest. The 15 LUSD onboarding fee is paid only once.',
     ],
     [
-      'How credit operates',
-      'Credit lives in the in-app account. Onboarding, fund contributions and donations are paid from the wallet you link. One credit at a time and a wait between requests. Capital in the common fund remains there to lend; a contribution is not a withdrawable product. Donations are voluntary and do not enter the fund.',
+      'Your wallet',
+      'Credits are received and repaid from the app wallet. Withdrawals are sent to the address you linked.',
     ],
     [
-      'Your account and your duties',
-      'You confirm you are 18 or older and will use a single account. The 24-word phrase is the key to your account: without it that account cannot be reopened. You accept that network transfers cannot be reversed and that you will pay the term and interest shown when you confirmed. Quatrivium Finance provides the application; the protocol runs on the network.',
+      'Payments and delays',
+      'If you do not pay on time, 48 hours later the credit may be closed as unpaid. The debt remains outstanding and you cannot request a new credit until you settle it. You have 30 days from the due date to pay without affecting your reputation. After that, 200 points are deducted once and, for each additional day unpaid, 10 points per level.',
     ],
     [
-      'Delay, risks and local law',
-      'There is a period to catch up. We do not collect through your contacts or with threats. Until you are current, your on-network reputation is affected. The value of LUSD and network fees can change. A high level may not have funds. You are responsible for using the service only where you are allowed to do so. These texts are information; they are not legal advice and do not promise that the service is authorised in every country.\n\nSupport: soporte@quatriviumcredit.app',
-    ]
+      'Invitations, bonuses, fund and Reserva',
+      'You may invite others, earn commissions and claim bonuses at milestones. Contributions to the common fund are used to finance loans. Reserva allows locking LUSD for 30 days from level 10, with an estimated yield of up to 12% per year.',
+    ],
+    ['Risks', 'The value of LUSD and network fees may change over time.']
   ),
 };
 
