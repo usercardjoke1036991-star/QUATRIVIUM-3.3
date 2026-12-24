@@ -120,7 +120,7 @@ describe('legal consent gate', () => {
     expect(copy).to.not.include('<AppText>{copy.privacy}</AppText>');
     const extras = fs.readFileSync(path.join(__dirname, '..', 'i18n', 'legalExtras.ts'), 'utf8');
     expect(extras).to.include('Reserva');
-    expect(extras).to.include('no son una licencia');
+    expect(extras).to.include('no constituyen una licencia');
     const consent = fs.readFileSync(path.join(__dirname, '..', 'utils', 'legalConsent.ts'), 'utf8');
     expect(consent).to.include("LEGAL_VERSION = '2026-09-30.1'");
     const reservaUi = fs.readFileSync(

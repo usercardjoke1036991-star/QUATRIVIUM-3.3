@@ -33,7 +33,7 @@ const es: LegalDoc = {
   terms: sections(
     [
       'El crédito',
-      'El sistema cuenta con mil niveles, que avanzan a medida que paga a tiempo. Puede mantener un crédito activo a la vez, y entre el pago que cierra uno y la solicitud del siguiente deben pasar 48 horas. Antes de confirmar, la aplicación le muestra el monto, el plazo y el interés. El alta de 15 LUSD se paga una sola vez.',
+      'El sistema comprende mil niveles que progresan conforme usted paga puntualmente. Solo puede mantener un crédito activo a la vez y, entre el pago que cierra uno y la solicitud del siguiente, deben transcurrir 48 horas. Antes de confirmar, la aplicación le muestra el monto, el plazo y el interés. El alta de 15 LUSD se paga una sola vez.',
     ],
     [
       'Su billetera',
@@ -41,7 +41,7 @@ const es: LegalDoc = {
     ],
     [
       'Pagos y retrasos',
-      'Si no paga a tiempo, a las 48 horas el crédito puede cerrarse como impagado. La deuda queda pendiente y no podrá solicitar un nuevo crédito hasta saldarla. Dispone de 30 días desde el vencimiento para pagar sin afectar su reputación. Después se descuentan 200 puntos una sola vez y, por cada día adicional sin pagar, 10 puntos por nivel.',
+      'Si no paga dentro del plazo, 48 horas después del vencimiento el crédito podrá cerrarse como impagado. La deuda permanecerá pendiente y no podrá solicitar un nuevo crédito hasta saldarla. Dispone de 30 días desde el vencimiento para pagar sin afectar su reputación. Transcurrido ese plazo, se descontarán 200 puntos una sola vez y, por cada día adicional sin pago, 10 puntos por nivel.',
     ],
     [
       'Invitaciones, bonos, fondo y Reserva',
@@ -69,7 +69,7 @@ const en: LegalDoc = {
   terms: sections(
     [
       'Credit',
-      'The system has one thousand levels, which advance as you pay on time. You may keep one active credit at a time, and 48 hours must pass between the payment that closes one and requesting the next. Before confirming, the app shows the amount, term and interest. The 15 LUSD onboarding fee is paid only once.',
+      'The system comprises one thousand levels that progress as you pay on time. You can keep only one active credit at a time and, between the payment that closes one and requesting the next, 48 hours must pass. Before confirming, the app shows you the amount, term and interest. The 15 LUSD fee is paid only once.',
     ],
     [
       'Your wallet',
@@ -77,7 +77,7 @@ const en: LegalDoc = {
     ],
     [
       'Payments and delays',
-      'If you do not pay on time, 48 hours later the credit may be closed as unpaid. The debt remains outstanding and you cannot request a new credit until you settle it. You have 30 days from the due date to pay without affecting your reputation. After that, 200 points are deducted once and, for each additional day unpaid, 10 points per level.',
+      'If you do not pay within the term, 48 hours after the due date the credit may be closed as unpaid. The debt will remain outstanding and you cannot request a new credit until you settle it. You have 30 days from the due date to pay without affecting your reputation. After that period, 200 points will be deducted once and, for each additional day unpaid, 10 points per level.',
     ],
     [
       'Invitations, bonuses, fund and Reserva',
@@ -105,12 +105,12 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         '信贷',
-        '系统设有一千个等级，按时还款即可提升。同一时间可保留一笔有效信贷，从结清一笔到申请下一笔之间需经过 48 小时。确认前，应用会显示金额、期限和利息。15 LUSD 开通费仅支付一次。',
+        '系统设有一千个等级，随着您按时付款而提升。同一时间只能保留一笔有效信贷，并且从结清一笔的付款到申请下一笔之间必须经过 48 小时。确认前，应用会向您显示金额、期限和利息。15 LUSD 开通费只支付一次。',
       ],
       ['您的钱包', '信贷通过应用钱包收取和偿还。提现会发送到您已关联的地址。'],
       [
         '付款与逾期',
-        '如未按时付款，48 小时后信贷可能被关闭为未付。债务仍会保留，结清前无法申请新信贷。自到期日起有 30 天可付款而不影响声誉。之后一次性扣除 200 分，此后每多欠一天，按等级每天扣 10 分。',
+        '如果您未在期限内付款，到期 48 小时后信贷可能作为未付关闭。债务将保持未结，在结清前无法申请新信贷。您有从到期日起 30 天的时间付款而不影响声誉。期限过后，将一次性扣除 200 分；此后每多一天未付款，按等级每天扣 10 分。',
       ],
       [
         '邀请、奖金、基金与储备',
@@ -137,7 +137,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'ऋण',
-        'इसमें एक हज़ार स्तर हैं, जो समय पर भुगतान करने से बढ़ते हैं। एक समय पर एक सक्रिय ऋण रख सकते हैं, और एक ऋण बंद करने वाले भुगतान से अगले अनुरोध के बीच 48 घंटे होने चाहिए। पुष्टि से पहले ऐप राशि, अवधि और ब्याज दिखाती है। 15 LUSD का प्रवेश शुल्क एक बार ही दिया जाता है।',
+        'सिस्टम में एक हज़ार स्तर हैं जो आपके समय पर भुगतान करने पर आगे बढ़ते हैं। एक समय में केवल एक सक्रिय ऋण रख सकते हैं और एक को बंद करने वाले भुगतान से अगले के अनुरोध के बीच 48 घंटे बीतने चाहिए। पुष्टि से पहले ऐप आपको राशि, अवधि और ब्याज दिखाती है। 15 LUSD का प्रवेश शुल्क केवल एक बार दिया जाता है।',
       ],
       [
         'आपका बटुआ',
@@ -145,7 +145,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'भुगतान और देरी',
-        'समय पर भुगतान न करने पर 48 घंटे बाद ऋण अदत्त के रूप में बंद हो सकता है। कर्ज बना रहता है और उसे चुकाने तक नया ऋण नहीं माँगा जा सकता। देय तिथि से 30 दिन तक बिना प्रतिष्ठा प्रभावित किए भुगतान कर सकते हैं। उसके बाद एक बार 200 अंक घटते हैं और हर अतिरिक्त अदत्त दिन के लिए प्रति स्तर 10 अंक।',
+        'यदि आप अवधि के भीतर भुगतान नहीं करते, तो देय तिथि के 48 घंटे बाद ऋण अदत्त के रूप में बंद किया जा सकता है। कर्ज़ देय रहेगा और जब तक आप उसे चुकाते नहीं, नया ऋण नहीं माँग सकते। आपके पास देय तिथि से 30 दिन हैं भुगतान करने के लिए बिना प्रतिष्ठा प्रभावित किए। उस अवधि के बाद एक बार 200 अंक काटे जाएँगे और हर अतिरिक्त बिना भुगतान वाले दिन पर, प्रति स्तर 10 अंक।',
       ],
       [
         'आमंत्रण, बोनस, कोष और रिज़र्व',
@@ -172,7 +172,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'الائتمان',
-        'يتضمّن النظام ألف مستوى، تتقدّم عند الدفع في الوقت. يمكنك إبقاء ائتمان واحد نشط في كل مرة، ويجب أن تمر 48 ساعة بين الدفعة التي تغلق ائتماناً وطلب التالي. قبل التأكيد تعرض التطبيق المبلغ والمدة والفائدة. تُدفع رسوم الانضمام البالغة 15 LUSD مرة واحدة.',
+        'يتألف النظام من ألف مستوى تتقدّم كلما دفعتم في الموعد. لا يمكنكم الاحتفاظ إلا بائتمان نشط واحد في كل مرة، وبين الدفعة التي تغلق واحداً وطلب التالي يجب أن تمرّ 48 ساعة. قبل التأكيد، يعرض لكم التطبيق المبلغ والمدة والفائدة. يُدفع تفعيل 15 LUSD مرة واحدة فقط.',
       ],
       [
         'محفظتك',
@@ -180,7 +180,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'المدفوعات والتأخير',
-        'إذا لم تدفع في الوقت، يمكن بعد 48 ساعة إغلاق الائتمان كمتأخر. يبقى الدين قائماً ولا يمكنك طلب ائتمان جديد حتى تسدّده. لديك 30 يوماً من تاريخ الاستحقاق للدفع دون التأثير على سمعتك. بعد ذلك تُخصم 200 نقطة مرة واحدة، وعن كل يوم إضافي دون دفع 10 نقاط لكل مستوى.',
+        'إذا لم تدفعوا داخل المهلة، بعد 48 ساعة من الاستحقاق يمكن إغلاق الائتمان كغير مدفوع. يبقى الدين قائماً ولا يمكن طلب ائتمان جديد حتى تسديده. لديكم 30 يوماً من الاستحقاق للدفع دون التأثير في سمعتكم. بعد انقضاء تلك المهلة، تُخصم 200 نقطة مرة واحدة، وعن كل يوم إضافي دون دفع، 10 نقاط لكل مستوى.',
       ],
       [
         'الدعوات والجوائز والصندوق والاحتياطي',
@@ -207,7 +207,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'ঋণ',
-        'ব্যবস্থায় এক হাজার স্তর আছে, সময়মতো পরিশোধে তা এগোয়। একসঙ্গে একটি সক্রিয় ঋণ রাখা যায়, এবং একটি বন্ধ করা পরিশোধ ও পরের আবেদনের মাঝে ৪৮ ঘণ্টা থাকতে হবে। নিশ্চিত করার আগে অ্যাপ পরিমাণ, মেয়াদ ও সুদ দেখায়। ১৫ LUSD প্রবেশ ফি একবারই দিতে হয়।',
+        'ব্যবস্থায় এক হাজার স্তর আছে যা আপনি সময়মতো পরিশোধ করলে এগোয়। একবারে কেবল একটি সক্রিয় ঋণ রাখা যায়, এবং একটিকে বন্ধ করা পরিশোধ থেকে পরের আবেদনের মধ্যে ৪৮ ঘণ্টা পার হতে হবে। নিশ্চিত করার আগে অ্যাপ আপনাকে পরিমাণ, মেয়াদ ও সুদ দেখায়। ১৫ LUSD প্রবেশ ফি একবারই দেওয়া হয়।',
       ],
       [
         'আপনার ওয়ালেট',
@@ -215,7 +215,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'পরিশোধ ও বিলম্ব',
-        'সময়মতো না দিলে ৪৮ ঘণ্টা পরে ঋণ অপরিশোধিত হিসেবে বন্ধ হতে পারে। ঋণ থাকে এবং শোধ না করা পর্যন্ত নতুন ঋণ চাওয়া যায় না। মেয়াদ থেকে ৩০ দিনের মধ্যে সুনাম অক্ষুণ্ণ রেখে দিতে পারেন। এরপর একবারে ২০০ পয়েন্ট কাটে এবং প্রতিদিন অতিরিক্ত বাকির জন্য প্রতি স্তরে ১০ পয়েন্ট।',
+        'সময়ের মধ্যে পরিশোধ না করলে, মেয়াদের ৪৮ ঘণ্টা পর ঋণ অনাদায়ী হিসেবে বন্ধ হতে পারে। ঋণ বকেয়া থাকে এবং নিষ্পত্তি না করা পর্যন্ত নতুন ঋণ চাওয়া যায় না। সুনাম অক্ষত রেখে পরিশোধের জন্য মেয়াদ থেকে আপনার ৩০ দিন আছে। সেই সময় পেরোলে ২০০ পয়েন্ট একবার কাটা হবে এবং প্রতিটি অতিরিক্ত অনাদায়ী দিনে প্রতি স্তরে ১০ পয়েন্ট।',
       ],
       [
         'আমন্ত্রণ, বোনাস, তহবিল ও রিজার্ভ',
@@ -242,7 +242,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'O crédito',
-        'O sistema tem mil níveis, que avançam à medida que paga a tempo. Pode manter um crédito ativo de cada vez, e entre o pagamento que fecha um e o pedido do seguinte devem passar 48 horas. Antes de confirmar, a aplicação mostra o montante, o prazo e o juro. A adesão de 15 LUSD paga-se uma só vez.',
+        'O sistema compreende mil níveis que progridem conforme paga pontualmente. Só pode manter um crédito ativo de cada vez e, entre o pagamento que fecha um e o pedido do seguinte, devem decorrer 48 horas. Antes de confirmar, a aplicação mostra-lhe o montante, o prazo e o juro. A adesão de 15 LUSD paga-se uma única vez.',
       ],
       [
         'A sua carteira',
@@ -250,7 +250,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Pagamentos e atrasos',
-        'Se não pagar a tempo, ao fim de 48 horas o crédito pode ser fechado como incumprido. A dívida fica pendente e não poderá pedir novo crédito até a saldar. Dispõe de 30 dias desde o vencimento para pagar sem afetar a sua reputação. Depois descontam-se 200 pontos uma só vez e, por cada dia adicional sem pagar, 10 pontos por nível.',
+        'Se não pagar dentro do prazo, 48 horas após o vencimento o crédito poderá fechar-se como incumprido. A dívida permanecerá pendente e não poderá pedir um novo crédito até a saldar. Dispõe de 30 dias desde o vencimento para pagar sem afetar a sua reputação. Decorrido esse prazo, serão descontados 200 pontos uma única vez e, por cada dia adicional sem pagamento, 10 pontos por nível.',
       ],
       [
         'Convites, bónus, fundo e Reserva',
@@ -277,7 +277,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'Кредит',
-        'В системе тысяча уровней, которые растут по мере своевременных платежей. Одновременно можно иметь один активный кредит, и между платежом, закрывающим один, и заявкой на следующий должно пройти 48 часов. Перед подтверждением приложение показывает сумму, срок и процент. Вступительный взнос 15 LUSD платится один раз.',
+        'В системе тысяча уровней, которые продвигаются по мере своевременной оплаты. Одновременно можно держать только один активный кредит, и между платежом, закрывающим один, и запросом следующего должно пройти 48 часов. Перед подтверждением приложение показывает вам сумму, срок и проценты. Вступительный взнос 15 LUSD платится один раз.',
       ],
       [
         'Ваш кошелёк',
@@ -285,7 +285,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Платежи и просрочки',
-        'При несвоевременной оплате через 48 часов кредит может быть закрыт как неоплаченный. Долг остаётся, и до его погашения нельзя запросить новый кредит. У вас есть 30 дней с даты платежа, чтобы заплатить без влияния на репутацию. После этого один раз списываются 200 баллов, а за каждый дополнительный день просрочки — 10 баллов за уровень.',
+        'Если вы не платите в срок, через 48 часов после даты платежа кредит может быть закрыт как неоплаченный. Долг останется, и запросить новый кредит нельзя до его погашения. У вас есть 30 дней с даты платежа, чтобы заплатить без влияния на репутацию. По истечении этого срока один раз списываются 200 баллов и, за каждый дополнительный день без оплаты, 10 баллов за уровень.',
       ],
       [
         'Приглашения, бонусы, фонд и Резерв',
@@ -312,7 +312,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'قرض',
-        'نظام میں ایک ہزار درجے ہیں، جو وقت پر ادائیگی سے آگے بڑھتے ہیں۔ ایک وقت میں ایک فعال قرض رکھا جا سکتا ہے، اور ایک قرض بند کرنے والی ادائیگی اور اگلی درخواست کے درمیان 48 گھنٹے ہونا ضروری ہیں۔ تصدیق سے پہلے ایپ رقم، مدت اور سود دکھاتی ہے۔ 15 LUSD کا داخلہ فیس صرف ایک بار ادا ہوتا ہے۔',
+        'نظام میں ایک ہزار درجے ہیں جو آپ کے وقت پر ادائیگی کرنے کے ساتھ آگے بڑھتے ہیں۔ ایک وقت میں صرف ایک فعال قرض رکھ سکتے ہیں اور ایک کو بند کرنے والی ادائیگی سے اگلے کی درخواست کے درمیان 48 گھنٹے گزرنے چاہیے۔ تصدیق سے پہلے ایپ آپ کو رقم، مدت اور سود دکھاتی ہے۔ 15 LUSD کا داخلہ صرف ایک بار ادا کیا جاتا ہے۔',
       ],
       [
         'آپ کا والیٹ',
@@ -320,7 +320,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'ادائیگی اور تاخیر',
-        'وقت پر ادا نہ کرنے پر 48 گھنٹے بعد قرض نادہندہ کے طور پر بند ہو سکتا ہے۔ قرض برقرار رہتا ہے اور اسے چکائے بغیر نیا قرض نہیں مانگا جا سکتا۔ مقررہ تاریخ سے 30 دن تک ساکھ پر اثر ڈالے بغیر ادائیگی کر سکتے ہیں۔ اس کے بعد ایک بار 200 پوائنٹ کٹتے ہیں اور ہر اضافی نادہندہ دن کے لیے فی درجہ 10 پوائنٹ۔',
+        'اگر آپ مدت کے اندر ادائیگی نہ کریں، مقررہ تاریخ کے 48 گھنٹے بعد قرض نادہندہ کے طور پر بند کیا جا سکتا ہے۔ قرض باقی رہے گا اور جب تک اسے ادا نہ کریں نیا قرض نہیں مانگ سکتے۔ تاریخِ ادائیگی سے آپ کے پاس 30 دن ہیں کہ شہرت متاثر کیے بغیر ادا کریں۔ اس مدت کے بعد ایک بار 200 پوائنٹس کاٹے جائیں گے اور ہر اضافی بغیر ادائیگی والے دن پر فی درجہ 10 پوائنٹس۔',
       ],
       [
         'دعوتیں، بونس، فنڈ اور ریزرو',
@@ -347,7 +347,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'Kredit',
-        'Sistem memiliki seribu level yang naik saat Anda membayar tepat waktu. Anda dapat memiliki satu kredit aktif pada satu waktu, dan harus ada jeda 48 jam antara pembayaran yang menutup satu kredit dan pengajuan berikutnya. Sebelum mengonfirmasi, aplikasi menampilkan jumlah, tenor, dan bunga. Biaya masuk 15 LUSD dibayar sekali saja.',
+        'Sistem terdiri dari seribu tingkat yang maju saat Anda membayar tepat waktu. Anda hanya dapat memegang satu kredit aktif pada satu waktu dan, antara pembayaran yang menutup satu dan pengajuan berikutnya, harus berlalu 48 jam. Sebelum mengonfirmasi, aplikasi menampilkan jumlah, jangka waktu, dan bunga. Biaya aktivasi 15 LUSD dibayar satu kali.',
       ],
       [
         'Dompet Anda',
@@ -355,7 +355,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Pembayaran dan keterlambatan',
-        'Jika tidak membayar tepat waktu, setelah 48 jam kredit dapat ditutup sebagai menunggak. Utang tetap ada dan Anda tidak dapat mengajukan kredit baru sampai melunasinya. Anda punya 30 hari sejak jatuh tempo untuk membayar tanpa memengaruhi reputasi. Setelah itu 200 poin dipotong sekali dan untuk setiap hari tambahan menunggak, 10 poin per level.',
+        'Jika Anda tidak membayar dalam jangka waktu, 48 jam setelah jatuh tempo kredit dapat ditutup sebagai tidak terbayar. Utang tetap tertunggak dan Anda tidak dapat mengajukan kredit baru sampai melunasinya. Anda memiliki 30 hari sejak jatuh tempo untuk membayar tanpa memengaruhi reputasi. Setelah periode itu, 200 poin dipotong satu kali dan, untuk setiap hari tambahan tanpa pembayaran, 10 poin per tingkat.',
       ],
       [
         'Undangan, bonus, dana, dan Reserva',
@@ -382,7 +382,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'Le crédit',
-        'Le système compte mille niveaux, qui avancent à mesure que vous payez à temps. Vous pouvez garder un crédit actif à la fois, et 48 heures doivent s’écouler entre le paiement qui en clôt un et la demande du suivant. Avant de confirmer, l’application affiche le montant, la durée et les intérêts. Les frais d’adhésion de 15 LUSD se paient une seule fois.',
+        'Le système comprend mille niveaux qui progressent au fur et à mesure que vous payez ponctuellement. Vous ne pouvez tenir qu’un seul crédit actif à la fois et, entre le paiement qui en clôt un et la demande du suivant, 48 heures doivent s’écouler. Avant de confirmer, l’application vous montre le montant, le délai et l’intérêt. L’activation de 15 LUSD se paie une seule fois.',
       ],
       [
         'Votre portefeuille',
@@ -390,7 +390,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Paiements et retards',
-        'En cas de retard, 48 heures plus tard le crédit peut être clôturé comme impayé. La dette reste due et vous ne pouvez pas demander un nouveau crédit avant de l’avoir réglée. Vous disposez de 30 jours à compter de l’échéance pour payer sans affecter votre réputation. Ensuite, 200 points sont retirés une seule fois et, pour chaque jour supplémentaire impayé, 10 points par niveau.',
+        'Si vous ne payez pas dans le délai, 48 heures après l’échéance le crédit pourra être clôturé comme impayé. La dette restera due et vous ne pourrez pas demander un nouveau crédit tant que vous ne l’aurez pas soldée. Vous disposez de 30 jours à compter de l’échéance pour payer sans affecter votre réputation. Passé ce délai, 200 points seront déduits une seule fois et, pour chaque jour supplémentaire sans paiement, 10 points par niveau.',
       ],
       [
         'Invitations, bonus, fonds et Réserve',
@@ -417,7 +417,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         '与信',
-        'システムには千のレベルがあり、期日どおりの支払いで進みます。同時に一つだけ有効な与信を保持でき、一つを閉じる支払いから次の申請まで48時間必要です。確定前にアプリが金額、期間、利息を表示します。15 LUSD の入会費は一度だけ支払います。',
+        'システムは千の等級からなり、お客さまが期限どおりに支払うにつれて進みます。同時に保持できる有効な与信は 1 つだけで、1 つを閉じる支払いから次の申し込みまでの間に 48 時間が経過する必要があります。確認の前に、アプリは金額、期間、利息を表示します。15 LUSD の有効化は一度だけ支払います。',
       ],
       [
         'お客様のウォレット',
@@ -425,7 +425,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         '支払いと遅延',
-        '期日どおりに支払わない場合、48時間後に与信が未払いとして閉じられることがあります。債務は残り、完済するまで新しい与信を申請できません。満期から30日間は評判に影響させずに支払えます。その後、一度に200ポイントが差し引かれ、追加で未払いの日ごとにレベル当たり10ポイントが差し引かれます。',
+        '期限内に支払わない場合、満期から 48 時間後に与信は未払いとして閉じられることがあります。負債は残り、完済するまで新しい与信を申し込めません。満期から 30 日間は評判に影響させずに支払えます。その期間を過ぎると、200 点が一度だけ差し引かれ、未払いの追加 1 日ごとに等級ごと 10 点が差し引かれます。',
       ],
       [
         '招待、ボーナス、ファンド、リザーブ',
@@ -452,7 +452,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'Der Kredit',
-        'Das System hat tausend Stufen, die mit pünktlicher Zahlung steigen. Sie können jeweils einen aktiven Kredit halten, und zwischen der Zahlung, die einen schließt, und dem Antrag auf den nächsten müssen 48 Stunden liegen. Vor der Bestätigung zeigt die App Betrag, Laufzeit und Zinsen. Die Aufnahmegebühr von 15 LUSD wird nur einmal gezahlt.',
+        'Das System umfasst tausend Stufen, die fortschreiten, während Sie pünktlich zahlen. Sie können nur einen aktiven Kredit gleichzeitig halten, und zwischen der Zahlung, die einen schließt, und dem Antrag auf den nächsten müssen 48 Stunden vergehen. Vor der Bestätigung zeigt Ihnen die App Betrag, Laufzeit und Zinsen. Die Aufnahme von 15 LUSD wird nur einmal gezahlt.',
       ],
       [
         'Ihre Wallet',
@@ -460,7 +460,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Zahlungen und Verzögerungen',
-        'Bei nicht rechtzeitiger Zahlung kann der Kredit 48 Stunden später als unbezahlt geschlossen werden. Die Schuld bleibt bestehen und Sie können keinen neuen Kredit beantragen, bis Sie sie beglichen haben. Sie haben 30 Tage ab Fälligkeit, um ohne Auswirkung auf Ihre Reputation zu zahlen. Danach werden einmalig 200 Punkte abgezogen und für jeden weiteren unbezahlten Tag 10 Punkte pro Stufe.',
+        'Wenn Sie nicht innerhalb der Frist zahlen, kann der Kredit 48 Stunden nach Fälligkeit als unbezahlt geschlossen werden. Die Schuld bleibt offen und Sie können keinen neuen Kredit beantragen, bis Sie sie beglichen haben. Sie haben 30 Tage ab Fälligkeit, um ohne Auswirkung auf Ihren Ruf zu zahlen. Nach Ablauf dieser Frist werden einmalig 200 Punkte abgezogen und für jeden weiteren Tag ohne Zahlung 10 Punkte je Stufe.',
       ],
       [
         'Einladungen, Boni, Fonds und Reserva',
@@ -487,12 +487,12 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         '신용',
-        '시스템에는 천 개의 단계가 있으며 제때 갚을수록 올라갑니다. 한 번에 하나의 활성 신용만 유지할 수 있고, 한 신용을 닫는 결제와 다음 신청 사이에는 48시간이 지나야 합니다. 확인 전에 앱이 금액, 기간, 이자를 보여줍니다. 15 LUSD 가입비는 한 번만 냅니다.',
+        '시스템은 천 개의 등급으로 이루어지며 회원님이 제때 지불함에 따라 진행됩니다. 한 번에 하나의 활성 신용만 유지할 수 있고, 하나를 닫는 지불과 다음 신청 사이에는 48시간이 지나야 합니다. 확인 전에 앱은 금액, 기간, 이자를 보여 줍니다. 15 LUSD 활성화는 한 번만 지불합니다.',
       ],
       ['귀하의 지갑', '신용은 앱 지갑에서 받고 갚습니다. 출금은 연결한 주소로 보내집니다.'],
       [
         '결제와 연체',
-        '제때 갚지 않으면 48시간 후 신용이 미납으로 닫힐 수 있습니다. 채무는 남으며 완납할 때까지 새 신용을 신청할 수 없습니다. 만기일부터 30일 동안은 평판에 영향을 주지 않고 갚을 수 있습니다. 그 후 200점이 한 번 차감되고, 추가 미납일마다 단계당 10점이 차감됩니다.',
+        '기한 안에 지불하지 않으면 만기 48시간 후 신용은 미지급으로 닫힐 수 있습니다. 채무는 남으며 갚을 때까지 새 신용을 신청할 수 없습니다. 만기부터 30일 동안은 평판에 영향을 주지 않고 지불할 수 있습니다. 그 기간이 지나면 200점이 한 번 차감되고, 지불하지 않은 추가 하루마다 등급당 10점이 차감됩니다.',
       ],
       [
         '초대, 보너스, 기금, 리저브',
@@ -519,7 +519,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'Kredi',
-        'Sistemde zamanında ödeme yaptıkça ilerleyen bin seviye vardır. Aynı anda bir etkin kredi tutabilirsiniz ve birini kapatan ödeme ile sonraki talep arasında 48 saat geçmelidir. Onaydan önce uygulama tutarı, süreyi ve faizi gösterir. 15 LUSD giriş ücreti yalnızca bir kez ödenir.',
+        'Sistem, zamanında ödedikçe ilerleyen bin düzeyden oluşur. Aynı anda yalnızca bir etkin kredi tutabilirsiniz ve birini kapatan ödemeden sonrakinin talebine kadar 48 saat geçmelidir. Onaylamadan önce uygulama size tutarı, süreyi ve faizi gösterir. 15 LUSD giriş ücreti yalnızca bir kez ödenir.',
       ],
       [
         'Cüzdanınız',
@@ -527,7 +527,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Ödemeler ve gecikmeler',
-        'Zamanında ödeme yapmazsanız 48 saat sonra kredi ödenmemiş olarak kapatılabilir. Borç kalır ve ödeyene kadar yeni kredi isteyemezsiniz. Vadeden itibaren 30 gün boyunca itibarınızı etkilemeden ödeyebilirsiniz. Sonrasında bir kez 200 puan düşülür ve ödenmeyen her ek gün için seviye başına 10 puan düşülür.',
+        'Süre içinde ödeme yapmazsanız vade tarihinden 48 saat sonra kredi ödenmemiş olarak kapatılabilir. Borç açık kalır ve ödenene kadar yeni kredi talep edemezsiniz. Vadeden itibaren itibarınızı etkilemeden ödeme yapmak için 30 gününüz vardır. Bu süre geçtikten sonra 200 puan bir kez düşülür ve ödenmeyen her ek gün için düzey başına 10 puan düşülür.',
       ],
       [
         'Davetler, bonuslar, fon ve Rezerv',
@@ -554,7 +554,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'Tín dụng',
-        'Hệ thống có một nghìn cấp, tăng khi bạn trả đúng hạn. Bạn có thể giữ một khoản tín dụng hoạt động mỗi lần, và phải 48 giờ giữa lần trả đóng một khoản và yêu cầu tiếp theo. Trước khi xác nhận, ứng dụng hiển thị số tiền, kỳ hạn và lãi. Phí vào 15 LUSD chỉ trả một lần.',
+        'Hệ thống gồm một nghìn cấp tiến triển khi quý vị thanh toán đúng hạn. Quý vị chỉ có thể giữ một khoản tín dụng đang hoạt động mỗi lúc và, giữa lần thanh toán đóng một khoản và yêu cầu khoản tiếp theo, phải trôi qua 48 giờ. Trước khi xác nhận, ứng dụng hiển thị cho quý vị số tiền, thời hạn và lãi. Phí vào 15 LUSD chỉ được trả một lần.',
       ],
       [
         'Ví của bạn',
@@ -562,7 +562,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Thanh toán và chậm trễ',
-        'Nếu không trả đúng hạn, sau 48 giờ khoản tín dụng có thể bị đóng là chưa thanh toán. Khoản nợ vẫn còn và bạn không thể yêu cầu tín dụng mới cho đến khi trả xong. Bạn có 30 ngày kể từ ngày đến hạn để trả mà không ảnh hưởng uy tín. Sau đó trừ một lần 200 điểm và mỗi ngày chưa trả thêm trừ 10 điểm cho mỗi cấp.',
+        'Nếu quý vị không thanh toán trong thời hạn, 48 giờ sau ngày đến hạn khoản tín dụng có thể bị đóng là chưa thanh toán. Khoản nợ vẫn còn và quý vị không thể yêu cầu tín dụng mới cho đến khi trả xong. Quý vị có 30 ngày kể từ ngày đến hạn để thanh toán mà không ảnh hưởng uy tín. Sau thời hạn đó, 200 điểm sẽ bị trừ một lần và, cho mỗi ngày chưa thanh toán thêm, 10 điểm mỗi cấp.',
       ],
       [
         'Lời mời, thưởng, quỹ và Dự trữ',
@@ -589,7 +589,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'Il credito',
-        'Il sistema ha mille livelli, che avanzano man mano che paga in tempo. Può tenere un credito attivo alla volta, e tra il pagamento che ne chiude uno e la richiesta del successivo devono passare 48 ore. Prima di confermare, l’applicazione mostra importo, durata e interesse. L’adesione di 15 LUSD si paga una sola volta.',
+        'Il sistema comprende mille livelli che avanzano man mano che paga puntualmente. Può tenere un solo credito attivo alla volta e, tra il pagamento che ne chiude uno e la richiesta del successivo, devono trascorrere 48 ore. Prima di confermare, l’applicazione le mostra importo, durata e interesse. L’attivazione di 15 LUSD si paga una sola volta.',
       ],
       [
         'Il suo portafoglio',
@@ -597,7 +597,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Pagamenti e ritardi',
-        'Se non paga in tempo, dopo 48 ore il credito può essere chiuso come insoluto. Il debito resta e non può richiedere un nuovo credito finché non lo salda. Ha 30 giorni dalla scadenza per pagare senza incidere sulla reputazione. Dopo vengono detratti 200 punti una sola volta e, per ogni giorno aggiuntivo non pagato, 10 punti per livello.',
+        'Se non paga entro il termine, 48 ore dopo la scadenza il credito potrà chiudersi come insoluto. Il debito resta pendente e non può richiedere un nuovo credito finché non lo salda. Ha 30 giorni dalla scadenza per pagare senza incidere sulla reputazione. Trascorso quel termine, verranno detratti 200 punti una sola volta e, per ogni giorno aggiuntivo senza pagamento, 10 punti per livello.',
       ],
       [
         'Inviti, bonus, fondo e Riserva',
