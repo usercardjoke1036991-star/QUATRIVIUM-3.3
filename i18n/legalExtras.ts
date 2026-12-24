@@ -24,7 +24,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Retention, children and your rights',
-      'Local data and notice records are kept only while the account needs them. You may ask us to stop notices and to delete off-network copies. What is written on the public network cannot be erased. The service is only for people 18 or older. We do not knowingly serve children. Privacy: privacidad@quatriviumcredit.app',
+      'Local data and notice records are kept only while the account needs them. You may ask us to stop notices and to delete off-network copies. What is written on the public network cannot be erased. The service is only for people 18 or older. We do not knowingly serve children. Privacy:',
     ],
     [
       'Changes to this policy',
@@ -44,7 +44,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Limits of the service',
-      'We do not collect through your contacts or with threats. Late payment affects on-network reputation until you catch up. We may pause the protocol or refuse a request if the rules of the network or the law require it. Support: soporte@quatriviumcredit.app',
+      'We do not collect through your contacts or with threats. Late payment affects on-network reputation until you catch up. We may pause the protocol or refuse a request if the rules of the network or the law require it.',
     ]
   ),
   es: sections(
@@ -58,7 +58,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Conservación, menores y derechos',
-      'Los datos locales y el registro de avisos se guardan solo mientras la cuenta los necesite. Puede pedirnos que dejemos de avisar y que borremos las copias fuera de la red. Lo escrito en la red pública no se puede borrar. El servicio es solo para mayores de 18 años. No atendemos a menores a sabiendas. Privacidad: privacidad@quatriviumcredit.app',
+      'Los datos locales y el registro de avisos se guardan solo mientras la cuenta los necesite. Puede pedirnos que dejemos de avisar y que borremos las copias fuera de la red. Lo escrito en la red pública no se puede borrar. El servicio es solo para mayores de 18 años. No atendemos a menores a sabiendas. Privacidad:',
     ],
     [
       'Cambios de esta política',
@@ -78,7 +78,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Límites del servicio',
-      'No cobramos a través de sus contactos ni con amenazas. El retraso afecta la reputación en la red hasta ponerse al día. Podemos pausar el protocolo o rechazar una solicitud si las reglas de la red o la ley lo exigen. Atención: soporte@quatriviumcredit.app',
+      'No cobramos a través de sus contactos ni con amenazas. El retraso afecta la reputación en la red hasta ponerse al día. Podemos pausar el protocolo o rechazar una solicitud si las reglas de la red o la ley lo exigen.',
     ]
   ),
   zh: sections(
@@ -92,7 +92,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       '保存期限、未成年人与权利',
-      '本地数据和通知记录仅在账户需要时保存。您可要求我们停止通知并删除网络外副本。写入公开网络的内容无法删除。服务仅限 18 岁以上。我们不会在知情情况下向未成年人提供服务。隐私：privacidad@quatriviumcredit.app',
+      '本地数据和通知记录仅在账户需要时保存。您可要求我们停止通知并删除网络外副本。写入公开网络的内容无法删除。服务仅限 18 岁以上。我们不会在知情情况下向未成年人提供服务。隐私：',
     ],
     [
       '本政策的变更',
@@ -112,7 +112,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       '服务限制',
-      '我们不会通过通讯录或威胁催收。逾期会影响网络声誉，直至结清。若网络规则或法律要求，我们可暂停协议或拒绝申请。支持：soporte@quatriviumcredit.app',
+      '我们不会通过通讯录或威胁催收。逾期会影响网络声誉，直至结清。若网络规则或法律要求，我们可暂停协议或拒绝申请。支持：',
     ]
   ),
   hi: sections(
@@ -126,7 +126,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'अवधि, नाबालिग और आपके अधिकार',
-      'स्थानीय डेटा और सूचना अभिलेख केवल तब रखे जाते हैं जब खाते को आवश्यकता हो। आप हमसे सूचनाएँ रोकने और नेटवर्क के बाहर की प्रतियाँ मिटाने को कह सकते हैं। सार्वजनिक नेटवर्क पर लिखा मिटाया नहीं जा सकता। सेवा केवल 18 वर्ष या अधिक के लिए है। हम जानबूझकर बच्चों को सेवा नहीं देते। गोपनीयता: privacidad@quatriviumcredit.app',
+      'स्थानीय डेटा और सूचना अभिलेख केवल तब रखे जाते हैं जब खाते को आवश्यकता हो। आप हमसे सूचनाएँ रोकने और नेटवर्क के बाहर की प्रतियाँ मिटाने को कह सकते हैं। सार्वजनिक नेटवर्क पर लिखा मिटाया नहीं जा सकता। सेवा केवल 18 वर्ष या अधिक के लिए है। हम जानबूझकर बच्चों को सेवा नहीं देते। गोपनीयता:',
     ],
     [
       'इस नीति में परिवर्तन',
@@ -146,7 +146,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'सेवा की सीमाएँ',
-      'संपर्कों या धमकी से वसूली नहीं। देरी नेटवर्क प्रतिष्ठा को प्रभावित करती है जब तक चालू न हों। नेटवर्क नियमों या कानून की माँग हो तो हम प्रोटोकॉल रोक या अनुरोध अस्वीकार कर सकते हैं। सहायता: soporte@quatriviumcredit.app',
+      'संपर्कों या धमकी से वसूली नहीं। देरी नेटवर्क प्रतिष्ठा को प्रभावित करती है जब तक चालू न हों। नेटवर्क नियमों या कानून की माँग हो तो हम प्रोटोकॉल रोक या अनुरोध अस्वीकार कर सकते हैं।',
     ]
   ),
   ar: sections(
@@ -160,7 +160,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'الاحتفاظ والأطفال وحقوقك',
-      'تُحفظ البيانات المحلية وسجل التنبيهات فقط ما دام الحساب يحتاجها. يمكنك أن تطلب منا إيقاف التنبيهات وحذف النسخ خارج الشبكة. ما يُكتب على الشبكة العامة لا يمكن محوه. الخدمة فقط لمن هم في الـ18 أو أكبر. لا نخدم الأطفال عن علم. الخصوصية: privacidad@quatriviumcredit.app',
+      'تُحفظ البيانات المحلية وسجل التنبيهات فقط ما دام الحساب يحتاجها. يمكنك أن تطلب منا إيقاف التنبيهات وحذف النسخ خارج الشبكة. ما يُكتب على الشبكة العامة لا يمكن محوه. الخدمة فقط لمن هم في الـ18 أو أكبر. لا نخدم الأطفال عن علم. الخصوصية:',
     ],
     [
       'التغييرات في هذه السياسة',
@@ -180,7 +180,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'حدود الخدمة',
-      'لا نحصّل عبر جهات الاتصال ولا عبر التهديد. يؤثر التأخير على السمعة في الشبكة حتى التسوية. يمكننا إيقاف البروتوكول أو رفض طلب إذا اقتضت قواعد الشبكة أو القانون. الدعم: soporte@quatriviumcredit.app',
+      'لا نحصّل عبر جهات الاتصال ولا عبر التهديد. يؤثر التأخير على السمعة في الشبكة حتى التسوية. يمكننا إيقاف البروتوكول أو رفض طلب إذا اقتضت قواعد الشبكة أو القانون.',
     ]
   ),
   bn: sections(
@@ -194,7 +194,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'সংরক্ষণ, শিশু ও আপনার অধিকার',
-      'স্থানীয় ডেটা ও সতর্কতার রেকর্ড শুধু অ্যাকাউন্টের প্রয়োজন পর্যন্ত রাখা হয়। আপনি সতর্কতা বন্ধ ও নেটওয়ার্কের বাইরের কপি মুছতে বলতে পারেন। পাবলিক নেটওয়ার্কে লেখা মুছে ফেলা যায় না। সেবা শুধু ১৮ বছর বা তার বেশি বয়সীদের জন্য। আমরা জেনে শিশুদের সেবা দিই না। গোপনীয়তা: privacidad@quatriviumcredit.app',
+      'স্থানীয় ডেটা ও সতর্কতার রেকর্ড শুধু অ্যাকাউন্টের প্রয়োজন পর্যন্ত রাখা হয়। আপনি সতর্কতা বন্ধ ও নেটওয়ার্কের বাইরের কপি মুছতে বলতে পারেন। পাবলিক নেটওয়ার্কে লেখা মুছে ফেলা যায় না। সেবা শুধু ১৮ বছর বা তার বেশি বয়সীদের জন্য। আমরা জেনে শিশুদের সেবা দিই না। গোপনীয়তা:',
     ],
     [
       'এই নীতির পরিবর্তন',
@@ -214,7 +214,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'সেবার সীমা',
-      'আমরা যোগাযোগ বা হুমকির মাধ্যমে আদায় করি না। বিলম্ব নেটওয়ার্ক সুনামে প্রভাব ফেলে যতক্ষণ না নিয়মে ফেরেন। নেটওয়ার্কের নিয়ম বা আইন দাবি করলে প্রোটোকল স্থগিত বা অনুরোধ প্রত্যাখ্যান করতে পারি। সহায়তা: soporte@quatriviumcredit.app',
+      'আমরা যোগাযোগ বা হুমকির মাধ্যমে আদায় করি না। বিলম্ব নেটওয়ার্ক সুনামে প্রভাব ফেলে যতক্ষণ না নিয়মে ফেরেন। নেটওয়ার্কের নিয়ম বা আইন দাবি করলে প্রোটোকল স্থগিত বা অনুরোধ প্রত্যাখ্যান করতে পারি।',
     ]
   ),
   pt: sections(
@@ -228,7 +228,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Conservação, menores e os seus direitos',
-      'Os dados locais e o registo de avisos guardam-se só enquanto a conta precisar. Pode pedir-nos que paremos os avisos e que apaguemos as cópias fora da rede. O que está escrito na rede pública não se apaga. O serviço é só para maiores de 18 anos. Não atendemos menores de forma consciente. Privacidade: privacidad@quatriviumcredit.app',
+      'Os dados locais e o registo de avisos guardam-se só enquanto a conta precisar. Pode pedir-nos que paremos os avisos e que apaguemos as cópias fora da rede. O que está escrito na rede pública não se apaga. O serviço é só para maiores de 18 anos. Não atendemos menores de forma consciente. Privacidade:',
     ],
     [
       'Alterações desta política',
@@ -248,7 +248,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Limites do serviço',
-      'Não cobramos através dos seus contactos nem com ameaças. O atraso afeta a reputação na rede até regularizar. Podemos pausar o protocolo ou recusar um pedido se as regras da rede ou a lei o exigirem. Assistência: soporte@quatriviumcredit.app',
+      'Não cobramos através dos seus contactos nem com ameaças. O atraso afeta a reputação na rede até regularizar. Podemos pausar o protocolo ou recusar um pedido se as regras da rede ou a lei o exigirem. Assistência:',
     ]
   ),
   ru: sections(
@@ -262,7 +262,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Хранение, дети и ваши права',
-      'Локальные данные и журнал уведомлений хранятся только пока они нужны счёту. Вы можете попросить остановить уведомления и удалить копии вне сети. То, что записано в публичной сети, стереть нельзя. Сервис только для лиц 18 лет и старше. Мы сознательно не обслуживаем детей. Конфиденциальность: privacidad@quatriviumcredit.app',
+      'Локальные данные и журнал уведомлений хранятся только пока они нужны счёту. Вы можете попросить остановить уведомления и удалить копии вне сети. То, что записано в публичной сети, стереть нельзя. Сервис только для лиц 18 лет и старше. Мы сознательно не обслуживаем детей. Конфиденциальность:',
     ],
     [
       'Изменения этой политики',
@@ -282,7 +282,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Ограничения сервиса',
-      'Мы не взыскиваем через контакты или угрозы. Просрочка влияет на репутацию в сети до погашения. Мы можем приостановить протокол или отклонить заявку, если этого требуют правила сети или закон. Поддержка: soporte@quatriviumcredit.app',
+      'Мы не взыскиваем через контакты или угрозы. Просрочка влияет на репутацию в сети до погашения. Мы можем приостановить протокол или отклонить заявку, если этого требуют правила сети или закон.',
     ]
   ),
   ur: sections(
@@ -296,7 +296,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'محفوظ رکھنا، بچے اور آپ کے حقوق',
-      'مقامی ڈیٹا اور اطلاع کا ریکارڈ صرف اس وقت تک رکھا جاتا ہے جب تک اکاؤنٹ کو ضرورت ہو۔ آپ ہم سے اطلاع بند کرنے اور نیٹ ورک سے باہر کی نقلیں مٹانے کو کہہ سکتے ہیں۔ عوامی نیٹ ورک پر لکھا مٹایا نہیں جا سکتا۔ سروس صرف 18 سال یا زیادہ عمر کے لیے ہے۔ ہم جان بوجھ کر بچوں کو سروس نہیں دیتے۔ رازداری: privacidad@quatriviumcredit.app',
+      'مقامی ڈیٹا اور اطلاع کا ریکارڈ صرف اس وقت تک رکھا جاتا ہے جب تک اکاؤنٹ کو ضرورت ہو۔ آپ ہم سے اطلاع بند کرنے اور نیٹ ورک سے باہر کی نقلیں مٹانے کو کہہ سکتے ہیں۔ عوامی نیٹ ورک پر لکھا مٹایا نہیں جا سکتا۔ سروس صرف 18 سال یا زیادہ عمر کے لیے ہے۔ ہم جان بوجھ کر بچوں کو سروس نہیں دیتے۔ رازداری:',
     ],
     [
       'اس پالیسی میں تبدیلیاں',
@@ -316,7 +316,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'سروس کی حدود',
-      'ہم رابطوں یا دھمکی سے وصولی نہیں کرتے۔ تاخیر نیٹ ورک ساکھ پر اثر ڈالتی ہے جب تک باقاعدہ نہ ہوں۔ نیٹ ورک قواعد یا قانون طلب کرے تو ہم پروٹوکول روک یا درخواست رد کر سکتے ہیں۔ معاونت: soporte@quatriviumcredit.app',
+      'ہم رابطوں یا دھمکی سے وصولی نہیں کرتے۔ تاخیر نیٹ ورک ساکھ پر اثر ڈالتی ہے جب تک باقاعدہ نہ ہوں۔ نیٹ ورک قواعد یا قانون طلب کرے تو ہم پروٹوکول روک یا درخواست رد کر سکتے ہیں۔ معاونت:',
     ]
   ),
   id: sections(
@@ -330,7 +330,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Penyimpanan, anak-anak, dan hak Anda',
-      'Data lokal dan catatan notifikasi disimpan hanya selama akun membutuhkannya. Anda dapat meminta kami menghentikan notifikasi dan menghapus salinan di luar jaringan. Yang ditulis di jaringan publik tidak dapat dihapus. Layanan hanya untuk usia 18 tahun ke atas. Kami tidak dengan sengaja melayani anak-anak. Privasi: privacidad@quatriviumcredit.app',
+      'Data lokal dan catatan notifikasi disimpan hanya selama akun membutuhkannya. Anda dapat meminta kami menghentikan notifikasi dan menghapus salinan di luar jaringan. Yang ditulis di jaringan publik tidak dapat dihapus. Layanan hanya untuk usia 18 tahun ke atas. Kami tidak dengan sengaja melayani anak-anak. Privasi:',
     ],
     [
       'Perubahan kebijakan ini',
@@ -350,7 +350,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Batas layanan',
-      'Kami tidak menagih melalui kontak atau ancaman. Keterlambatan memengaruhi reputasi di jaringan sampai Anda mengejar. Kami dapat menjeda protokol atau menolak permintaan jika aturan jaringan atau hukum mensyaratkannya. Dukungan: soporte@quatriviumcredit.app',
+      'Kami tidak menagih melalui kontak atau ancaman. Keterlambatan memengaruhi reputasi di jaringan sampai Anda mengejar. Kami dapat menjeda protokol atau menolak permintaan jika aturan jaringan atau hukum mensyaratkannya.',
     ]
   ),
   fr: sections(
@@ -364,7 +364,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Conservation, mineurs et vos droits',
-      'Les données locales et le registre des notifications sont conservés seulement le temps nécessaire au compte. Vous pouvez nous demander d’arrêter les notifications et de supprimer les copies hors réseau. Ce qui est inscrit sur le réseau public ne s’efface pas. Le service est réservé aux 18 ans et plus. Nous ne servons pas sciemment les mineurs. Confidentialité : privacidad@quatriviumcredit.app',
+      'Les données locales et le registre des notifications sont conservés seulement le temps nécessaire au compte. Vous pouvez nous demander d’arrêter les notifications et de supprimer les copies hors réseau. Ce qui est inscrit sur le réseau public ne s’efface pas. Le service est réservé aux 18 ans et plus. Nous ne servons pas sciemment les mineurs. Confidentialité :',
     ],
     [
       'Modifications de cette politique',
@@ -384,7 +384,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Limites du service',
-      'Nous ne recouvrons pas par vos contacts ni par des menaces. Le retard affecte la réputation sur le réseau jusqu’à régularisation. Nous pouvons suspendre le protocole ou refuser une demande si les règles du réseau ou la loi l’exigent. Assistance : soporte@quatriviumcredit.app',
+      'Nous ne recouvrons pas par vos contacts ni par des menaces. Le retard affecte la réputation sur le réseau jusqu’à régularisation. Nous pouvons suspendre le protocole ou refuser une demande si les règles du réseau ou la loi l’exigent. Assistance :',
     ]
   ),
   ja: sections(
@@ -398,7 +398,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       '保存、未成年者、お客様の権利',
-      'ローカルデータと通知の記録は口座が必要とする間だけ保存します。通知の停止とネットワーク外のコピーの削除を求めることができます。公開ネットワークに書かれたものは消せません。サービスは18歳以上のみです。未成年者に故意にサービスを提供しません。プライバシー：privacidad@quatriviumcredit.app',
+      'ローカルデータと通知の記録は口座が必要とする間だけ保存します。通知の停止とネットワーク外のコピーの削除を求めることができます。公開ネットワークに書かれたものは消せません。サービスは18歳以上のみです。未成年者に故意にサービスを提供しません。プライバシー：',
     ],
     [
       'この方針の変更',
@@ -418,7 +418,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'サービスの限界',
-      '当社は連絡先や脅しによる回収を行いません。遅延は完済までネットワーク上の評判に影響します。ネットワークの規則や法律が求める場合、プロトコルを一時停止したり申請を拒否したりできます。サポート：soporte@quatriviumcredit.app',
+      '当社は連絡先や脅しによる回収を行いません。遅延は完済までネットワーク上の評判に影響します。ネットワークの規則や法律が求める場合、プロトコルを一時停止したり申請を拒否したりできます。サポート：',
     ]
   ),
   de: sections(
@@ -432,7 +432,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Aufbewahrung, Kinder und Ihre Rechte',
-      'Lokale Daten und Benachrichtigungsprotokolle werden nur so lange gespeichert, wie das Konto sie braucht. Sie können uns bitten, Benachrichtigungen zu stoppen und Kopien außerhalb des Netzwerks zu löschen. Was im öffentlichen Netzwerk geschrieben ist, kann nicht gelöscht werden. Der Dienst ist nur für Personen ab 18 Jahren. Wir bedienen Kinder nicht wissentlich. Datenschutz: privacidad@quatriviumcredit.app',
+      'Lokale Daten und Benachrichtigungsprotokolle werden nur so lange gespeichert, wie das Konto sie braucht. Sie können uns bitten, Benachrichtigungen zu stoppen und Kopien außerhalb des Netzwerks zu löschen. Was im öffentlichen Netzwerk geschrieben ist, kann nicht gelöscht werden. Der Dienst ist nur für Personen ab 18 Jahren. Wir bedienen Kinder nicht wissentlich. Datenschutz:',
     ],
     [
       'Änderungen dieser Richtlinie',
@@ -452,7 +452,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Grenzen des Dienstes',
-      'Wir treiben nicht über Ihre Kontakte oder mit Drohungen ein. Verspätung beeinflusst die Reputation im Netzwerk bis zum Ausgleich. Wir können das Protokoll pausieren oder eine Anfrage ablehnen, wenn Netzwerkregeln oder Gesetze es verlangen. Unterstützung: soporte@quatriviumcredit.app',
+      'Wir treiben nicht über Ihre Kontakte oder mit Drohungen ein. Verspätung beeinflusst die Reputation im Netzwerk bis zum Ausgleich. Wir können das Protokoll pausieren oder eine Anfrage ablehnen, wenn Netzwerkregeln oder Gesetze es verlangen. Unterstützung:',
     ]
   ),
   ko: sections(
@@ -466,7 +466,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       '보관, 아동 및 귀하의 권리',
-      '로컬 데이터와 알림 기록은 계정에 필요한 동안만 보관합니다. 알림 중단과 네트워크 밖 사본 삭제를 요청할 수 있습니다. 공개 네트워크에 기록된 내용은 지울 수 없습니다. 서비스는 18세 이상만 이용할 수 있습니다. 아동에게 고의로 서비스를 제공하지 않습니다. 개인정보: privacidad@quatriviumcredit.app',
+      '로컬 데이터와 알림 기록은 계정에 필요한 동안만 보관합니다. 알림 중단과 네트워크 밖 사본 삭제를 요청할 수 있습니다. 공개 네트워크에 기록된 내용은 지울 수 없습니다. 서비스는 18세 이상만 이용할 수 있습니다. 아동에게 고의로 서비스를 제공하지 않습니다. 개인정보:',
     ],
     [
       '이 정책의 변경',
@@ -486,7 +486,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       '서비스의 한계',
-      '우리는 연락처나 협박으로 징수하지 않습니다. 연체는 완납할 때까지 네트워크 평판에 영향을 줍니다. 네트워크 규칙이나 법이 요구하면 프로토콜을 일시 중지하거나 요청을 거절할 수 있습니다. 지원: soporte@quatriviumcredit.app',
+      '우리는 연락처나 협박으로 징수하지 않습니다. 연체는 완납할 때까지 네트워크 평판에 영향을 줍니다. 네트워크 규칙이나 법이 요구하면 프로토콜을 일시 중지하거나 요청을 거절할 수 있습니다.',
     ]
   ),
   tr: sections(
@@ -500,7 +500,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Saklama, çocuklar ve haklarınız',
-      'Yerel veriler ve bildirim kayıtları yalnızca hesabın ihtiyaç duyduğu süre boyunca tutulur. Bildirimleri durdurmamızı ve ağ dışındaki kopyaları silmemizi isteyebilirsiniz. Herkese açık ağa yazılan silinemez. Hizmet yalnızca 18 yaş ve üzeri içindir. Çocuklara bilerek hizmet vermeyiz. Gizlilik: privacidad@quatriviumcredit.app',
+      'Yerel veriler ve bildirim kayıtları yalnızca hesabın ihtiyaç duyduğu süre boyunca tutulur. Bildirimleri durdurmamızı ve ağ dışındaki kopyaları silmemizi isteyebilirsiniz. Herkese açık ağa yazılan silinemez. Hizmet yalnızca 18 yaş ve üzeri içindir. Çocuklara bilerek hizmet vermeyiz. Gizlilik:',
     ],
     [
       'Bu politikanın değişiklikleri',
@@ -520,7 +520,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Hizmetin sınırları',
-      'Kişileriniz üzerinden veya tehditle tahsilat yapmayız. Gecikme, düzeltene kadar ağdaki itibarı etkiler. Ağ kuralları veya hukuk gerektirirse protokolü duraklatabilir veya bir talebi reddedebiliriz. Destek: soporte@quatriviumcredit.app',
+      'Kişileriniz üzerinden veya tehditle tahsilat yapmayız. Gecikme, düzeltene kadar ağdaki itibarı etkiler. Ağ kuralları veya hukuk gerektirirse protokolü duraklatabilir veya bir talebi reddedebiliriz.',
     ]
   ),
   vi: sections(
@@ -534,7 +534,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Lưu giữ, trẻ em và quyền của bạn',
-      'Dữ liệu cục bộ và nhật ký thông báo chỉ được giữ khi tài khoản cần. Bạn có thể yêu cầu chúng tôi ngừng thông báo và xóa các bản sao ngoài mạng. Những gì đã ghi trên mạng công khai không thể xóa. Dịch vụ chỉ dành cho người từ 18 tuổi trở lên. Chúng tôi không cố ý phục vụ trẻ em. Quyền riêng tư: privacidad@quatriviumcredit.app',
+      'Dữ liệu cục bộ và nhật ký thông báo chỉ được giữ khi tài khoản cần. Bạn có thể yêu cầu chúng tôi ngừng thông báo và xóa các bản sao ngoài mạng. Những gì đã ghi trên mạng công khai không thể xóa. Dịch vụ chỉ dành cho người từ 18 tuổi trở lên. Chúng tôi không cố ý phục vụ trẻ em. Quyền riêng tư:',
     ],
     [
       'Thay đổi chính sách này',
@@ -554,7 +554,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Giới hạn dịch vụ',
-      'Chúng tôi không thu qua danh bạ hay đe dọa. Trễ hạn ảnh hưởng uy tín trên mạng đến khi hoàn tất. Chúng tôi có thể tạm dừng giao thức hoặc từ chối yêu cầu nếu quy tắc mạng hoặc luật đòi hỏi. Hỗ trợ: soporte@quatriviumcredit.app',
+      'Chúng tôi không thu qua danh bạ hay đe dọa. Trễ hạn ảnh hưởng uy tín trên mạng đến khi hoàn tất. Chúng tôi có thể tạm dừng giao thức hoặc từ chối yêu cầu nếu quy tắc mạng hoặc luật đòi hỏi.',
     ]
   ),
   it: sections(
@@ -568,7 +568,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Conservazione, minori e i suoi diritti',
-      'I dati locali e il registro degli avvisi si conservano solo finché il conto ne ha bisogno. Può chiederci di interrompere gli avvisi e di cancellare le copie fuori rete. Quanto è scritto sulla rete pubblica non si cancella. Il servizio è solo per chi ha 18 anni o più. Non serviamo consapevolmente i minori. Privacy: privacidad@quatriviumcredit.app',
+      'I dati locali e il registro degli avvisi si conservano solo finché il conto ne ha bisogno. Può chiederci di interrompere gli avvisi e di cancellare le copie fuori rete. Quanto è scritto sulla rete pubblica non si cancella. Il servizio è solo per chi ha 18 anni o più. Non serviamo consapevolmente i minori. Privacy:',
     ],
     [
       'Modifiche di questa informativa',
@@ -588,7 +588,7 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Limiti del servizio',
-      'Non riscuotiamo tramite i contatti né con minacce. Il ritardo influisce sulla reputazione in rete fino al saldo. Possiamo sospendere il protocollo o rifiutare una richiesta se le regole della rete o la legge lo impongono. Assistenza: soporte@quatriviumcredit.app',
+      'Non riscuotiamo tramite i contatti né con minacce. Il ritardo influisce sulla reputazione in rete fino al saldo. Possiamo sospendere il protocollo o rifiutare una richiesta se le regole della rete o la legge lo impongono.',
     ]
   ),
 };
