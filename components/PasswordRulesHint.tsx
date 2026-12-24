@@ -23,7 +23,6 @@ export function PasswordRulesHint({ value }: PasswordRulesHintProps) {
 
   return (
     <View style={styles.box} accessibilityRole="summary" accessibilityLabel={t('lockPasswordMin')}>
-      <AppText style={[styles.lead, { color: colors.textMuted }]}>{t('lockPasswordMin')}</AppText>
       {rows.map((row) => (
         <AppText
           key={row.label}

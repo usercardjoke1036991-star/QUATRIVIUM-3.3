@@ -71,11 +71,9 @@ export function MilestoneBonusCatalog({
                         ? t('bonusClaimed')
                         : ready
                           ? t('bonusReady')
-                          : unlocked && !canClaim
-                            ? t('bonusLegacyContract')
-                            : unlocked
-                              ? t('bonusUnlockedWait')
-                              : t('bonusLocked')}
+                          : unlocked
+                            ? t('bonusUnlockedWait')
+                            : t('bonusLocked')}
                   </AppText>
                 </View>
               </View>

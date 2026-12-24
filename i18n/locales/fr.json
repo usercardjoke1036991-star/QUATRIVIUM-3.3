@@ -724,7 +724,7 @@
   "sectionRacha": "Série quotidienne",
   "sectionRachaLead": "Un invité direct, en soldant le crédit, ajoute un jour de série.",
   "rachaLead": "Le jour s'ajoute quand un invité direct solde un crédit en entier. L'inscription ne compte pas. Le réseau de cet invité ne compte pas. Le même jour du calendrier ne s'ajoute pas une seconde fois.",
-  "rachaHow": "{fame} de notoriété par jour de Racha. En cas de retard, les jours de classement baissent ; pas la notoriété. Chaque palier a son bouton : 7, 30, 100 et 365 jours.",
+  "rachaHow": "100 de renommée par jour de série. En cas de retard, des jours de classement et de série sont déduits ; la renommée s'accumule.",
   "rachaDays": "{count} jours de série",
   "rachaPeak": "Meilleure Racha : {count} jours",
   "rachaFameDays": "Jours ayant déjà versé de la notoriété : {count}",
@@ -846,7 +846,7 @@
   "linkWalletAddressInvalid": "Adresse non valide. Elle doit commencer par 0x et compter 42 caractères.",
   "linkWalletAddressSelf": "C’est l’adresse de l’app. Saisissez celle de votre portefeuille externe.",
   "linkTestStart": "Créer un montant de test",
-  "linkTestSend": "Depuis {from}, envoyez exactement {amount} {symbol} au portefeuille de l'app. Vous avez {minutes} minutes.",
+  "linkTestSend": "Envoyez ce montant exact vers le portefeuille de l'app, depuis le portefeuille indiqué. Vous avez {minutes} minutes.",
   "linkTestCopyAmount": "Copier le montant",
   "linkTestKept": "Le montant reste dans votre portefeuille de l'app. Le portefeuille externe a besoin d'un peu d'ETH pour le gaz.",
   "linkTestVerify": "Je l'ai envoyé : vérifier",
@@ -854,5 +854,7 @@
   "linkTestUnconfirmed": "Le virement apparaît, mais deux nœuds ne l'ont pas encore confirmé. Vérifiez à nouveau dans une minute.",
   "linkTestExpired": "Le test a expiré sans virement valide. Créez un nouveau montant ; l'ancien ne sert plus.",
   "linkTestOffline": "Impossible de joindre le réseau. Vérifiez la connexion et réessayez.",
-  "linkTestCancel": "Annuler le test"
+  "linkTestCancel": "Annuler le test",
+  "linkTestAmountLabel": "Montant exact",
+  "linkTestAddressLabel": "Adresse du portefeuille de l'app"
 }

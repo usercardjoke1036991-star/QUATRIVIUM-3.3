@@ -724,7 +724,7 @@
   "sectionRacha": "Günlük seri",
   "sectionRachaLead": "Doğrudan davetli krediyi kapatınca bir seri gün ekler.",
   "rachaLead": "Gün, doğrudan davetli bir krediyi tamamen kapattığında eklenir. Kayıt sayılmaz. O kişinin kendi ağı sayılmaz. Aynı takvim günü bir daha eklenmez.",
-  "rachaHow": "Racha günü başına {fame} şöhret. Gecikirseniz sıralama günleri düşer; şöhret düşmez. Her eşiğin kendi düğmesi vardır: 7, 30, 100 ve 365 gün.",
+  "rachaHow": "Her seri günü için 100 şöhret. Gecikirse sıralama ve seri günleri düşer; şöhret birikmeye devam eder.",
   "rachaDays": "{count} seri günü",
   "rachaPeak": "En iyi Racha: {count} gün",
   "rachaFameDays": "Şöhret ödemiş günler: {count}",
@@ -846,7 +846,7 @@
   "linkWalletAddressInvalid": "Geçersiz adres. 0x ile başlamalı ve 42 karakter olmalıdır.",
   "linkWalletAddressSelf": "Bu uygulamanın adresi. Harici cüzdanınızın adresini yazın.",
   "linkTestStart": "Deneme tutarı oluştur",
-  "linkTestSend": "{from} adresinden uygulama cüzdanına tam olarak {amount} {symbol} gönderin. {minutes} dakikanız var.",
+  "linkTestSend": "Belirttiğiniz cüzdandan uygulama cüzdanına tam olarak bu tutarı gönderin. {minutes} dakikanız var.",
   "linkTestCopyAmount": "Tutarı kopyala",
   "linkTestKept": "Tutar uygulama cüzdanınızda kalır. Harici cüzdanın gas için biraz ETH’ye ihtiyacı var.",
   "linkTestVerify": "Gönderdim: kontrol et",
@@ -854,5 +854,7 @@
   "linkTestUnconfirmed": "Transfer görünüyor ancak henüz iki düğüm tarafından onaylanmadı. Bir dakika sonra tekrar kontrol edin.",
   "linkTestExpired": "Deneme geçerli bir transfer olmadan sona erdi. Yeni bir tutar oluşturun; öncekisi artık geçmez.",
   "linkTestOffline": "Ağa ulaşılamadı. Bağlantıyı kontrol edip tekrar deneyin.",
-  "linkTestCancel": "Denemeyi iptal et"
+  "linkTestCancel": "Denemeyi iptal et",
+  "linkTestAmountLabel": "Kesin tutar",
+  "linkTestAddressLabel": "Uygulama cüzdan adresi"
 }

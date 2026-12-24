@@ -724,7 +724,7 @@
   "sectionRacha": "Tägliche Serie",
   "sectionRachaLead": "Ein direkter Eingeladener zählt beim Begleichen des Kredits einen Serientag.",
   "rachaLead": "Den Tag zählt ein direkter Eingeladener, wenn ein Kredit vollständig beglichen ist. Die Anmeldung zählt nicht. Das Netz dieser Person zählt nicht. Derselbe Kalendertag zählt nicht noch einmal.",
-  "rachaHow": "{fame} Ruhm je Racha-Tag. Bei Rückstand sinken die Rangfolge-Tage; der Ruhm nicht. Jeder Meilenstein hat eine eigene Schaltfläche: 7, 30, 100 und 365 Tage.",
+  "rachaHow": "100 Ruhm pro Serientag. Bei Verzug werden Rang- und Serientage abgezogen; der Ruhm sammelt sich an.",
   "rachaDays": "{count} Serientage",
   "rachaPeak": "Beste Racha: {count} Tage",
   "rachaFameDays": "Tage, die bereits Ruhm gezahlt haben: {count}",
@@ -846,7 +846,7 @@
   "linkWalletAddressInvalid": "Ungültige Adresse. Sie muss mit 0x beginnen und 42 Zeichen haben.",
   "linkWalletAddressSelf": "Das ist die Adresse der App. Geben Sie die Ihrer externen Wallet ein.",
   "linkTestStart": "Testbetrag erstellen",
-  "linkTestSend": "Senden Sie von {from} genau {amount} {symbol} an die App-Wallet. Sie haben {minutes} Minuten Zeit.",
+  "linkTestSend": "Senden Sie genau diesen Betrag von der angegebenen Wallet an die App-Wallet. Sie haben {minutes} Minuten.",
   "linkTestCopyAmount": "Betrag kopieren",
   "linkTestKept": "Der Betrag bleibt in Ihrer App-Wallet. Die externe Wallet braucht etwas ETH für das Gas.",
   "linkTestVerify": "Gesendet: prüfen",
@@ -854,5 +854,7 @@
   "linkTestUnconfirmed": "Die Überweisung ist sichtbar, aber noch nicht von zwei Knoten bestätigt. Prüfen Sie in einer Minute erneut.",
   "linkTestExpired": "Der Test ist ohne gültige Überweisung abgelaufen. Erstellen Sie einen neuen Betrag; der alte gilt nicht mehr.",
   "linkTestOffline": "Das Netzwerk war nicht erreichbar. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
-  "linkTestCancel": "Test abbrechen"
+  "linkTestCancel": "Test abbrechen",
+  "linkTestAmountLabel": "Exakter Betrag",
+  "linkTestAddressLabel": "Adresse der App-Wallet"
 }

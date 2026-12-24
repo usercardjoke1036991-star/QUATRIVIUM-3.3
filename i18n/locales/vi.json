@@ -724,7 +724,7 @@
   "sectionRacha": "Chuỗi hàng ngày",
   "sectionRachaLead": "Người được mời trực tiếp, khi trả hết khoản vay, cộng một ngày chuỗi.",
   "rachaLead": "Ngày được cộng khi người được mời trực tiếp trả hết một khoản vay. Việc đăng ký không tính. Mạng của người đó không tính. Cùng một ngày lịch không cộng lần nữa.",
-  "rachaHow": "{fame} danh vọng mỗi ngày Racha. Nếu chậm, ngày xếp hạng giảm; danh vọng thì không. Mỗi cột mốc có nút riêng: 7, 30, 100 và 365 ngày.",
+  "rachaHow": "100 danh tiếng mỗi ngày chuỗi. Nếu chậm, số ngày xếp hạng và chuỗi bị trừ; danh tiếng vẫn tích lũy.",
   "rachaDays": "{count} ngày chuỗi",
   "rachaPeak": "Racha tốt nhất: {count} ngày",
   "rachaFameDays": "Ngày đã trả danh vọng: {count}",
@@ -846,7 +846,7 @@
   "linkWalletAddressInvalid": "Địa chỉ không hợp lệ. Địa chỉ phải bắt đầu bằng 0x và có 42 ký tự.",
   "linkWalletAddressSelf": "Đó là địa chỉ của ứng dụng. Hãy nhập địa chỉ ví ngoài của bạn.",
   "linkTestStart": "Tạo khoản thử",
-  "linkTestSend": "Từ {from}, hãy gửi chính xác {amount} {symbol} đến ví của ứng dụng. Bạn có {minutes} phút.",
+  "linkTestSend": "Gửi đúng số tiền này từ ví bạn đã nhập đến ví của ứng dụng. Bạn có {minutes} phút.",
   "linkTestCopyAmount": "Sao chép số tiền",
   "linkTestKept": "Số tiền này vẫn nằm trong ví ứng dụng của bạn. Ví bên ngoài cần một ít ETH để trả gas.",
   "linkTestVerify": "Tôi đã gửi: kiểm tra",
@@ -854,5 +854,7 @@
   "linkTestUnconfirmed": "Đã thấy giao dịch chuyển nhưng chưa được hai nút xác nhận. Hãy kiểm tra lại sau một phút.",
   "linkTestExpired": "Bài thử đã hết hạn mà không có giao dịch hợp lệ. Hãy tạo khoản mới; khoản trước không còn dùng được.",
   "linkTestOffline": "Không thể kết nối mạng. Hãy kiểm tra kết nối và thử lại.",
-  "linkTestCancel": "Hủy bài thử"
+  "linkTestCancel": "Hủy bài thử",
+  "linkTestAmountLabel": "Số tiền chính xác",
+  "linkTestAddressLabel": "Địa chỉ ví của ứng dụng"
 }

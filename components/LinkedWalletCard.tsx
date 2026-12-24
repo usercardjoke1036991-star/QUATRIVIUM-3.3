@@ -53,6 +53,7 @@ export function LinkedWalletCard({ internalWallet, compact = false }: LinkedWall
           <LinkWalletForm
             internalWallet={internalWallet}
             allowSkip={false}
+            hideNetwork
             onLinked={(external) => {
               if (hasLinkedExternalWallet(external)) setLinked(external);
               setEditing(false);

@@ -300,7 +300,6 @@ export const SecuritySettings: React.FC = () => {
 
   return (
     <View>
-      <AppText style={[styles.lead, { color: colors.textMuted }]}>{t('securityLead')}</AppText>
       <Row
         icon="lock"
         label={t('securityPin')}

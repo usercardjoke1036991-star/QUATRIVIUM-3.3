@@ -337,7 +337,22 @@ interface TokenLogoProps {
 }
 
 export const TokenLogo: React.FC<TokenLogoProps> = ({ symbol, size = 20 }) => {
-  if (symbol === 'LUSD' || symbol === 'USDT') {
+  if (symbol === 'LUSD') {
+    return (
+      <Svg width={size} height={size} viewBox="0 0 24 24">
+        <Circle cx="12" cy="12" r="11" fill="#1F5FD1" />
+        <Path
+          d="M9 7v10h6"
+          stroke="#fff"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          fill="none"
+        />
+      </Svg>
+    );
+  }
+  if (symbol === 'USDT') {
     return (
       <Svg width={size} height={size} viewBox="0 0 24 24">
         <Circle cx="12" cy="12" r="11" fill="#26A17B" />

@@ -724,7 +724,7 @@
   "sectionRacha": "每日连续",
   "sectionRachaLead": "直接受邀者结清信贷时，加上一天连续记录。",
   "rachaLead": "直接受邀者在一笔信贷全部结清时才加上这一天。注册不算。该受邀者自己的下线不算。同一个日历日不会再加。",
-  "rachaHow": "每个 Racha 日 {fame} 声望。落后时排名天数下降，声望不变。每个里程碑有独立按钮：7、30、100 与 365 天。",
+  "rachaHow": "每个连续日 100 声望。若逾期，会扣除排名天数和连续天数；声望仍会累积。",
   "rachaDays": "{count} 天连续",
   "rachaPeak": "最佳 Racha：{count} 天",
   "rachaFameDays": "已发放声望的天数：{count}",
@@ -846,7 +846,7 @@
   "linkWalletAddressInvalid": "地址无效。必须以 0x 开头，共 42 个字符。",
   "linkWalletAddressSelf": "这是应用的地址。请输入您的外部钱包地址。",
   "linkTestStart": "生成测试金额",
-  "linkTestSend": "请从 {from} 向应用钱包准确发送 {amount} {symbol}。您有 {minutes} 分钟。",
+  "linkTestSend": "请从您填写的钱包向应用钱包发送这个准确金额。您有 {minutes} 分钟。",
   "linkTestCopyAmount": "复制金额",
   "linkTestKept": "该金额会留在您的应用钱包中。外部钱包需要少量 ETH 支付 gas。",
   "linkTestVerify": "我已发送：检查",
@@ -854,5 +854,7 @@
   "linkTestUnconfirmed": "已看到这笔转账，但尚未有两个节点确认。请一分钟后再检查。",
   "linkTestExpired": "测试已过期，未收到有效转账。请生成新金额；之前的金额已失效。",
   "linkTestOffline": "无法连接网络。请检查连接后重试。",
-  "linkTestCancel": "取消测试"
+  "linkTestCancel": "取消测试",
+  "linkTestAmountLabel": "准确金额",
+  "linkTestAddressLabel": "应用钱包地址"
 }

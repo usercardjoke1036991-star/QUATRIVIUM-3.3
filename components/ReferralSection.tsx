@@ -211,9 +211,6 @@ export const ReferralSection: React.FC<ReferralSectionProps> = ({
           </View>
         ) : null}
 
-        <AppText style={[styles.sectionLead, { color: colors.textMuted }]}>
-          {t('referralHint')}
-        </AppText>
         <TouchableOpacity
           style={styles.labelRow}
           onPress={() => void handleCopyCode()}

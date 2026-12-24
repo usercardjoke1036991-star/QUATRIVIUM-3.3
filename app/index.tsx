@@ -891,12 +891,7 @@ function HomeScreenWithHooks() {
           />
         </AppWindow>
 
-        <AppWindow
-          visible={room === 'pool'}
-          title={t('sectionPool')}
-          lead={t('sectionPoolLead')}
-          onClose={() => setRoom(null)}
-        >
+        <AppWindow visible={room === 'pool'} title={t('sectionPool')} onClose={() => setRoom(null)}>
           {walletAddress ? <LinkedWalletCard internalWallet={walletAddress} compact /> : null}
           {tokens.length > 1 ? (
             <TokenSelector

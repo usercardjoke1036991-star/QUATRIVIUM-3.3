@@ -123,7 +123,6 @@ export const AuthenticatorSetup: React.FC<{
 
   return (
     <View>
-      <AppText style={[styles.lead, { color: colors.textMuted }]}>{t('authenticatorLead')}</AppText>
       <AppText style={[styles.status, { color: colors.text }]}>
         {enabled ? t('authenticatorOn') : t('authenticatorOff')}
       </AppText>

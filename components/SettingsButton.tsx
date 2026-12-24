@@ -173,11 +173,6 @@ export const SettingsButton: React.FC<SettingsButtonProps> = ({
                 <AppText style={[styles.sheetTitle, { color: colors.text }]}>
                   {t(titles[panel])}
                 </AppText>
-                {panel === 'home' ? (
-                  <AppText style={[styles.sheetLead, { color: colors.textMuted }]}>
-                    {t('settingsLead')}
-                  </AppText>
-                ) : null}
               </View>
               <TouchableOpacity
                 onPress={close}

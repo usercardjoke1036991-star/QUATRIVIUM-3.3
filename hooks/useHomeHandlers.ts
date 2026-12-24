@@ -348,10 +348,7 @@ export const useHomeHandlers = ({
       Alert.alert(t('delinquent'), t('moraBlocked'));
       return;
     }
-    if (!userInfo.canClaimHitos) {
-      Alert.alert(t('toPoolBonus'), t('bonusLegacyContract'));
-      return;
-    }
+    if (!userInfo.canClaimHitos) return;
     if (!userInfo.userProgress.bonusPending) {
       Alert.alert(
         t('toPoolBonus'),
@@ -867,10 +864,7 @@ export const useHomeHandlers = ({
       return;
     }
     if (!ensureCreditReady()) return;
-    if (!userInfo.canDonate) {
-      Alert.alert(t('donateTitle'), t('bonusLegacyContract'));
-      return;
-    }
+    if (!userInfo.canDonate) return;
     if (!userInfo.isTokenSupported && !isOfficialWorldToken(selectedToken.address)) {
       Alert.alert(t('token'), t('tokenNotEnabledAlert'));
       return;

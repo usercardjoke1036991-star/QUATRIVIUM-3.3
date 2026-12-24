@@ -26,6 +26,8 @@ interface LinkWalletFormProps {
   internalWallet: string;
   onLinked: (externalWallet: string) => void | Promise<void>;
   allowSkip?: boolean;
+  /** La tarjeta que lo contiene ya muestra la red; evita repetirla aquí. */
+  hideNetwork?: boolean;
 }
 const STATUS_KEY: Record<Exclude<LinkCheck['status'], 'linked'>, TranslationKey> = {
   waiting: 'linkTestWaiting',
@@ -41,6 +43,7 @@ export const LinkWalletForm: React.FC<LinkWalletFormProps> = ({
   internalWallet,
   onLinked,
   allowSkip = true,
+  hideNetwork = false,
 }) => {
   const { t } = useI18n();
   const { colors } = useTheme();
@@ -158,7 +161,8 @@ export const LinkWalletForm: React.FC<LinkWalletFormProps> = ({
             minutes: String(Math.round(LINK_TTL_SECONDS / 60)),
           })}
         </AppText>
-        {network}
+        {hideNetwork ? null : network}
+        <AppText style={[styles.label, { color: colors.text }]}>{t('linkTestAmountLabel')}</AppText>
         <AppText selectable style={[styles.amount, { color: colors.text }]}>
           {amount} {token.symbol}
         </AppText>
@@ -172,6 +176,9 @@ export const LinkWalletForm: React.FC<LinkWalletFormProps> = ({
             {t('linkTestCopyAmount')}
           </AppText>
         </TouchableOpacity>
+        <AppText style={[styles.label, { color: colors.text }]}>
+          {t('linkTestAddressLabel')}
+        </AppText>
         <AppText selectable style={[styles.address, { color: colors.text }]}>
           {challenge.internal}
         </AppText>
@@ -222,7 +229,7 @@ export const LinkWalletForm: React.FC<LinkWalletFormProps> = ({
   return (
     <View>
       <AppText style={[styles.lead, { color: colors.textMuted }]}>{t('linkTestLead')}</AppText>
-      {network}
+      {hideNetwork ? null : network}
       <AppText style={[styles.label, { color: colors.text }]}>
         {t('linkWalletAddressLabel')}
       </AppText>
