@@ -37,38 +37,36 @@ describe('Fase 1 — soberanía de cobros, racha, alta, liquidación y oráculo'
     ).to.be.revertedWithoutReason();
   });
 
-  it('does not farm a streak with a pair of level-1 accounts', async () => {
+  it('sums the streak day only when the invitee paid the fee with code, and only once', async () => {
     const {
       token,
       contract,
       fama,
       owner,
       extra: padre,
-      tokenAddr,
       signers,
     } = await deployProtocol({
       harness: true,
     });
     const hijo = signers[3];
+    const sinCodigo = signers[4];
     await seedPool(token, contract, owner, '100');
     await registerAndFund(token, contract, padre, '20');
     await registerAndFund(token, contract, hijo, '20', padre.address);
-    await contract.connect(hijo).solicitarPrestamo(tokenAddr, 0);
-    const debt = await contract.obtenerDeuda(hijo.address);
-    await contract.connect(hijo).pagarPrestamo(tokenAddr, debt.total);
-    await expect(fama.connect(hijo).notificarRacha(hijo.address)).to.be.revertedWithCustomError(
+    await registerAndFund(token, contract, sinCodigo, '20');
+    expect((await fama.obtenerRacha(padre.address)).dias).to.equal(0);
+
+    await fama.connect(hijo).acreditarRachaAlta(hijo.address);
+    expect((await fama.obtenerRacha(padre.address)).dias).to.equal(1);
+
+    await expect(fama.connect(hijo).acreditarRachaAlta(hijo.address)).to.be.revertedWithCustomError(
       fama,
       'SinCierre'
     );
-    expect((await fama.obtenerRacha(padre.address)).dias).to.equal(0);
-
-    await advance(48 * 60 * 60);
-    await contract.forceNivel(hijo.address, 2);
-    await contract.connect(hijo).solicitarPrestamo(tokenAddr, 0);
-    const debt2 = await contract.obtenerDeuda(hijo.address);
-    await contract.connect(hijo).pagarPrestamo(tokenAddr, debt2.total);
-    await fama.connect(hijo).notificarRacha(hijo.address);
-    expect((await fama.obtenerRacha(padre.address)).dias).to.equal(1);
+    await expect(
+      fama.connect(sinCodigo).acreditarRachaAlta(sinCodigo.address)
+    ).to.be.revertedWithCustomError(fama, 'SinCierre');
+    expect((await fama.obtenerRacha(owner.address)).dias).to.equal(0);
   });
 
   it('sends an unilevel share to the pool when the payee has not paid L1', async () => {

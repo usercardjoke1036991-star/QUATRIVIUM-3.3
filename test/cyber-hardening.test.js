@@ -1075,7 +1075,7 @@ describe('credit gates', function () {
     );
     expect(poolUi).to.not.include("allowDeposit = mode !== 'demo'");
     expect(poolUi).to.not.include('poolRealOnly');
-    expect(poolUi).to.include('poolLockedNote');
+    expect(poolUi).to.not.include('poolLockedNote');
     expect(poolUi).to.include('liveCreditNotReady');
     expect(poolUi).to.include('yourLpPosition');
     expect(poolUi).to.include('externalPaysLead');
@@ -1101,9 +1101,8 @@ describe('credit gates', function () {
     const es = JSON.parse(
       fs.readFileSync(path.join(__dirname, '..', 'i18n', 'locales', 'es.json'), 'utf8')
     );
-    expect(es.poolPublicLead).to.match(/no se (puede )?retirar/i);
+    expect(es.poolPublicLead).to.match(/Financia créditos/i);
     expect(es.poolPublicLead).to.not.match(/rendimiento/);
-    expect(es.poolLockedNote).to.match(/no se retira/i);
   });
 });
 
@@ -2333,9 +2332,9 @@ describe('account entry — password, email and session', () => {
     expect(card).to.include('referralEarnBand');
     expect(card).to.include('MAX_LEVEL_BONUS_EVERY');
     expect(card).to.include("t('payChoiceLead')");
-    expect(es.referralCommissionSchedule).to.include('0,8%');
+    expect(es.referralCommissionSchedule).to.include('primer pago de primer nivel');
     expect(es.referralRepDirectOnly).to.include('invitó de forma directa');
-    expect(es.jobCycle5.toLowerCase()).to.include('cancele');
+    expect(es.jobCycle5.toLowerCase()).to.include('pague');
     expect(es.jobCycle5.toLowerCase()).to.not.include('solicita y cancela');
     const referrals = fs.readFileSync(
       path.join(__dirname, '..', 'components', 'ReferralSection.tsx'),
@@ -2441,16 +2440,17 @@ describe('account entry — password, email and session', () => {
     expect(es.rachaLead).to.not.include('registrarse, pedir');
     expect(es.guideRachaBody).to.not.include('registrarse, solicitar');
     expect(es.canjeLead).to.not.include('fama de red');
-    expect(es.referralRepDirectOnly).to.include('no acredita fama de red');
+    expect(es.referralRepDirectOnly).to.include('primer nivel 1');
+    expect(es.referralRepDirectOnly).to.not.include('no acredita');
     expect(es.guideNetworkEarn).to.not.include('Canje');
-    expect(es.guideCanjeBody).to.include('no acredita fama de red');
+    expect(es.guideCanjeBody).to.not.include('no acredita fama de red');
     expect(es.guideCanjeBody).to.not.include('La de red');
     expect(es.profileLead).to.include('apodo');
     expect(en.profileLead).to.include('nickname');
     expect(en.profileLead).to.not.equal(es.profileLead);
     const panel = read('components', 'AdminPanel.tsx');
     const frStreak = JSON.parse(read('i18n', 'locales', 'fr.json'));
-    expect(frStreak.rachaLead).to.include('une seconde fois');
+    expect(frStreak.rachaLead).to.include('invité');
     expect(frStreak.rachaLead).to.not.include('pas encore');
     const balances = read('hooks', 'useWeb3Balances.ts');
     expect(balances).to.include('if (outstanding === null) return { poolBalance }');

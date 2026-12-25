@@ -565,6 +565,7 @@ export const QuatriviumCreditService = {
     }
   },
 
+  /** Suma el día de racha del invitador cuando el invitado pagó el alta con código. */
   notificarRacha: async (hijo: string) => {
     if (!isAddress(hijo)) return;
     const { signer } = await requireInternalSigner();
@@ -573,11 +574,11 @@ export const QuatriviumCreditService = {
     if (!hermano) return;
     const caja = new Contract(hermano, FAMA_ABI, signer);
     try {
-      await caja.notificarRacha.staticCall(hijo);
-      const tx = await caja.notificarRacha(hijo);
+      await caja.acreditarRachaAlta.staticCall(hijo);
+      const tx = await caja.acreditarRachaAlta(hijo);
       await waitMined(tx);
     } catch {
-      /* sin cierre nuevo, sin padrino o hermano legado */
+      /* sin alta con código, ya contado o hermano legado */
     }
   },
 
@@ -633,7 +634,6 @@ export const QuatriviumCreditService = {
     // si el límite no cubre el mínimo, y la estimación incluye las 40 generaciones.
     const tx = await credit.pagarPrestamo(tokenAddress, amountInWei);
     const receipt = await waitMined(tx);
-    await QuatriviumCreditService.notificarRacha(userAddress);
     return receipt;
   },
 
@@ -665,7 +665,6 @@ export const QuatriviumCreditService = {
       last = await waitMined(tx);
       if (leftover >= left || left <= 1) break;
     }
-    await QuatriviumCreditService.notificarRacha(userAddress);
     return last;
   },
 

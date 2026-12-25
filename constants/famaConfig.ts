@@ -21,6 +21,8 @@ export const FAMA_ABI = [
   'function canjearFama(uint256 fama)',
   'function canjearFamaRed(uint256 fama)',
   'function notificarRacha(address hijo)',
+  'function acreditarRachaAlta(address hijo)',
+  'function rachaAltaContada(address) view returns (bool)',
   'function cobrarBonoRacha()',
   'function diasRacha(address) view returns (uint32)',
   'function obtenerRacha(address) view returns (uint32 dias, uint32 diasMax, uint32 ultimoDia, uint32 famaDias, uint32 hitoCobrado, uint256 siguienteHito, uint256 bonoPendiente, bool graciaVigente)',

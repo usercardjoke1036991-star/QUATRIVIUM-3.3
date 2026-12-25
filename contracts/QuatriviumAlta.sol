@@ -41,6 +41,8 @@ contract QuatriviumAlta is ReentrancyGuard {
     mapping(address => bool) public registroHecho;
     /// @notice Mientras se llama a Credit, el sello se anota a este usuario y no a quien llama.
     address public cargoDe;
+    /// @notice El alta se pagó con código de invitación; habilita el día de racha del invitador.
+    mapping(address => bool) public altaConCodigo;
 
     error DestinoCero();
     error SoloEOA();
@@ -101,6 +103,7 @@ contract QuatriviumAlta is ReentrancyGuard {
         credit.pagarVerificacion(address(token), AL_FONDO);
         cargoDe = address(0);
 
+        if (conCodigo) altaConCodigo[msg.sender] = true;
         emit RegistroPagado(msg.sender);
         if (conCodigo) {
             emit InvitadorPagado(invitador, msg.sender, AL_INVITADOR, address(token));

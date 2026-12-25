@@ -3,6 +3,11 @@ pragma solidity ^0.8.24;
 
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 
+interface IAltaRacha {
+    function registroHecho(address) external view returns (bool);
+    function altaConCodigo(address) external view returns (bool);
+}
+
 interface ICreditCaja {
     function pagarCanje(address token, address to, uint256 amount) external;
     function humanosVerificados(address) external view returns (bool);
@@ -83,6 +88,8 @@ contract QuatriviumFamaCaja is ReentrancyGuard {
     }
     mapping(address => Racha) public racha;
     mapping(address => uint256) public cierreContado;
+    /// @notice El invitado ya sumó su día de racha por pagar el alta con código.
+    mapping(address => bool) public rachaAltaContada;
 
     error SoloCredit();
     error SoloEOA();
@@ -345,10 +352,25 @@ contract QuatriviumFamaCaja is ReentrancyGuard {
         uint256 cerrados = nucleo.prestamosCerrados(hijo);
         if (montoActivo != 0 || cerrados == 0 || cerrados <= cierreContado[hijo]) return false;
         cierreContado[hijo] = cerrados;
-        // Antes un L1 pagado sumaba día. Ahora solo nivel >= 2 y a tiempo.
-        if (nucleo.cierreNivel(hijo) < 2 || !nucleo.cierreATiempo(hijo)) return false;
+        // El día de racha ya no se suma al cerrar créditos: se suma al pagar el alta con código.
+        return false;
+    }
+
+    /// @notice Suma el día de racha al invitador cuando su invitado pagó el alta con código.
+    /// @dev Lo llama el invitado o su invitador; el contrato de Alta deja la marca del pago.
+    function acreditarRachaAlta(address hijo) external {
+        if (msg.sender != tx.origin || msg.sender.code.length != 0) revert SoloEOA();
+        if (hijo == address(0)) revert DestinoCero();
+        if (rachaAltaContada[hijo]) revert SinCierre();
+        if (!IAltaRacha(alta).registroHecho(hijo) || !IAltaRacha(alta).altaConCodigo(hijo)) {
+            revert SinCierre();
+        }
+        ICreditCaja nucleo = ICreditCaja(credit);
+        (address padre,) = nucleo.redGenealogica(hijo);
+        if (padre == address(0) || padre == hijo) revert SinCierre();
+        if (msg.sender != hijo && msg.sender != padre) revert SoloEOA();
+        rachaAltaContada[hijo] = true;
         _sumarDia(padre);
-        return true;
     }
 
     function _persistDecay(address who) internal returns (uint32 vis) {

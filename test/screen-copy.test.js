@@ -92,7 +92,7 @@ describe('copy de pantallas clave', function () {
     const pool = read('components/PoolSupportSection.tsx');
     const home = read('app/index.tsx');
     expect(pool).to.include("t('poolPublicLead')");
-    expect(pool).to.include("t('poolLockedNote')");
+    expect(pool).to.not.include("t('poolLockedNote')");
     expect(pool).to.include('onDepositPool');
     expect(pool).to.not.include('retirarLiquidez');
     expect(pool).to.not.include('onWithdraw');
@@ -100,15 +100,12 @@ describe('copy de pantallas clave', function () {
     expect(home).to.include('onDepositPool={');
     const es = locale('es');
     const en = locale('en');
-    expect(es.poolPublicLead).to.match(/no se puede retirar/i);
-    expect(es.sectionPoolLead).to.match(/no se puede retirar/i);
-    expect(es.poolLockedNote).to.match(/no se retira/i);
-    expect(es.supportPoolBenefit).to.match(/no se retira/i);
+    expect(es.poolPublicLead).to.match(/Financia créditos/i);
+    expect(es.poolPublicLead).to.not.match(/retirar/i);
+    expect(es.supportPoolBenefit).to.match(/aportado al fondo/i);
     expect(es.depositPool).to.match(/aportar/i);
-    expect(en.poolPublicLead).to.match(/cannot be withdrawn/i);
-    expect(en.sectionPoolLead).to.match(/cannot be withdrawn/i);
-    expect(en.poolLockedNote).to.match(/not withdrawn/i);
-    expect(en.supportPoolBenefit).to.match(/not withdrawn/i);
+    expect(en.poolPublicLead).to.match(/funds loans/i);
+    expect(en.supportPoolBenefit).to.match(/common pool/i);
     const poolKeys = [
       'poolPublicLead',
       'sectionPoolLead',
@@ -146,7 +143,7 @@ describe('copy de pantallas clave', function () {
     expect(reserva).to.not.include("t('amountWithdraw')");
     const es = locale('es');
     const en = locale('en');
-    expect(es.reservaLead).to.match(/separado del fondo/i);
+    expect(es.reservaLead).to.match(/Reserva inmoviliza LUSD/i);
     expect(es.reservaAdminPotHint).to.match(/no es una donación ni el fondo común/i);
     expect(withoutNegation(es.reservaLead)).to.not.match(/retirar del (pool|fondo)/i);
     expect(withoutNegation(en.reservaLead)).to.not.match(

@@ -796,6 +796,7 @@ export const useHomeHandlers = ({
             platform: 'Quatrivium',
             timestamp: Date.now(),
           });
+          await QuatriviumCreditService.notificarRacha(walletAddress);
           refetch();
           Alert.alert(t('creditAccessTitle'), t('creditAccessDone'));
         }
