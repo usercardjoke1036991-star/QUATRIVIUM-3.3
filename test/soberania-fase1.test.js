@@ -2,11 +2,6 @@ const { expect } = require('chai');
 const { ethers } = require('hardhat');
 const { deployProtocol, seedPool, registerAndFund } = require('./helpers.cjs');
 
-async function advance(seconds) {
-  await ethers.provider.send('evm_increaseTime', [seconds]);
-  await ethers.provider.send('evm_mine');
-}
-
 describe('Fase 1 — soberanía de cobros, racha, alta, liquidación y oráculo', function () {
   it('sums milestone bonuses to 107900 LUSD', async () => {
     const Leveling = await ethers.getContractFactory('QuatriviumLeveling');

@@ -8,3 +8,39 @@ CVE-2026-41907
 # solc 0.8.26 de Hardhat 2 fija tmp 0.0.33. tmp 0.2 rompe el compilador.
 CVE-2026-44705
 CVE-2025-54798
+
+# tar 7.5.22 via @expo/cli 54 (Expo 54). El fix pide tar 8, que es solo ESM y Node 22; el CLI es CommonJS y lo requiere. Solo afecta al empaquetado, no a la app.
+CVE-2026-140118
+CVE-2026-140119
+CVE-2026-140229
+CVE-2026-140230
+CVE-2026-140231
+CVE-2026-140234
+CVE-2026-140235
+CVE-2026-140236
+CVE-2026-140237
+CVE-2026-140238
+CVE-2026-140239
+CVE-2026-140240
+CVE-2026-140241
+CVE-2026-140242
+CVE-2026-140244
+CVE-2026-140245
+CVE-2026-140246
+CVE-2026-140247
+CVE-2026-140248
+CVE-2026-140249
+CVE-2026-140250
+CVE-2026-140251
+CVE-2026-140252
+
+# css-what 6 / domutils 3 via css-select 5 de react-native-svg 15. Solo procesan selectores del <style> de SVG. La app usa SVG locales sin CSS de terceros; css-select 7 es solo ESM y cambia exportaciones, asi que no se fuerza.
+CVE-2026-141399
+CVE-2026-141400
+CVE-2026-141401
+CVE-2026-145158
+CVE-2026-145164
+CVE-2026-145165
+CVE-2026-145166
+CVE-2026-145167
+CVE-2026-145168

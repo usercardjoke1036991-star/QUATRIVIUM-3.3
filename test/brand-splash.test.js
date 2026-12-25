@@ -27,7 +27,8 @@ describe('brand splash and institutional copy', function () {
     const es = JSON.parse(fs.readFileSync(path.join(root, 'i18n', 'locales', 'es.json'), 'utf8'));
     expect(es.sectionPoolLead).to.match(/su saldo/);
     expect(es.sectionPoolLead).to.not.match(/\btu saldo\b/i);
-    expect(es.poolPublicLead).to.match(/no se (puede )?retirar/i);
+    expect(es.poolPublicLead).to.match(/Financia créditos/i);
+    expect(es.poolPublicLead).to.not.match(/retirar/i);
     expect(es.referralHint).to.not.match(/padrino/i);
     expect(es.guideNetworkBody).to.not.match(/padrino/i);
   });

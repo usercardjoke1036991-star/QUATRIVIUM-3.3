@@ -96,22 +96,45 @@
   "version": "1.0.2",
   "type": "commonjs",
   "overrides": {
-    "ws": "^8.21.0",
+    "ws": "^8.23.4",
     "postcss": "^8.5.12",
     "decode-uri-component": "0.5.1",
     "fast-uri": "3.1.9",
-    "node-forge": "1.4.3",
+    "node-forge": "^1.4.5",
     "source-map-js": "1.2.2",
-    "axios": "1.21.1",
+    "axios": "^1.23.0",
     "elliptic": "npm:@mapped/elliptic@^6.6.9",
     "underscore": "^1.13.8",
     "compression": "1.8.2",
     "shell-quote": "1.11.0",
+    "cross-spawn": "^7.1.2",
+    "cookie": "^0.7.2",
+    "terser": "^5.51.4",
+    "semver@5": "5.7.3",
+    "semver@6": "6.3.2",
+    "semver@7": "^7.8.6",
+    "minimatch@9": "^11.0.23",
+    "minimatch@10": "^11.0.23",
+    "@expo/cli": {
+      "glob": "^14.0.6"
+    },
+    "@expo/config": {
+      "glob": "^14.0.6"
+    },
+    "@expo/config-plugins": {
+      "glob": "^14.0.6"
+    },
+    "@expo/fingerprint": {
+      "glob": "^14.0.6"
+    },
+    "@expo/metro-config": {
+      "glob": "^14.0.6"
+    },
     "brace-expansion@1": "1.1.21",
     "brace-expansion@2": "2.1.7",
     "brace-expansion@5": "5.0.12",
     "adm-zip": "0.6.1",
-    "serialize-javascript": "7.1.2",
+    "serialize-javascript": "7.1.6",
     "bn.js@4.11.6": "4.12.5",
     "undici": "6.29.1",
     "handlebars": "4.7.10",

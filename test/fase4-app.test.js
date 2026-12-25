@@ -101,15 +101,17 @@ describe('Fase 4 — app soberana', function () {
     expect(es.loanSequencerGrace.toLowerCase()).to.match(/arbitrum/);
   });
 
-  it('avisa que el rendimiento de Reserva depende del bote y el capital vuelve', function () {
+  it('explica la Reserva de 30 días con capital que vuelve, desde el nivel 10', function () {
     expect(RESERVA_LOCK_DAYS).to.equal(30);
     expect(RESERVA_MIN_LEVEL).to.equal(10);
     expect(RESERVA_MAX_APY_BP).to.equal(1200);
-    expect(read('components/ReservaSection.tsx')).to.include("t('reservaPotDepends')");
+    const reserva = read('components/ReservaSection.tsx');
+    expect(reserva).to.include("t('reservaLead')");
+    expect(reserva).to.not.include("t('reservaPotDepends')");
     const es = JSON.parse(read('i18n/locales/es.json'));
-    expect(es.reservaPotDepends).to.match(/bote/i);
-    expect(es.reservaPotDepends).to.match(/capital/i);
     expect(es.reservaLead).to.match(/30/);
+    expect(es.reservaLead).to.match(/dinero principal/i);
+    expect(es.reservaLead).to.match(/12/);
     expect(es.reservaNeedLevel).to.match(/10/);
   });
 
