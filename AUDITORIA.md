@@ -81,17 +81,20 @@ Riesgo aceptado solo de tests: `app-lock-kdf` usa ventanas de reloj absolutas y,
 
 ## Medición de esta rama
 
-Rama `cursor/soberania-contratos-8e15`. La medición de este apartado es la de este commit.
+Rama `main`. La medición de este apartado se actualizó el 26 de diciembre de 2026; el detalle de los últimos cambios está en «Quinta pasada», arriba.
 
 `allowUnlimitedContractSize` está en `false`. El tamaño es el `deployedBytecode` del artifact de Hardhat, sin el hash de metadata (`bytecodeHash: none`, `appendCBOR: false`). Límite EIP-170: 24576.
 
 | Pieza | Bytes | Libres |
 | --- | --- | --- |
-| QuatriviumCredit (Forge y Hardhat, mismo bytecode Paris, sha256 `d07ea902a85e4b00`) | 23151 | 1425 |
-| QuatriviumReserva (Forge y Hardhat, mismo bytecode, sha256 `d05b0fb2254ec6b5`) | 10114 | 14462 |
-| QuatriviumCreditHarness (sha256 `12015fb27b30b223`) | 24356 | 220 |
+| QuatriviumCredit (Forge y Hardhat, mismo bytecode Paris, sha256 `071740fc77df0c04`) | 23515 | 1061 |
+| QuatriviumReserva (Forge y Hardhat, mismo bytecode, sha256 `86d9936bc2958316`) | 10307 | 14269 |
+| QuatriviumFamaCaja (sha256 `3baf1e2ed97c0e71`) | 7724 | 16852 |
+| QuatriviumAlta (sha256 `44a61a5ee58c7806`) | 4103 | 20473 |
+| QuatriviumRanking (sha256 `8acecc9f574430af`) | 8367 | 16209 |
+| QuatriviumCreditHarness (sha256 `7ef7e74c802e2e56`) | 24528 | 48 |
 
-Un pago de 40 generaciones usó 1253797 de gas (el test lo imprime y exige menos de 3 000 000). Foundry con `FOUNDRY_PROFILE=ci`: 94 pruebas en verde, 0 fallos. Los invariantes corrieron 256 veces, 204800 llamadas y 0 reversiones. Hardhat: 516 pruebas en verde, 0 fallos.
+Un pago de 40 generaciones sigue por debajo de 3 000 000 de gas (el test lo imprime y lo exige). Foundry con `FOUNDRY_PROFILE=ci --fuzz-runs 64`: 94 pruebas en verde, 0 fallos. Los invariantes corrieron 256 veces, 204800 llamadas y 0 reversiones. Hardhat: 525 pruebas en verde, 0 fallos.
 
 Slither 0.11.6 sobre el bytecode Paris de esta rama: 25 resultados, 0 altos, 0 medios, 15 bajos, 10 optimizaciones. Los medios que no eran un fallo llevan `slither-disable-next-line` con el motivo en la misma línea. Los 15 bajos, uno por uno:
 
