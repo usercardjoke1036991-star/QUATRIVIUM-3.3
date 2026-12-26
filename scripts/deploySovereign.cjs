@@ -123,7 +123,7 @@ async function deploySovereign(cfg) {
   );
   await reserva.waitForDeployment();
   const Alta = await ethers.getContractFactory('QuatriviumAlta', signer);
-  const alta = await Alta.deploy(ready.token, creditAddr, reservaAddr);
+  const alta = await Alta.deploy(ready.token, creditAddr, reservaAddr, famaAddr);
   await alta.waitForDeployment();
   const Apk = await ethers.getContractFactory('QuatriviumApk', signer);
   const apk = await Apk.deploy(ready.founder);

@@ -19,6 +19,10 @@ interface IReservaAlta {
     function onAlta(uint256 monto) external;
 }
 
+interface IFamaRachaAlta {
+    function acreditarRachaAlta(address hijo) external;
+}
+
 /// @title QuatriviumAlta
 /// @notice Alta única de 15 LUSD. Con código: 10 al invitador, 2 al fondo de crédito,
 ///         1 al fundador, 1 de bienvenida al nuevo usuario y 1 a Reserva.
@@ -43,6 +47,8 @@ contract QuatriviumAlta is ReentrancyGuard {
     address public cargoDe;
     /// @notice El alta se pagó con código de invitación; habilita el día de racha del invitador.
     mapping(address => bool) public altaConCodigo;
+    /// @notice FamaCaja enlazada: suma el día de racha del invitador en la misma transacción.
+    address public immutable famaCaja;
 
     error DestinoCero();
     error SoloEOA();
@@ -59,11 +65,15 @@ contract QuatriviumAlta is ReentrancyGuard {
     );
     event BienvenidaPagada(address indexed usuario, uint256 monto, address indexed token);
 
-    constructor(address token_, address credit_, address reserva_) {
-        if (token_ == address(0) || credit_ == address(0) || reserva_ == address(0)) revert DestinoCero();
+    constructor(address token_, address credit_, address reserva_, address famaCaja_) {
+        if (
+            token_ == address(0) || credit_ == address(0) || reserva_ == address(0)
+                || famaCaja_ == address(0)
+        ) revert DestinoCero();
         token = IERC20(token_);
         credit = ICreditAlta(credit_);
         reserva = reserva_;
+        famaCaja = famaCaja_;
     }
 
     function pagarRegistro(address invitador) external nonReentrant {
@@ -104,6 +114,10 @@ contract QuatriviumAlta is ReentrancyGuard {
         cargoDe = address(0);
 
         if (conCodigo) altaConCodigo[msg.sender] = true;
+        if (conCodigo && famaCaja != address(0)) {
+            // El día de racha del invitador se suma aquí, sin depender de la app.
+            try IFamaRachaAlta(famaCaja).acreditarRachaAlta(msg.sender) {} catch {}
+        }
         emit RegistroPagado(msg.sender);
         if (conCodigo) {
             emit InvitadorPagado(invitador, msg.sender, AL_INVITADOR, address(token));

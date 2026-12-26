@@ -42,12 +42,12 @@ contract QuatriviumTanda2Test is Tanda1Base {
         _borrow(ana, 0);
         (,, uint256 total,) = credit.obtenerDeuda(ana);
         assertEq(total, 134 ether);
-        _vencerMas(ana, 48 hours + 1);
+        _vencerMas(ana, 30 days + 1);
         uint256 c0 = token.balanceOf(complice);
-        assertTrue(_liquida(complice, ana), "castigo a las 48 h");
+        assertTrue(_liquida(complice, ana), "castigo a los 30 dias");
         (,, uint256 sigue,) = credit.obtenerDeuda(ana);
         assertEq(sigue, total, "la deuda sigue tras liquidate");
-        assertEq(token.balanceOf(complice) - c0, 0, "sin premio para el liquidador");
+        assertEq(token.balanceOf(complice) - c0, 5 ether, "premio del 5 % del seguro");
         assertTrue(credit.esMoroso(ana), "sigue moroso");
         vm.warp(vm.getBlockTimestamp() + 48 hours);
         assertFalse(_pide(ana, 0), "segundo prestamo bloqueado");
@@ -73,10 +73,10 @@ contract QuatriviumTanda2Test is Tanda1Base {
         address otra = makeAddr("ana-2");
         credit.forceNivel(ana, 10);
         _borrow(ana, 0);
-        _vencerMas(ana, 48 hours + 1);
+        _vencerMas(ana, 30 days + 1);
         uint256 antes = token.balanceOf(otra);
         assertTrue(_liquida(otra, ana));
-        assertEq(token.balanceOf(otra) - antes, 0, "premio de la segunda billetera");
+        assertEq(token.balanceOf(otra) - antes, 5 ether, "premio de la segunda billetera");
     }
 
     /// Las 48 h cuentan desde el pago que cierra, no desde el pedido.
@@ -104,27 +104,19 @@ contract QuatriviumTanda2Test is Tanda1Base {
         assertFalse(credit.dispersionCongelada(padre), "pagado se descongela");
     }
 
-    /// A las 48 h el pool se protege y la reputación sigue. La quita fija espera los 30 días, una sola vez.
+    /// La quita fija llega al pasar los 30 días, una sola vez, aunque se marque moroso despues.
     function test_castigo_de_moroso_marcado_descuenta_reputacion() public {
         address eva = _user("eva", address(0));
         _borrow(eva, 1);
         _vencerMas(eva, 1);
         credit.marcarMorosoSiVencido(eva);
-        uint256 rep = credit.reputacion(eva);
-        assertEq(rep, 100);
-        (,, uint256 venc,,,) = credit.usuarios(eva);
-        _vencerMas(eva, 48 hours + 1);
+        assertEq(credit.reputacion(eva), 100, "sin quita dentro de la gracia");
+        assertFalse(_liquida(complice, eva), "liquidate espera los 30 dias");
+        _vencerMas(eva, 30 days + 1);
         assertTrue(_liquida(complice, eva));
-        assertEq(credit.reputacion(eva), rep, "a las 48 h la reputacion sigue");
-        assertEq(credit.penalizacionesAcumuladas(eva), 0, "sin quita fija a las 48 h");
+        assertEq(credit.reputacion(eva), 0, "quita fija pasada la gracia");
+        assertEq(credit.penalizacionesAcumuladas(eva), credit.penalizacionPorMora(), "una sola quita");
         assertEq(credit.prestamosMorosos(eva), 1, "un impago contado una vez");
-        vm.warp(venc + 30 days);
-        credit.marcarMorosoSiVencido(eva);
-        assertEq(credit.reputacion(eva), rep, "en el instante de los 30 dias aun no");
-        vm.warp(venc + 30 days + 1);
-        credit.marcarMorosoSiVencido(eva);
-        assertEq(credit.reputacion(eva), 0, "quita fija al pasar la gracia");
-        assertEq(credit.penalizacionesAcumuladas(eva), credit.penalizacionPorMora(), "exactamente una quita");
         credit.marcarMorosoSiVencido(eva);
         assertEq(credit.penalizacionesAcumuladas(eva), credit.penalizacionPorMora(), "no se repite");
     }
@@ -195,8 +187,8 @@ contract QuatriviumTanda2Test is Tanda1Base {
         (,, uint256 total,) = credit.obtenerDeuda(eva);
         (,, uint256 venc,,,) = credit.usuarios(eva);
         uint256 rep = credit.reputacion(eva);
-        _vencerMas(eva, 48 hours + 1);
-        assertTrue(_liquida(complice, eva));
+        _vencerMas(eva, 20 days + 1);
+        assertFalse(_liquida(complice, eva), "liquidate espera los 30 dias");
         token.mint(eva, total);
         vm.prank(eva, eva);
         credit.pagarPrestamo(tok, total);
@@ -212,7 +204,7 @@ contract QuatriviumTanda2Test is Tanda1Base {
         address ana = _user("ana", address(0));
         credit.forceNivel(ana, 10);
         _borrow(ana, 0);
-        _vencerMas(ana, 48 hours + 1);
+        _vencerMas(ana, 30 days + 1);
         assertTrue(_liquida(complice, ana));
         token.mint(ana, 10 ether);
         vm.prank(ana, ana);
@@ -235,12 +227,12 @@ contract QuatriviumTanda2Test is Tanda1Base {
         token.mint(a, total);
         vm.prank(a, a);
         credit.pagarPrestamo(tok, 27600000000000000000);
-        _vencerMas(a, 48 hours + 1);
+        _vencerMas(a, 30 days + 1);
         uint256 poolAntes = _pool();
         assertTrue(_liquida(complice, a));
         (,, uint256 sigue,) = credit.obtenerDeuda(a);
         assertEq(sigue, total, "la deuda sigue tras liquidate");
-        assertEq(poolAntes - _pool(), 40000000000000000000, "castigo = principal restante");
+        assertEq(poolAntes - _pool(), 42000000000000000000, "castigo 40 + premio 5 % (2)");
         assertEq(credit.outstandingLoans(tok), 1 ether, "outstanding sin el castigado");
         _assertNav();
         vm.startPrank(a, a);
@@ -268,7 +260,7 @@ contract QuatriviumTanda2Test is Tanda1Base {
             vm.prank(a, a);
             credit.pagarPrestamo(tok, bound(s1, total / tot, total - 1));
         }
-        _vencerMas(a, 48 hours + 1);
+        _vencerMas(a, 30 days + 1);
         assertTrue(_liquida(complice, a));
         (,, uint256 sigue,) = credit.obtenerDeuda(a);
         assertEq(sigue, total, "la deuda sigue tras liquidate");

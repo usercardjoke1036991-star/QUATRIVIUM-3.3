@@ -22,7 +22,7 @@ contract QuatriviumPolvoTest is Tanda1Base {
         vm.prank(a, a);
         credit.pagarPrestamo(tok, total - 1);
         (,, uint256 venc,,,) = credit.usuarios(a);
-        vm.warp(venc + 48 hours + 1);
+        vm.warp(venc + 30 days + 1);
         uint256 out0 = credit.outstandingLoans(tok);
         uint256 pen0 = credit.penalizacionesAcumuladas(a);
         uint256 rep0 = credit.reputacion(a);

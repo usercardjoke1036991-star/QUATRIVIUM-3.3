@@ -41,14 +41,12 @@ describe('QuatriviumFamaCaja - racha diaria', function () {
     await seedPool(token, contract, owner, '500');
     await registerAndFund(token, contract, padre, '20');
     await registerAndFund(token, contract, hijo, '20', padre.address);
-    await sumarDiaPorAlta(fama, hijo);
 
     const row = await fama.obtenerRacha(padre.address);
     expect(row.dias).to.equal(1);
     expect(row.diasMax).to.equal(1);
     expect(row.famaDias).to.equal(1);
     expect(await fama.famaRacha(padre.address)).to.equal(100n);
-    expect(await fama.famaCaja(padre.address)).to.equal(0n);
 
     await expect(sumarDiaPorAlta(fama, hijo)).to.be.revertedWithCustomError(fama, 'SinCierre');
   });
@@ -77,8 +75,6 @@ describe('QuatriviumFamaCaja - racha diaria', function () {
     await registerAndFund(token, contract, padre, '20');
     await registerAndFund(token, contract, hijoA, '20', padre.address);
     await registerAndFund(token, contract, hijoB, '20', padre.address);
-    await sumarDiaPorAlta(fama, hijoA);
-    await sumarDiaPorAlta(fama, hijoB);
     expect((await fama.obtenerRacha(padre.address)).dias).to.equal(1);
     expect((await fama.obtenerRacha(padre.address)).famaDias).to.equal(1);
   });
@@ -97,10 +93,8 @@ describe('QuatriviumFamaCaja - racha diaria', function () {
     await seedPool(token, contract, owner, '500');
     await registerAndFund(token, contract, padre, '20');
     await registerAndFund(token, contract, hijoA, '20', padre.address);
-    await registerAndFund(token, contract, hijoB, '20', padre.address);
-    await sumarDiaPorAlta(fama, hijoA);
     await advance(24 * 60 * 60);
-    await sumarDiaPorAlta(fama, hijoB);
+    await registerAndFund(token, contract, hijoB, '20', padre.address);
     expect((await fama.obtenerRacha(padre.address)).dias).to.equal(2);
     expect((await fama.obtenerRacha(padre.address)).famaDias).to.equal(2);
 
@@ -109,7 +103,6 @@ describe('QuatriviumFamaCaja - racha diaria', function () {
     expect(faded.dias).to.equal(0);
     expect(faded.famaDias).to.equal(2);
     expect(await fama.famaRacha(padre.address)).to.equal(200n);
-    expect(await fama.famaCaja(padre.address)).to.equal(0n);
   });
 
   it('lets the padrino accumulate and claim the 7-day streak bonus from the pool', async () => {
@@ -127,10 +120,7 @@ describe('QuatriviumFamaCaja - racha diaria', function () {
     const hijos = signers.slice(3, 10);
     for (const hijo of hijos) {
       await registerAndFund(token, contract, hijo, '20', padre.address);
-    }
-    for (let i = 0; i < hijos.length; i += 1) {
-      await sumarDiaPorAlta(fama, hijos[i]);
-      if (i < hijos.length - 1) await advance(24 * 60 * 60);
+      await advance(24 * 60 * 60);
     }
     const row = await fama.obtenerRacha(padre.address);
     expect(row.dias).to.equal(7);

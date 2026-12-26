@@ -24,7 +24,7 @@ describe('QuatriviumCredit - Liquidation', function () {
 
     const userInfo = await contract.usuarios(user.address);
     await ethers.provider.send('evm_setNextBlockTimestamp', [
-      Number(userInfo.vencimiento) + 48 * 60 * 60 + 10,
+      Number(userInfo.vencimiento) + 30 * 24 * 60 * 60 + 10,
     ]);
     await ethers.provider.send('evm_mine');
 
@@ -41,7 +41,7 @@ describe('QuatriviumCredit - Liquidation', function () {
     await expect(contract.connect(liquidator).liquidate(user.address, tokenAddr)).to.be.reverted;
   });
 
-  it('writes off an L1 default without a prize and clears outstanding', async () => {
+  it('writes off an L1 default, pays the 5 % insurance prize and clears outstanding', async () => {
     const {
       token,
       contract,
@@ -58,7 +58,7 @@ describe('QuatriviumCredit - Liquidation', function () {
     const userInfo = await contract.usuarios(user.address);
     const debt = await contract.obtenerDeuda(user.address);
     await ethers.provider.send('evm_setNextBlockTimestamp', [
-      Number(userInfo.vencimiento) + 48 * 60 * 60 + 10,
+      Number(userInfo.vencimiento) + 30 * 24 * 60 * 60 + 10,
     ]);
     await ethers.provider.send('evm_mine');
 
@@ -69,13 +69,14 @@ describe('QuatriviumCredit - Liquidation', function () {
     const fondoBefore = await contract.fondoSeguro(tokenAddr);
     const outBefore = await contract.outstandingLoans(tokenAddr);
     const balBefore = await token.balanceOf(liquidator.address);
+    const premio = (principal * 500n) / 10000n;
     await contract.connect(liquidator).liquidate(user.address, tokenAddr);
 
     expect(await contract.outstandingLoans(tokenAddr)).to.equal(outBefore - principal);
     const liqDelta = (await contract.totalLiquidity(tokenAddr)) - liqBefore;
     const fondoDelta = (await contract.fondoSeguro(tokenAddr)) - fondoBefore;
-    expect(liqDelta + fondoDelta).to.equal(-principal);
-    expect(await token.balanceOf(liquidator.address)).to.equal(balBefore);
+    expect(liqDelta + fondoDelta).to.equal(-principal - premio);
+    expect(await token.balanceOf(liquidator.address)).to.equal(balBefore + premio);
     expect(await contract.castigado(user.address)).to.equal(principal);
   });
 
@@ -94,7 +95,7 @@ describe('QuatriviumCredit - Liquidation', function () {
     await contract.connect(user).solicitarPrestamo(tokenAddr, 0);
     const userInfo = await contract.usuarios(user.address);
     await ethers.provider.send('evm_setNextBlockTimestamp', [
-      Number(userInfo.vencimiento) + 48 * 60 * 60 + 10,
+      Number(userInfo.vencimiento) + 30 * 24 * 60 * 60 + 10,
     ]);
     await ethers.provider.send('evm_mine');
     await token.mint(liquidator.address, ethers.parseUnits('10', 18));
@@ -143,7 +144,7 @@ describe('QuatriviumCredit - Liquidation', function () {
     await contract.connect(user).solicitarPrestamo(tokenAddr, 0);
     const userInfo = await contract.usuarios(user.address);
     await ethers.provider.send('evm_setNextBlockTimestamp', [
-      Number(userInfo.vencimiento) + 48 * 60 * 60 + 10,
+      Number(userInfo.vencimiento) + 30 * 24 * 60 * 60 + 10,
     ]);
     await ethers.provider.send('evm_mine');
     await token.mint(liquidator.address, ethers.parseUnits('10', 18));
@@ -152,14 +153,14 @@ describe('QuatriviumCredit - Liquidation', function () {
       .reverted;
   });
 
-  it('rejects self-liquidation so the borrower cannot take the 5% bounty', async () => {
+  it('rejects self-liquidation so the borrower cannot take the 5 % prize', async () => {
     const { token, contract, owner, user, tokenAddr, contractAddr } = await deployProtocol();
     await seedPool(token, contract, owner, '500');
     await registerAndFund(token, contract, user, '20');
     await contract.connect(user).solicitarPrestamo(tokenAddr, 0);
     const userInfo = await contract.usuarios(user.address);
     await ethers.provider.send('evm_setNextBlockTimestamp', [
-      Number(userInfo.vencimiento) + 48 * 60 * 60 + 10,
+      Number(userInfo.vencimiento) + 30 * 24 * 60 * 60 + 10,
     ]);
     await ethers.provider.send('evm_mine');
     await token.mint(user.address, ethers.parseUnits('10', 18));

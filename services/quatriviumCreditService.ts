@@ -318,7 +318,7 @@ export const QuatriviumCreditService = {
     throw new Error('pool locked');
   },
 
-  solicitar: async (tokenAddress: string, nivel = 0) => {
+  solicitar: async (tokenAddress: string, nivel = 0, tasaMaximaBP?: number) => {
     assertToken(tokenAddress);
     if (!Number.isInteger(nivel) || nivel < 0 || nivel > MAX_LOAN_LEVEL) {
       throw new Error('invalid-level');
@@ -347,9 +347,20 @@ export const QuatriviumCreditService = {
       }
     }
     const credit = contractWith(signer);
-    await credit.solicitarPrestamo.staticCall(tokenAddress, nivel);
+    const cap =
+      typeof tasaMaximaBP === 'number' && Number.isFinite(tasaMaximaBP) && tasaMaximaBP > 0
+        ? Math.round(tasaMaximaBP)
+        : 0;
+    if (cap > 0) {
+      await credit.solicitarPrestamoConTope.staticCall(tokenAddress, nivel, cap);
+    } else {
+      await credit.solicitarPrestamo.staticCall(tokenAddress, nivel);
+    }
     await cobrarComisionIntermediario(signer, true);
-    const tx = await credit.solicitarPrestamo(tokenAddress, nivel);
+    const tx =
+      cap > 0
+        ? await credit.solicitarPrestamoConTope(tokenAddress, nivel, cap)
+        : await credit.solicitarPrestamo(tokenAddress, nivel);
     const receipt = await waitMined(tx);
     const userAddress = await signer.getAddress();
     const remaining = await agreedUintAt(credit, 'obtenerDeuda', [userAddress], 2);
@@ -422,6 +433,18 @@ export const QuatriviumCreditService = {
       return Boolean(await alta.registroHecho(userAddress));
     } catch (error) {
       throw error;
+    }
+  },
+
+  /** Alta pagada y nivel 1 pagado: requisito para canjear fama de red y cobrar bonos. */
+  cobradorListo: async (userAddress: string) => {
+    if (!isContractConfigured() || !isAddress(userAddress)) return false;
+    try {
+      const { provider } = await getProviderAndSigner();
+      const credit = contractWith(provider);
+      return Boolean(await credit.cobradorListo(userAddress));
+    } catch {
+      return false;
     }
   },
 

@@ -49,9 +49,7 @@ describe('Fase 1 — soberanía de cobros, racha, alta, liquidación y oráculo'
     await registerAndFund(token, contract, padre, '20');
     await registerAndFund(token, contract, hijo, '20', padre.address);
     await registerAndFund(token, contract, sinCodigo, '20');
-    expect((await fama.obtenerRacha(padre.address)).dias).to.equal(0);
-
-    await fama.connect(hijo).acreditarRachaAlta(hijo.address);
+    // El alta con código ya suma el día del invitador en la misma transacción.
     expect((await fama.obtenerRacha(padre.address)).dias).to.equal(1);
 
     await expect(fama.connect(hijo).acreditarRachaAlta(hijo.address)).to.be.revertedWithCustomError(
@@ -105,7 +103,7 @@ describe('Fase 1 — soberanía de cobros, racha, alta, liquidación y oráculo'
     await alta.connect(user).pagarRegistro(ethers.ZeroAddress);
     await contract.connect(user).donar(tokenAddr, ethers.parseUnits('5', 18));
     const liq = await contract.totalLiquidity(tokenAddr);
-    await expect(fama.connect(user).canjearFama(250n)).to.be.revertedWithCustomError(
+    await expect(fama.connect(user).canjearFamaRed(250n)).to.be.revertedWithCustomError(
       fama,
       'NoHumano'
     );
@@ -117,7 +115,7 @@ describe('Fase 1 — soberanía de cobros, racha, alta, liquidación y oráculo'
     expect(await contract.totalLiquidity(tokenAddr)).to.equal(liq);
   });
 
-  it('waits 48h after due before the write-off and pays no prize at level 1000', async () => {
+  it('waits 30 days after due before the write-off', async () => {
     const {
       token,
       contract,
@@ -144,7 +142,7 @@ describe('Fase 1 — soberanía de cobros, racha, alta, liquidación y oráculo'
       contract.connect(liquidator).liquidate(user.address, tokenAddr)
     ).to.be.revertedWithCustomError(contract, 'GraciaLiquidacion');
     await ethers.provider.send('evm_setNextBlockTimestamp', [
-      Number(info.vencimiento) + 48 * 60 * 60 + 10,
+      Number(info.vencimiento) + 30 * 24 * 60 * 60 + 10,
     ]);
     await ethers.provider.send('evm_mine');
     await contract.connect(liquidator).liquidate(user.address, tokenAddr);

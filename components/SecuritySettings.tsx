@@ -34,6 +34,7 @@ import {
 } from '../services/appWallet';
 import type { TranslationKey } from '../i18n/translations';
 import { AppText } from './AppText';
+import { PhraseQuiz } from './PhraseQuiz';
 
 type RowStatus = 'done' | 'todo' | 'warn';
 type Panel = 'menu' | 'pin' | 'fingerprint' | 'phrase' | 'methods' | 'authenticator';
@@ -50,6 +51,8 @@ export const SecuritySettings: React.FC = () => {
   const [revealPin, setRevealPin] = useState('');
   const [revealPassword, setRevealPassword] = useState('');
   const [shown, setShown] = useState(false);
+  const [quizStage, setQuizStage] = useState(false);
+  const [quizOk, setQuizOk] = useState(false);
   const [pinSet, setPinSet] = useState(false);
   const [passwordSet, setPasswordSet] = useState(false);
   const [bioOn, setBioOn] = useState(false);
@@ -138,6 +141,8 @@ export const SecuritySettings: React.FC = () => {
     await markPhraseBackedUp();
     setBackedUp(true);
     setShown(false);
+    setQuizStage(false);
+    setQuizOk(false);
     Alert.alert(t('ready'), t('seedSavedAck'));
   };
 
@@ -236,29 +241,54 @@ export const SecuritySettings: React.FC = () => {
                   { borderColor: colors.border, backgroundColor: colors.surface },
                 ]}
               >
-                <AppText selectable={false} style={[styles.phrase, { color: colors.text }]}>
-                  {phrase}
-                </AppText>
-                <TouchableOpacity
-                  onPress={confirmBackup}
-                  style={[styles.button, { backgroundColor: colors.primary }]}
-                >
-                  <AppText style={styles.buttonText}>{t('seedConfirmSaved')}</AppText>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => {
-                    setShown(false);
-                    setPhrase(null);
-                  }}
-                  style={[
-                    styles.button,
-                    { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
-                  ]}
-                >
-                  <AppText style={[styles.buttonText, { color: colors.text }]}>
-                    {t('seedHide')}
-                  </AppText>
-                </TouchableOpacity>
+                {quizStage ? (
+                  <>
+                    <PhraseQuiz phrase={phrase} onSolved={() => setQuizOk(true)} />
+                    {quizOk ? (
+                      <TouchableOpacity
+                        onPress={confirmBackup}
+                        style={[styles.button, { backgroundColor: colors.primary }]}
+                      >
+                        <AppText style={styles.buttonText}>{t('seedConfirmSaved')}</AppText>
+                      </TouchableOpacity>
+                    ) : null}
+                  </>
+                ) : (
+                  <>
+                    <AppText selectable={false} style={[styles.phrase, { color: colors.text }]}>
+                      {phrase}
+                    </AppText>
+                    <TouchableOpacity
+                      onPress={() => {
+                        setQuizOk(false);
+                        setQuizStage(true);
+                      }}
+                      style={[styles.button, { backgroundColor: colors.primary }]}
+                    >
+                      <AppText style={styles.buttonText}>{t('seedConfirmSaved')}</AppText>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() => {
+                        setShown(false);
+                        setPhrase(null);
+                        setQuizStage(false);
+                        setQuizOk(false);
+                      }}
+                      style={[
+                        styles.button,
+                        {
+                          backgroundColor: colors.surface,
+                          borderWidth: 1,
+                          borderColor: colors.border,
+                        },
+                      ]}
+                    >
+                      <AppText style={[styles.buttonText, { color: colors.text }]}>
+                        {t('seedHide')}
+                      </AppText>
+                    </TouchableOpacity>
+                  </>
+                )}
               </View>
             ) : (
               <>

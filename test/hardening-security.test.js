@@ -55,7 +55,7 @@ describe('QuatriviumCredit - security hardening', function () {
     ).to.be.revertedWithoutReason();
 
     await ethers.provider.send('evm_setNextBlockTimestamp', [
-      Number(userInfo.vencimiento) + 48 * 60 * 60 + 10,
+      Number(userInfo.vencimiento) + 30 * 24 * 60 * 60 + 10,
     ]);
     await ethers.provider.send('evm_mine');
     await expect(contract.connect(liquidator).liquidate(user.address, tokenAddr)).to.not.be

@@ -185,7 +185,7 @@ describe('QuatriviumCredit - Morosity', function () {
     expect(await token.balanceOf(contractAddr)).to.be.gt(0n);
   });
 
-  it('does not cut reputation at the 48h liquidation and cuts the flat penalty once after 30 days', async () => {
+  it('keeps liquidate closed during the grace and cuts the flat penalty once after 30 days', async () => {
     const { token, contract, owner, user, extra, tokenAddr } = await deployProtocol();
     await seedPool(token, contract, owner, '500');
     await registerAndFund(token, contract, user);
@@ -199,11 +199,11 @@ describe('QuatriviumCredit - Morosity', function () {
     const due = Number(info.vencimiento);
     await ethers.provider.send('evm_setNextBlockTimestamp', [due + 48 * 3600 + 1]);
     await ethers.provider.send('evm_mine');
-    await contract.connect(extra).liquidate(user.address, tokenAddr);
+    await expect(
+      contract.connect(extra).liquidate(user.address, tokenAddr)
+    ).to.be.revertedWithCustomError(contract, 'GraciaLiquidacion');
     expect(await contract.reputacion(user.address)).to.equal(200n);
     expect(await contract.penalizacionesAcumuladas(user.address)).to.equal(0n);
-    await expect(contract.connect(extra).liquidate(user.address, tokenAddr)).to.be.reverted;
-    expect(await contract.reputacion(user.address)).to.equal(200n);
 
     await ethers.provider.send('evm_setNextBlockTimestamp', [due + 30 * 24 * 3600]);
     await contract.marcarMorosoSiVencido(user.address);
@@ -248,7 +248,9 @@ describe('QuatriviumCredit - Morosity', function () {
     const rep = await contract.reputacion(user.address);
     await ethers.provider.send('evm_setNextBlockTimestamp', [due + 48 * 3600 + 1]);
     await ethers.provider.send('evm_mine');
-    await contract.connect(extra).liquidate(user.address, tokenAddr);
+    await expect(
+      contract.connect(extra).liquidate(user.address, tokenAddr)
+    ).to.be.revertedWithCustomError(contract, 'GraciaLiquidacion');
     const debt = await contract.obtenerDeuda(user.address);
     await token.mint(user.address, debt.total);
     await token.connect(user).approve(contractAddr, ethers.MaxUint256);

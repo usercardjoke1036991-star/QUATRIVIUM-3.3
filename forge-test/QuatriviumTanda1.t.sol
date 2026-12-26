@@ -47,7 +47,7 @@ abstract contract Tanda1Base is Test {
         fama = new QuatriviumFamaCaja(tok, pCredit, pAlta, pReserva);
         credit = new QuatriviumCreditHarness(tok, admins, address(fama), withFeed ? address(feed) : address(0));
         reserva = new QuatriviumReserva(tok, owner, address(credit), address(fama), pAlta, admins);
-        alta = new QuatriviumAlta(tok, address(credit), address(reserva));
+        alta = new QuatriviumAlta(tok, address(credit), address(reserva), address(fama));
         vm.stopPrank();
         require(address(credit) == pCredit && address(reserva) == pReserva && address(alta) == pAlta, "pred");
         token.mint(owner, 1_000_000 ether);

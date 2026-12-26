@@ -71,7 +71,7 @@ describe('Pausa de préstamos con quórum', function () {
     const id = await proponerPausa(contract, owner, extra);
     await contract.connect(owner).executeAdminAction(id);
     await ethers.provider.send('evm_setNextBlockTimestamp', [
-      Number(info.vencimiento) + 48 * 60 * 60 + 10,
+      Number(info.vencimiento) + 30 * 24 * 60 * 60 + 10,
     ]);
     await ethers.provider.send('evm_mine');
     await token.mint(extra.address, ethers.parseUnits('10', 18));

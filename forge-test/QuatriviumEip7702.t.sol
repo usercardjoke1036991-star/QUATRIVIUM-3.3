@@ -30,7 +30,7 @@ contract LlamaBloquear {
 
 contract LlamaCanje {
     constructor(QuatriviumFamaCaja fama_) {
-        fama_.canjearFama(1);
+        fama_.canjearFamaRed(1);
     }
 }
 
@@ -60,7 +60,7 @@ contract QuatriviumEip7702Test is Test {
         fama = new QuatriviumFamaCaja(address(token), predictedCredit, predictedAlta, predictedReserva);
         credit = new QuatriviumCredit(address(token), admins, address(fama), address(feed));
         reserva = new QuatriviumReserva(address(token), owner, predictedCredit, address(fama), predictedAlta, admins);
-        alta = new QuatriviumAlta(address(token), predictedCredit, predictedReserva);
+        alta = new QuatriviumAlta(address(token), predictedCredit, predictedReserva, address(fama));
         vm.stopPrank();
         token.mint(owner, 10_000 ether);
         vm.startPrank(owner, owner);
@@ -186,14 +186,6 @@ contract QuatriviumEip7702Test is Test {
         vm.prank(cuenta, cuenta);
         vm.expectRevert(QuatriviumFamaCaja.SoloEOA.selector);
         fama.canjearFamaRed(1);
-    }
-
-    function test_delegada_canjear_fama_revierte() public {
-        address cuenta = makeAddr("fama");
-        _delegar(cuenta);
-        vm.prank(cuenta, cuenta);
-        vm.expectRevert(QuatriviumFamaCaja.SoloEOA.selector);
-        fama.canjearFama(1);
     }
 
     function test_constructor_prestamo_revierte() public {
@@ -325,6 +317,6 @@ contract ContratoPuente {
     }
 
     function canjear() external {
-        fama.canjearFama(1);
+        fama.canjearFamaRed(1);
     }
 }

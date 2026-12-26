@@ -43,7 +43,6 @@ interface ICreditCaja {
  *         EIP-170: no vive en QuatriviumCredit.
  */
 contract QuatriviumFamaCaja is ReentrancyGuard {
-    uint256 public constant FAMA_POR_USDT = 100;
     uint256 public constant FAMA_POR_REFERIDO_L1 = 100;
     uint256 public constant FAMA_CANJE_POR_USDT = 250;
     uint256 public constant FAMA_POR_DIA_RACHA = 100;
@@ -62,12 +61,10 @@ contract QuatriviumFamaCaja is ReentrancyGuard {
     address public immutable alta;
     address public immutable reserva;
 
-    mapping(address => uint256) public famaCaja;
     /// @notice Fama de donar o aportar. Se ve en el perfil y no se canjea.
     mapping(address => uint256) public famaVisible;
     mapping(address => uint256) public famaRed;
     mapping(address => uint256) public famaRacha;
-    mapping(address => uint256) public famaCanjeada;
     mapping(address => uint256) public famaRedCanjeada;
 
     struct Racha {
@@ -113,12 +110,6 @@ contract QuatriviumFamaCaja is ReentrancyGuard {
         _;
     }
 
-    function famaDisponible(address usuario) public view returns (uint256) {
-        uint256 ganada = famaCaja[usuario];
-        uint256 cobrada = famaCanjeada[usuario];
-        return ganada > cobrada ? ganada - cobrada : 0;
-    }
-
     function famaRedEstado(address usuario) external view returns (uint256 ganada, uint256 cobrada) {
         ganada = famaRed[usuario];
         cobrada = famaRedCanjeada[usuario];
@@ -131,7 +122,7 @@ contract QuatriviumFamaCaja is ReentrancyGuard {
     }
 
     function famaPerfil(address usuario) public view returns (uint256) {
-        return famaCaja[usuario] + famaVisible[usuario] + famaRed[usuario] + famaRacha[usuario];
+        return famaVisible[usuario] + famaRed[usuario] + famaRacha[usuario];
     }
 
     function pagarDesdePool(address to, uint256 amount) external {
@@ -140,13 +131,7 @@ contract QuatriviumFamaCaja is ReentrancyGuard {
         ICreditCaja(credit).pagarCanje(token, to, amount);
     }
 
-    function acreditar(address who, uint256 pts) external onlyCredit {
-        if (who == address(0) || pts == 0) return;
-        famaCaja[who] += pts;
-        emit FamaAcreditada(who, pts);
-    }
-
-    /// @notice Reputación de donar o aportar. No entra en famaDisponible.
+    /// @notice Fama de donar o aportar. No se canjea: solo se ve en el perfil.
     function acreditarVisible(address who, uint256 pts) external onlyCredit {
         if (who == address(0) || pts == 0) return;
         famaVisible[who] += pts;
@@ -185,11 +170,9 @@ contract QuatriviumFamaCaja is ReentrancyGuard {
     }
 
     function wipe(address who) external onlyCredit {
-        famaCaja[who] = 0;
         famaVisible[who] = 0;
         famaRed[who] = 0;
         famaRacha[who] = 0;
-        famaCanjeada[who] = 0;
         famaRedCanjeada[who] = 0;
         delete racha[who];
         emit FamaBorrada(who);
@@ -295,31 +278,12 @@ contract QuatriviumFamaCaja is ReentrancyGuard {
         emit FamaCanjeada(msg.sender, fama, pago, token);
     }
 
-    function canjearFama(uint256 fama) external nonReentrant {
-        if (msg.sender != tx.origin || msg.sender.code.length != 0) revert SoloEOA();
-        ICreditCaja nucleo = ICreditCaja(credit);
-        // slither-disable-next-line unused-return // de usuarios solo importan el monto, el vencimiento y la mora
-        (, uint256 montoActivo, uint256 vencimiento, bool enMora,,) = nucleo.usuarios(msg.sender);
-        bool vencido = montoActivo > 0 && vencimiento > 0 && block.timestamp > vencimiento;
-        if (
-            !nucleo.cobradorListo(msg.sender)
-                || nucleo.dispersionCongelada(msg.sender)
-                || nucleo.esMoroso(msg.sender)
-                || enMora
-                || vencido
-        ) revert NoHumano();
-        if (fama < FAMA_CANJE_POR_USDT || fama % FAMA_CANJE_POR_USDT != 0) revert FamaInvalida();
-        if (fama > famaDisponible(msg.sender)) revert SinFama();
-        uint256 pago = (fama * 1e18) / FAMA_CANJE_POR_USDT;
-        famaCanjeada[msg.sender] += fama;
-        nucleo.pagarCanje(token, msg.sender, pago);
-        emit FamaCanjeada(msg.sender, fama, pago, token);
-    }
-
     /// @notice Suma el día de racha al invitador cuando su invitado pagó el alta con código.
-    /// @dev Lo llama el invitado o su invitador; el contrato de Alta deja la marca del pago.
+    /// @dev Lo llama el propio contrato de Alta al pagar con código; si el Alta no está
+    ///      enlazado, puede llamarlo el invitado o su invitador. La marca del pago la deja el Alta.
     function acreditarRachaAlta(address hijo) external {
-        if (msg.sender != tx.origin || msg.sender.code.length != 0) revert SoloEOA();
+        bool desdeAlta = msg.sender == alta;
+        if (!desdeAlta && (msg.sender != tx.origin || msg.sender.code.length != 0)) revert SoloEOA();
         if (hijo == address(0)) revert DestinoCero();
         if (rachaAltaContada[hijo]) revert SinCierre();
         if (!IAltaRacha(alta).registroHecho(hijo) || !IAltaRacha(alta).altaConCodigo(hijo)) {
@@ -328,7 +292,7 @@ contract QuatriviumFamaCaja is ReentrancyGuard {
         ICreditCaja nucleo = ICreditCaja(credit);
         (address padre,) = nucleo.redGenealogica(hijo);
         if (padre == address(0) || padre == hijo) revert SinCierre();
-        if (msg.sender != hijo && msg.sender != padre) revert SoloEOA();
+        if (!desdeAlta && msg.sender != hijo && msg.sender != padre) revert SoloEOA();
         rachaAltaContada[hijo] = true;
         _sumarDia(padre);
     }

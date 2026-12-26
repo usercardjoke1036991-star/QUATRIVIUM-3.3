@@ -144,7 +144,7 @@ describe('QuatriviumCredit - hardening', function () {
 
     const info = await contract.usuarios(user.address);
     await ethers.provider.send('evm_setNextBlockTimestamp', [
-      Number(info.vencimiento) + 48 * 60 * 60 + 10,
+      Number(info.vencimiento) + 30 * 24 * 60 * 60 + 10,
     ]);
     await ethers.provider.send('evm_mine');
 

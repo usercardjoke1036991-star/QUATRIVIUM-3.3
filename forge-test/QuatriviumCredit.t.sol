@@ -46,7 +46,7 @@ contract QuatriviumCreditForgeTest is Test {
             address(0)
         );
         new QuatriviumReserva(address(token), owner, predictedCredit, address(fama), predictedAlta, admins);
-        alta = new QuatriviumAlta(address(token), predictedCredit, predictedReserva);
+        alta = new QuatriviumAlta(address(token), predictedCredit, predictedReserva, address(fama));
         vm.stopPrank();
         require(address(credit) == predictedCredit, "credit pred");
         require(credit.famaHermano() == address(fama), "fama hermano");

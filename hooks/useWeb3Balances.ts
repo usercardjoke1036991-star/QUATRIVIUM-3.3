@@ -119,6 +119,8 @@ export interface UserInfo {
   };
   donatedUsd: number;
   altaPagada: boolean;
+  /** Alta pagada y nivel 1 pagado en cadena (cobradorListo). */
+  cobradorListo: boolean;
   famaVisible: number;
   famaRed: number;
   famaRacha: number;
@@ -212,6 +214,7 @@ const EMPTY_USER_INFO: UserInfo = {
   },
   donatedUsd: 0,
   altaPagada: false,
+  cobradorListo: false,
   famaVisible: 0,
   famaRed: 0,
   famaRacha: 0,
@@ -664,6 +667,15 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
             }
           } catch (e) {
             logErr('Error fetching alta status:', e);
+          }
+
+          try {
+            const listo = Boolean(await QuatriviumCreditService.cobradorListo(walletAddress));
+            if (live()) {
+              setUserInfo((prev) => ({ ...prev, cobradorListo: listo }));
+            }
+          } catch (e) {
+            logErr('Error fetching cobradorListo:', e);
           }
 
           loanReadsSettled = true;

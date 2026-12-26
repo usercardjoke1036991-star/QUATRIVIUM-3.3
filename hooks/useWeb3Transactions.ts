@@ -108,10 +108,10 @@ export const useWeb3Transactions = () => {
     );
   };
 
-  const solicitarPrestamo = async (tokenAddress: string, nivel = 0) => {
+  const solicitarPrestamo = async (tokenAddress: string, nivel = 0, tasaMaximaBP?: number) => {
     return executeTransaction(
       'solicitarPrestamo',
-      () => QuatriviumCreditService.solicitar(tokenAddress, nivel),
+      () => QuatriviumCreditService.solicitar(tokenAddress, nivel, tasaMaximaBP),
       t('loanIssued')
     );
   };

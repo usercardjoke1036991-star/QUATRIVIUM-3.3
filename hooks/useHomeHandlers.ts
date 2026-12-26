@@ -316,6 +316,7 @@ export const useHomeHandlers = ({
       Alert.alert(t('token'), t('tokenNotEnabledAlert'));
       return;
     }
+    const tasaTopeBps = Math.max(tier.interestBps, userInfo.curveRateBps || 0);
     if (
       !(await confirmFunds(
         'loanRequest',
@@ -325,8 +326,8 @@ export const useHomeHandlers = ({
           {
             to: getContractAddress(),
             abi: CONTRACT_ABI,
-            method: 'solicitarPrestamo',
-            args: [selectedToken.address, tier.id],
+            method: 'solicitarPrestamoConTope',
+            args: [selectedToken.address, tier.id, tasaTopeBps],
           },
           walletAddress,
           {
@@ -339,7 +340,7 @@ export const useHomeHandlers = ({
     )
       return;
     if (!(await ensureGasForTx())) return;
-    const result = await solicitarPrestamo(selectedToken.address, tier.id);
+    const result = await solicitarPrestamo(selectedToken.address, tier.id, tasaTopeBps);
     if (!result.success) {
       refetch();
       return;

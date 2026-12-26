@@ -146,8 +146,8 @@ contract QuatriviumMoneyHandler is Test {
             (, activo, vencimiento,,,) = credit.usuarios(actor);
         }
         if (activo == 0 || vencimiento == 0 || credit.castigado(actor) > 0) return;
-        if (block.timestamp <= vencimiento + 48 hours + 1 hours) {
-            vm.warp(vencimiento + 48 hours + 1 hours + 1);
+        if (block.timestamp <= vencimiento + 30 days + 1 hours) {
+            vm.warp(vencimiento + 30 days + 1 hours + 1);
         }
         vm.prank(address(0x1111), address(0x1111));
         credit.liquidate(actor, address(token));
@@ -216,7 +216,7 @@ contract QuatriviumInvariantTest is Test {
         );
         require(address(credit) == predictedCredit, "credit pred");
         reserva = new QuatriviumReserva(address(token), owner, address(credit), address(fama), predictedAlta, admins);
-        QuatriviumAlta alta = new QuatriviumAlta(address(token), address(credit), address(reserva));
+        QuatriviumAlta alta = new QuatriviumAlta(address(token), address(credit), address(reserva), address(fama));
         token.mint(owner, 20_000 ether);
         token.approve(address(credit), type(uint256).max);
         token.approve(address(reserva), type(uint256).max);

@@ -2410,7 +2410,7 @@ describe('account entry — password, email and session', () => {
     expect(service).to.not.include('const floor = 4n * 10n ** 18n');
     const altaRead = service.slice(
       service.indexOf('altaPagada:'),
-      service.indexOf('obtenerSaludAdmin')
+      service.indexOf('cobradorListo:')
     );
     expect(altaRead).to.include('registroHecho');
     expect(altaRead).to.not.match(/catch[\s\S]{0,80}return false/);
@@ -2423,6 +2423,7 @@ describe('account entry — password, email and session', () => {
     const balances = read('hooks', 'useWeb3Balances.ts');
     expect(balances).to.not.include('!isDemoAccount() || required');
     expect(balances).to.include('altaPagada: altaHecha');
+    expect(balances).to.include('cobradorListo: listo');
     const reserva = read('services', 'reservaService.ts');
     expect(reserva).to.not.include('apyBps: RESERVA_MAX_APY_BP');
     expect(read('components', 'ReservaSection.tsx')).to.include(
@@ -2463,8 +2464,8 @@ describe('account entry — password, email and session', () => {
     expect(es.guideCanjeBody).to.include('fama de red');
     expect(es.guideCanjeBody).to.include('no se canjea');
     expect(es.canjeViaCaja).to.include('no canjeable');
-    expect(es.liquidarLead).to.not.include('5%');
-    expect(es.liquidarDone).to.not.include('Premio enviado');
+    expect(es.liquidarLead).to.include('5 %');
+    expect(es.liquidarDone).to.include('premio del seguro');
     expect(es.historyMoraFame).to.include('Reputación');
     expect(es.referralRepScoreShort).to.include('{network}');
     expect(en.referralRepScoreShort).to.include('{network}');

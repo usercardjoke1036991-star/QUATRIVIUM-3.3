@@ -52,7 +52,7 @@ async function deployFamaAndCredit(
   );
   await reserva.waitForDeployment();
   const Alta = await ethers.getContractFactory('QuatriviumAlta');
-  const alta = await Alta.deploy(tokenAddr, creditAddr, reservaAddr);
+  const alta = await Alta.deploy(tokenAddr, creditAddr, reservaAddr, famaAddr);
   await alta.waitForDeployment();
   return { contract, fama, reserva, alta, sequencer };
 }

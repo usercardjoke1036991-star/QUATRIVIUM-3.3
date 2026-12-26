@@ -51,7 +51,7 @@ contract QuatriviumAuditForgeTest is Test {
             address(0)
         );
         new QuatriviumReserva(address(token), owner, predictedCredit, address(fama), predictedAlta, admins);
-        alta = new QuatriviumAlta(address(token), predictedCredit, predictedReserva);
+        alta = new QuatriviumAlta(address(token), predictedCredit, predictedReserva, address(fama));
         vm.stopPrank();
         require(address(credit) == predictedCredit, "credit pred");
 
@@ -111,7 +111,6 @@ contract QuatriviumAuditForgeTest is Test {
         _onboard(user);
         _donate(user, 2 ether);
         assertEq(fama.famaVisible(user), 200);
-        assertEq(fama.famaCaja(user), 0);
         assertEq(credit.donado(user), 2 ether);
     }
 
@@ -144,7 +143,7 @@ contract QuatriviumAuditForgeTest is Test {
         vm.prank(user, user);
         credit.solicitarPrestamo(address(token), 0);
         (, , uint256 vencimiento,,,) = credit.usuarios(user);
-        vm.warp(vencimiento + 48 hours + 10);
+        vm.warp(vencimiento + 30 days + 10);
         token.mint(user, 20 ether);
         vm.prank(user, user);
         vm.expectRevert(bytes(""));
@@ -158,7 +157,7 @@ contract QuatriviumAuditForgeTest is Test {
         vm.prank(user, user);
         credit.solicitarPrestamo(address(token), 0);
         (, , uint256 vencimiento,,,) = credit.usuarios(user);
-        vm.warp(vencimiento + 48 hours + 10);
+        vm.warp(vencimiento + 30 days + 10);
         token.mint(liquidator, 50 ether);
         vm.prank(liquidator);
         token.approve(address(credit), type(uint256).max);
@@ -233,7 +232,7 @@ contract QuatriviumAuditForgeTest is Test {
         vm.prank(user, user);
         credit.solicitarPrestamo(address(token), 0);
         (, , uint256 vencimiento,,,) = credit.usuarios(user);
-        vm.warp(vencimiento + 48 hours + 10);
+        vm.warp(vencimiento + 30 days + 10);
         token.mint(liquidator, 50 ether);
         vm.prank(liquidator);
         token.approve(address(credit), type(uint256).max);
@@ -265,11 +264,10 @@ contract QuatriviumAuditForgeTest is Test {
         credit.pagarPrestamo(address(token), total);
         _donate(user, 5 ether);
         assertEq(fama.famaVisible(user), 500);
-        assertEq(fama.famaDisponible(user), 0);
+        assertEq(fama.famaRed(user), 0);
         vm.prank(user, user);
         vm.expectRevert(QuatriviumFamaCaja.SinFama.selector);
-        fama.canjearFama(250);
-        assertEq(fama.famaCanjeada(user), 0);
+        fama.canjearFamaRed(250);
         _assertNav();
     }
 

@@ -3,7 +3,7 @@ const { ethers } = require('hardhat');
 const { deployProtocol, seedPool, registerAndFund, qualifyCollector } = require('./helpers.cjs');
 
 describe('Fama de donación y de depósito no sale del pool', function () {
-  it('donar, canjear y devolver no saca LUSD del pool', async () => {
+  it('donar da fama visible y ninguna fama canjeable', async () => {
     const { token, contract, fama, owner, user, tokenAddr } = await deployProtocol();
     await seedPool(token, contract, owner, '5000');
     await registerAndFund(token, contract, user, '20');
@@ -19,14 +19,10 @@ describe('Fama de donación y de depósito no sale del pool', function () {
     const cajaBefore = await token.balanceOf(await contract.getAddress());
     await contract.connect(user).donar(tokenAddr, gift);
     expect(await fama.famaVisible(user.address)).to.equal(100000n);
-    expect(await fama.famaDisponible(user.address)).to.equal(0n);
+    expect(await fama.famaRed(user.address)).to.equal(0n);
     expect(await token.balanceOf(owner.address)).to.be.gte(gift);
-
-    await expect(fama.connect(user).canjearFama(250n)).to.be.revertedWithCustomError(
-      fama,
-      'SinFama'
-    );
-    await token.connect(owner).transfer(user.address, gift);
+    expect(fama.interface.hasFunction('canjearFama')).to.equal(false);
+    expect(fama.interface.hasFunction('famaDisponible')).to.equal(false);
     expect(await contract.totalLiquidity(tokenAddr)).to.equal(poolBefore);
     expect(await token.balanceOf(await contract.getAddress())).to.equal(cajaBefore);
   });
@@ -45,11 +41,7 @@ describe('Fama de donación y de depósito no sale del pool', function () {
     const poolBefore = await contract.totalLiquidity(tokenAddr);
     await contract.connect(user).depositarLiquidez(tokenAddr, amount);
     expect(await fama.famaVisible(user.address)).to.equal(1000n);
-    expect(await fama.famaDisponible(user.address)).to.equal(0n);
-    await expect(fama.connect(user).canjearFama(250n)).to.be.revertedWithCustomError(
-      fama,
-      'SinFama'
-    );
+    expect(await fama.famaRed(user.address)).to.equal(0n);
     expect(await contract.totalLiquidity(tokenAddr)).to.be.gt(poolBefore);
   });
 

@@ -19,6 +19,9 @@ interface FameCanjeSectionProps {
   famaRacha?: number;
   famaRedCanjeada?: number;
   famaRedDisponible?: number;
+  altaPagada?: boolean;
+  cobradorListo?: boolean;
+  sinBloqueo?: boolean;
   canRedeem: boolean;
   tokenSymbol: string;
   isPaying?: boolean;
@@ -35,6 +38,9 @@ export function FameCanjeSection({
   famaRacha = 0,
   famaRedCanjeada = 0,
   famaRedDisponible = 0,
+  altaPagada = false,
+  cobradorListo = false,
+  sinBloqueo = false,
   canRedeem,
   tokenSymbol,
   isPaying = false,
@@ -48,12 +54,34 @@ export function FameCanjeSection({
   const famaNeed = famaNeededForUsdt(usdtWanted);
   const available = famaRedDisponible;
   const maxUsdt = maxCanjeUsdt(available);
-  const ready = Boolean(canRedeem && usdtWanted >= 1 && famaNeed > 0 && famaNeed <= available);
+  const conditions = [
+    { key: 'alta', label: t('canjeCondAlta'), ok: altaPagada },
+    { key: 'nivel1', label: t('canjeCondNivel1'), ok: cobradorListo },
+    { key: 'limpio', label: t('canjeCondLimpio'), ok: sinBloqueo },
+    { key: 'fama', label: t('canjeCondFama'), ok: available >= FAMA_CANJE_POR_LUSD },
+  ];
+  const conditionsOk = conditions.every((condition) => condition.ok);
+  const ready = Boolean(
+    canRedeem && conditionsOk && usdtWanted >= 1 && famaNeed > 0 && famaNeed <= available
+  );
 
   return (
     <View style={styles.stack}>
       <AppText style={[styles.lead, { color: colors.textMuted }]}>{t('canjeLead')}</AppText>
-      <AppText style={[styles.meta, { color: colors.textMuted }]}>{t('canjeNoLevelLock')}</AppText>
+      <AppText style={[styles.meta, { color: colors.textMuted }]}>{t('canjeCondTitle')}</AppText>
+      <View style={styles.stack}>
+        {conditions.map((condition) => (
+          <AppText
+            key={condition.key}
+            style={[styles.meta, { color: condition.ok ? colors.success : colors.warnText }]}
+          >
+            {`${condition.ok ? '✓' : '✗'} ${condition.label}`}
+          </AppText>
+        ))}
+      </View>
+      {!conditionsOk ? (
+        <AppText style={[styles.warn, { color: colors.warnText }]}>{t('canjeCondBlocked')}</AppText>
+      ) : null}
       <AppText style={[styles.meta, { color: colors.textMuted }]}>
         {t('canjeHow', {
           fameUsdt: String(FAMA_PER_LUSD),
@@ -83,7 +111,7 @@ export function FameCanjeSection({
       <View style={styles.row}>
         {CANJE_LUSD_BUTTONS.map((usd) => {
           const need = famaNeededForUsdt(usd);
-          const enabled = canRedeem && !isPaying && need <= available;
+          const enabled = canRedeem && conditionsOk && !isPaying && need <= available;
           return (
             <TouchableOpacity
               key={usd}

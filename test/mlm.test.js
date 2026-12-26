@@ -118,7 +118,6 @@ describe('QuatriviumCredit - Unilevel MLM', function () {
     expectAmt(founderCut + gen1 + gen2 + gen3 + poolInterest, debt.interes);
     expect((await contract.redGenealogica(user.address)).bonoActivacionCobrado).to.equal(true);
     expect(await contract.reputacion(padre.address)).to.equal(300n);
-    expect(await fama.famaCaja(padre.address)).to.equal(0n);
     expect(await fama.famaPorGeneracion(1)).to.equal(0n);
     expectAmt(await fama.famaPorGeneracion(2), 53n);
     expectAmt(await fama.famaRed(abuelo.address), 53n);
@@ -357,7 +356,6 @@ describe('QuatriviumCredit - Unilevel MLM', function () {
       await fama.famaRedCanjeada(padre.address)
     );
     expect(await contract.reputacion(padre.address)).to.equal(padreRep0 + 100n);
-    expect(await fama.famaCaja(padre.address)).to.equal(0n);
     expectAmt((await fama.famaRed(owner.address)) - founderFame0, 153n);
 
     const padreBefore = await token.balanceOf(padre.address);
@@ -379,7 +377,6 @@ describe('QuatriviumCredit - Unilevel MLM', function () {
     const red = await contract.obtenerRedReputacion(padre.address);
     expect(red.puntos).to.equal(await fama.famaRed(padre.address));
     expect(red.bonosCobrados).to.equal(await fama.famaRedCanjeada(padre.address));
-    expect(await fama.famaCaja(padre.address)).to.equal(0n);
     expectAmt((await fama.famaRed(owner.address)) - founderFame0, 5n * 153n);
     await assertNavInvariant(token, contract, tokenAddr, contractAddr);
   });
@@ -401,12 +398,10 @@ describe('QuatriviumCredit - Unilevel MLM', function () {
     await registerAndFund(token, contract, a, '20');
     expect(await contract.reputacion(a.address)).to.equal(100n);
     expect(await contract.reputacion(owner.address)).to.equal(100n);
-    expect(await fama.famaCaja(a.address)).to.equal(0n);
 
     await contract.connect(b).registrarHumanoConPadre(a.address);
     expect(await contract.reputacion(b.address)).to.equal(100n);
     expect(await contract.reputacion(a.address)).to.equal(100n);
-    expect(await fama.famaCaja(a.address)).to.equal(0n);
 
     await contract.connect(c).registrarHumanoConPadre(b.address);
     expect(await contract.reputacion(c.address)).to.equal(100n);
@@ -429,7 +424,6 @@ describe('QuatriviumCredit - Unilevel MLM', function () {
     expect((await contract.obtenerRedReputacion(owner.address)).puntos).to.equal(
       await fama.famaRed(owner.address)
     );
-    expect(await fama.famaCaja(b.address)).to.equal(0n);
     expect(await fama.famaRed(a.address)).to.equal(53n);
     expect(await contract.reputacion(b.address)).to.equal(300n);
     expect(await contract.reputacion(a.address)).to.equal(100n);

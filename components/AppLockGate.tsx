@@ -114,6 +114,7 @@ import {
   type UserProfile,
 } from '../services/userProfile';
 import { PublicIdentityForm } from './PublicIdentityForm';
+import { PhraseQuiz } from './PhraseQuiz';
 import { isValidUsername, normalizeUsername } from '../utils/usernamePolicy';
 import { lockSponsorOnce } from '../services/sponsorLock';
 import { resolveSponsorInput } from '../utils/sponsorLock';
@@ -209,6 +210,12 @@ export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
   const [missBound, setMissBound] = useState('');
   const [pendingPhrase, setPendingPhrase] = useState('');
   const [phraseAcked, setPhraseAcked] = useState(false);
+  const [phraseQuizStage, setPhraseQuizStage] = useState(false);
+
+  useEffect(() => {
+    setPhraseQuizStage(false);
+    setPhraseAcked(false);
+  }, [pendingPhrase]);
   const [accountUsername, setAccountUsername] = useState('');
   const [inviteDraft, setInviteDraft] = useState('');
   const [inviteError, setInviteError] = useState('');
@@ -1550,32 +1557,35 @@ export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
 
           {phraseRevealStage ? (
             <View style={styles.passwordBlock}>
-              <AppTextInput
-                value={pendingPhrase}
-                editable={false}
-                multiline
-                style={[
-                  styles.passwordInput,
-                  styles.phraseInput,
-                  {
-                    backgroundColor: colors.inputBg,
-                    borderColor: colors.inputBorder,
-                    color: colors.text,
-                  },
-                ]}
-              />
-              <TouchableOpacity
-                onPress={() => setPhraseAcked((value) => !value)}
-                style={styles.switchMode}
-                accessibilityRole="checkbox"
-                accessibilityState={{ checked: phraseAcked }}
-              >
-                <AppText style={[styles.switchText, { color: colors.primary }]}>
-                  {phraseAcked
-                    ? `${t('createPhraseAck')}: ${t('loanConfirmOn')}`
-                    : t('createPhraseAck')}
-                </AppText>
-              </TouchableOpacity>
+              {phraseQuizStage ? (
+                <PhraseQuiz phrase={pendingPhrase} onSolved={() => setPhraseAcked(true)} />
+              ) : (
+                <>
+                  <AppTextInput
+                    value={pendingPhrase}
+                    editable={false}
+                    multiline
+                    style={[
+                      styles.passwordInput,
+                      styles.phraseInput,
+                      {
+                        backgroundColor: colors.inputBg,
+                        borderColor: colors.inputBorder,
+                        color: colors.text,
+                      },
+                    ]}
+                  />
+                  <TouchableOpacity
+                    onPress={() => setPhraseQuizStage(true)}
+                    style={styles.switchMode}
+                    accessibilityRole="button"
+                  >
+                    <AppText style={[styles.switchText, { color: colors.primary }]}>
+                      {t('createPhraseAck')}
+                    </AppText>
+                  </TouchableOpacity>
+                </>
+              )}
               <TouchableOpacity
                 disabled={!phraseAcked || busy}
                 onPress={() => void confirmCreatedPhrase()}

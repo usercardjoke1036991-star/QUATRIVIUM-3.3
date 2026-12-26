@@ -120,6 +120,37 @@ Sigue abierto: los dos hallazgos bajos del alta (S-01 y S-02), los tests que sol
 
 Antes de dinero real hace falta una auditoría externa y una billetera de fundador de varias firmas o física (`CONFIRM_FOUNDER_WALLET=yes`). Cuando Jose lo ordene, y nada de esto se ha hecho: compilar el APK y su SHA-256, desplegar en Arbitrum One y llenar `constants/deployedAddresses.ts`, publicar huella y hash en `QuatriviumApk`, IPFS y ENS.
 
+## Cuarta pasada (2026-12-26): tope de tasa, canje, frase y tres cambios de contrato
+
+Sin desplegar (orden del dueño: todavía no se despliega). Todo verificado en local.
+
+### App
+
+| Punto | Qué se hizo | Dónde |
+| --- | --- | --- |
+| A1 · Tope de tasa | La app pide el préstamo con `solicitarPrestamoConTope(token, nivel, tasa)` pasando **la misma tasa que muestra la tarjeta** (`max(tasa del nivel, curva)`). Se añadió `error TasaSubio()` al ABI y el texto `errRateChanged` en 17 idiomas. | `constants/contractConfig.ts`, `services/quatriviumCreditService.ts`, `hooks/useWeb3Transactions.ts`, `hooks/useHomeHandlers.ts`, `utils/txErrors.ts`, locales |
+| A2 · Canje con condiciones | `FameCanjeSection` muestra las 4 condiciones con ✓/✗ (alta pagada, nivel 1 pagado, sin mora/congelado/vencido, 250 de fama o más) y apaga el botón y las fichas si falta una. Datos nuevos: `cobradorListo` en el servicio y en `useWeb3Balances`. `canjeNoLevelLock` se retiró y entraron `canjeCondTitle`, `canjeCondAlta`, `canjeCondNivel1`, `canjeCondLimpio`, `canjeCondFama`, `canjeCondBlocked` (17 idiomas). El piso del 20 % sigue solo en el contrato. | `components/FameCanjeSection.tsx`, `app/index.tsx`, `hooks/useWeb3Balances.ts`, `services/quatriviumCreditService.ts`, `constants/contractConfig.ts`, locales |
+| A3 · Frase en desorden | Nuevo `utils/phraseQuiz.ts` (barajar, 4 posiciones, distractores de la misma frase, `isPhraseQuizSolved`) y `components/PhraseQuiz.tsx`. Se pide antes de marcar la frase como respaldada, en el alta (`AppLockGate`) y en Seguridad (`SecuritySettings`); la frase se oculta antes del quiz. Sirve para 12 y 24 palabras. Claves `phraseQuizTitle/Lead/Slot/Wrong/Done` en 17 idiomas. | `utils/phraseQuiz.ts`, `components/PhraseQuiz.tsx`, `components/AppLockGate.tsx`, `components/SecuritySettings.tsx`, locales |
+
+### Contrato
+
+| Punto | Qué se hizo | Dónde |
+| --- | --- | --- |
+| C1 · Fama de caja muerta | Se eliminaron `acreditar`, `canjearFama`, `famaDisponible`, `famaCaja`, `famaCanjeada` y la constante `FAMA_POR_USDT`. `famaPerfil` queda `visible + red + racha`. ABI de Fama y pruebas actualizadas: el camino ya no existe (se comprueba con `interface.hasFunction`). FamaCaja baja a 8 124 bytes. | `contracts/QuatriviumFamaCaja.sol`, `contracts/interfaces/IQuatriviumFamaCaja.sol`, `constants/famaConfig.ts`, pruebas |
+| C2 · Racha en cadena desde el Alta | `QuatriviumAlta` recibe `famaCaja` en el constructor y, al pagar con código, llama a `acreditarRachaAlta(hijo)` en la misma transacción (con `try/catch`, para que un fallo no bloquee el alta). `acreditarRachaAlta` acepta al Alta como llamador; el EOA (invitado o invitador) sigue pudiendo llamar si hiciera falta. El día ya no depende de la app. | `contracts/QuatriviumAlta.sol`, `contracts/QuatriviumFamaCaja.sol`, `scripts/deploySovereign.cjs`, `test/helpers.cjs`, pruebas de racha y de fase 1 |
+| C3 · Liquidación a 30 días con premio | `liquidate` exige `vencimiento + GRACIA_MORA` (30 días) + la gracia del secuenciador; se retiró `LIQUIDACION_GRACIA` (48 h). Premio: `PREMIO_LIQUIDACION_BP = 500` (5 % de lo que cubra el seguro), pagado del `fondoSeguro` con tope en lo que sobre del seguro tras cubrir; el evento `LiquidationExecuted` lleva el premio real. Textos `liquidarLead/Confirm/Done` reescritos en 17 idiomas. | `contracts/QuatriviumCredit.sol`, locales, pruebas Hardhat y Forge |
+
+### Verificación (2026-12-26, sin APK y sin desplegar)
+
+- `npm run typecheck` (i18n 852 claves, 17 idiomas, `copiedLongEn=0`, servicios externos): verde.
+- `npm run lint` y Prettier: verde.
+- Hardhat: 517 pruebas verdes.
+- Forge (`--fuzz-runs 64`, invariantes): 94 verdes.
+- Tamaños: Credit 22 603 (1 973 libres), FamaCaja 8 124, Alta 4 330, Reserva 10 307.
+- Prueba nueva: `test/app-tasa-canje-frase.test.js`.
+
+Pendiente y decidido con el dueño: `aportar`/`donar` se queda solo como estatus (sin dividendo ni canje), el ranking no se toca, el fundador sigue con una sola llave, y los textos de Reserva, identidad, comisiones congeladas y alta no reembolsable se quedan como están.
+
 ## Tercera pasada (2026-12-26): arreglos y auditoría de honestidad
 
 No se creó APK en esta pasada (pedido expreso). Todo lo demás se corrigió y se verificó con las suites locales.

@@ -3,20 +3,16 @@ import { ZERO_ADDRESS } from './arbitrum';
 import { DEPLOYED_MAINNET } from './deployedAddresses';
 
 export const FAMA_ABI = [
-  'function FAMA_POR_USDT() view returns (uint256)',
   'function FAMA_POR_REFERIDO_L1() view returns (uint256)',
   'function famaPorGeneracion(uint8 gen) view returns (uint256)',
   'function FAMA_CANJE_POR_USDT() view returns (uint256)',
   'function FAMA_POR_DIA_RACHA() view returns (uint256)',
   'function credit() view returns (address)',
   'function token() view returns (address)',
-  'function famaCaja(address) view returns (uint256)',
   'function famaVisible(address) view returns (uint256)',
   'function famaRed(address) view returns (uint256)',
   'function famaRacha(address) view returns (uint256)',
-  'function famaCanjeada(address) view returns (uint256)',
   'function famaRedCanjeada(address) view returns (uint256)',
-  'function famaDisponible(address) view returns (uint256)',
   'function famaRedDisponible(address) view returns (uint256)',
   'function famaPerfil(address) view returns (uint256)',
   'function canjearFamaRed(uint256 fama)',

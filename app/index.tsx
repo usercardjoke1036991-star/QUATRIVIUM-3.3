@@ -772,6 +772,9 @@ function HomeScreenWithHooks() {
             famaRacha={userInfo.famaRacha || 0}
             famaRedCanjeada={userInfo.famaRedCanjeada || 0}
             famaRedDisponible={userInfo.famaRedDisponible || 0}
+            altaPagada={Boolean(userInfo.altaPagada)}
+            cobradorListo={Boolean(userInfo.cobradorListo)}
+            sinBloqueo={Boolean(!userInfo.isDelinquent && !userInfo.referral.royaltiesCongeladas)}
             canRedeem={Boolean(
               servicesOpen &&
                 creditReady &&

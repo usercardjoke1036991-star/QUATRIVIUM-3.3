@@ -97,6 +97,7 @@ const REVERT_KEYS: [string, TranslationKey][] = [
   ['donate-real-only', 'donateRealOnly'],
   ['access-not-ready', 'creditAccessPending'],
   ['canje-legacy', 'canjeLegacy'],
+  ['TasaSubio', 'errRateChanged'],
   ['FamaInvalida', 'errInvalidAmount'],
   ['SinFama', 'canjeNeedPoints'],
   ['SoloEOA', 'errInternalOnly'],

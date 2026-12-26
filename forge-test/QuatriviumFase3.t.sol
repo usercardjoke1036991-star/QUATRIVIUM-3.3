@@ -113,7 +113,7 @@ contract QuatriviumFase3Test is Test {
             }
         }
 
-        vm.warp(block.timestamp + 7 days + 48 hours + 1);
+        vm.warp(block.timestamp + 7 days + 30 days + 1);
         address liquidador = address(0x1111);
         token.mint(liquidador, malos * 3 ether);
         vm.prank(liquidador, liquidador);
@@ -129,9 +129,10 @@ contract QuatriviumFase3Test is Test {
         uint256 corte = (interes * 1500) / 10000;
         uint256 bueno = interes - corte;
         // Cada alta aporta 2 LUSD al sistema y el impago castiga 1 LUSD de principal.
-        // El castigo no paga premio: el liquidador no se lleva nada del sistema.
-        uint256 premio = 0;
-        int256 esperado = int256(buenos * (2 ether + bueno) + malos * 1 ether) - int256(malos * premio);
+        // El liquidador cobra el 5 % de lo que cubre el seguro: 0,05 LUSD por impago.
+        uint256 premio = token.balanceOf(liquidador) - malos * 3 ether;
+        assertEq(premio, (malos * 1 ether * 500) / 10000, "premio liquidador");
+        int256 esperado = int256(buenos * (2 ether + bueno) + malos * 1 ether) - int256(premio);
         int256 ganancia = sistema - int256(n * 1 ether + buenos * 1 ether);
         int256 fondoDelta = int256(fondo1) - int256(fondo0);
         int256 poolDelta = int256(liq1) - int256(liq0);
@@ -182,7 +183,7 @@ contract QuatriviumFase3Test is Test {
             predictedAlta,
             admins
         );
-        alta = new QuatriviumAlta(address(token), predictedCredit, predictedReserva);
+        alta = new QuatriviumAlta(address(token), predictedCredit, predictedReserva, address(fama));
         require(address(credit) == predictedCredit, "pred");
     }
 
@@ -210,7 +211,7 @@ contract QuatriviumFase3Test is Test {
         credit.solicitarPrestamo(address(token), 1);
 
         (, uint256 principal, uint256 vencimiento,,,) = credit.usuarios(deudor);
-        vm.warp(vencimiento + 48 hours + 2 hours);
+        vm.warp(vencimiento + 30 days + 2 hours);
 
         address liq = address(0x1111);
         uint256 suma = _caja(token, credit, alta, reserva, deudor, liq);
@@ -219,7 +220,7 @@ contract QuatriviumFase3Test is Test {
         vm.prank(liq, liq);
         credit.liquidate(deudor, address(token));
 
-        assertEq(token.balanceOf(liq), 0, "sin premio");
+        assertEq(token.balanceOf(liq), (principal * 500) / 10000, "premio del 5 %");
         assertEq(credit.castigado(deudor), principal, "castigo = principal");
         assertEq(credit.outstandingLoans(address(token)), 0);
         assertEq(_caja(token, credit, alta, reserva, deudor, liq), suma);

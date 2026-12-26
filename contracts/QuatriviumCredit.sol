@@ -39,7 +39,8 @@ contract QuatriviumCredit is ReentrancyGuard {
     uint256 public constant TIMELOCK_DELAY = 72 hours;
     uint256 public constant PAUSA_PRESTAMOS = 7 days;
     uint256 public constant COOLDOWN_PRESTAMO = 48 hours;
-    uint256 public constant LIQUIDACION_GRACIA = 48 hours;
+    /// @notice Premio al liquidador: 5 % de lo que cubra el fondo de seguro.
+    uint256 public constant PREMIO_LIQUIDACION_BP = 500;
     uint256 public constant SEQUENCER_GRACIA = 1 hours;
     uint256 internal constant GRACIA_MORA = 30 days;
     uint256 internal constant FAMA_POR_DIA_MORA = 10;
@@ -912,9 +913,10 @@ contract QuatriviumCredit is ReentrancyGuard {
         } catch {}
     }
 
-    /// @notice Castigo contable de un impago, sin premio. La deuda no se borra: el deudor sigue
-    ///         debiendo, sigue moroso y no puede pedir hasta pagarla entera. Lo que pague después
-    ///         vuelve al pool. Se puede llamar una vez por préstamo.
+    /// @notice Castigo contable de un impago pasada la gracia de 30 días. La deuda no se borra:
+    ///         el deudor sigue debiendo, sigue moroso y no puede pedir hasta pagarla entera.
+    ///         Quien liquida cobra el 5 % de lo que cubra el fondo de seguro. Lo que pague
+    ///         después vuelve al pool. Se puede llamar una vez por préstamo.
     function liquidate(address deudor, address tokenAddress) external nonReentrant onlySupportedToken(tokenAddress) {
         _soloEOA();
         require(msg.sender != deudor, "self");
@@ -924,7 +926,7 @@ contract QuatriviumCredit is ReentrancyGuard {
         require(castigado[deudor] == 0, "ya castigado");
         (uint256 extra, bool posponer) = _syncSequencer(usuarios[deudor].vencimiento);
         if (posponer) revert SequencerNoListo();
-        if (block.timestamp <= usuarios[deudor].vencimiento + LIQUIDACION_GRACIA + extra) {
+        if (block.timestamp <= usuarios[deudor].vencimiento + GRACIA_MORA + extra) {
             revert GraciaLiquidacion();
         }
 
@@ -938,10 +940,15 @@ contract QuatriviumCredit is ReentrancyGuard {
 
         uint256 fondo = fondoSeguro[tokenAddress];
         uint256 cubierto = principalRestante <= fondo ? principalRestante : fondo;
+        uint256 premio = (cubierto * PREMIO_LIQUIDACION_BP) / 10000;
+        if (premio > fondo - cubierto) premio = fondo - cubierto;
         if (cubierto > 0) {
-            fondoSeguro[tokenAddress] = fondo - cubierto;
             totalImpagoCubierto += cubierto;
         }
+        if (cubierto + premio > 0) {
+            fondoSeguro[tokenAddress] = fondo - cubierto - premio;
+        }
+        if (premio > 0) stableTokens[tokenAddress].safeTransfer(msg.sender, premio);
         uint256 perdida = principalRestante - cubierto;
         if (perdida > 0) {
             if (totalLiquidity[tokenAddress] < perdida) revert PerdidaPool();
@@ -954,7 +961,7 @@ contract QuatriviumCredit is ReentrancyGuard {
         // La quita fija de reputación no sale aquí a las 48 h: espera GRACIA_MORA.
         _aplicarCastigoReputacionMora(deudor);
 
-        emit LiquidationExecuted(msg.sender, deudor, tokenAddress, restante, 0);
+        emit LiquidationExecuted(msg.sender, deudor, tokenAddress, restante, premio);
         emit LoanLiquidated(deudor, msg.sender, tokenAddress, restante);
     }
 
