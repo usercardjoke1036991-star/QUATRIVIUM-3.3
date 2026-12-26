@@ -31,8 +31,9 @@ describe('Alta 15 LUSD', function () {
     expectAmt((await token.balanceOf(owner.address)) - fundadorAntes, ethers.parseUnits('12', 18));
     expectAmt((await reserva.bote()) - boteAntes, UNO());
     expectAmt((await token.balanceOf(await reserva.getAddress())) - boteAntes, UNO());
-    expectAmt((await contract.totalLiquidity(tokenAddr)) - liqAntes, dos - dos / 20n);
+    expectAmt((await contract.totalLiquidity(tokenAddr)) - liqAntes, ((dos - dos / 20n) * 3n) / 4n);
     expectAmt((await contract.fondoSeguro(tokenAddr)) - seguroAntes, dos / 20n);
+    expectAmt(await contract.huchaPremios(tokenAddr), (dos - dos / 20n) / 4n);
     expectAmt(await token.balanceOf(await alta.getAddress()), 0n);
     expectAmt(userAntes - (await token.balanceOf(user.address)), ALTA());
     expectAmt(await contract.verificadoAlPool(user.address), dos);
@@ -60,8 +61,9 @@ describe('Alta 15 LUSD', function () {
     expectAmt(userAntes - (await token.balanceOf(user.address)), ethers.parseUnits('14', 18));
     expectAmt((await token.balanceOf(owner.address)) - fundadorAntes, UNO());
     expectAmt((await reserva.bote()) - boteAntes, UNO());
-    expectAmt((await contract.totalLiquidity(tokenAddr)) - liqAntes, dos - dos / 20n);
+    expectAmt((await contract.totalLiquidity(tokenAddr)) - liqAntes, ((dos - dos / 20n) * 3n) / 4n);
     expectAmt((await contract.fondoSeguro(tokenAddr)) - seguroAntes, dos / 20n);
+    expectAmt(await contract.huchaPremios(tokenAddr), ((dos - dos / 20n) / 4n) * 2n);
     expectAmt(await token.balanceOf(await alta.getAddress()), 0n);
     expectAmt(await contract.verificadoAlPool(user.address), dos);
     expectAmt(await contract.reservaPrimera(user.address), UNO());
@@ -136,7 +138,7 @@ describe('Alta 15 LUSD', function () {
     expect(await alta.registroHecho(owner.address)).to.equal(true);
     const dos = ethers.parseUnits('2', 18);
     expectAmt((await reserva.bote()) - boteAntes, UNO());
-    expectAmt((await contract.totalLiquidity(tokenAddr)) - liqAntes, dos - dos / 20n);
+    expectAmt((await contract.totalLiquidity(tokenAddr)) - liqAntes, ((dos - dos / 20n) * 3n) / 4n);
   });
 
   it('con Alta el sello no entra por pagarVerificacion directo', async () => {

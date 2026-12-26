@@ -6,6 +6,7 @@ import {
   formatRankLabel,
   getRankForLevel,
   rankGalleryRow,
+  rankLabelColor,
   romanDivision,
   type RankFamily,
 } from '../constants/ranks';
@@ -30,7 +31,7 @@ export const RankLadder: React.FC<RankLadderProps> = ({
   onWearFrame,
 }) => {
   const { t } = useI18n();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const current = getRankForLevel(clampLoanLevel(userLevel || 1));
   const [family, setFamily] = useState<RankFamily>(current.family);
   const row = useMemo(() => rankGalleryRow(family), [family]);
@@ -68,7 +69,10 @@ export const RankLadder: React.FC<RankLadderProps> = ({
             >
               <RankMedal level={band.from} rank={sample} size={28} dimmed={!reached} />
               <AppText
-                style={[styles.chipText, { color: reached ? sample.text : colors.textMuted }]}
+                style={[
+                  styles.chipText,
+                  { color: reached ? rankLabelColor(sample, isDark) : colors.textMuted },
+                ]}
                 numberOfLines={1}
               >
                 {t(sample.nameKey)}
@@ -99,11 +103,16 @@ export const RankLadder: React.FC<RankLadderProps> = ({
               <RankFrame level={rank.level} size={42} label={caption} showLabel>
                 <AnonymousFace size={42} square />
               </RankFrame>
-              <AppText style={[styles.roman, { color: rank.text }]}>
+              <AppText style={[styles.roman, { color: rankLabelColor(rank, isDark) }]}>
                 {romanDivision(rank.division)}
               </AppText>
               {isFounder ? (
-                <AppText style={[styles.wear, { color: mine ? rank.text : colors.textMuted }]}>
+                <AppText
+                  style={[
+                    styles.wear,
+                    { color: mine ? rankLabelColor(rank, isDark) : colors.textMuted },
+                  ]}
+                >
                   {mine ? t('wearingFrame') : t('wearFrame')}
                 </AppText>
               ) : null}

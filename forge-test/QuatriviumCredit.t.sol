@@ -43,6 +43,7 @@ contract QuatriviumCreditForgeTest is Test {
             address(token),
             admins,
             address(fama),
+            address(0),
             address(0)
         );
         new QuatriviumReserva(address(token), owner, predictedCredit, address(fama), predictedAlta, admins);

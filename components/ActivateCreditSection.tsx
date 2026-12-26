@@ -50,14 +50,14 @@ export const ActivateCreditSection: React.FC<ActivateCreditSectionProps> = ({
       </View>
 
       <View style={styles.cycle}>
-        {(['jobCycle1', 'jobCycle2', 'jobCycle3', 'jobCycle4', 'jobCycle5'] as const).map(
-          (key, index) => (
-            <View key={key} style={styles.cycleRow}>
-              <AppText style={[styles.cycleNum, { color: colors.primary }]}>{index + 1}</AppText>
-              <AppText style={[styles.cycleText, { color: colors.text }]}>{t(key)}</AppText>
-            </View>
-          )
-        )}
+        {(
+          ['jobCycle1', 'jobCycle2', 'jobCycle3', 'jobCycle4', 'jobCycle5', 'jobCycle6'] as const
+        ).map((key, index) => (
+          <View key={key} style={styles.cycleRow}>
+            <AppText style={[styles.cycleNum, { color: colors.primary }]}>{index + 1}</AppText>
+            <AppText style={[styles.cycleText, { color: colors.text }]}>{t(key)}</AppText>
+          </View>
+        ))}
       </View>
 
       {showInfo ? (

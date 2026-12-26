@@ -9,8 +9,9 @@ contract QuatriviumCreditHarness is QuatriviumCredit {
         address usdt,
         address[] memory admins_,
         address famaHermano_,
-        address sequencerFeed_
-    ) QuatriviumCredit(usdt, admins_, famaHermano_, sequencerFeed_) {}
+        address sequencerFeed_,
+        address ranking_
+    ) QuatriviumCredit(usdt, admins_, famaHermano_, sequencerFeed_, ranking_) {}
 
     function forceNivel(address usuario, uint256 nivel) external {
         progresoUsuarios[usuario].nivelActual = nivel;

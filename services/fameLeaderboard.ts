@@ -8,7 +8,7 @@ import {
   isContractConfigured,
 } from '../constants/rpcConfig';
 import { rosterFromSignupEvents } from '../utils/fameRoster';
-import { attachCombinedScores, type FamePlayer } from '../utils/fameRankings';
+import type { FamePlayer } from '../utils/fameRankings';
 
 const CHUNK = 4000;
 const CHUNK_CONCURRENCY = 3;
@@ -346,27 +346,26 @@ export async function loadFameLeaderboard(viewerAddress = ''): Promise<FameLeade
     }
   }
 
-  const players = attachCombinedScores(
-    roster.map((address, index) => {
-      const keyAddr = address.toLowerCase();
-      const loansPaid = Math.max(closed.get(keyAddr) || 0, paidCount.get(keyAddr) || 0);
-      return {
-        address,
-        userNumber: index + 1,
-        referrals: referrals.get(keyAddr) || 0,
-        loansRequested: requested.get(keyAddr) || 0,
-        loansPaid,
-        paidUsd: Number(formatUnits(paidWei.get(keyAddr) || 0n, 18)) || 0,
-        fame: fame.get(keyAddr) || 0,
-        streakDays: streak.get(keyAddr) || 0,
-        level: levels.get(keyAddr) || 1,
-        bonuses: bonusCount.get(keyAddr) || 0,
-        bonusUsd: Number(formatUnits(bonusWei.get(keyAddr) || 0n, 18)) || 0,
-        delinquent: Boolean(mora.get(keyAddr)),
-        combined: 0,
-      };
-    })
-  );
+  // Los puntos los calcula utils/rankingPoints con las cuatro tablas; aquí solo van los hechos.
+  const players: FamePlayer[] = roster.map((address, index) => {
+    const keyAddr = address.toLowerCase();
+    const loansPaid = Math.max(closed.get(keyAddr) || 0, paidCount.get(keyAddr) || 0);
+    return {
+      address,
+      userNumber: index + 1,
+      referrals: referrals.get(keyAddr) || 0,
+      loansRequested: requested.get(keyAddr) || 0,
+      loansPaid,
+      paidUsd: Number(formatUnits(paidWei.get(keyAddr) || 0n, 18)) || 0,
+      fame: fame.get(keyAddr) || 0,
+      streakDays: streak.get(keyAddr) || 0,
+      level: levels.get(keyAddr) || 1,
+      bonuses: bonusCount.get(keyAddr) || 0,
+      bonusUsd: Number(formatUnits(bonusWei.get(keyAddr) || 0n, 18)) || 0,
+      delinquent: Boolean(mora.get(keyAddr)),
+      points: 0,
+    };
+  });
 
   const snapshot: FameLeaderboardSnapshot = {
     players,

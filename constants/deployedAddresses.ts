@@ -7,6 +7,8 @@ export const DEPLOYED_MAINNET = {
   reserva: '',
   fama: '',
   alta: '',
+  /** Contrato de la clasificación (tablas de 100, hucha de premios y reclamos). */
+  ranking: '',
   /** Registro del APK. Vacío hasta el despliegue: la app dice versión no verificada. */
   apk: '',
   /** Billetera personal Real (donaciones). */

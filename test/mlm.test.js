@@ -30,8 +30,11 @@ function corteFundador(interes) {
 }
 
 function parteSeguro(amount) {
-  const seguro = (BigInt(amount) * 500n) / 10000n;
-  return { pool: BigInt(amount) - seguro, seguro };
+  const bruto = BigInt(amount);
+  const seguro = (bruto * 500n) / 10000n;
+  const neto = bruto - seguro;
+  const hucha = (neto * 2500n) / 10000n;
+  return { pool: neto - hucha, seguro, hucha };
 }
 
 describe('QuatriviumCredit - Unilevel MLM', function () {
@@ -121,7 +124,7 @@ describe('QuatriviumCredit - Unilevel MLM', function () {
     expect(await fama.famaPorGeneracion(1)).to.equal(0n);
     expectAmt(await fama.famaPorGeneracion(2), 53n);
     expectAmt(await fama.famaRed(abuelo.address), 53n);
-    expectAmt((await fama.famaRed(owner.address)) - founderFame0, 140n);
+    expectAmt((await fama.famaRed(owner.address)) - founderFame0, 40n);
     expect((await contract.obtenerRedReputacion(padre.address)).puntos).to.equal(
       await fama.famaRed(padre.address)
     );
@@ -137,6 +140,7 @@ describe('QuatriviumCredit - Unilevel MLM', function () {
     const founderBefore = await token.balanceOf(owner.address);
     const liqBefore = await contract.totalLiquidity(tokenAddr);
     const fondoBefore = await contract.fondoSeguro(tokenAddr);
+    const huchaBefore = await contract.huchaPremios(tokenAddr);
     const debt = await borrowAndPay(contract, token, user, tokenAddr);
     const founderCut = corteFundador(debt.interes);
     const gen1 = (debt.interes * GEN_BP[0]) / 10000n;
@@ -151,8 +155,13 @@ describe('QuatriviumCredit - Unilevel MLM', function () {
     );
     expect((BigInt(liqAfter) - BigInt(liqBefore)).toString()).to.equal(parte.pool.toString());
     expect((BigInt(fondoAfter) - BigInt(fondoBefore)).toString()).to.equal(parte.seguro.toString());
+    const huchaAfter = await contract.huchaPremios(tokenAddr);
     expectAmt(
-      founderCut + gen1 + (liqAfter - liqBefore) + (fondoAfter - fondoBefore),
+      founderCut +
+        gen1 +
+        (liqAfter - liqBefore) +
+        (fondoAfter - fondoBefore) +
+        (huchaAfter - huchaBefore),
       debt.interes
     );
     await assertNavInvariant(token, contract, tokenAddr, contractAddr);
@@ -232,19 +241,21 @@ describe('QuatriviumCredit - Unilevel MLM', function () {
     const ownerBefore = await token.balanceOf(owner.address);
     const liqBefore = await contract.totalLiquidity(tokenAddr);
     const fondoBefore = await contract.fondoSeguro(tokenAddr);
+    const huchaBefore = await contract.huchaPremios(tokenAddr);
     const debt = await borrowAndPay(contract, token, child, tokenAddr);
     const interes = debt.interes;
     const gen6Share = (interes * 80n) / 10000n;
     const gen7ToRoot = (interes * 80n) / 10000n;
     const poolShare = (await contract.totalLiquidity(tokenAddr)) - liqBefore;
     const fondoShare = (await contract.fondoSeguro(tokenAddr)) - fondoBefore;
+    const huchaShare = (await contract.huchaPremios(tokenAddr)) - huchaBefore;
 
     expectAmt((await token.balanceOf(g6.address)) - g6Before, gen6Share);
     expectAmt(
       (await token.balanceOf(owner.address)) - ownerBefore,
       corteFundador(interes) + gen7ToRoot
     );
-    expect(poolShare + fondoShare).to.be.gte((interes * 4000n) / 10000n);
+    expect(poolShare + fondoShare + huchaShare).to.be.gte((interes * 4000n) / 10000n);
     await assertNavInvariant(token, contract, tokenAddr, contractAddr);
   });
 
@@ -356,7 +367,7 @@ describe('QuatriviumCredit - Unilevel MLM', function () {
       await fama.famaRedCanjeada(padre.address)
     );
     expect(await contract.reputacion(padre.address)).to.equal(padreRep0 + 100n);
-    expectAmt((await fama.famaRed(owner.address)) - founderFame0, 153n);
+    expectAmt((await fama.famaRed(owner.address)) - founderFame0, 53n);
 
     const padreBefore = await token.balanceOf(padre.address);
     const diez = ethers.parseUnits('10', 18);
@@ -377,7 +388,7 @@ describe('QuatriviumCredit - Unilevel MLM', function () {
     const red = await contract.obtenerRedReputacion(padre.address);
     expect(red.puntos).to.equal(await fama.famaRed(padre.address));
     expect(red.bonosCobrados).to.equal(await fama.famaRedCanjeada(padre.address));
-    expectAmt((await fama.famaRed(owner.address)) - founderFame0, 5n * 153n);
+    expectAmt((await fama.famaRed(owner.address)) - founderFame0, 5n * 53n);
     await assertNavInvariant(token, contract, tokenAddr, contractAddr);
   });
 

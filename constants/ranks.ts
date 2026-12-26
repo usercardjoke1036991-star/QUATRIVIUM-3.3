@@ -318,6 +318,11 @@ export function formatRankLabel(rank: RankStyle, name: string): string {
   return `${name} ${romanDivision(rank.division)} · ${rank.level}`;
 }
 
+/** El tono oscuro de la piedra no se lee sobre fondo oscuro: ahí va el tono claro. */
+export function rankLabelColor(rank: RankStyle, isDark: boolean): string {
+  return isDark ? rank.light : rank.text;
+}
+
 export const RANK_LADDER = FAMILY_BANDS.map((band) => getRankForLevel(band.from));
 
 /** I, II y III de cada piedra, para la vitrina de marcos. */

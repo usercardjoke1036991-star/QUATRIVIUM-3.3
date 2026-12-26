@@ -2,54 +2,34 @@ const { expect } = require('chai');
 const fs = require('fs');
 const path = require('path');
 
-const DIVISION_SIZE = 100;
-const PRIZE_BUDGET_BP = 150;
+const UNLOCK_LEVEL = 15;
+const TABLE_SIZE = 100;
+const PRIZE_BUDGET_BP = 50;
 const PRIZE_FLOOR_BP = 2000;
-
-function normalizeFameMetric(value, max) {
-  if (!Number.isFinite(value) || value <= 0) return 0;
-  if (!Number.isFinite(max) || max <= 0) return 0;
-  return value / max;
-}
-
-function attachCombinedScores(players) {
-  const list = Array.isArray(players) ? players : [];
-  const maxReferrals = Math.max(0, ...list.map((row) => row.referrals || 0));
-  const maxPaid = Math.max(0, ...list.map((row) => row.loansPaid || 0));
-  const maxUsd = Math.max(0, ...list.map((row) => row.paidUsd || 0));
-  const maxFame = Math.max(0, ...list.map((row) => row.fame || 0));
-  const maxStreak = Math.max(0, ...list.map((row) => row.streakDays || 0));
-  const maxLevel = Math.max(0, ...list.map((row) => row.level || 0));
-  const maxBonusUsd = Math.max(0, ...list.map((row) => row.bonusUsd || 0));
-  return list.map((row) => ({
-    ...row,
-    combined:
-      normalizeFameMetric(row.referrals, maxReferrals) +
-      normalizeFameMetric(row.loansPaid, maxPaid) +
-      normalizeFameMetric(row.paidUsd, maxUsd) +
-      normalizeFameMetric(row.fame, maxFame) +
-      normalizeFameMetric(row.streakDays, maxStreak) +
-      normalizeFameMetric(row.level, maxLevel) +
-      normalizeFameMetric(row.bonusUsd, maxBonusUsd),
-  }));
-}
+const SCORING = ['referrals', 'loans', 'streak', 'level'];
+const THRESHOLDS = {
+  referrals: [5, 25, 100, 400, 1000],
+  loans: [100, 500, 2000, 10000, 50000],
+  streak: [7, 30, 100, 200, 365],
+  level: [15, 30, 60, 100, 200],
+};
+const STEPS = [0.25, 0.25, 0.5, 0.5, 0.5];
 
 function fameBoardMetric(player, kind) {
+  if (kind === 'points') return Number(player.points) || 0;
   if (kind === 'referrals') return Number(player.referrals) || 0;
   if (kind === 'fame') return Number(player.fame) || 0;
   if (kind === 'streak') return Number(player.streakDays) || 0;
   if (kind === 'level') return Number(player.level) || 0;
-  if (kind === 'bonuses')
+  if (kind === 'bonuses') {
     return (Number(player.bonusUsd) || 0) * 1e6 + (Number(player.bonuses) || 0);
-  if (kind === 'combined') return Number(player.combined) || 0;
-  const paid = Number(player.loansPaid) || 0;
-  const usd = Number(player.paidUsd) || 0;
-  const requested = Number(player.loansRequested) || 0;
-  return paid * 1e12 + usd * 1e6 + requested;
+  }
+  return Number(player.paidUsd) || 0;
 }
 
 function sortFameBoard(players, kind) {
-  return [...players].sort((left, right) => {
+  const list = Array.isArray(players) ? [...players] : [];
+  return list.sort((left, right) => {
     const delta = fameBoardMetric(right, kind) - fameBoardMetric(left, kind);
     if (delta !== 0) return delta;
     const levelDelta = (right.level || 0) - (left.level || 0);
@@ -63,67 +43,72 @@ function fameListAfterPodium(rows) {
 }
 
 function rankingVisible(level) {
-  return Number.isFinite(level) && level >= 15;
+  return Number.isFinite(level) && level >= UNLOCK_LEVEL;
 }
 
-function monthlyPrizeBudgetUsd(poolCashUsd, poolNavUsd) {
-  const cash = Math.max(0, Number(poolCashUsd) || 0);
-  const nav = Math.max(0, Number(poolNavUsd) || 0);
-  const floor = (nav * PRIZE_FLOOR_BP) / 10000;
-  const surplus = Math.max(0, cash - floor);
+function thresholdsReached(metric, board) {
+  const value = Number(metric) || 0;
+  if (value <= 0) return 0;
+  return THRESHOLDS[board].filter((threshold) => value >= threshold).length;
+}
+
+function boardMultiplier(metric, board) {
+  const hit = thresholdsReached(metric, board);
+  let mult = 1;
+  for (let i = 0; i < hit; i += 1) mult += STEPS[i] || 0;
+  return Math.round(mult * 100) / 100;
+}
+
+function placePoints(place) {
+  const real = Math.floor(Number(place) || 0);
+  if (real < 1 || real > TABLE_SIZE) return 0;
+  return TABLE_SIZE + 1 - real;
+}
+
+function boardPoints(board, place, metric) {
+  const base = placePoints(place);
+  if (base <= 0) return 0;
+  if ((Number(metric) || 0) <= 0) return 0;
+  return Math.round(base * boardMultiplier(metric, board));
+}
+
+function monthlyPrizeBudgetUsd(cash, nav, hucha) {
+  const caja = Math.max(0, Number(cash) || 0);
+  const total = Math.max(0, Number(nav) || 0);
+  const floor = (total * PRIZE_FLOOR_BP) / 10000;
+  const surplus = Math.max(0, caja - floor);
   if (surplus <= 0) return 0;
-  return (surplus * PRIZE_BUDGET_BP) / 10000;
+  const fromSurplus = (surplus * PRIZE_BUDGET_BP) / 10000;
+  if (hucha === undefined || !Number.isFinite(Number(hucha))) return fromSurplus;
+  return Math.min(fromSurplus, Math.max(0, Number(hucha) || 0));
 }
 
-function assignDivisions(players, kind) {
-  return sortFameBoard(players, kind).map((player, index) => ({
-    player,
-    globalRank: index + 1,
-    division: Math.floor(index / DIVISION_SIZE) + 1,
-    placeInDivision: (index % DIVISION_SIZE) + 1,
-    prizeUsd: 0,
-  }));
+function attachRankingPoints(players) {
+  const list = Array.isArray(players) ? players : [];
+  const totals = new Map(list.map((row) => [row.address, 0]));
+  for (const board of SCORING) {
+    sortFameBoard(list, board).forEach((row, index) => {
+      const metric = fameBoardMetric(row, board);
+      if (metric <= 0) return;
+      totals.set(row.address, totals.get(row.address) + boardPoints(board, index + 1, metric));
+    });
+  }
+  return list.map((row) => ({ ...row, points: totals.get(row.address) || 0 }));
 }
 
-function attachDivisionPrizes(seats, budgetUsd) {
-  const list = Array.isArray(seats) ? seats : [];
-  const budget = Number.isFinite(budgetUsd) && budgetUsd > 0 ? budgetUsd : 0;
-  const totalDivisions = list.reduce((max, seat) => Math.max(max, seat.division), 0);
-  if (!list.length || budget <= 0 || totalDivisions < 1) {
-    return list.map((seat) => ({ ...seat, prizeUsd: 0 }));
-  }
-  let weightSum = 0;
-  for (let division = 1; division <= totalDivisions; division += 1) {
-    weightSum += totalDivisions - division + 1;
-  }
-  const byDivision = new Map();
-  for (const seat of list) {
-    const rows = byDivision.get(seat.division) || [];
-    rows.push(seat);
-    byDivision.set(seat.division, rows);
-  }
-  const prizeByKey = new Map();
-  for (const [division, rows] of byDivision) {
-    const eligible = rows.filter((seat) => !seat.player.delinquent);
-    let placeSum = 0;
-    const weights = eligible.map((seat) => {
-      const weight = DIVISION_SIZE - seat.placeInDivision + 1;
-      placeSum += weight;
-      return weight;
-    });
-    if (placeSum <= 0) continue;
-    const divWeight = totalDivisions - division + 1;
-    eligible.forEach((seat, index) => {
-      prizeByKey.set(
-        seat.player.address.toLowerCase(),
-        (budget * divWeight * weights[index]) / (weightSum * placeSum)
-      );
-    });
-  }
-  return list.map((seat) => ({
-    ...seat,
-    prizeUsd: prizeByKey.get(seat.player.address.toLowerCase()) || 0,
-  }));
+function attachRankingPrizes(players, budgetUsd) {
+  const list = Array.isArray(players) ? players : [];
+  const budget = Number(budgetUsd) || 0;
+  const prizes = new Map();
+  if (budget <= 0) return prizes;
+  const withPoints = attachRankingPoints(list);
+  const eligible = withPoints.filter(
+    (row) => (row.level || 0) >= UNLOCK_LEVEL && !row.delinquent && row.points > 0
+  );
+  const total = eligible.reduce((sum, row) => sum + row.points, 0);
+  if (total <= 0) return prizes;
+  for (const row of eligible) prizes.set(row.address, (budget * row.points) / total);
+  return prizes;
 }
 
 function player(id, extra = {}) {
@@ -140,39 +125,34 @@ function player(id, extra = {}) {
     bonuses: 0,
     bonusUsd: 0,
     delinquent: false,
-    combined: 0,
+    points: 0,
     ...extra,
   };
 }
 
 describe('fame rankings', () => {
-  const sample = attachCombinedScores([
-    player(1, { referrals: 1, loansRequested: 1, loansPaid: 1, paidUsd: 1, fame: 10, level: 2 }),
-    player(2, { referrals: 8, loansRequested: 2, loansPaid: 2, paidUsd: 20, fame: 40, level: 10 }),
-    player(3, { referrals: 3, loansRequested: 9, loansPaid: 8, paidUsd: 80, fame: 5, level: 4 }),
+  const sample = [
+    player(1, { referrals: 1, paidUsd: 1, fame: 10, level: 2 }),
+    player(2, { referrals: 8, paidUsd: 20, fame: 40, level: 10 }),
+    player(3, { referrals: 3, paidUsd: 80, fame: 5, level: 4 }),
     player(4),
-  ]);
+  ];
 
-  it('moves places by activity on each board, including level and bonuses', () => {
+  it('moves places by activity on each board and keeps the vitrine boards', () => {
     expect(sortFameBoard(sample, 'referrals')[0].address).to.equal('0x2');
     expect(sortFameBoard(sample, 'loans')[0].address).to.equal('0x3');
     expect(sortFameBoard(sample, 'fame')[0].address).to.equal('0x2');
     expect(sortFameBoard(sample, 'level')[0].address).to.equal('0x2');
-    const withStreak = attachCombinedScores(
-      sample.map((row) => (row.address === '0x1' ? { ...row, streakDays: 40 } : row))
+    const withStreak = sample.map((row) =>
+      row.address === '0x1' ? { ...row, streakDays: 40 } : row
     );
     expect(sortFameBoard(withStreak, 'streak')[0].address).to.equal('0x1');
-    expect(sortFameBoard(sample, 'combined')[0].address).to.equal('0x2');
-    const withBonus = attachCombinedScores(
-      sample.map((row) => (row.address === '0x4' ? { ...row, bonuses: 3, bonusUsd: 40000 } : row))
+    const withBonus = sample.map((row) =>
+      row.address === '0x4' ? { ...row, bonuses: 3, bonusUsd: 40000 } : row
     );
     expect(sortFameBoard(withBonus, 'bonuses')[0].address).to.equal('0x4');
-    const climbed = attachCombinedScores(
-      sample.map((row) =>
-        row.address === '0x4' ? { ...row, referrals: 20, fame: 90, level: 40 } : row
-      )
-    );
-    expect(sortFameBoard(climbed, 'combined')[0].address).to.equal('0x4');
+    const withPoints = attachRankingPoints(sample);
+    expect(sortFameBoard(withPoints, 'points')[0].address).to.equal('0x2');
   });
 
   it('keeps the long list under the podium', () => {
@@ -189,58 +169,59 @@ describe('fame rankings', () => {
     expect(home).to.include("id: 'fame'");
   });
 
-  it('fills the highest division first and opens the next after 100', () => {
-    const crowd = attachCombinedScores(
-      Array.from({ length: 30 }, (_, index) => player(index + 1, { fame: 30 - index }))
-    );
-    const early = assignDivisions(crowd, 'fame');
-    expect(early.every((seat) => seat.division === 1)).to.equal(true);
-    expect(early).to.have.length(30);
-
-    const filled = attachCombinedScores(
-      Array.from({ length: 101 }, (_, index) => player(index + 1, { fame: 101 - index }))
-    );
-    const seats = assignDivisions(filled, 'fame');
-    expect(seats.filter((seat) => seat.division === 1)).to.have.length(100);
-    expect(seats.filter((seat) => seat.division === 2)).to.have.length(1);
-    expect(seats[100].player.address).to.equal('0x101');
+  it('gives points by place and multiplies them with the table thresholds', () => {
+    expect(placePoints(1)).to.equal(100);
+    expect(placePoints(100)).to.equal(1);
+    expect(placePoints(101)).to.equal(0);
+    expect(boardPoints('referrals', 1, 0)).to.equal(0);
+    expect(boardMultiplier(4, 'referrals')).to.equal(1);
+    expect(boardMultiplier(5, 'referrals')).to.equal(1.25);
+    expect(boardMultiplier(25, 'referrals')).to.equal(1.5);
+    expect(boardMultiplier(100, 'referrals')).to.equal(2);
+    expect(boardMultiplier(400, 'referrals')).to.equal(2.5);
+    expect(boardMultiplier(1000, 'referrals')).to.equal(3);
+    expect(boardMultiplier(50000, 'loans')).to.equal(3);
+    expect(boardPoints('referrals', 5, 25)).to.equal(144);
+    expect(boardPoints('loans', 20, 500)).to.equal(122);
+    expect(boardPoints('streak', 10, 30)).to.equal(137);
+    expect(boardPoints('level', 6, 30)).to.equal(143);
   });
 
-  it('promotes a player into a higher division when their metrics pass the rest', () => {
-    const filled = attachCombinedScores(
-      Array.from({ length: 101 }, (_, index) => player(index + 1, { fame: 101 - index }))
+  it('adds the four tables into the general board and never past the table size', () => {
+    const crowd = Array.from({ length: TABLE_SIZE + 5 }, (_, index) =>
+      player(index + 1, { referrals: TABLE_SIZE + 5 - index, level: 20 })
     );
-    expect(assignDivisions(filled, 'fame')[100].division).to.equal(2);
-    const climbed = attachCombinedScores(
-      filled.map((row) => (row.address === '0x101' ? { ...row, fame: 10_000 } : row))
-    );
-    const seats = assignDivisions(climbed, 'fame');
-    expect(seats[0].player.address).to.equal('0x101');
-    expect(seats[0].division).to.equal(1);
+    const withPoints = attachRankingPoints(crowd);
+    const top = withPoints.find((row) => row.address === '0x1');
+    const out = withPoints.find((row) => row.address === `0x${TABLE_SIZE + 1}`);
+    expect(top.points).to.equal(100 * 2 + 100 * 1.25);
+    expect(placePoints(TABLE_SIZE + 1)).to.equal(0);
+    expect(out.points).to.be.lessThan(top.points);
   });
 
-  it('scales the monthly prize with the pool and pays only accounts not in arrears', () => {
+  it('scales the monthly pot with free cash and never pays more than the prize box', () => {
     expect(monthlyPrizeBudgetUsd(400, 2000)).to.equal(0);
     const small = monthlyPrizeBudgetUsd(2000, 2000);
     const large = monthlyPrizeBudgetUsd(20000, 20000);
     expect(small).to.be.greaterThan(0);
     expect(large).to.be.greaterThan(small);
+    expect(monthlyPrizeBudgetUsd(2000, 2000, 3)).to.equal(3);
+    expect(monthlyPrizeBudgetUsd(2000, 2000, 100)).to.equal(small);
+  });
 
-    const crowd = attachCombinedScores(
-      Array.from({ length: 4 }, (_, index) =>
-        player(index + 1, {
-          fame: 4 - index,
-          delinquent: index === 0,
-        })
-      )
-    );
-    const awarded = attachDivisionPrizes(assignDivisions(crowd, 'fame'), 100);
-    expect(awarded[0].player.delinquent).to.equal(true);
-    expect(awarded[0].prizeUsd).to.equal(0);
-    const paid = awarded.filter((seat) => seat.prizeUsd > 0);
-    expect(paid).to.have.length(3);
-    expect(paid[0].prizeUsd).to.be.greaterThan(paid[2].prizeUsd);
-    expect(paid.reduce((sum, seat) => sum + seat.prizeUsd, 0)).to.be.closeTo(100, 0.0001);
+  it('pays by points only from level 15 and never to accounts in arrears', () => {
+    const crowd = [
+      player(1, { referrals: 1000, level: 20, delinquent: true }),
+      player(2, { referrals: 400, level: 20 }),
+      player(3, { referrals: 25, level: 3 }),
+      player(4, { referrals: 5, level: 20 }),
+    ];
+    const prizes = attachRankingPrizes(crowd, 100);
+    expect(prizes.has('0x1')).to.equal(false);
+    expect(prizes.has('0x3')).to.equal(false);
+    expect(prizes.get('0x2')).to.be.greaterThan(prizes.get('0x4'));
+    const sum = [...prizes.values()].reduce((total, value) => total + value, 0);
+    expect(sum).to.be.closeTo(100, 0.0001);
   });
 
   it('keeps ranking frames distinct from gem frames and referral history', () => {
@@ -264,28 +245,51 @@ describe('fame rankings', () => {
     expect(board).to.include('labelForProfile');
     expect(board).to.include('rankingIdentity');
     expect(board).to.include("kind === 'level'");
-    expect(board).to.include("kind === 'bonuses'");
+    expect(board).to.include("kind === 'streak'");
     expect(board).to.include('fameBoardLocked');
-    expect(board).to.include('RANKING_DIVISION_SIZE');
+    expect(board).to.include('RANKING_TABLE_SIZE');
+    expect(board).to.include('fameClaim');
+    expect(board).to.include('rankLabelColor');
     expect(board).to.not.include('ReferralHistory');
     const home = fs.readFileSync(path.join(__dirname, '..', 'app', 'index.tsx'), 'utf8');
     expect(home).to.include('FameLeaderboard');
     expect(home).to.include('ReferralHistory');
     const utils = fs.readFileSync(path.join(__dirname, '..', 'utils', 'fameRankings.ts'), 'utf8');
     expect(utils).to.include("'bonuses'");
-    expect(utils).to.include('normalizeFameMetric(row.bonusUsd');
-    const divisions = fs.readFileSync(
-      path.join(__dirname, '..', 'utils', 'rankingDivisions.ts'),
+    expect(utils).to.include("'points'");
+    const points = fs.readFileSync(path.join(__dirname, '..', 'utils', 'rankingPoints.ts'), 'utf8');
+    expect(points).to.include('RANKING_TABLE_SIZE = 100');
+    expect(points).to.include('RANKING_UNLOCK_LEVEL = 15');
+    expect(points).to.include('RANKING_PRIZE_BUDGET_BP = 50');
+    expect(points).to.include('RANKING_HUCHA_BP = 2500');
+    expect(points).to.include('RANKING_RESCUE_DAYS = 30');
+    expect(points).to.include('RANKING_EXPIRY_DAYS = 60');
+    expect(points).to.include('referrals: [5, 25, 100, 400, 1000]');
+    expect(points).to.include('loans: [100, 500, 2000, 10000, 50000]');
+    expect(points).to.include('streak: [7, 30, 100, 200, 365]');
+    expect(points).to.include('level: [15, 30, 60, 100, 200]');
+    expect(points).to.include('THRESHOLD_STEPS: readonly number[] = [0.25, 0.25, 0.5, 0.5, 0.5]');
+    expect(points).to.include('RANKING_TABLE_SIZE + 1 - real');
+    const ranking = fs.readFileSync(
+      path.join(__dirname, '..', 'contracts', 'QuatriviumRanking.sol'),
       'utf8'
     );
-    expect(divisions).to.include('RANKING_DIVISION_SIZE = 100');
-    expect(divisions).to.include('RANKING_PRIZE_BUDGET_BP = 150');
-    expect(divisions).to.include('(budget * divWeight * weights[index]) / (weightSum * placeSum)');
-    const leveling = fs.readFileSync(
-      path.join(__dirname, '..', 'contracts', 'QuatriviumLeveling.sol'),
+    expect(ranking).to.include('TAMANO = 100');
+    expect(ranking).to.include('NIVEL_MINIMO = 15');
+    expect(ranking).to.include('BOTE_BP = 50');
+    expect(ranking).to.include('PISO_BP = 2000');
+    expect(ranking).to.include('RESCATE_DIAS = 30');
+    expect(ranking).to.include('VENCE_DIAS = 60');
+    expect(ranking).to.include('COMISION_BP = 1000');
+    expect(ranking).to.include('function puntosDe(');
+    expect(ranking).to.include('function reclamarPor(');
+    const credit = fs.readFileSync(
+      path.join(__dirname, '..', 'contracts', 'QuatriviumCredit.sol'),
       'utf8'
     );
-    expect(leveling).to.include('(budget * wDiv * wSeat) / (sumDiv * sumaPesosElegibles)');
+    expect(credit).to.include('HUCHA_RANKING_BP = 2500');
+    expect(credit).to.include('function pagarHucha(');
+    expect(credit).to.include('_huchaRanking(token, retenidoPool)');
     const profiles = fs.readFileSync(
       path.join(__dirname, '..', 'profile', 'ProfileContext.tsx'),
       'utf8'

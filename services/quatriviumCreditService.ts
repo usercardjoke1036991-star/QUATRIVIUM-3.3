@@ -22,6 +22,11 @@ import { CONTRACT_ABI, ERC20_ABI, getContractAddress } from '../constants/contra
 import { FAMA_ABI, isFamaAddress } from '../constants/famaConfig';
 import { FAMA_CANJE_POR_LUSD } from '../constants/fama';
 import {
+  RANKING_ABI,
+  getKnownRankingAddress,
+  isRankingConfigured,
+} from '../constants/rankingConfig';
+import {
   assertTrustedRpc,
   getProviderWithFallback,
   isAccessPaymentEnabled,
@@ -613,6 +618,27 @@ export const QuatriviumCreditService = {
     const caja = new Contract(hermano, FAMA_ABI, signer);
     await caja.canjearFamaRed.staticCall(fama);
     const tx = await caja.canjearFamaRed(fama);
+    return waitMined(tx);
+  },
+
+  /** Reclama el premio del mes de la clasificación. Sin argumento cobra el suyo. */
+  reclamarPremioRanking: async (periodo: number, paraQuien?: string) => {
+    const rankingAddr = getKnownRankingAddress();
+    if (!isRankingConfigured() || !isAddress(rankingAddr)) throw new Error('ranking-no-publicado');
+    if (!Number.isInteger(periodo) || periodo < 0) throw new Error('invalid-amount');
+    const { signer } = await requireInternalSigner();
+    const ranking = new Contract(rankingAddr, RANKING_ABI, signer);
+    const actual = Number(await ranking.periodoActual());
+    if (periodo > actual) throw new Error('invalid-amount');
+    const yo = (await signer.getAddress()).toLowerCase();
+    const otro = paraQuien && isAddress(paraQuien) && paraQuien.toLowerCase() !== yo;
+    if (otro) {
+      await ranking.reclamarPor.staticCall(paraQuien, periodo);
+      const tx = await ranking.reclamarPor(paraQuien, periodo);
+      return waitMined(tx);
+    }
+    await ranking.reclamar.staticCall(periodo);
+    const tx = await ranking.reclamar(periodo);
     return waitMined(tx);
   },
 

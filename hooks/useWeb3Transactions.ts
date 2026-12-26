@@ -257,6 +257,14 @@ export const useWeb3Transactions = () => {
     );
   };
 
+  const reclamarPremioRanking = async (periodo: number, paraQuien?: string) => {
+    return executeTransaction(
+      'reclamarPremioRanking',
+      () => QuatriviumCreditService.reclamarPremioRanking(periodo, paraQuien),
+      t('fameClaimed')
+    );
+  };
+
   return {
     isLoading,
     currentAction,
@@ -267,6 +275,7 @@ export const useWeb3Transactions = () => {
     donarProyecto,
     canjearFamaRed,
     cobrarBonoRacha,
+    reclamarPremioRanking,
     pagarPrestamo,
     pagarCuotas,
     depositarLiquidez,

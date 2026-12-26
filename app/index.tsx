@@ -233,6 +233,7 @@ function HomeScreenWithHooks() {
     handleCancelProposal,
     handleLiquidarDeudor,
     handleMarcarMorosoSiVencido,
+    handleReclamarPremioRanking,
   } = useHomeHandlers({
     walletAddress,
     userInfo,
@@ -737,6 +738,10 @@ function HomeScreenWithHooks() {
             walletAddress={walletAddress || ''}
             poolCashUsd={Number(balances.poolCash) || 0}
             poolNavUsd={Number(balances.poolBalance) || 0}
+            claiming={txLoading}
+            onClaim={(periodo) =>
+              servicesOpen ? void handleReclamarPremioRanking(periodo) : denyUse()
+            }
           />
         </AppWindow>
 

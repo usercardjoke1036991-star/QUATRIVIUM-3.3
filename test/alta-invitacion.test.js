@@ -69,7 +69,7 @@ describe('Alta: invitación, sin invitación y conservación', function () {
     expectAmt((await token.balanceOf(owner.address)) - fundadorAntes, ethers.parseUnits('12', 18));
     expectAmt(await reserva.bote(), UNO());
     const dos = ethers.parseUnits('2', 18);
-    expectAmt(await contract.totalLiquidity(tokenAddr), dos - dos / 20n);
+    expectAmt(await contract.totalLiquidity(tokenAddr), ((dos - dos / 20n) * 3n) / 4n);
     expectAmt(await contract.fondoSeguro(tokenAddr), dos / 20n);
   });
 

@@ -37,14 +37,15 @@ interface ICreditCaja {
  * @notice Hermano del crédito: fama de caja, canje y racha diaria.
  *         100 fama por cada USDT donado o aportado, desde el primero. El alta de 4 no pasa por donar.
  *         Fama de red: generaciones 2–40 y recorte del fundador, misma escala que el dinero.
- *         Canje: 250 fama disponible = 1 USDT. El perfil de fama no baja.
+ *         Canje: 500 fama de red = 1 LUSD. El perfil de fama no baja.
  *         Racha: un referido que pide y paga suma un día; 1 día de gracia;
  *         la fama de racha no se pierde; el ranking sí puede bajar.
  *         EIP-170: no vive en QuatriviumCredit.
  */
 contract QuatriviumFamaCaja is ReentrancyGuard {
     uint256 public constant FAMA_POR_REFERIDO_L1 = 100;
-    uint256 public constant FAMA_CANJE_POR_USDT = 250;
+    /// @notice 500 fama de red por cada LUSD de canje. Sale del fondo y no del aporte.
+    uint256 public constant FAMA_CANJE_POR_USDT = 500;
     uint256 public constant FAMA_POR_DIA_RACHA = 100;
     uint256 public constant RACHA_GRACIA_DIAS = 1;
     uint256 public constant RACHA_HITO_7 = 7;
@@ -149,7 +150,6 @@ contract QuatriviumFamaCaja is ReentrancyGuard {
         ICreditCaja nucleo = ICreditCaja(credit);
         // slither-disable-next-line unused-return // redGenealogica devuelve el bono y aqui no se cobra
         (address padre,) = nucleo.redGenealogica(deudor);
-        address fund = nucleo.fundador();
         address cursor = padre;
         for (uint8 gen = 1; gen <= 40; gen++) {
             if (cursor == address(0) || cursor == deudor) break;
@@ -161,12 +161,7 @@ contract QuatriviumFamaCaja is ReentrancyGuard {
             // slither-disable-next-line unused-return // solo se sigue el padre, el bono no entra en el bucle
             (cursor,) = nucleo.redGenealogica(cursor);
         }
-        if (fund != address(0) && fund != deudor && fund != padre) {
-            if (!nucleo.dispersionCongelada(fund)) {
-                famaRed[fund] += FAMA_POR_REFERIDO_L1;
-                emit FamaAcreditada(fund, FAMA_POR_REFERIDO_L1);
-            }
-        }
+        // El fundador ya cobra el 15 % del interés en dinero: no cobra fama de red.
     }
 
     function wipe(address who) external onlyCredit {

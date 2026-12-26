@@ -337,14 +337,16 @@ interface TokenLogoProps {
 }
 
 export const TokenLogo: React.FC<TokenLogoProps> = ({ symbol, size = 20 }) => {
-  if (symbol === 'LUSD') {
+  if (String(symbol || '').toUpperCase() === 'LUSD') {
+    // Escudo oficial de LUSD: mitad celeste, mitad violeta y la ese blanca al medio.
     return (
       <Svg width={size} height={size} viewBox="0 0 24 24">
-        <Circle cx="12" cy="12" r="11" fill="#1F5FD1" />
+        <Path d="M3.6 4.2h7.2v16.4C6.6 19.8 3.6 16.2 3.6 11.6V4.2z" fill="#2EB6EA" />
+        <Path d="M20.4 4.2h-7.2v16.4c4.2-.8 7.2-4.4 7.2-9V4.2z" fill="#7C5CE8" />
         <Path
-          d="M9 7v10h6"
+          d="M16.1 7.7c-.9-1-2.3-1.7-4-1.7-2.4 0-4.1 1.2-4.1 3 0 1.7 1.2 2.5 3.5 3.1 2.1.5 3.2 1 3.2 2.2 0 1.2-1.1 2-2.9 2-1.7 0-3-.6-3.9-1.8"
           stroke="#fff"
-          strokeWidth="2.2"
+          strokeWidth="2.4"
           strokeLinecap="round"
           strokeLinejoin="round"
           fill="none"

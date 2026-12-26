@@ -101,6 +101,8 @@ contract QuatriviumCredit is ReentrancyGuard {
     mapping(address => uint256) public totalLiquidity;
     /// @notice 5 % de lo que entra al pool. Solo cubre el premio de un impago. Nadie lo retira.
     mapping(address => uint256) public fondoSeguro;
+    /// @notice Hucha de premios de la clasificación. No es capital prestable ni se toca.
+    mapping(address => uint256) public huchaPremios;
     uint256 public totalImpagoCubierto;
     mapping(address => uint256) public outstandingLoans;
     mapping(address => mapping(address => uint256)) public lpShares;
@@ -165,6 +167,10 @@ contract QuatriviumCredit is ReentrancyGuard {
     mapping(address => uint256) public hitoCobrado;
     /// @notice LUSD donado al fundador (no entra al pool).
     mapping(address => uint256) public donado;
+    /// @notice Invitados directos que pagaron el alta con el código de esta cuenta.
+    mapping(address => uint32) public referidosDirectos;
+    /// @notice Principal ya pagado de todos sus préstamos. Es la métrica de la tabla Préstamos.
+    mapping(address => uint256) public pagadoTotal;
 
     uint256 public tasaBaseBP;
     uint256 public puntoOptimoUtilBP;
@@ -176,6 +182,10 @@ contract QuatriviumCredit is ReentrancyGuard {
 
     /// @notice Hermano de fama/canje. Se crea en el constructor (no cabe en este bytecode).
     address public immutable famaHermano;
+    /// @notice Contrato de la clasificación: puede sacar de la hucha de premios y nada más.
+    address public immutable ranking;
+    /// @notice 25 % de lo que entra al fondo se guarda en la hucha de premios.
+    uint256 public constant HUCHA_RANKING_BP = 2500;
 
     event HumanoVerificado(address indexed usuario);
     event AfiliadoRegistrado(address indexed usuario, address indexed padre);
@@ -247,11 +257,13 @@ contract QuatriviumCredit is ReentrancyGuard {
         address _usdtAddress,
         address[] memory _initialAdmins,
         address _famaHermano,
-        address _sequencerFeed
+        address _sequencerFeed,
+        address _ranking
     ) {
         if (block.chainid == 42161 && _sequencerFeed == address(0)) revert SequencerFeedRequerido();
         require(_usdtAddress != address(0), "zero token");
         require(_famaHermano != address(0) && _famaHermano != address(this), "fama");
+        require(_ranking != address(this) && _ranking != _famaHermano, "ranking");
         require(_initialAdmins.length == MAX_ADMINS, "bad admins");
 
         stableTokens[_usdtAddress] = IERC20(_usdtAddress);
@@ -299,6 +311,7 @@ contract QuatriviumCredit is ReentrancyGuard {
         allowedAdminSelector[this.removeAdmin.selector] = true;
         allowedAdminSelector[this.pausarPrestamosNuevos.selector] = true;
         famaHermano = _famaHermano;
+        ranking = _ranking;
         sequencerFeed = AggregatorV3Interface(_sequencerFeed);
     }
 
@@ -457,6 +470,7 @@ contract QuatriviumCredit is ReentrancyGuard {
 
         redGenealogica[msg.sender] = Usuario({ padre: padre, bonoActivacionCobrado: false });
         humanosVerificados[msg.sender] = true;
+        referidosDirectos[padre] += 1;
         emit HumanoVerificado(msg.sender);
         emit AfiliadoRegistrado(msg.sender, padre);
     }
@@ -701,7 +715,20 @@ contract QuatriviumCredit is ReentrancyGuard {
             famaHermano
         );
         QuatriviumFamaLib.apartarSeguro(totalLiquidity, fondoSeguro, token, retenidoPool);
+        _huchaRanking(token, retenidoPool);
         emit InteresDistribuido(deudor, token, interesParte, comisionesRed, retenidoPool, usoBonoA);
+    }
+
+    /// @notice 25 % de lo que entra al fondo se aparta en la hucha de premios del ranking.
+    /// @dev Sale de la liquidez contable, así que no se puede prestar ni retirar.
+    function _huchaRanking(address token, uint256 entradoPool) internal {
+        if (ranking == address(0) || entradoPool == 0) return;
+        // Mismo 5 % del seguro que QuatriviumFamaLib.partirSeguro; lo que queda es el neto.
+        uint256 neto = entradoPool - (entradoPool * 500) / 10000;
+        uint256 parte = (neto * HUCHA_RANKING_BP) / 10000;
+        if (parte == 0 || totalLiquidity[token] < parte) return;
+        totalLiquidity[token] -= parte;
+        huchaPremios[token] += parte;
     }
 
     function pagarPrestamo(address token, uint256 monto) external nonReentrant onlySupportedToken(token) {
@@ -740,6 +767,7 @@ contract QuatriviumCredit is ReentrancyGuard {
             : (interesDue * (pagadoAntes + pago)) / totalDue - interesYa;
         if (interesParte > pago) interesParte = pago;
         uint256 principalParte = pago - interesParte;
+        pagadoTotal[deudor] += principalParte;
         uint256 enCastigo = castigado[deudor];
         if (enCastigo > 0) {
             uint256 vuelve = principalParte < enCastigo ? principalParte : enCastigo;
@@ -1046,6 +1074,7 @@ contract QuatriviumCredit is ReentrancyGuard {
         address user = QuatriviumFamaLib.usuarioVerificacion(famaHermano, msg.sender);
         QuatriviumFamaLib.alimentarPool(totalLiquidity, stableTokens[token], token, amount);
         QuatriviumFamaLib.apartarSeguro(totalLiquidity, fondoSeguro, token, amount);
+        _huchaRanking(token, amount);
         uint256 prev = verificadoAlPool[user];
         verificadoAlPool[user] = prev + amount;
         if (prev < 1e18 && prev + amount >= 1e18) {
@@ -1076,6 +1105,18 @@ contract QuatriviumCredit is ReentrancyGuard {
 
     function cobradorListo(address who) external view returns (bool) {
         return l1Pagado[who] && QuatriviumFamaLib.altaRegistrada(famaHermano, who);
+    }
+
+    /// @notice Solo el contrato de la clasificación puede pagar de la hucha de premios.
+    /// @dev Sin nonReentrant: el que llama está fijado y el destino no puede volver a entrar.
+    function pagarHucha(address token, address to, uint256 amount) external {
+        require(
+            msg.sender == ranking && supportedToken[token] && to != address(0) && amount > 0,
+            "ranking"
+        );
+        require(huchaPremios[token] >= amount, "hucha");
+        huchaPremios[token] -= amount;
+        stableTokens[token].safeTransfer(to, amount);
     }
 
     function pagarCanje(address token, address to, uint256 amount) external onlySupportedToken(token) {

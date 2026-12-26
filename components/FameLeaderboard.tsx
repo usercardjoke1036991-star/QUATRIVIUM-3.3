@@ -6,25 +6,31 @@ import { useTheme } from '../theme/ThemeContext';
 import { useFameLeaderboard } from '../hooks/useFameLeaderboard';
 import { useUserProfile } from '../profile/ProfileContext';
 import { labelForProfile } from '../services/userProfile';
-import { formatRankLabel, getRankForLevel } from '../constants/ranks';
+import { formatRankLabel, getRankForLevel, rankLabelColor } from '../constants/ranks';
+import { isRankingConfigured } from '../constants/rankingConfig';
 import { formatUSD } from '../utils/formatters';
 import { addressToInviteCode } from '../utils/inviteCode';
 import {
   FAME_BOARD_KINDS,
   FAME_PAGE_SIZE,
   fameBoardMetric,
+  sortFameBoard,
   type FameBoardKind,
   type FamePlayer,
   type PodiumPlace,
 } from '../utils/fameRankings';
 import {
-  RANKING_DIVISION_SIZE,
-  assignDivisions,
-  attachDivisionPrizes,
+  RANKING_TABLE_SIZE,
+  RANKING_UNLOCK_LEVEL,
+  SCORING_BOARDS,
+  attachRankingPoints,
+  attachRankingPrizes,
   monthlyPrizeBudgetUsd,
-  seatsForDivision,
-  type RankingSeat,
-} from '../utils/rankingDivisions';
+  rankingPeriodAt,
+  rankingStandings,
+  type RankingStanding,
+  type ScoringBoard,
+} from '../utils/rankingPoints';
 import {
   clampReferralPage,
   referralPageCount,
@@ -42,16 +48,19 @@ interface FameLeaderboardProps {
   walletAddress?: string;
   poolCashUsd?: number;
   poolNavUsd?: number;
+  huchaUsd?: number;
+  claiming?: boolean;
+  onClaim?: (periodo: number) => void;
 }
 
 const BOARD_TITLE: Record<FameBoardKind, TranslationKey> = {
+  points: 'fameBoardPoints',
   referrals: 'fameBoardReferrals',
   loans: 'fameBoardLoans',
-  fame: 'fameBoardFame',
   streak: 'fameBoardStreak',
   level: 'fameBoardLevel',
+  fame: 'fameBoardFame',
   bonuses: 'fameBoardBonuses',
-  combined: 'fameBoardCombined',
 };
 
 const PLACE_LABEL: Record<PodiumPlace, TranslationKey> = {
@@ -60,11 +69,16 @@ const PLACE_LABEL: Record<PodiumPlace, TranslationKey> = {
   3: 'famePlace3',
 };
 
+function isScoring(kind: FameBoardKind): kind is ScoringBoard {
+  return (SCORING_BOARDS as readonly string[]).includes(kind);
+}
+
 function metricLine(
   player: FamePlayer,
   kind: FameBoardKind,
   t: (key: TranslationKey, vars?: Record<string, string | number>) => string
 ): string {
+  if (kind === 'points') return t('fameMetricPoints', { points: player.points || 0 });
   if (kind === 'referrals') return t('fameMetricReferrals', { count: player.referrals });
   if (kind === 'loans') {
     return t('fameMetricLoans', {
@@ -76,13 +90,10 @@ function metricLine(
   if (kind === 'fame') return t('fameMetricFame', { points: player.fame });
   if (kind === 'streak') return t('fameMetricStreak', { count: player.streakDays || 0 });
   if (kind === 'level') return t('fameMetricLevel', { level: player.level || 1 });
-  if (kind === 'bonuses') {
-    return t('fameMetricBonuses', {
-      count: player.bonuses || 0,
-      amount: formatUSD(player.bonusUsd || 0),
-    });
-  }
-  return t('fameMetricCombined', { score: (player.combined * 100).toFixed(0) });
+  return t('fameMetricBonuses', {
+    count: player.bonuses || 0,
+    amount: formatUSD(player.bonusUsd || 0),
+  });
 }
 
 function rankingIdentity(profile: Parameters<typeof labelForProfile>[0], address: string) {
@@ -103,64 +114,85 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
   walletAddress = '',
   poolCashUsd = 0,
   poolNavUsd = 0,
+  huchaUsd,
+  claiming = false,
+  onClaim,
 }) => {
   const { t } = useI18n();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const { data, isLoading, error, refetch } = useFameLeaderboard(
     enabled && unlocked,
     walletAddress
   );
   const { lookup, refreshDirectory } = useUserProfile();
-  const [kind, setKind] = useState<FameBoardKind>('combined');
-  const [division, setDivision] = useState(1);
+  const [kind, setKind] = useState<FameBoardKind>('points');
   const [page, setPage] = useState(1);
 
-  const budget = monthlyPrizeBudgetUsd(poolCashUsd, poolNavUsd);
-  const seats = useMemo(
-    () => attachDivisionPrizes(assignDivisions(data.players, kind), budget),
-    [data.players, kind, budget]
+  const players = useMemo(() => attachRankingPoints(data.players), [data.players]);
+  const standings = useMemo(() => rankingStandings(players), [players]);
+  const standingBy = useMemo(
+    () => new Map<string, RankingStanding>(standings.map((row) => [row.address, row])),
+    [standings]
   );
-  const divisionIds = useMemo(
-    () => [...new Set(seats.map((seat) => seat.division))].sort((left, right) => left - right),
-    [seats]
+  const budget = monthlyPrizeBudgetUsd(poolCashUsd, poolNavUsd, huchaUsd);
+  const prizes = useMemo(() => attachRankingPrizes(players, budget), [players, budget]);
+  const ranked = useMemo(
+    () => sortFameBoard(players, kind).filter((player) => fameBoardMetric(player, kind) > 0),
+    [players, kind]
   );
-  const mine = useMemo(() => {
-    const wallet = walletAddress.toLowerCase();
-    if (!wallet) return undefined;
-    return seats.find((seat) => seat.player.address.toLowerCase() === wallet);
-  }, [seats, walletAddress]);
-
-  const firstDivision = divisionIds[0] || 1;
-
-  useEffect(() => {
-    setDivision(mine?.division || firstDivision);
-    setPage(1);
-  }, [kind, mine?.division, firstDivision]);
-
-  const visible = seatsForDivision(seats, division);
-  const podium = visible.slice(0, 3).filter((seat) => fameBoardMetric(seat.player, kind) > 0);
-  const rest = visible.length > 3 ? visible.slice(3) : [];
+  const podium = ranked.slice(0, 3);
+  const rest = ranked.length > 3 ? ranked.slice(3) : [];
   const totalPages = referralPageCount(rest.length, FAME_PAGE_SIZE);
   const safePage = clampReferralPage(page, totalPages);
   const pageRows = sliceReferralPage(rest, safePage, FAME_PAGE_SIZE);
-  const divisionPrize = visible.reduce((sum, seat) => sum + (seat.prizeUsd || 0), 0);
+  const mineStanding = standingBy.get(walletAddress.toLowerCase());
+  const periodo = rankingPeriodAt(Date.now());
+  const canClaim =
+    isRankingConfigured() &&
+    Boolean(onClaim) &&
+    Boolean(mineStanding?.eligible) &&
+    (mineStanding?.total || 0) > 0;
+
+  useEffect(() => {
+    setPage(1);
+  }, [kind]);
 
   useEffect(() => {
     if (page !== safePage) setPage(safePage);
   }, [page, safePage]);
 
   useEffect(() => {
-    const rows = seatsForDivision(seats, division);
     const wallets = [
-      ...new Set([...rows.map((seat) => seat.player.address), walletAddress].filter(Boolean)),
+      ...new Set([...ranked.map((player) => player.address), walletAddress].filter(Boolean)),
     ];
     if (!wallets.length) return;
     refreshDirectory(wallets).catch(() => {});
-  }, [seats, division, walletAddress, refreshDirectory]);
+  }, [ranked, walletAddress, refreshDirectory]);
 
-  const first = podium.find((seat) => seat.placeInDivision === 1);
-  const second = podium.find((seat) => seat.placeInDivision === 2);
-  const third = podium.find((seat) => seat.placeInDivision === 3);
+  const first = podium[0];
+  const second = podium[1];
+  const third = podium[2];
+
+  const standingLine = (player: FamePlayer): string => {
+    if (!isScoring(kind)) return '';
+    const standing = standingBy.get(player.address.toLowerCase());
+    const board = standing?.boards[kind];
+    if (!board || board.place <= 0) return t('fameNoPlace');
+    return t('fameStandingLine', {
+      place: board.place,
+      mult: board.multiplier.toFixed(2),
+      points: board.points,
+    });
+  };
+
+  const prizeLine = (player: FamePlayer): string => {
+    if (kind !== 'points') return '';
+    if (player.delinquent) return t('famePrizeMora');
+    if ((player.level || 0) < RANKING_UNLOCK_LEVEL) return t('fameBelowLevel');
+    return t('famePrizeLine', {
+      amount: formatUSD(prizes.get(player.address.toLowerCase()) || 0),
+    });
+  };
 
   const renderFace = (
     player: FamePlayer,
@@ -189,26 +221,21 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
     );
   };
 
-  const prizeLine = (seat: RankingSeat) => {
-    if (seat.player.delinquent) return t('famePrizeMora');
-    if (seat.prizeUsd <= 0) return t('famePrizeLine', { amount: formatUSD(0) });
-    return t('famePrizeLine', { amount: formatUSD(seat.prizeUsd) });
-  };
-
-  const renderPerson = (seat: RankingSeat, size: number) => {
-    const player = seat.player;
+  const renderPerson = (player: FamePlayer, place: number, size: number) => {
     const profile = lookup(player.address);
     const { name, code } = rankingIdentity(profile, player.address);
     const mineRow = walletAddress && player.address.toLowerCase() === walletAddress.toLowerCase();
     const rankStyle = getRankForLevel(player.level || 1);
-    const place = placeOf(seat.placeInDivision);
+    const boardPlace = placeOf(place);
+    const standing = standingLine(player);
+    const prize = prizeLine(player);
     return (
       <View style={styles.person}>
         {renderFace(
           player,
           size,
-          place,
-          t(place ? PLACE_LABEL[place] : 'fameBoardUser', { number: player.userNumber })
+          boardPlace,
+          t(boardPlace ? PLACE_LABEL[boardPlace] : 'fameBoardUser', { number: player.userNumber })
         )}
         <AppText style={[styles.name, { color: colors.text }]} numberOfLines={2}>
           {name}
@@ -221,20 +248,30 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
         ) : null}
         <AppText style={[styles.meta, { color: colors.textMuted }]}>
           {t('fameBoardUser', { number: player.userNumber })}
-          {seat.placeInDivision ? ` · #${seat.placeInDivision}` : ''}
+          {place ? ` · #${place}` : ''}
         </AppText>
-        <AppText style={[styles.meta, { color: rankStyle.text }]} numberOfLines={2}>
+        <AppText
+          style={[styles.meta, { color: rankLabelColor(rankStyle, isDark) }]}
+          numberOfLines={2}
+        >
           {formatRankLabel(rankStyle, t(rankStyle.nameKey))}
         </AppText>
         <AppText style={[styles.metric, { color: colors.primary }]} numberOfLines={2}>
           {metricLine(player, kind, t)}
         </AppText>
-        <AppText
-          style={[styles.meta, { color: player.delinquent ? colors.danger : colors.textMuted }]}
-          numberOfLines={2}
-        >
-          {prizeLine(seat)}
-        </AppText>
+        {standing ? (
+          <AppText style={[styles.meta, { color: colors.textMuted }]} numberOfLines={2}>
+            {standing}
+          </AppText>
+        ) : null}
+        {prize ? (
+          <AppText
+            style={[styles.meta, { color: player.delinquent ? colors.danger : colors.textMuted }]}
+            numberOfLines={2}
+          >
+            {prize}
+          </AppText>
+        ) : null}
       </View>
     );
   };
@@ -257,8 +294,8 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
 
   return (
     <View>
+      <AppText style={[styles.live, { color: colors.textMuted }]}>{t('fameBoardLead')}</AppText>
       <AppText style={[styles.live, { color: colors.textMuted }]}>{t('fameBoardLive')}</AppText>
-      <AppText style={[styles.live, { color: colors.textMuted }]}>{t('famePrizeLead')}</AppText>
       <View style={styles.chips}>
         {FAME_BOARD_KINDS.map((item) => {
           const active = item === kind;
@@ -284,47 +321,19 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
         })}
       </View>
 
-      {divisionIds.length ? (
-        <View style={styles.chips}>
-          {divisionIds.map((id) => {
-            const active = id === division;
-            const count = seatsForDivision(seats, id).length;
-            return (
-              <TouchableOpacity
-                key={id}
-                onPress={() => {
-                  setDivision(id);
-                  setPage(1);
-                }}
-                style={[
-                  styles.chip,
-                  {
-                    borderColor: active ? colors.primary : colors.border,
-                    backgroundColor: colors.surface,
-                  },
-                ]}
-                accessibilityRole="button"
-                accessibilityLabel={t('fameDivision', { n: id })}
-              >
-                <AppText
-                  style={[styles.chipText, { color: active ? colors.primary : colors.text }]}
-                >
-                  {t('fameDivision', { n: id })}
-                  {` · ${t('fameDivisionFill', { count, size: RANKING_DIVISION_SIZE })}`}
-                </AppText>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-      ) : null}
+      <AppText style={[styles.live, { color: colors.textMuted }]}>{t('famePrizeLead')}</AppText>
 
-      {visible.length ? (
+      {players.length ? (
         <AppText style={[styles.live, { color: colors.textMuted }]}>
-          {t('fameDivisionPrize', { amount: formatUSD(divisionPrize) })}
+          {t('famePrizeBudget', { amount: formatUSD(budget) })}
         </AppText>
       ) : null}
 
-      {isLoading && !seats.length ? <ActivityIndicator color={colors.primary} /> : null}
+      {!isRankingConfigured() ? (
+        <AppText style={[styles.live, { color: colors.warnText }]}>{t('fameRankPending')}</AppText>
+      ) : null}
+
+      {isLoading && !ranked.length ? <ActivityIndicator color={colors.primary} /> : null}
       {error ? (
         <AppText style={[styles.warn, { color: colors.danger }]}>{t('configWarn')}</AppText>
       ) : null}
@@ -340,10 +349,10 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
         <View
           style={[styles.podium, { borderColor: colors.border, backgroundColor: colors.surface }]}
         >
-          {first ? <View style={styles.firstSlot}>{renderPerson(first, 64)}</View> : null}
+          {first ? <View style={styles.firstSlot}>{renderPerson(first, 1, 64)}</View> : null}
           <View style={styles.sideRow}>
-            <View style={styles.sideSlot}>{second ? renderPerson(second, 48) : null}</View>
-            <View style={styles.sideSlot}>{third ? renderPerson(third, 48) : null}</View>
+            <View style={styles.sideSlot}>{second ? renderPerson(second, 2, 48) : null}</View>
+            <View style={styles.sideSlot}>{third ? renderPerson(third, 3, 48) : null}</View>
           </View>
         </View>
       ) : null}
@@ -355,23 +364,25 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
               {t('famePageOf', { page: String(safePage), pages: String(totalPages) })}
             </AppText>
           ) : null}
-          {pageRows.map((seat) => {
-            const profile = lookup(seat.player.address);
-            const { name, code } = rankingIdentity(profile, seat.player.address);
+          {pageRows.map((player, index) => {
+            const place = 4 + (safePage - 1) * FAME_PAGE_SIZE + index;
+            const profile = lookup(player.address);
+            const { name, code } = rankingIdentity(profile, player.address);
             const mineRow =
-              walletAddress && seat.player.address.toLowerCase() === walletAddress.toLowerCase();
+              walletAddress && player.address.toLowerCase() === walletAddress.toLowerCase();
+            const rankStyle = getRankForLevel(player.level || 1);
+            const standing = standingLine(player);
+            const prize = prizeLine(player);
             return (
               <View
-                key={`${kind}-${division}-${seat.player.address}`}
+                key={`${kind}-${player.address}`}
                 style={[
                   styles.row,
                   { borderColor: colors.border, backgroundColor: colors.surface },
                 ]}
               >
-                <AppText style={[styles.placeNum, { color: colors.textMuted }]}>
-                  #{seat.placeInDivision}
-                </AppText>
-                {renderFace(seat.player, 48, 0, '')}
+                <AppText style={[styles.placeNum, { color: colors.textMuted }]}>#{place}</AppText>
+                {renderFace(player, 48, 0, '')}
                 <View style={styles.rowText}>
                   <AppText style={[styles.rowName, { color: colors.text }]} numberOfLines={2}>
                     {name}
@@ -386,20 +397,36 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
                     </AppText>
                   ) : null}
                   <AppText style={[styles.rowMeta, { color: colors.textMuted }]}>
-                    {t('fameBoardUser', { number: seat.player.userNumber })}
-                  </AppText>
-                  <AppText style={[styles.rowMetric, { color: colors.primary }]} numberOfLines={2}>
-                    {metricLine(seat.player, kind, t)}
+                    {t('fameBoardUser', { number: player.userNumber })}
                   </AppText>
                   <AppText
-                    style={[
-                      styles.rowMeta,
-                      { color: seat.player.delinquent ? colors.danger : colors.textMuted },
-                    ]}
-                    numberOfLines={2}
+                    style={[styles.rowMeta, { color: rankLabelColor(rankStyle, isDark) }]}
+                    numberOfLines={1}
                   >
-                    {prizeLine(seat)}
+                    {formatRankLabel(rankStyle, t(rankStyle.nameKey))}
                   </AppText>
+                  <AppText style={[styles.rowMetric, { color: colors.primary }]} numberOfLines={2}>
+                    {metricLine(player, kind, t)}
+                  </AppText>
+                  {standing ? (
+                    <AppText
+                      style={[styles.rowMeta, { color: colors.textMuted }]}
+                      numberOfLines={2}
+                    >
+                      {standing}
+                    </AppText>
+                  ) : null}
+                  {prize ? (
+                    <AppText
+                      style={[
+                        styles.rowMeta,
+                        { color: player.delinquent ? colors.danger : colors.textMuted },
+                      ]}
+                      numberOfLines={2}
+                    >
+                      {prize}
+                    </AppText>
+                  ) : null}
                 </View>
               </View>
             );
@@ -456,6 +483,28 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
           ) : null}
         </View>
       ) : null}
+
+      {canClaim ? (
+        <TouchableOpacity
+          disabled={claiming}
+          onPress={() => onClaim?.(periodo)}
+          style={[
+            styles.claim,
+            { backgroundColor: colors.primary },
+            claiming && styles.pageDisabled,
+          ]}
+          accessibilityRole="button"
+          accessibilityLabel={t('fameClaim')}
+        >
+          <AppText style={[styles.claimText, { color: colors.onPrimary }]}>
+            {t('fameClaim')}
+          </AppText>
+        </TouchableOpacity>
+      ) : null}
+
+      <AppText style={[styles.live, { color: colors.textMuted, marginTop: 10 }]}>
+        {t('fameTableNote', { size: RANKING_TABLE_SIZE })}
+      </AppText>
 
       <TouchableOpacity
         onPress={() => void refetch()}
@@ -561,7 +610,7 @@ const styles = StyleSheet.create({
   placeNum: {
     fontSize: 13,
     fontWeight: '800',
-    width: 32,
+    width: 40,
   },
   rowText: {
     flex: 1,
@@ -612,6 +661,16 @@ const styles = StyleSheet.create({
   },
   pageDisabled: {
     opacity: 0.35,
+  },
+  claim: {
+    marginTop: 12,
+    borderRadius: 12,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
+  claimText: {
+    fontSize: 14,
+    fontWeight: '800',
   },
   warn: {
     fontSize: 13,

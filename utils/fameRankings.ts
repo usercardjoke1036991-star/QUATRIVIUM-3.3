@@ -2,22 +2,22 @@ export const FAME_PAGE_SIZE = 10;
 export const RANKING_UNLOCK_LEVEL = 15;
 
 export type FameBoardKind =
+  | 'points'
   | 'referrals'
   | 'loans'
-  | 'fame'
   | 'streak'
   | 'level'
-  | 'bonuses'
-  | 'combined';
+  | 'fame'
+  | 'bonuses';
 
 export const FAME_BOARD_KINDS: FameBoardKind[] = [
+  'points',
   'referrals',
   'loans',
-  'fame',
   'streak',
   'level',
+  'fame',
   'bonuses',
-  'combined',
 ];
 
 export interface FamePlayer {
@@ -33,42 +33,15 @@ export interface FamePlayer {
   bonuses: number;
   bonusUsd: number;
   delinquent: boolean;
-  combined: number;
+  points: number;
 }
 
 export function rankingVisible(level: number): boolean {
   return Number.isFinite(level) && level >= RANKING_UNLOCK_LEVEL;
 }
 
-export function normalizeFameMetric(value: number, max: number): number {
-  if (!Number.isFinite(value) || value <= 0) return 0;
-  if (!Number.isFinite(max) || max <= 0) return 0;
-  return value / max;
-}
-
-export function attachCombinedScores(players: FamePlayer[]): FamePlayer[] {
-  const list = Array.isArray(players) ? players : [];
-  const maxReferrals = Math.max(0, ...list.map((row) => row.referrals || 0));
-  const maxPaid = Math.max(0, ...list.map((row) => row.loansPaid || 0));
-  const maxUsd = Math.max(0, ...list.map((row) => row.paidUsd || 0));
-  const maxFame = Math.max(0, ...list.map((row) => row.fame || 0));
-  const maxStreak = Math.max(0, ...list.map((row) => row.streakDays || 0));
-  const maxLevel = Math.max(0, ...list.map((row) => row.level || 0));
-  const maxBonusUsd = Math.max(0, ...list.map((row) => row.bonusUsd || 0));
-  return list.map((row) => ({
-    ...row,
-    combined:
-      normalizeFameMetric(row.referrals, maxReferrals) +
-      normalizeFameMetric(row.loansPaid, maxPaid) +
-      normalizeFameMetric(row.paidUsd, maxUsd) +
-      normalizeFameMetric(row.fame, maxFame) +
-      normalizeFameMetric(row.streakDays, maxStreak) +
-      normalizeFameMetric(row.level, maxLevel) +
-      normalizeFameMetric(row.bonusUsd, maxBonusUsd),
-  }));
-}
-
 export function fameBoardMetric(player: FamePlayer, kind: FameBoardKind): number {
+  if (kind === 'points') return Number(player.points) || 0;
   if (kind === 'referrals') return Number(player.referrals) || 0;
   if (kind === 'fame') return Number(player.fame) || 0;
   if (kind === 'streak') return Number(player.streakDays) || 0;
@@ -78,11 +51,8 @@ export function fameBoardMetric(player: FamePlayer, kind: FameBoardKind): number
     const count = Number(player.bonuses) || 0;
     return usd * 1e6 + count;
   }
-  if (kind === 'combined') return Number(player.combined) || 0;
-  const paid = Number(player.loansPaid) || 0;
-  const usd = Number(player.paidUsd) || 0;
-  const requested = Number(player.loansRequested) || 0;
-  return paid * 1e12 + usd * 1e6 + requested;
+  // Préstamos: lo pagado en LUSD manda (es la escalera 100/500/2.000/10.000/50.000).
+  return Number(player.paidUsd) || 0;
 }
 
 export function sortFameBoard(players: FamePlayer[], kind: FameBoardKind): FamePlayer[] {

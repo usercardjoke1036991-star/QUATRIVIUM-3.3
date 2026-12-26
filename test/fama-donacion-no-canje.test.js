@@ -61,17 +61,17 @@ describe('Fama de donación y de depósito no sale del pool', function () {
     await contract.connect(padre).registrarHumanoConPadre(abuelo.address);
     await qualifyCollector(token, contract, abuelo);
     await qualifyCollector(token, contract, padre);
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 10; i++) {
       const hijo = signers[4 + i];
       await registerAndFund(token, contract, hijo, '20', padre.address);
       await contract.connect(hijo).solicitarPrestamo(tokenAddr, 0);
       const debt = await contract.obtenerDeuda(hijo.address);
       await contract.connect(hijo).pagarPrestamo(tokenAddr, debt.total);
     }
-    expect(await fama.famaRed(abuelo.address)).to.be.gte(250n);
+    expect(await fama.famaRed(abuelo.address)).to.be.gte(500n);
     const liqBefore = await contract.totalLiquidity(tokenAddr);
     const balBefore = await token.balanceOf(abuelo.address);
-    await fama.connect(abuelo).canjearFamaRed(250n);
+    await fama.connect(abuelo).canjearFamaRed(500n);
     expect(await token.balanceOf(abuelo.address)).to.equal(balBefore + ethers.parseUnits('1', 18));
     expect(await contract.totalLiquidity(tokenAddr)).to.equal(
       liqBefore - ethers.parseUnits('1', 18)

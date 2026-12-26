@@ -58,7 +58,7 @@ contract QuatriviumEip7702Test is Test {
         address predictedAlta = vm.computeCreateAddress(owner, nonce + 3);
         vm.startPrank(owner);
         fama = new QuatriviumFamaCaja(address(token), predictedCredit, predictedAlta, predictedReserva);
-        credit = new QuatriviumCredit(address(token), admins, address(fama), address(feed));
+        credit = new QuatriviumCredit(address(token), admins, address(fama), address(feed), address(0));
         reserva = new QuatriviumReserva(address(token), owner, predictedCredit, address(fama), predictedAlta, admins);
         alta = new QuatriviumAlta(address(token), predictedCredit, predictedReserva, address(fama));
         vm.stopPrank();

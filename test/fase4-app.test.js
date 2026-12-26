@@ -78,7 +78,9 @@ describe('Fase 4 — app soberana', function () {
     expect(await reserva.bote()).to.equal(uno);
     expect(await token.balanceOf(await alta.getAddress())).to.equal(0n);
     expect(await contract.fondoSeguro(await token.getAddress())).to.equal(dos / 20n);
-    expect(await contract.totalLiquidity(await token.getAddress())).to.equal(dos - dos / 20n);
+    expect(await contract.totalLiquidity(await token.getAddress())).to.equal(
+      ((dos - dos / 20n) * 3n) / 4n
+    );
     const es = JSON.parse(read('i18n/locales/es.json'));
     expect(es.altaSplitNote).to.match(/15 LUSD/);
     expect(es.altaSplitNote).to.match(/Reserva/);

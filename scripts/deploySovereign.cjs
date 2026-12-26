@@ -103,6 +103,7 @@ async function deploySovereign(cfg) {
   const creditAddr = ethers.getCreateAddress({ from: signer.address, nonce: nonce + 2 });
   const reservaAddr = ethers.getCreateAddress({ from: signer.address, nonce: nonce + 3 });
   const altaAddr = ethers.getCreateAddress({ from: signer.address, nonce: nonce + 4 });
+  const rankingAddr = ethers.getCreateAddress({ from: signer.address, nonce: nonce + 5 });
 
   const factory = await getLinkedCreditFactory(ethers);
   const Fama = await ethers.getContractFactory('QuatriviumFamaCaja', signer);
@@ -110,7 +111,7 @@ async function deploySovereign(cfg) {
   await fama.waitForDeployment();
   const credit = await factory
     .connect(signer)
-    .deploy(ready.token, ready.admins, await fama.getAddress(), ready.sequencerFeed);
+    .deploy(ready.token, ready.admins, await fama.getAddress(), ready.sequencerFeed, rankingAddr);
   await credit.waitForDeployment();
   const Reserva = await ethers.getContractFactory('QuatriviumReserva', signer);
   const reserva = await Reserva.deploy(
@@ -125,6 +126,9 @@ async function deploySovereign(cfg) {
   const Alta = await ethers.getContractFactory('QuatriviumAlta', signer);
   const alta = await Alta.deploy(ready.token, creditAddr, reservaAddr, famaAddr);
   await alta.waitForDeployment();
+  const Ranking = await ethers.getContractFactory('QuatriviumRanking', signer);
+  const ranking = await Ranking.deploy(ready.token, creditAddr, famaAddr);
+  await ranking.waitForDeployment();
   const Apk = await ethers.getContractFactory('QuatriviumApk', signer);
   const apk = await Apk.deploy(ready.founder);
   await apk.waitForDeployment();
@@ -135,7 +139,10 @@ async function deploySovereign(cfg) {
   if ((await credit.getAddress()).toLowerCase() !== creditAddr.toLowerCase()) {
     throw new Error('la dirección de Credit no coincide');
   }
-  return { credit, fama, reserva, alta, apk, sequencerFeed: ready.sequencerFeed };
+  if ((await ranking.getAddress()).toLowerCase() !== rankingAddr.toLowerCase()) {
+    throw new Error('la dirección de Ranking no coincide');
+  }
+  return { credit, fama, reserva, alta, ranking, apk, sequencerFeed: ready.sequencerFeed };
 }
 
 module.exports = {

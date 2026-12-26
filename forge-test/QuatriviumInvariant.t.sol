@@ -212,6 +212,7 @@ contract QuatriviumInvariantTest is Test {
             address(token),
             admins,
             address(fama),
+            address(0),
             address(0)
         );
         require(address(credit) == predictedCredit, "credit pred");

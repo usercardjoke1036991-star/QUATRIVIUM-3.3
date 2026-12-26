@@ -45,6 +45,7 @@ import { formatCooldown, formatUSD, parsePositiveDecimal } from '../utils/format
 import { milestoneBonusUsd } from '../constants/loanTiers';
 import { FAMA_CANJE_POR_LUSD, lusdFromFama } from '../constants/fama';
 import { FAMA_ABI } from '../constants/famaConfig';
+import { RANKING_UNLOCK_LEVEL } from '../utils/rankingPoints';
 import { useI18n } from '../i18n/LanguageContext';
 import { humanizeTxError } from '../utils/txErrors';
 import type { FundsConfirmPurpose } from '../services/fundsConfirm';
@@ -150,6 +151,7 @@ export const useHomeHandlers = ({
     donarProyecto,
     canjearFamaRed,
     cobrarBonoRacha,
+    reclamarPremioRanking,
     pagarPrestamo,
     pagarCuotas,
     depositarLiquidez,
@@ -941,6 +943,26 @@ export const useHomeHandlers = ({
     });
   };
 
+  /** Reclama el bote del mes en la clasificación. Solo nivel 15 en adelante y sin mora. */
+  const handleReclamarPremioRanking = async (periodo: number) => {
+    if (!walletAddress) {
+      Alert.alert(t('connect'), t('appWalletNotReady'));
+      return;
+    }
+    if (!ensureCreditReady()) return;
+    if (userInfo.isDelinquent) {
+      Alert.alert(t('delinquent'), t('famePrizeMora'));
+      return;
+    }
+    if (userInfo.userProgress.nivelActual < RANKING_UNLOCK_LEVEL) {
+      Alert.alert(t('fameBoardTitle'), t('fameBelowLevel'));
+      return;
+    }
+    if (!(await ensureGasForTx())) return;
+    const result = await reclamarPremioRanking(periodo);
+    if (result.success) refetch();
+  };
+
   const track = <T extends (...args: never[]) => Promise<unknown>>(fn: T): T =>
     (async (...args: never[]) => {
       busyDepth.current += 1;
@@ -975,5 +997,6 @@ export const useHomeHandlers = ({
     handleCancelProposal,
     handleLiquidarDeudor,
     handleMarcarMorosoSiVencido,
+    handleReclamarPremioRanking,
   };
 };

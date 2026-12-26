@@ -45,7 +45,7 @@ abstract contract Tanda1Base is Test {
         address pAlta = vm.computeCreateAddress(owner, nonce + 3);
         vm.startPrank(owner, owner);
         fama = new QuatriviumFamaCaja(tok, pCredit, pAlta, pReserva);
-        credit = new QuatriviumCreditHarness(tok, admins, address(fama), withFeed ? address(feed) : address(0));
+        credit = new QuatriviumCreditHarness(tok, admins, address(fama), withFeed ? address(feed) : address(0), address(0));
         reserva = new QuatriviumReserva(tok, owner, address(credit), address(fama), pAlta, admins);
         alta = new QuatriviumAlta(tok, address(credit), address(reserva), address(fama));
         vm.stopPrank();

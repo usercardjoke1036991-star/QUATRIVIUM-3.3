@@ -19,7 +19,7 @@ contract QuatriviumFase3Test is Test {
         admins[1] = address(0xB0B);
         admins[2] = address(0xB0C);
         vm.expectRevert(QuatriviumCredit.SequencerFeedRequerido.selector);
-        new QuatriviumCredit(address(1), admins, address(2), address(0));
+        new QuatriviumCredit(address(1), admins, address(2), address(0), address(0));
     }
 
     function test_sepolia_allows_zero_sequencer() public {
@@ -173,7 +173,8 @@ contract QuatriviumFase3Test is Test {
             address(token),
             admins,
             address(fama),
-            feed
+            feed,
+            address(0)
         );
         reserva = new QuatriviumReserva(
             address(token),

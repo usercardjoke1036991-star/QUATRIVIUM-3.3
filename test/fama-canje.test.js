@@ -15,7 +15,7 @@ describe('QuatriviumFamaCaja - fama de red y canje', function () {
     const { contract, fama } = await deployProtocol();
     expect(await contract.BONO_ACTIVACION()).to.equal(ethers.parseUnits('1', 18));
     expect(await fama.FAMA_POR_REFERIDO_L1()).to.equal(100n);
-    expect(await fama.FAMA_CANJE_POR_USDT()).to.equal(250n);
+    expect(await fama.FAMA_CANJE_POR_USDT()).to.equal(500n);
     expect(await contract.famaHermano()).to.equal(await fama.getAddress());
     for (const dead of ['acreditar', 'canjearFama', 'famaDisponible']) {
       expect(fama.interface.hasFunction(dead), dead).to.equal(false);
@@ -62,18 +62,18 @@ describe('QuatriviumFamaCaja - fama de red y canje', function () {
 
     expect(await fama.famaRed(padre.address)).to.equal(0n);
     expectAmt(await fama.famaRed(abuelo.address), 53n);
-    expectAmt((await fama.famaRed(owner.address)) - founderFame0, 140n);
+    expectAmt((await fama.famaRed(owner.address)) - founderFame0, 40n);
     expect(await contract.reputacion(padre.address)).to.equal(300n);
     await assertNavInvariant(token, contract, tokenAddr, contractAddr);
   });
 
-  it('rejects a redeem without L1, not a multiple of 250 or bigger than available fame', async () => {
+  it('rejects a redeem without L1, not a multiple of 500 or bigger than available fame', async () => {
     const { token, contract, fama, owner, user, tokenAddr } = await deployProtocol();
     await seedPool(token, contract, owner, '500');
     await registerAndFund(token, contract, user, '20');
     await contract.connect(user).donar(tokenAddr, ethers.parseUnits('5', 18));
     expect(await fama.famaVisible(user.address)).to.equal(500n);
-    await expect(fama.connect(user).canjearFamaRed(250n)).to.be.revertedWithCustomError(
+    await expect(fama.connect(user).canjearFamaRed(500n)).to.be.revertedWithCustomError(
       fama,
       'NoHumano'
     );
@@ -87,7 +87,7 @@ describe('QuatriviumFamaCaja - fama de red y canje', function () {
       fama,
       'FamaInvalida'
     );
-    await expect(fama.connect(user).canjearFamaRed(250n)).to.be.revertedWithCustomError(
+    await expect(fama.connect(user).canjearFamaRed(500n)).to.be.revertedWithCustomError(
       fama,
       'SinFama'
     );
@@ -125,7 +125,7 @@ describe('QuatriviumFamaCaja - fama de red y canje', function () {
     const info = await contract.usuarios(user.address);
     await ethers.provider.send('evm_setNextBlockTimestamp', [Number(info.vencimiento) + 10]);
     await ethers.provider.send('evm_mine');
-    await expect(fama.connect(user).canjearFamaRed(250n)).to.be.revertedWithCustomError(
+    await expect(fama.connect(user).canjearFamaRed(500n)).to.be.revertedWithCustomError(
       fama,
       'NoHumano'
     );
@@ -133,7 +133,7 @@ describe('QuatriviumFamaCaja - fama de red y canje', function () {
     await drainToken(token, user, extra);
     await contract.marcarMorosoSiVencido(user.address);
     expect(await contract.esMoroso(user.address)).to.equal(true);
-    await expect(fama.connect(user).canjearFamaRed(250n)).to.be.revertedWithCustomError(
+    await expect(fama.connect(user).canjearFamaRed(500n)).to.be.revertedWithCustomError(
       fama,
       'NoHumano'
     );

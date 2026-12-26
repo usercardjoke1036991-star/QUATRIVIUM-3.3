@@ -26,6 +26,7 @@ async function deployFamaAndCredit(
   const creditAddr = ethers.getCreateAddress({ from: owner.address, nonce: nonce + 1 });
   const reservaAddr = ethers.getCreateAddress({ from: owner.address, nonce: nonce + 2 });
   const altaAddr = ethers.getCreateAddress({ from: owner.address, nonce: nonce + 3 });
+  const rankingAddr = ethers.getCreateAddress({ from: owner.address, nonce: nonce + 4 });
   const Fama = await ethers.getContractFactory('QuatriviumFamaCaja');
   const fama = await Fama.deploy(tokenAddr, creditAddr, altaAddr, reservaAddr);
   await fama.waitForDeployment();
@@ -33,7 +34,8 @@ async function deployFamaAndCredit(
     tokenAddr,
     admins,
     await fama.getAddress(),
-    sequencerAddress
+    sequencerAddress,
+    rankingAddr
   );
   void feeBp;
   void confirms;
@@ -54,7 +56,13 @@ async function deployFamaAndCredit(
   const Alta = await ethers.getContractFactory('QuatriviumAlta');
   const alta = await Alta.deploy(tokenAddr, creditAddr, reservaAddr, famaAddr);
   await alta.waitForDeployment();
-  return { contract, fama, reserva, alta, sequencer };
+  const Ranking = await ethers.getContractFactory('QuatriviumRanking');
+  const ranking = await Ranking.deploy(tokenAddr, creditAddr, famaAddr);
+  await ranking.waitForDeployment();
+  if ((await ranking.getAddress()).toLowerCase() !== rankingAddr.toLowerCase()) {
+    throw new Error('predicted Ranking address mismatch');
+  }
+  return { contract, fama, reserva, alta, ranking, sequencer };
 }
 
 async function deployProtocol(opts = {}) {
@@ -82,7 +90,7 @@ async function deployProtocol(opts = {}) {
   }
   const confirms = 2;
 
-  const { contract, fama, reserva, alta, sequencer } = await deployFamaAndCredit(
+  const { contract, fama, reserva, alta, ranking, sequencer } = await deployFamaAndCredit(
     QuatriviumCredit,
     tokenAddr,
     owner,
@@ -99,6 +107,7 @@ async function deployProtocol(opts = {}) {
     fama,
     reserva,
     alta,
+    ranking,
     sequencer,
     owner,
     user,
@@ -201,7 +210,8 @@ async function assertNavInvariant(token, contract, tokenAddr, contractAddr) {
   const outstanding = await contract.outstandingLoans(tokenAddr);
   const liquidity = await contract.totalLiquidity(tokenAddr);
   const fondo = await contract.fondoSeguro(tokenAddr);
-  expectAmt(cash + outstanding, liquidity + fondo);
+  const hucha = await contract.huchaPremios(tokenAddr);
+  expectAmt(cash + outstanding, liquidity + fondo + hucha);
 }
 
 function expectAmt(actual, expected) {

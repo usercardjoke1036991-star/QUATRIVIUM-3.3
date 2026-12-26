@@ -1,5 +1,38 @@
 # Auditoría de QUATRIVIUM
 
+## Quinta pasada (2026-12-26): clasificación con puntos, hucha de premios y 500 de fama
+
+Se implementó el modelo acordado de clasificación y los dos arreglos de sostenibilidad, sin desplegar.
+
+### App
+- `utils/rankingPoints.ts` (nuevo): cuatro tablas de 100 puestos (Referidos, Préstamos, Racha y Nivel), escaleras de umbrales acumulados (5/25/100/400/1.000 · 100/500/2.000/10.000/50.000 · 7/30/100/200/365 · 15/30/60/100/200), tramos aditivos (+0,25 · +0,25 · +0,5 · +0,5 · +0,5), puntos = (101 − puesto) × multiplicador, bote = mínimo entre el 0,5 % del excedente sobre el 20 % y la hucha, y reparto proporcional a los puntos.
+- `utils/fameRankings.ts`: la tabla General deja de ser un índice normalizado; ahora es la suma de puntos (`points`). Fama y Bonos quedan como vitrina. La tabla Préstamos ordena por LUSD pagado.
+- `components/FameLeaderboard.tsx`: sin divisiones; una lista de cien puestos por tabla, multiplicador y puntos visibles, tope del bote del mes, botón de reclamar (solo con el contrato publicado) y aviso de que el premio no se paga hasta el despliegue. `utils/rankingDivisions.ts` se eliminó.
+- `constants/ranks.ts` + `components/RankLadder.tsx`: la etiqueta de rango usa el tono claro en tema oscuro (antes el tono oscuro quedaba ilegible).
+- `components/icons.tsx`: el logo de LUSD pasa a ser el escudo oficial (celeste y violeta con la ese blanca) en lugar de un círculo azul con una ele.
+- `constants/fama.ts`: 500 de fama de red por 1 LUSD (antes 250).
+- Textos en los 17 idiomas: 9 claves nuevas y 8 reescritas, incluidas las de «Cómo funciona» (`guideRanksBody`, `guideRanksEarn`, `jobCycle6`), con lenguaje de cliente y sin jerga interna. 858 claves, `check-i18n` en verde.
+
+### Contrato
+- `contracts/QuatriviumRanking.sol` (nuevo, 8.367 bytes): mantiene las cuatro tablas de 100 puestos con inserción acotada, guarda la mejor métrica de cada persona (nunca baja), calcula `puntosDe(address)`, fija bote y puntos del mes al cerrarlo, paga al ganador y deja que otro cobre por él a los 30 días con el 10 % de comisión; a los 60 días del cierre el premio deja de existir y queda en la hucha. Sin administradores y sin tocar el capital del fondo.
+- `contracts/QuatriviumCredit.sol`: `ranking` inmutable en el constructor, `huchaPremios` (25 % del neto que entra al fondo, tanto del alta como del interés), `pagarHucha` solo para el contrato de la clasificación, y `referidosDirectos` y `pagadoTotal` como métricas de las tablas. Tamaño 23.515 bytes (1.061 libres); el harness de pruebas queda en 24.528.
+- `contracts/QuatriviumFamaCaja.sol`: el canje pasa a 500 por LUSD y el fundador ya no cobra 100 de fama de red por cada primer pago (cobra el 15 % en dinero).
+
+### Verificación (sin APK y sin desplegar)
+- `npm run typecheck` verde, `eslint` sin avisos, `prettier --check` limpio.
+- Hardhat: 525 pruebas en verde (6 nuevas en `test/ranking.test.js`).
+- Forge: 94 pruebas en verde.
+- Tamaños: Credit 23.515 · FamaCaja 7.724 · Alta 4.103 · Reserva 10.307 · Ranking 8.367 · Apk 789.
+
+### Lo que hay que tener presente
+- El 25 % de la hucha reduce el colchón del fondo: a nivel 15 el acumulado pasa de ~0,99× a ~0,74× el préstamo medio. Sigue siendo sustentable porque el bote mensual está taponado por la hucha y por el 0,5 % del excedente sobre el 20 %, pero conviene mirarlo con los números del despliegue.
+- El premio no se paga hasta desplegar el contrato de clasificación; la app lo dice en la propia tabla (`fameRankPending`).
+- `QuatriviumLeveling` (no desplegado) sigue siendo la calculadora vieja de divisiones: la reemplaza `QuatriviumRanking`.
+
+### Pendiente
+- Redesplegar con `QuatriviumRanking` y rellenar `DEPLOYED_MAINNET.ranking` (la app lee `EXPO_PUBLIC_RANKING_ADDRESS_MAINNET` o esa dirección).
+- Leer la hucha real en la app para que el tope del bote mostrado sea el de la cadena.
+
 ## Auditoría independiente
 
 Esta revisión la hicieron herramientas de IA en el IDE (lectura del código, Hardhat, Foundry, Slither y `npm audit`). No la hizo una firma de auditoría. No sustituye una auditoría externa antes de usar dinero real.

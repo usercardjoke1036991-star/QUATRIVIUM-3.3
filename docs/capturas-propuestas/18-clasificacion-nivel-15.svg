@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1830" viewBox="0 0 900 1830" font-family="DejaVu Sans, system-ui, sans-serif">
+<rect width="900" height="1830" fill="#0E0E0D"/>
+<text x="36" y="70" font-size="24" fill="#5DCF86" font-weight="600" text-anchor="start">‹ Volver</text>
+<text x="450.0" y="70" font-size="30" fill="#F3F3EE" font-weight="700" text-anchor="middle">Clasificación</text>
+<text x="36" y="124" font-size="19" fill="#9A9A93" font-weight="400" text-anchor="start">Divisiones de 100. Todos empiezan en la más alta; al llenarse se abre la siguiente.</text>
+<text x="36" y="152" font-size="19" fill="#9A9A93" font-weight="400" text-anchor="start">Visible desde el nivel 15.</text>
+<rect x="24" y="184" width="852" height="1568" rx="20" fill="#161615" stroke="#2C2C28"/>
+<text x="56" y="232" font-size="18" fill="#9A9A93" font-weight="400" text-anchor="start">Las posiciones se recalculan con referidos, préstamos, fama, nivel y bonos.</text>
+<text x="56" y="266" font-size="17" fill="#9A9A93" font-weight="400" text-anchor="start">Cada mes se reserva el 1,5 % de la liquidez disponible por encima del mínimo del 20 %. La asignación</text>
+<text x="56" y="292" font-size="17" fill="#9A9A93" font-weight="400" text-anchor="start">es mayor en la división superior y solo se paga a quienes no están en mora. La parte no asignada</text>
+<text x="56" y="318" font-size="17" fill="#9A9A93" font-weight="400" text-anchor="start">permanece en el fondo.</text>
+<rect x="56" y="356" width="150" height="44" rx="12" fill="#22221F" stroke="#2C2C28"/>
+<text x="131.0" y="385" font-size="16" fill="#F3F3EE" font-weight="600" text-anchor="middle">Referidos</text>
+<rect x="220" y="356" width="168" height="44" rx="12" fill="#22221F" stroke="#2C2C28"/>
+<text x="304.0" y="385" font-size="16" fill="#F3F3EE" font-weight="600" text-anchor="middle">Préstamos</text>
+<rect x="402" y="356" width="110" height="44" rx="12" fill="#22221F" stroke="#2C2C28"/>
+<text x="457.0" y="385" font-size="16" fill="#F3F3EE" font-weight="600" text-anchor="middle">Fama</text>
+<rect x="526" y="356" width="110" height="44" rx="12" fill="#22221F" stroke="#2C2C28"/>
+<text x="581.0" y="385" font-size="16" fill="#F3F3EE" font-weight="600" text-anchor="middle">Racha</text>
+<rect x="56" y="414" width="110" height="44" rx="12" fill="#22221F" stroke="#2C2C28"/>
+<text x="111.0" y="443" font-size="16" fill="#F3F3EE" font-weight="600" text-anchor="middle">Nivel</text>
+<rect x="180" y="414" width="110" height="44" rx="12" fill="#22221F" stroke="#2C2C28"/>
+<text x="235.0" y="443" font-size="16" fill="#F3F3EE" font-weight="600" text-anchor="middle">Bonos</text>
+<rect x="304" y="414" width="130" height="44" rx="12" fill="#22221F" stroke="#5DCF86"/>
+<text x="369.0" y="443" font-size="16" fill="#5DCF86" font-weight="600" text-anchor="middle">General</text>
+<rect x="56" y="480" width="290" height="44" rx="12" fill="#22221F" stroke="#5DCF86"/>
+<text x="201.0" y="509" font-size="16" fill="#5DCF86" font-weight="600" text-anchor="middle">División 1 · 37 de 100</text>
+<rect x="360" y="480" width="290" height="44" rx="12" fill="#22221F" stroke="#2C2C28"/>
+<text x="505.0" y="509" font-size="16" fill="#F3F3EE" font-weight="600" text-anchor="middle">División 2 · 12 de 100</text>
+<text x="56" y="552" font-size="18" fill="#9A9A93" font-weight="400" text-anchor="start">Dotación de la división: $81.00</text>
+<rect x="56" y="588" width="788" height="404" rx="16" fill="#161615" stroke="#2C2C28"/>
+<text x="300" y="614" font-size="13" fill="#9A9A93" font-weight="600" text-anchor="middle">Primer lugar</text>
+<circle cx="300" cy="658.0" r="32.0" fill="#2A2A26" stroke="#2C2C28"/>
+<text x="300" y="665.0" font-size="26" fill="#9A9A93" font-weight="700" text-anchor="middle">U</text>
+<text x="300" y="716" font-size="17" fill="#F3F3EE" font-weight="700" text-anchor="middle">Usted</text>
+<text x="300" y="738" font-size="14" fill="#9A9A93" font-weight="400" text-anchor="middle">QT7K2M</text>
+<text x="300" y="760" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="middle">Usuario 12 · #1</text>
+<text x="300" y="782" font-size="14" fill="#E85A6C" font-weight="600" text-anchor="middle">Granate I · 15</text>
+<text x="300" y="806" font-size="16" fill="#5DCF86" font-weight="700" text-anchor="middle">Índice 312</text>
+<text x="300" y="830" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="middle">Asignación estimada del mes: $2.67</text>
+<text x="520" y="700" font-size="13" fill="#9A9A93" font-weight="600" text-anchor="middle">Segundo lugar</text>
+<circle cx="520" cy="736.0" r="24.0" fill="#2A2A26" stroke="#2C2C28"/>
+<text x="520" y="743.0" font-size="20" fill="#9A9A93" font-weight="700" text-anchor="middle">A</text>
+<text x="520" y="786" font-size="17" fill="#F3F3EE" font-weight="700" text-anchor="middle">Ana R.</text>
+<text x="520" y="808" font-size="14" fill="#9A9A93" font-weight="400" text-anchor="middle">QT3P8D</text>
+<text x="520" y="830" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="middle">Usuario 5 · #2</text>
+<text x="520" y="852" font-size="14" fill="#E85A6C" font-weight="600" text-anchor="middle">Granate II · 31</text>
+<text x="520" y="876" font-size="16" fill="#5DCF86" font-weight="700" text-anchor="middle">Índice 268</text>
+<text x="520" y="900" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="middle">Asignación: $2.64</text>
+<text x="690" y="700" font-size="13" fill="#9A9A93" font-weight="600" text-anchor="middle">Tercer lugar</text>
+<circle cx="690" cy="736.0" r="24.0" fill="#2A2A26" stroke="#2C2C28"/>
+<text x="690" y="743.0" font-size="20" fill="#9A9A93" font-weight="700" text-anchor="middle">L</text>
+<text x="690" y="786" font-size="17" fill="#F3F3EE" font-weight="700" text-anchor="middle">Luis M.</text>
+<text x="690" y="808" font-size="14" fill="#9A9A93" font-weight="400" text-anchor="middle">QT9B1C</text>
+<text x="690" y="830" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="middle">Usuario 8 · #3</text>
+<text x="690" y="852" font-size="14" fill="#E85A6C" font-weight="600" text-anchor="middle">Granate I · 22</text>
+<text x="690" y="876" font-size="16" fill="#5DCF86" font-weight="700" text-anchor="middle">Índice 240</text>
+<text x="690" y="900" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="middle">Asignación: $2.62</text>
+<rect x="56" y="1016" width="788" height="100" rx="14" fill="#161615" stroke="#2C2C28"/>
+<text x="86" y="1074" font-size="17" fill="#9A9A93" font-weight="700" text-anchor="start">#4</text>
+<circle cx="150" cy="1066" r="24" fill="#2A2A26" stroke="#2C2C28"/>
+<text x="150" y="1073" font-size="20" fill="#9A9A93" font-weight="700" text-anchor="middle">M</text>
+<text x="196" y="1056" font-size="17" fill="#F3F3EE" font-weight="700" text-anchor="start">Marta G.</text>
+<text x="196" y="1080" font-size="14" fill="#9A9A93" font-weight="400" text-anchor="start">QT5X7H · Usuario 21</text>
+<text x="196" y="1104" font-size="16" fill="#5DCF86" font-weight="700" text-anchor="start">Índice 203</text>
+<text x="816" y="1056" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="end">#4 de la división</text>
+<text x="816" y="1080" font-size="13" fill="#E85A6C" font-weight="600" text-anchor="end">Granate I · 18</text>
+<text x="816" y="1104" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="end">Asignación estimada: $2.59</text>
+<rect x="56" y="1128" width="788" height="100" rx="14" fill="#161615" stroke="#2C2C28"/>
+<text x="86" y="1186" font-size="17" fill="#9A9A93" font-weight="700" text-anchor="start">#5</text>
+<circle cx="150" cy="1178" r="24" fill="#2A2A26" stroke="#2C2C28"/>
+<text x="150" y="1185" font-size="20" fill="#9A9A93" font-weight="700" text-anchor="middle">P</text>
+<text x="196" y="1168" font-size="17" fill="#F3F3EE" font-weight="700" text-anchor="start">Pedro S.</text>
+<text x="196" y="1192" font-size="14" fill="#9A9A93" font-weight="400" text-anchor="start">QT2N4F · Usuario 33</text>
+<text x="196" y="1216" font-size="16" fill="#5DCF86" font-weight="700" text-anchor="start">Índice 191</text>
+<text x="816" y="1168" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="end">#5 de la división</text>
+<text x="816" y="1192" font-size="13" fill="#E85A6C" font-weight="600" text-anchor="end">Granate II · 28</text>
+<text x="816" y="1216" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="end">Asignación estimada: $2.56</text>
+<rect x="56" y="1240" width="788" height="100" rx="14" fill="#161615" stroke="#2C2C28"/>
+<text x="86" y="1298" font-size="17" fill="#9A9A93" font-weight="700" text-anchor="start">#6</text>
+<circle cx="150" cy="1290" r="24" fill="#2A2A26" stroke="#2C2C28"/>
+<text x="150" y="1297" font-size="20" fill="#9A9A93" font-weight="700" text-anchor="middle">S</text>
+<text x="196" y="1280" font-size="17" fill="#F3F3EE" font-weight="700" text-anchor="start">Sofía L.</text>
+<text x="196" y="1304" font-size="14" fill="#9A9A93" font-weight="400" text-anchor="start">QT8J6V · Usuario 41</text>
+<text x="196" y="1328" font-size="16" fill="#5DCF86" font-weight="700" text-anchor="start">Índice 176</text>
+<text x="816" y="1280" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="end">#6 de la división</text>
+<text x="816" y="1304" font-size="13" fill="#E85A6C" font-weight="600" text-anchor="end">Granate I · 25</text>
+<text x="816" y="1328" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="end">Asignación estimada: $2.54</text>
+<rect x="56" y="1352" width="788" height="100" rx="14" fill="#161615" stroke="#2C2C28"/>
+<text x="86" y="1410" font-size="17" fill="#9A9A93" font-weight="700" text-anchor="start">#7</text>
+<circle cx="150" cy="1402" r="24" fill="#2A2A26" stroke="#2C2C28"/>
+<text x="150" y="1409" font-size="20" fill="#9A9A93" font-weight="700" text-anchor="middle">I</text>
+<text x="196" y="1392" font-size="17" fill="#F3F3EE" font-weight="700" text-anchor="start">Iván T.</text>
+<text x="196" y="1416" font-size="14" fill="#9A9A93" font-weight="400" text-anchor="start">QT4Q9Z · Usuario 55</text>
+<text x="196" y="1440" font-size="16" fill="#5DCF86" font-weight="700" text-anchor="start">Índice 158</text>
+<text x="816" y="1392" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="end">#7 de la división</text>
+<text x="816" y="1416" font-size="13" fill="#E85A6C" font-weight="600" text-anchor="end">Granate III · 60</text>
+<text x="816" y="1440" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="end">Asignación estimada: $2.51</text>
+<rect x="56" y="1464" width="788" height="100" rx="14" fill="#161615" stroke="#2C2C28"/>
+<text x="86" y="1522" font-size="17" fill="#9A9A93" font-weight="700" text-anchor="start">#8</text>
+<circle cx="150" cy="1514" r="24" fill="#2A2A26" stroke="#2C2C28"/>
+<text x="150" y="1521" font-size="20" fill="#9A9A93" font-weight="700" text-anchor="middle">R</text>
+<text x="196" y="1504" font-size="17" fill="#F3F3EE" font-weight="700" text-anchor="start">Rosa P.</text>
+<text x="196" y="1528" font-size="14" fill="#9A9A93" font-weight="400" text-anchor="start">QT6W3B · Usuario 61</text>
+<text x="196" y="1552" font-size="16" fill="#5DCF86" font-weight="700" text-anchor="start">Índice 142</text>
+<text x="816" y="1504" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="end">#8 de la división</text>
+<text x="816" y="1528" font-size="13" fill="#E85A6C" font-weight="600" text-anchor="end">Granate II · 40</text>
+<text x="816" y="1552" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="end">Asignación estimada: $2.48</text>
+<rect x="56" y="1576" width="788" height="100" rx="14" fill="#161615" stroke="#2C2C28"/>
+<text x="86" y="1634" font-size="17" fill="#9A9A93" font-weight="700" text-anchor="start">#9</text>
+<circle cx="150" cy="1626" r="24" fill="#2A2A26" stroke="#2C2C28"/>
+<text x="150" y="1633" font-size="20" fill="#9A9A93" font-weight="700" text-anchor="middle">D</text>
+<text x="196" y="1616" font-size="17" fill="#F3F3EE" font-weight="700" text-anchor="start">Diego F.</text>
+<text x="196" y="1640" font-size="14" fill="#9A9A93" font-weight="400" text-anchor="start">QT1Y5M · Usuario 70</text>
+<text x="196" y="1664" font-size="16" fill="#5DCF86" font-weight="700" text-anchor="start">Índice 131</text>
+<text x="816" y="1616" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="end">#9 de la división</text>
+<text x="816" y="1640" font-size="13" fill="#E85A6C" font-weight="600" text-anchor="end">Granate I · 16</text>
+<text x="816" y="1664" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="end">Asignación estimada: $2.46</text>
+<rect x="56" y="1688" width="788" height="100" rx="14" fill="#161615" stroke="#2C2C28"/>
+<text x="86" y="1746" font-size="17" fill="#9A9A93" font-weight="700" text-anchor="start">#10</text>
+<circle cx="150" cy="1738" r="24" fill="#2A2A26" stroke="#2C2C28"/>
+<text x="150" y="1745" font-size="20" fill="#9A9A93" font-weight="700" text-anchor="middle">C</text>
+<text x="196" y="1728" font-size="17" fill="#F3F3EE" font-weight="700" text-anchor="start">Carmen V.</text>
+<text x="196" y="1752" font-size="14" fill="#9A9A93" font-weight="400" text-anchor="start">QT0D8K · Usuario 88</text>
+<text x="196" y="1776" font-size="16" fill="#5DCF86" font-weight="700" text-anchor="start">Índice 120</text>
+<text x="816" y="1728" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="end">#10 de la división</text>
+<text x="816" y="1752" font-size="13" fill="#E85A6C" font-weight="600" text-anchor="end">Granate III · 74</text>
+<text x="816" y="1776" font-size="13" fill="#9A9A93" font-weight="400" text-anchor="end">Asignación estimada: $2.43</text>
+<text x="56" y="1818" font-size="17" fill="#9A9A93" font-weight="400" text-anchor="start">Página 1 de 4</text>
+<text x="56" y="1878" font-size="13" fill="#6E6E67" font-weight="400" text-anchor="start">Maqueta de referencia · datos de ejemplo · armada desde FameLeaderboard.tsx</text>
+<text x="56" y="1902" font-size="13" fill="#6E6E67" font-weight="400" text-anchor="start">El nivel 15 desbloquea esta pantalla. El rango va en el tono vivo de la gema (hoy la app pinta el oscuro).</text>
+</svg>

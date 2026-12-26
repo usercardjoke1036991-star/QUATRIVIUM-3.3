@@ -42,6 +42,7 @@ contract QuatriviumBlindajesTest is Test {
             address(token),
             admins,
             address(fama),
+            address(0),
             address(0)
         );
         reserva = new QuatriviumReserva(address(token), owner, address(credit), address(fama), predictedAlta, admins);
