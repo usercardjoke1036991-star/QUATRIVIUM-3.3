@@ -176,7 +176,6 @@ library QuatriviumFamaLib {
         totalReservadoPrimera[tkn] = tot > r ? tot - r : 0;
     }
 
-    event BonoRedPagado(address indexed usuario, uint256 umbral, uint256 monto, address indexed token);
     event ReputationUpdated(address indexed usuario, uint256 nuevaReputacion);
     event ComisionGeneracional(
         address indexed beneficiario,
@@ -194,37 +193,6 @@ library QuatriviumFamaLib {
         return (amount * 100) / 1e18;
     }
 
-    function pagarBonosRed(
-        mapping(address => uint256) storage puntosRed,
-        mapping(address => uint256) storage bonosRedCobrados,
-        mapping(address => uint256) storage totalLiquidity,
-        mapping(address => uint256) storage outstandingLoans,
-        IERC20 pago,
-        address token,
-        address usuario,
-        uint256 umbral,
-        uint256 bonoUsdt,
-        uint256 pisoBp
-    ) external {
-        uint256 earned = puntosRed[usuario] / umbral;
-        uint256 already = bonosRedCobrados[usuario];
-        if (earned <= already) return;
-        uint256 n = earned - already;
-        if (n > 20) n = 20;
-        for (uint256 i = 0; i < n; i++) {
-            uint256 liq = totalLiquidity[token];
-            uint256 out = outstandingLoans[token];
-            uint256 caja = liq > out ? liq - out : 0;
-            uint256 piso = (liq * pisoBp) / 10000;
-            if (caja <= piso || caja - piso < bonoUsdt) break;
-            totalLiquidity[token] = liq - bonoUsdt;
-            pago.safeTransfer(usuario, bonoUsdt);
-            already += 1;
-            emit BonoRedPagado(usuario, already * umbral, bonoUsdt, token);
-        }
-        bonosRedCobrados[usuario] = already;
-    }
-
     function tocar(address hermano, address who, uint256 pts) external {
         if (hermano == address(0) || who == address(0)) return;
         if (pts == 0) {
@@ -232,11 +200,6 @@ library QuatriviumFamaLib {
             return;
         }
         IQuatriviumFamaCaja(hermano).acreditarVisible(who, pts);
-    }
-
-    function onCierre(address hermano, address deudor, address padre) external {
-        if (hermano == address(0) || deudor == address(0) || padre == address(0) || padre == deudor) return;
-        IQuatriviumFamaCaja(hermano).onCierrePrestamo(deudor, padre);
     }
 
     function sacarCaja(
@@ -442,21 +405,6 @@ library QuatriviumFamaLib {
         require(totalLiquidity[token] >= seguro, "seguro");
         totalLiquidity[token] -= seguro;
         fondoSeguro[token] += seguro;
-    }
-
-    /// @dev Cubre una pérdida por impago moviendo contabilidad del fondo al pool. No saca tokens.
-    function cubrirImpago(
-        mapping(address => uint256) storage totalLiquidity,
-        mapping(address => uint256) storage fondoSeguro,
-        address token,
-        uint256 perdida
-    ) external returns (uint256 cubierto) {
-        if (perdida == 0) return 0;
-        uint256 fondo = fondoSeguro[token];
-        cubierto = perdida <= fondo ? perdida : fondo;
-        if (cubierto == 0) return 0;
-        fondoSeguro[token] = fondo - cubierto;
-        totalLiquidity[token] += cubierto;
     }
 
     function _leerAlta(address hermano) private view returns (address alta) {

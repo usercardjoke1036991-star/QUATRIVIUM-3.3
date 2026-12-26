@@ -10,7 +10,6 @@ interface IAltaRacha {
 
 interface ICreditCaja {
     function pagarCanje(address token, address to, uint256 amount) external;
-    function humanosVerificados(address) external view returns (bool);
     function dispersionCongelada(address usuario) external view returns (bool);
     function esMoroso(address) external view returns (bool);
     function redGenealogica(address)
@@ -29,15 +28,8 @@ interface ICreditCaja {
             uint256 tasaAplicadaBP
         );
 
-    function planPago(address)
-        external
-        view
-        returns (uint128 pagado, uint64 venceCuota, uint8 totales, uint8 pagadas, bool enPlazo);
-    function prestamosCerrados(address) external view returns (uint256);
     function fundador() external view returns (address);
     function cobradorListo(address) external view returns (bool);
-    function cierreNivel(address) external view returns (uint256);
-    function cierreATiempo(address) external view returns (bool);
 }
 
 /**
@@ -87,7 +79,6 @@ contract QuatriviumFamaCaja is ReentrancyGuard {
         uint32 hitoCobrado;
     }
     mapping(address => Racha) public racha;
-    mapping(address => uint256) public cierreContado;
     /// @notice El invitado ya sumó su día de racha por pagar el alta con código.
     mapping(address => bool) public rachaAltaContada;
 
@@ -260,27 +251,6 @@ contract QuatriviumFamaCaja is ReentrancyGuard {
         graciaVigente = r.dias != 0 && r.ultimoDia != 0 && today <= r.ultimoDia + 1 + uint32(RACHA_GRACIA_DIAS);
     }
 
-    function onCierrePrestamo(address deudor, address padre) external onlyCredit {
-        if (padre == address(0) || deudor == address(0) || padre == deudor) return;
-        ICreditCaja nucleo = ICreditCaja(credit);
-        // slither-disable-next-line unused-return // solo se comprueba que el padre coincida
-        (address padreOnChain,) = nucleo.redGenealogica(deudor);
-        if (padreOnChain != padre) return;
-        _contarCierre(deudor, padre, nucleo);
-    }
-
-    /// @notice El referido o el padrino anotan el cierre. Credit no cabe un gancho (EIP-170).
-    function notificarRacha(address hijo) external {
-        if (msg.sender != tx.origin || msg.sender.code.length != 0) revert SoloEOA();
-        if (hijo == address(0)) revert DestinoCero();
-        ICreditCaja nucleo = ICreditCaja(credit);
-        // slither-disable-next-line unused-return // solo hace falta la direccion del padre
-        (address padre,) = nucleo.redGenealogica(hijo);
-        if (padre == address(0) || padre == hijo) revert SinCierre();
-        if (msg.sender != hijo && msg.sender != padre) revert SoloEOA();
-        if (!_contarCierre(hijo, padre, nucleo)) revert SinCierre();
-    }
-
     function cobrarBonoRacha() external nonReentrant {
         if (msg.sender != tx.origin || msg.sender.code.length != 0) revert SoloEOA();
         ICreditCaja nucleo = ICreditCaja(credit);
@@ -344,16 +314,6 @@ contract QuatriviumFamaCaja is ReentrancyGuard {
         famaCanjeada[msg.sender] += fama;
         nucleo.pagarCanje(token, msg.sender, pago);
         emit FamaCanjeada(msg.sender, fama, pago, token);
-    }
-
-    function _contarCierre(address hijo, address padre, ICreditCaja nucleo) internal returns (bool) {
-        // slither-disable-next-line unused-return // del cierre solo importa si el hijo sigue con monto activo
-        (, uint256 montoActivo,,,,) = nucleo.usuarios(hijo);
-        uint256 cerrados = nucleo.prestamosCerrados(hijo);
-        if (montoActivo != 0 || cerrados == 0 || cerrados <= cierreContado[hijo]) return false;
-        cierreContado[hijo] = cerrados;
-        // El día de racha ya no se suma al cerrar créditos: se suma al pagar el alta con código.
-        return false;
     }
 
     /// @notice Suma el día de racha al invitador cuando su invitado pagó el alta con código.

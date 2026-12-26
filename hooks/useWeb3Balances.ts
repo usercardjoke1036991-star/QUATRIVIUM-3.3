@@ -119,12 +119,10 @@ export interface UserInfo {
   };
   donatedUsd: number;
   altaPagada: boolean;
-  famaCaja: number;
+  famaVisible: number;
   famaRed: number;
   famaRacha: number;
-  famaCanjeada: number;
   famaRedCanjeada: number;
-  famaDisponible: number;
   famaRedDisponible: number;
   racha: {
     dias: number;
@@ -214,12 +212,10 @@ const EMPTY_USER_INFO: UserInfo = {
   },
   donatedUsd: 0,
   altaPagada: false,
-  famaCaja: 0,
+  famaVisible: 0,
   famaRed: 0,
   famaRacha: 0,
-  famaCanjeada: 0,
   famaRedCanjeada: 0,
-  famaDisponible: 0,
   famaRedDisponible: 0,
   racha: {
     dias: 0,
@@ -721,12 +717,10 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
                 ...prev,
                 ...(fama
                   ? {
-                      famaCaja: fama.caja,
+                      famaVisible: fama.visible,
                       famaRed: fama.red,
                       famaRacha: fama.racha,
-                      famaCanjeada: fama.canjeada,
                       famaRedCanjeada: fama.redCanjeada,
-                      famaDisponible: fama.disponible,
                       famaRedDisponible: fama.redDisponible,
                     }
                   : {}),

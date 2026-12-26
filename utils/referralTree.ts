@@ -1,4 +1,4 @@
-export const REFERRAL_MAX_DEPTH = 12;
+export const REFERRAL_MAX_DEPTH = 40;
 
 export function normalizeBranchKey(address: string): string {
   return String(address || '')

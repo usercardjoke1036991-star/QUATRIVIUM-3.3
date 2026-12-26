@@ -8,10 +8,44 @@ contract CreditViewMock {
     mapping(address => bool) public esMoroso;
     mapping(address => uint256) public nivelOf;
     mapping(address => bool) public adminOf;
+    mapping(address => uint256) public montoActivoOf;
+    mapping(address => uint256) public vencimientoOf;
+    mapping(address => bool) public enMoraOf;
     bool public paused;
     address public owner;
     IERC20 public payToken;
     address public fundador;
+
+    function setDeuda(address usuario, uint256 monto, uint256 vencimiento) external {
+        montoActivoOf[usuario] = monto;
+        vencimientoOf[usuario] = vencimiento;
+    }
+
+    function setEnMora(address usuario, bool value) external {
+        enMoraOf[usuario] = value;
+    }
+
+    function usuarios(address usuario)
+        external
+        view
+        returns (
+            uint256 nivelActual,
+            uint256 montoActivo,
+            uint256 vencimiento,
+            bool enMora,
+            address monedaActivo,
+            uint256 tasaAplicadaBP
+        )
+    {
+        return (
+            nivelOf[usuario],
+            montoActivoOf[usuario],
+            vencimientoOf[usuario],
+            enMoraOf[usuario],
+            address(0),
+            0
+        );
+    }
 
     function setFundador(address f) external {
         fundador = f;

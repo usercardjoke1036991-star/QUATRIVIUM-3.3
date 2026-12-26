@@ -1,36 +1,12 @@
-import { Share } from 'react-native';
+import * as Clipboard from 'expo-clipboard';
 
-export async function copyText(text: string): Promise<'copied' | 'shared' | 'failed'> {
+/** Copia al portapapeles del teléfono. Si falla devuelve failed; nunca abre la hoja de compartir. */
+export async function copyText(text: string): Promise<'copied' | 'failed'> {
   const value = String(text || '').trim();
   if (!value) return 'failed';
   try {
-    // Módulo nativo opcional: no está en todos los builds.
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const expoClipboard = require('expo-clipboard') as {
-      setStringAsync?: (next: string) => Promise<void>;
-    };
-    if (expoClipboard.setStringAsync) {
-      await expoClipboard.setStringAsync(value);
-      return 'copied';
-    }
-  } catch {
-    // El módulo nativo puede no estar en este build.
-  }
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { Clipboard } = require('react-native') as {
-      Clipboard?: { setString?: (next: string) => void };
-    };
-    if (Clipboard?.setString) {
-      Clipboard.setString(value);
-      return 'copied';
-    }
-  } catch {
-    // Clipboard ya no viene en RN 0.81.
-  }
-  try {
-    await Share.share({ message: value });
-    return 'shared';
+    await Clipboard.setStringAsync(value);
+    return 'copied';
   } catch {
     return 'failed';
   }

@@ -216,7 +216,6 @@ function HomeScreenWithHooks() {
     handleRegistrarHumano,
     handleSolicitarCredito,
     handleCobrarBonoHito,
-    handleCanjearFama,
     handleCanjearFamaRed,
     handleCobrarBonoRacha,
     handlePagar,
@@ -229,6 +228,8 @@ function HomeScreenWithHooks() {
     handleProposeAddAdmin,
     handleProposeRemoveAdmin,
     handleProposeFundador,
+    handleApplyFundador,
+    handleCancelFundador,
     handleCancelProposal,
     handleLiquidarDeudor,
     handleMarcarMorosoSiVencido,
@@ -766,12 +767,10 @@ function HomeScreenWithHooks() {
         >
           {walletAddress ? <LinkedWalletCard internalWallet={walletAddress} compact /> : null}
           <FameCanjeSection
-            famaCaja={userInfo.famaCaja || 0}
+            famaVisible={userInfo.famaVisible || 0}
             famaRed={userInfo.famaRed || 0}
             famaRacha={userInfo.famaRacha || 0}
-            famaCanjeada={userInfo.famaCanjeada || 0}
             famaRedCanjeada={userInfo.famaRedCanjeada || 0}
-            famaDisponible={userInfo.famaDisponible || 0}
             famaRedDisponible={userInfo.famaRedDisponible || 0}
             canRedeem={Boolean(
               servicesOpen &&
@@ -782,7 +781,6 @@ function HomeScreenWithHooks() {
             )}
             tokenSymbol={selectedToken.symbol}
             isPaying={txLoading}
-            onRedeem={(fama) => void handleCanjearFama(fama)}
             onRedeemRed={(fama) => void handleCanjearFamaRed(fama)}
           />
         </AppWindow>
@@ -974,6 +972,8 @@ function HomeScreenWithHooks() {
               onProposeAddAdmin={handleProposeAddAdmin}
               onProposeRemoveAdmin={handleProposeRemoveAdmin}
               onProposeFundador={handleProposeFundador}
+              onApplyFundador={handleApplyFundador}
+              onCancelFundador={handleCancelFundador}
               onLiquidar={handleLiquidarDeudor}
               onMarcarMoroso={handleMarcarMorosoSiVencido}
               onAportarReserva={handleAportarReserva}

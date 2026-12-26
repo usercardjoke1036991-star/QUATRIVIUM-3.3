@@ -127,6 +127,8 @@ contract QuatriviumMoneyHandler is Test {
         address actor = _actor(actorSeed);
         (uint256 nivel,,) = credit.obtenerProgresoUsuario(actor);
         if (nivel < 10 || credit.esMoroso(actor)) return;
+        (, uint256 montoActivo, uint256 vencimiento,,,) = credit.usuarios(actor);
+        if (montoActivo > 0 && vencimiento > 0 && block.timestamp > vencimiento) return;
         (,, bool activa,) = reserva.posiciones(actor);
         if (activa) return;
         amount = uint96(bound(amount, 1 ether, 80 ether));

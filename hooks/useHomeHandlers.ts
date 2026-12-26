@@ -4,7 +4,15 @@
  * Cada handler valida precondiciones y delega al hook useWeb3Transactions.
  */
 import { useRef, useState } from 'react';
-import { Contract, Interface, ZeroAddress, parseEther, parseUnits, type Signer } from 'ethers';
+import {
+  Contract,
+  Interface,
+  ZeroAddress,
+  formatUnits,
+  parseEther,
+  parseUnits,
+  type Signer,
+} from 'ethers';
 import { Alert } from 'react-native';
 import { CONTRACT_ABI, ERC20_ABI } from '../constants/contractConfig';
 import { getTokenMeta, isOfficialWorldToken } from '../constants/tokens';
@@ -140,7 +148,6 @@ export const useHomeHandlers = ({
     solicitarPrestamo,
     cobrarBonoHito,
     donarProyecto,
-    canjearFama,
     canjearFamaRed,
     cobrarBonoRacha,
     pagarPrestamo,
@@ -152,6 +159,8 @@ export const useHomeHandlers = ({
     proposeAddAdmin,
     proposeRemoveAdmin,
     proposeFundador,
+    applyFundador,
+    cancelFundador,
     liquidarDeudor,
     marcarMorosoSiVencido,
   } = useWeb3Transactions();
@@ -196,7 +205,7 @@ export const useHomeHandlers = ({
 
   const ensureCreditReady = (): boolean => {
     if (isCreditReady()) return true;
-    showNotice(t('appModeLive'), t('liveCreditNotReady'));
+    showNotice(t('noticeTitle'), t('liveCreditNotReady'));
     return false;
   };
 
@@ -376,67 +385,6 @@ export const useHomeHandlers = ({
     }
   };
 
-  const handleCanjearFama = async (fama: number) => {
-    if (!walletAddress) {
-      Alert.alert(t('connect'), t('appWalletNotReady'));
-      return;
-    }
-    if (!ensureCreditReady()) return;
-    if (userInfo.isDelinquent) {
-      Alert.alert(t('delinquent'), t('moraBlocked'));
-      return;
-    }
-    if (!userInfo.isRegistered) {
-      Alert.alert(t('sectionCreditLine'), t('creditAccessNeed'));
-      return;
-    }
-    if (!userInfo.canCanjearFama) {
-      Alert.alert(t('hubCanje'), t('canjeLegacy'));
-      return;
-    }
-    if (!Number.isInteger(fama) || fama < FAMA_CANJE_POR_LUSD || fama % FAMA_CANJE_POR_LUSD !== 0) {
-      Alert.alert(t('amount'), t('invalidAmount'));
-      return;
-    }
-    if (fama > userInfo.famaDisponible) {
-      Alert.alert(
-        t('hubCanje'),
-        t('canjeNeed', { points: String(fama - userInfo.famaDisponible) })
-      );
-      return;
-    }
-    const canjeLusd = String(fama / 250);
-    const famaAddr = await famaContract();
-    if (
-      !(await confirmFunds(
-        'movement',
-        await quotedFunds(
-          canjeLusd,
-          walletAddress,
-          famaAddr
-            ? { to: famaAddr, abi: FAMA_ABI, method: 'canjearFama', args: [fama] }
-            : undefined,
-          walletAddress
-        )
-      ))
-    )
-      return;
-    if (!(await ensureGasForTx())) return;
-    const result = await canjearFama(fama);
-    if (result.success) {
-      void recordMovement(walletAddress, {
-        kind: 'bonus',
-        from: '',
-        to: walletAddress,
-        amountLabel: formatUSD(lusdFromFama(fama)),
-        tokenSymbol: selectedToken.symbol,
-        platform: 'Quatrivium',
-        timestamp: Date.now(),
-      });
-      refetch();
-    }
-  };
-
   const handleCanjearFamaRed = async (fama: number) => {
     if (!walletAddress) {
       Alert.alert(t('connect'), t('appWalletNotReady'));
@@ -559,28 +507,55 @@ export const useHomeHandlers = ({
       Alert.alert(t('noDebt'), t('noActiveLoan'));
       return;
     }
+    const loanToken = userInfo.activeLoan.token;
+    const remainingWei = userInfo.activeLoan.remainingWei || userInfo.activeLoan.totalDueWei;
+    const remainingLabel = userInfo.activeLoan.remainingLabel || userInfo.activeLoan.totalDueLabel;
+    const left = Math.max(
+      1,
+      (userInfo.activeLoan.cuotasTotales || 1) - (userInfo.activeLoan.cuotasPagadas || 0)
+    );
+    const count = kind === 'all' ? left : kind === 'installment' ? 1 : kind;
+    const cuotaWei = userInfo.activeLoan.cuotaWei || remainingWei;
+    const meta = getTokenMeta(loanToken) || selectedToken;
+    // El monto que se muestra en la confirmación es el que se va a cobrar, no la deuda total.
+    let payWei = remainingWei;
+    let payLabel = remainingLabel;
+    if (count >= left) {
+      payWei = remainingWei;
+      payLabel = remainingLabel;
+    } else if (count <= 1) {
+      payWei = cuotaWei;
+      payLabel = userInfo.activeLoan.cuotaLabel || remainingLabel;
+    } else {
+      try {
+        const planned = BigInt(cuotaWei) * BigInt(count);
+        const remaining = BigInt(remainingWei);
+        const amount = planned > 0n && planned < remaining ? planned : remaining;
+        payWei = amount.toString();
+        payLabel = `${formatUnits(amount, meta.decimals)} ${meta.symbol}`;
+      } catch {
+        payWei = remainingWei;
+        payLabel = remainingLabel;
+      }
+    }
+
     if (
       !(await confirmFunds(
         'loanPay',
         await quotedFunds(
-          userInfo.activeLoan.remainingLabel || userInfo.activeLoan.totalDueLabel,
+          payLabel,
           getContractAddress(),
           {
             to: getContractAddress(),
             abi: CONTRACT_ABI,
             method: 'pagarPrestamo',
-            args: [
-              userInfo.activeLoan.token,
-              userInfo.activeLoan.remainingWei || userInfo.activeLoan.totalDueWei,
-            ],
+            args: [loanToken, payWei],
           },
           walletAddress,
           {
-            token: userInfo.activeLoan.token,
+            token: loanToken,
             spender: getContractAddress(),
-            amount: BigInt(
-              userInfo.activeLoan.remainingWei || userInfo.activeLoan.totalDueWei || '0'
-            ),
+            amount: BigInt(payWei),
           }
         )
       ))
@@ -588,16 +563,8 @@ export const useHomeHandlers = ({
       return;
     if (!(await ensureGasForTx())) return;
 
-    const loanToken = userInfo.activeLoan.token;
-    const left = Math.max(
-      1,
-      (userInfo.activeLoan.cuotasTotales || 1) - (userInfo.activeLoan.cuotasPagadas || 0)
-    );
-    const count = kind === 'all' ? left : kind === 'installment' ? 1 : kind;
-
     const assertEnoughToPay = async (amountWei: string) => {
       if (!walletAddress) return true;
-      const meta = getTokenMeta(loanToken) || selectedToken;
       const raw = await tokenBalanceOf(loanToken, walletAddress);
       let available: bigint | null = raw;
       if (available === null && loanToken.toLowerCase() === selectedToken.address.toLowerCase()) {
@@ -620,9 +587,8 @@ export const useHomeHandlers = ({
     };
 
     if (count >= left) {
-      const amountWei = userInfo.activeLoan.remainingWei || userInfo.activeLoan.totalDueWei;
-      if (!(await assertEnoughToPay(amountWei))) return;
-      const result = await pagarPrestamo(amountWei, loanToken);
+      if (!(await assertEnoughToPay(payWei))) return;
+      const result = await pagarPrestamo(payWei, loanToken);
       if (result.success) {
         try {
           await markLoanFullyPaid(walletAddress);
@@ -635,28 +601,13 @@ export const useHomeHandlers = ({
     }
 
     if (count <= 1) {
-      const amountWei =
-        userInfo.activeLoan.cuotaWei ||
-        userInfo.activeLoan.remainingWei ||
-        userInfo.activeLoan.totalDueWei;
-      if (!(await assertEnoughToPay(amountWei))) return;
-      const result = await pagarPrestamo(amountWei, loanToken);
+      if (!(await assertEnoughToPay(payWei))) return;
+      const result = await pagarPrestamo(payWei, loanToken);
       if (result.success) refetch();
       return;
     }
 
-    let multiWei = userInfo.activeLoan.remainingWei || userInfo.activeLoan.totalDueWei;
-    try {
-      const cuota = BigInt(userInfo.activeLoan.cuotaWei || '0');
-      const remaining = BigInt(
-        userInfo.activeLoan.remainingWei || userInfo.activeLoan.totalDueWei || '0'
-      );
-      const planned = cuota * BigInt(count);
-      multiWei = (planned > 0n && planned < remaining ? planned : remaining).toString();
-    } catch {
-      // se usa remainingWei
-    }
-    if (!(await assertEnoughToPay(multiWei))) return;
+    if (!(await assertEnoughToPay(payWei))) return;
     const result = await pagarCuotas(count, loanToken);
     if (result.success) refetch();
   };
@@ -954,6 +905,20 @@ export const useHomeHandlers = ({
     });
   };
 
+  const handleApplyFundador = async () => {
+    await runAsAdmin(async () => {
+      const result = await applyFundador();
+      if (result.success) refetch();
+    });
+  };
+
+  const handleCancelFundador = async () => {
+    await runAsAdmin(async () => {
+      const result = await cancelFundador();
+      if (result.success) refetch();
+    });
+  };
+
   const handleCancelProposal = async (id: number) => {
     await runAsAdmin(async () => {
       const result = await cancelAdminAction(id);
@@ -992,7 +957,6 @@ export const useHomeHandlers = ({
     handleRegistrarHumano: track(handleRegistrarHumano),
     handleSolicitarCredito: track(handleSolicitarCredito),
     handleCobrarBonoHito: track(handleCobrarBonoHito),
-    handleCanjearFama: track(handleCanjearFama),
     handleCanjearFamaRed: track(handleCanjearFamaRed),
     handleCobrarBonoRacha: track(handleCobrarBonoRacha),
     handlePagar: track(handlePagar),
@@ -1005,6 +969,8 @@ export const useHomeHandlers = ({
     handleProposeAddAdmin,
     handleProposeRemoveAdmin,
     handleProposeFundador,
+    handleApplyFundador,
+    handleCancelFundador,
     handleCancelProposal,
     handleLiquidarDeudor,
     handleMarcarMorosoSiVencido,

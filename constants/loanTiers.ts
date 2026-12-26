@@ -41,7 +41,7 @@ export function requiredCountForLevel(id: number): number {
 /** Contrato live de 100 niveles: L1 → 3 y el resto → 5. */
 export function requiredCountForLiveLevel(id: number, maxLevel = MAX_LOAN_LEVEL): number {
   if (maxLevel <= CORE_LOAN_LEVEL) {
-    if (id < 1 || id >= CORE_LOAN_LEVEL) return 0;
+    if (id < 1 || id > CORE_LOAN_LEVEL) return 0;
     return id <= 1 ? 3 : 5;
   }
   return requiredCountForLevel(id);

@@ -132,14 +132,6 @@ export const useWeb3Transactions = () => {
     );
   };
 
-  const canjearFama = async (fama: number) => {
-    return executeTransaction(
-      'canjearFama',
-      () => QuatriviumCreditService.canjearFama(fama),
-      t('canjeSuccess')
-    );
-  };
-
   const canjearFamaRed = async (fama: number) => {
     return executeTransaction(
       'canjearFamaRed',
@@ -219,9 +211,25 @@ export const useWeb3Transactions = () => {
 
   const proposeFundador = async (address: string) => {
     return executeTransaction(
-      'setFundador',
+      'proponerFundador',
       () => QuatriviumCreditService.proposeFundador(address),
       t('adminTimelockProposed')
+    );
+  };
+
+  const applyFundador = async () => {
+    return executeTransaction(
+      'aplicarFundador',
+      () => QuatriviumCreditService.applyFundador(),
+      t('adminFundadorApplied')
+    );
+  };
+
+  const cancelFundador = async () => {
+    return executeTransaction(
+      'cancelarFundador',
+      () => QuatriviumCreditService.cancelFundador(),
+      t('adminFundadorCancelled')
     );
   };
 
@@ -257,7 +265,6 @@ export const useWeb3Transactions = () => {
     solicitarPrestamo,
     cobrarBonoHito,
     donarProyecto,
-    canjearFama,
     canjearFamaRed,
     cobrarBonoRacha,
     pagarPrestamo,
@@ -270,6 +277,8 @@ export const useWeb3Transactions = () => {
     proposeAddAdmin,
     proposeRemoveAdmin,
     proposeFundador,
+    applyFundador,
+    cancelFundador,
     liquidarDeudor,
     marcarMorosoSiVencido,
   };

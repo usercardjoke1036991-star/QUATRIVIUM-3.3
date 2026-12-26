@@ -28,6 +28,8 @@ interface AdminPanelProps {
   onProposeAddAdmin?: (address: string) => void;
   onProposeRemoveAdmin?: (address: string) => void;
   onProposeFundador?: (address: string) => void;
+  onApplyFundador?: () => void;
+  onCancelFundador?: () => void;
   onLiquidar?: (debtorAddress: string, tokenAddress: string) => void;
   onMarcarMoroso?: (debtorAddress: string) => void;
   onAportarReserva?: (amount: string) => void;
@@ -50,6 +52,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   onProposeAddAdmin,
   onProposeRemoveAdmin,
   onProposeFundador,
+  onApplyFundador,
+  onCancelFundador,
   onLiquidar,
   onMarcarMoroso,
   onAportarReserva,
@@ -204,6 +208,36 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         >
           <AppText style={[styles.buttonText, { color: colors.text }]}>
             {t('adminSetFundador')}
+          </AppText>
+        </TouchableOpacity>
+      ) : null}
+      {onApplyFundador ? (
+        <TouchableOpacity
+          disabled={isLoading}
+          onPress={() =>
+            void askAdmin(t('adminApplyFundador'), t('founder')).then((ok) => {
+              if (ok) onApplyFundador();
+            })
+          }
+          style={[styles.button, { backgroundColor: colors.chip }]}
+        >
+          <AppText style={[styles.buttonText, { color: colors.text }]}>
+            {t('adminApplyFundador')}
+          </AppText>
+        </TouchableOpacity>
+      ) : null}
+      {onCancelFundador ? (
+        <TouchableOpacity
+          disabled={isLoading}
+          onPress={() =>
+            void askAdmin(t('adminCancelFundador'), t('founder')).then((ok) => {
+              if (ok) onCancelFundador();
+            })
+          }
+          style={[styles.button, { backgroundColor: colors.chip }]}
+        >
+          <AppText style={[styles.buttonText, { color: colors.text }]}>
+            {t('adminCancelFundador')}
           </AppText>
         </TouchableOpacity>
       ) : null}

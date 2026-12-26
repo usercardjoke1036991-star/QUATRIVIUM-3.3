@@ -475,14 +475,11 @@ export const QuatriviumCreditService = {
 
   obtenerFama: async (userAddress: string) => {
     const empty = {
-      caja: 0,
+      visible: 0,
       red: 0,
       racha: 0,
-      canjeada: 0,
       redCanjeada: 0,
-      disponible: 0,
       redDisponible: 0,
-      perfil: 0,
     };
     if (!isAddress(userAddress) || !isContractConfigured()) return null;
     const { provider } = await getProviderAndSigner();
@@ -499,33 +496,22 @@ export const QuatriviumCreditService = {
     };
     try {
       const fama = new Contract(hermano, FAMA_ABI, provider);
-      const [caja, red, racha, canjeada, redCanjeada, disponible, redDisponible, perfil] =
-        await Promise.all([
-          lane(fama.famaCaja(userAddress), false),
-          lane(fama.famaRed(userAddress), true),
-          lane(fama.famaRacha(userAddress), true),
-          lane(fama.famaCanjeada(userAddress), false),
-          lane(fama.famaRedCanjeada(userAddress), true),
-          lane(fama.famaDisponible(userAddress), false),
-          lane(fama.famaRedDisponible(userAddress), true),
-          lane(fama.famaPerfil(userAddress), true),
-        ]);
-      if (
-        [caja, red, racha, canjeada, redCanjeada, disponible, redDisponible, perfil].some(
-          (value) => value === null
-        )
-      ) {
+      const [visible, red, racha, redCanjeada, redDisponible] = await Promise.all([
+        lane(fama.famaVisible(userAddress), true),
+        lane(fama.famaRed(userAddress), true),
+        lane(fama.famaRacha(userAddress), true),
+        lane(fama.famaRedCanjeada(userAddress), true),
+        lane(fama.famaRedDisponible(userAddress), true),
+      ]);
+      if ([visible, red, racha, redCanjeada, redDisponible].some((value) => value === null)) {
         return null;
       }
       return {
-        caja: caja ?? 0,
+        visible: visible ?? 0,
         red: red ?? 0,
         racha: racha ?? 0,
-        canjeada: canjeada ?? 0,
         redCanjeada: redCanjeada ?? 0,
-        disponible: disponible ?? 0,
         redDisponible: redDisponible ?? 0,
-        perfil: perfil ?? 0,
       };
     } catch {
       return null;
@@ -590,20 +576,6 @@ export const QuatriviumCreditService = {
     const caja = new Contract(hermano, FAMA_ABI, signer);
     await caja.cobrarBonoRacha.staticCall();
     const tx = await caja.cobrarBonoRacha();
-    return waitMined(tx);
-  },
-
-  canjearFama: async (fama: number) => {
-    if (!Number.isInteger(fama) || fama < FAMA_CANJE_POR_LUSD || fama % FAMA_CANJE_POR_LUSD !== 0) {
-      throw new Error('invalid-amount');
-    }
-    const { signer } = await requireInternalSigner();
-    const credit = contractWith(signer);
-    const hermano = await readFamaHermano(credit);
-    if (!hermano) throw new Error('canje-legacy');
-    const caja = new Contract(hermano, FAMA_ABI, signer);
-    await caja.canjearFama.staticCall(fama);
-    const tx = await caja.canjearFama(fama);
     return waitMined(tx);
   },
 
@@ -687,7 +659,27 @@ export const QuatriviumCreditService = {
 
   proposeFundador: async (address: string) => {
     if (!isAddress(address)) throw new Error('invalid address');
-    return proposeAdmin('setFundador', [address]);
+    const { signer } = await requireSigner();
+    const credit = contractWith(signer);
+    await credit.proponerFundador.staticCall(address);
+    const tx = await credit.proponerFundador(address);
+    return waitMined(tx);
+  },
+
+  applyFundador: async () => {
+    const { signer } = await requireSigner();
+    const credit = contractWith(signer);
+    await credit.aplicarFundador.staticCall();
+    const tx = await credit.aplicarFundador();
+    return waitMined(tx);
+  },
+
+  cancelFundador: async () => {
+    const { signer } = await requireSigner();
+    const credit = contractWith(signer);
+    await credit.cancelarFundador.staticCall();
+    const tx = await credit.cancelarFundador();
+    return waitMined(tx);
   },
 
   confirmAdminAction: async (id: number) => {

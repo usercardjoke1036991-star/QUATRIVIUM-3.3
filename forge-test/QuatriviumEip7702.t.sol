@@ -172,14 +172,6 @@ contract QuatriviumEip7702Test is Test {
         reserva.aportarBote(1 ether);
     }
 
-    function test_delegada_notificar_racha_revierte() public {
-        address cuenta = makeAddr("racha");
-        _delegar(cuenta);
-        vm.prank(cuenta, cuenta);
-        vm.expectRevert(QuatriviumFamaCaja.SoloEOA.selector);
-        fama.notificarRacha(cuenta);
-    }
-
     function test_delegada_cobrar_bono_racha_revierte() public {
         address cuenta = makeAddr("bonor");
         _delegar(cuenta);

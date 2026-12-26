@@ -117,6 +117,44 @@ describe('QuatriviumReserva', function () {
     expect(await token.balanceOf(user.address)).to.be.gt(ethers.parseUnits('1000', 18));
   });
 
+  it('caps boosted yield at 12% counting user and founder together', async () => {
+    const { token, reserva, credit, user, extra, founder } = await deployReserva();
+    await credit.setPadre(user.address, extra.address);
+    await reserva.connect(founder).aportarBote(ethers.parseUnits('50', 18));
+    const amount = ethers.parseUnits('100', 18);
+    await reserva.connect(user).bloquear(amount);
+    await ethers.provider.send('evm_increaseTime', [LOCK]);
+    await ethers.provider.send('evm_mine');
+    const techo = await reserva.techoRendimiento(amount, LOCK);
+    const userBefore = await token.balanceOf(user.address);
+    const founderBefore = await token.balanceOf(founder.address);
+    await reserva.connect(user).desbloquear();
+    const userGain = (await token.balanceOf(user.address)) - userBefore - amount;
+    const founderGain = (await token.balanceOf(founder.address)) - founderBefore;
+    expect(userGain).to.be.gte(0n);
+    expect(userGain + founderGain).to.be.lte(techo);
+  });
+
+  it('blocks a new lock while the on-chain loan is overdue even without a mora flag', async () => {
+    const { reserva, credit, user } = await deployReserva();
+    const now = (await ethers.provider.getBlock('latest')).timestamp;
+    await credit.setDeuda(user.address, ethers.parseUnits('10', 18), now - 10);
+    await expect(
+      reserva.connect(user).bloquear(ethers.parseUnits('10', 18))
+    ).to.be.revertedWithCustomError(reserva, 'EnMora');
+  });
+
+  it('blocks renew while the on-chain loan is overdue even without a mora flag', async () => {
+    const { reserva, credit, user } = await deployReserva();
+    await reserva.connect(user).bloquear(ethers.parseUnits('100', 18));
+    await ethers.provider.send('evm_increaseTime', [LOCK]);
+    await ethers.provider.send('evm_mine');
+    const now = (await ethers.provider.getBlock('latest')).timestamp;
+    await credit.setDeuda(user.address, ethers.parseUnits('10', 18), now - 10);
+    await expect(reserva.connect(user).renovar()).to.be.revertedWithCustomError(reserva, 'EnMora');
+    await reserva.connect(user).desbloquear();
+  });
+
   it('rejects a second lock and a delinquent wallet', async () => {
     const { reserva, credit, user } = await deployReserva();
     const amount = ethers.parseUnits('10', 18);

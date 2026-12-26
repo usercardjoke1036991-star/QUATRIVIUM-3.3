@@ -131,9 +131,6 @@ contract QuatriviumCredit is ReentrancyGuard {
     mapping(address => uint256) public prestamosCerrados;
     /// @notice True cuando el usuario pagó (no liquidó) un préstamo de nivel 1.
     mapping(address => bool) public l1Pagado;
-    /// @notice Nivel y puntualidad del último cierre. La racha solo cuenta nivel >= 2 a tiempo.
-    mapping(address => uint256) public cierreNivel;
-    mapping(address => bool) public cierreATiempo;
 
     struct PlanPago {
         uint128 pagado;
@@ -666,10 +663,6 @@ contract QuatriviumCredit is ReentrancyGuard {
 
     function _limpiarPrestamo(address deudor) internal {
         uint256 nivel = usuarios[deudor].nivelActual;
-        uint256 vence = usuarios[deudor].vencimiento;
-        bool aTiempo = planPago[deudor].enPlazo && vence != 0 && block.timestamp <= vence;
-        cierreNivel[deudor] = nivel;
-        cierreATiempo[deudor] = aTiempo;
         if (nivel == 1) l1Pagado[deudor] = true;
         usuarios[deudor].montoActivo = 0;
         usuarios[deudor].vencimiento = 0;
@@ -1076,20 +1069,6 @@ contract QuatriviumCredit is ReentrancyGuard {
 
     function cobradorListo(address who) external view returns (bool) {
         return l1Pagado[who] && QuatriviumFamaLib.altaRegistrada(famaHermano, who);
-    }
-
-    /// @notice El 1 del padrino que no puede cobrar entra al pool, sin sello nuevo.
-    /// @dev Sin nonReentrant: Alta llama esto desde pagarPrestamo, que ya tiene el candado.
-    function ingresarAlPool(address token, uint256 amount) external onlySupportedToken(token) {
-        address alta = _altaHermano();
-        require(msg.sender == alta && alta != address(0), "solo alta");
-        QuatriviumFamaLib.alimentarPool(totalLiquidity, stableTokens[token], token, amount);
-        QuatriviumFamaLib.apartarSeguro(totalLiquidity, fondoSeguro, token, amount);
-    }
-
-    function _altaHermano() internal view returns (address alta) {
-        (bool ok, bytes memory raw) = famaHermano.staticcall(abi.encodeWithSignature("alta()"));
-        if (ok && raw.length >= 32) alta = abi.decode(raw, (address));
     }
 
     function pagarCanje(address token, address to, uint256 amount) external onlySupportedToken(token) {

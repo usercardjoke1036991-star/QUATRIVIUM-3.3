@@ -424,7 +424,9 @@ describe('cyber hardening — PIN and secret box', function () {
       expect(blob, name).to.not.include('CONFIRM_MAINNET');
       expect(blob, name).to.not.include('PRIVATE_KEY');
       expect(blob, name).to.not.include('EXPO_PUBLIC_');
-      expect(String(data.networkMainnet || ''), name).to.match(/\S/);
+      for (const [key, value] of Object.entries(data)) {
+        expect(String(value).trim(), `${name}:${key}`).to.match(/\S/);
+      }
     }
   });
 
@@ -1810,15 +1812,18 @@ describe('account entry — password, email and session', () => {
       referralPersonMatches('zorro', { name: 'Lobo', code: 'AB12', address: '0xabc' })
     ).to.equal(false);
     function canExpandReferralDepth(depth) {
-      return Number.isFinite(depth) && depth >= 1 && depth < 12;
+      return Number.isFinite(depth) && depth >= 1 && depth < 40;
     }
     function toggleBranchOpen(open, address) {
       const key = String(address || '').toLowerCase();
       return { ...open, [key]: !open[key] };
     }
     expect(canExpandReferralDepth(1)).to.equal(true);
-    expect(canExpandReferralDepth(11)).to.equal(true);
-    expect(canExpandReferralDepth(12)).to.equal(false);
+    expect(canExpandReferralDepth(12)).to.equal(true);
+    expect(canExpandReferralDepth(39)).to.equal(true);
+    expect(canExpandReferralDepth(40)).to.equal(false);
+    const tree = fs.readFileSync(path.join(__dirname, '..', 'utils', 'referralTree.ts'), 'utf8');
+    expect(tree).to.include('REFERRAL_MAX_DEPTH = 40');
     expect(toggleBranchOpen({}, '0xAbC')).to.deep.equal({ '0xabc': true });
     expect(toggleBranchOpen({ '0xabc': true }, '0xABC')).to.deep.equal({ '0xabc': false });
     const network = fs.readFileSync(
@@ -2175,7 +2180,18 @@ describe('account entry — password, email and session', () => {
     expect(ladder).to.include('romanDivision');
     const palette = fs.readFileSync(path.join(__dirname, '..', 'theme', 'palette.ts'), 'utf8');
     expect(palette).to.include("primary: '#1B6B3A'");
-    expect(palette).to.match(/onPrimary: '#111111'/);
+    const lightPalette = palette.slice(palette.indexOf('light: {'), palette.indexOf('dark: {'));
+    const onPrimary = lightPalette.match(/onPrimary: '#([0-9A-Fa-f]{6})'/);
+    expect(onPrimary).to.not.equal(null);
+    const lum = (hex) => {
+      const c = [0, 2, 4]
+        .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    };
+    const a = lum(onPrimary[1]);
+    const b = lum('1B6B3A');
+    expect((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).to.be.at.least(4.5);
     const card = fs.readFileSync(
       path.join(__dirname, '..', 'components', 'LinkedWalletCard.tsx'),
       'utf8'
@@ -2439,15 +2455,19 @@ describe('account entry — password, email and session', () => {
     expect(es.rachaLead).to.include('invitado directo');
     expect(es.rachaLead).to.not.include('registrarse, pedir');
     expect(es.guideRachaBody).to.not.include('registrarse, solicitar');
-    expect(es.canjeLead).to.not.include('fama de red');
+    expect(es.canjeLead).to.include('fama de red');
+    expect(es.canjeLead).to.include('no es canjeable');
     expect(es.referralRepDirectOnly).to.include('primer nivel 1');
     expect(es.referralRepDirectOnly).to.not.include('no acredita');
     expect(es.guideNetworkEarn).to.not.include('Canje');
-    expect(es.guideCanjeBody).to.not.include('no acredita fama de red');
-    expect(es.guideCanjeBody).to.not.include('La de red');
-    expect(es.profileLead).to.include('apodo');
-    expect(en.profileLead).to.include('nickname');
-    expect(en.profileLead).to.not.equal(es.profileLead);
+    expect(es.guideCanjeBody).to.include('fama de red');
+    expect(es.guideCanjeBody).to.include('no se canjea');
+    expect(es.canjeViaCaja).to.include('no canjeable');
+    expect(es.liquidarLead).to.not.include('5%');
+    expect(es.liquidarDone).to.not.include('Premio enviado');
+    expect(es.historyMoraFame).to.include('Reputación');
+    expect(es.referralRepScoreShort).to.include('{network}');
+    expect(en.referralRepScoreShort).to.include('{network}');
     const panel = read('components', 'AdminPanel.tsx');
     const frStreak = JSON.parse(read('i18n', 'locales', 'fr.json'));
     expect(frStreak.rachaLead).to.include('invité');

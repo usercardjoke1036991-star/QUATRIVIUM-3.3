@@ -12,6 +12,17 @@ interface IFamaPoolPay {
 interface IQuatriviumCreditView {
     function redGenealogica(address usuario) external view returns (address padre, bool bonoActivacionCobrado);
     function esMoroso(address usuario) external view returns (bool);
+    function usuarios(address usuario)
+        external
+        view
+        returns (
+            uint256 nivelActual,
+            uint256 montoActivo,
+            uint256 vencimiento,
+            bool enMora,
+            address monedaActivo,
+            uint256 tasaAplicadaBP
+        );
     function obtenerProgresoUsuario(address usuario)
         external
         view
@@ -357,6 +368,11 @@ contract QuatriviumReserva is ReentrancyGuard {
         if (credit == address(0)) return;
         IQuatriviumCreditView vista = IQuatriviumCreditView(credit);
         if (vista.esMoroso(msg.sender)) revert EnMora();
+        // slither-disable-next-line unused-return // de la deuda solo importan monto, vencimiento y mora
+        (, uint256 montoActivo, uint256 vencimiento, bool enMora,,) = vista.usuarios(msg.sender);
+        if (enMora || (montoActivo > 0 && vencimiento > 0 && block.timestamp > vencimiento)) {
+            revert EnMora();
+        }
         // slither-disable-next-line unused-return // del progreso solo importa el nivel
         (uint256 nivel,,) = vista.obtenerProgresoUsuario(msg.sender);
         if (nivel < NIVEL_MINIMO) revert NivelInsuficiente();
@@ -399,7 +415,8 @@ contract QuatriviumReserva is ReentrancyGuard {
             uint256 extra = (userPay * boostRedBp(t)) / 10000;
             uint256 leftover = bote - grosso;
             if (extra > leftover) extra = leftover;
-            if (userPay + extra > techo) extra = techo - userPay;
+            // El techo cubre el total del periodo (fundador + usuario), no solo la parte del usuario.
+            if (grosso + extra > techo) extra = techo - grosso;
             userPay += extra;
             grosso += extra;
         }
