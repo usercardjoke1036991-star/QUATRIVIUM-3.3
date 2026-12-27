@@ -6,7 +6,12 @@ import { useTheme } from '../theme/ThemeContext';
 import { useFameLeaderboard } from '../hooks/useFameLeaderboard';
 import { useUserProfile } from '../profile/ProfileContext';
 import { labelForProfile } from '../services/userProfile';
-import { formatRankLabel, getRankForLevel, rankLabelColor } from '../constants/ranks';
+import {
+  formatRankLabel,
+  getRankForLevel,
+  rankGalleryRow,
+  rankLabelColor,
+} from '../constants/ranks';
 import { isRankingConfigured } from '../constants/rankingConfig';
 import { formatUSD } from '../utils/formatters';
 import { addressToInviteCode } from '../utils/inviteCode';
@@ -25,6 +30,8 @@ import {
   SCORING_BOARDS,
   attachRankingPoints,
   attachRankingPrizes,
+  divisionOfPlace,
+  divisionRoman,
   monthlyPrizeBudgetUsd,
   rankingPeriodAt,
   rankingStandings,
@@ -39,8 +46,9 @@ import {
 } from '../utils/referralPages';
 import { AppIcon } from './icons';
 import { AppText } from './AppText';
-import { PodiumFrame } from './PodiumFrame';
-import { ProfileAvatar } from './ProfileAvatar';
+import { DivisionFrame } from './DivisionFrame';
+import { RankFrame } from './RankFrame';
+import { RankGem } from './RankGem';
 
 interface FameLeaderboardProps {
   enabled: boolean;
@@ -68,6 +76,12 @@ const PLACE_LABEL: Record<PodiumPlace, TranslationKey> = {
   2: 'famePlace2',
   3: 'famePlace3',
 };
+
+/** Los tres marcos de la última piedra (I, II y III) para los tres primeros de cada tabla. */
+const TOP_FRAMES = rankGalleryRow('master');
+
+/** Tablas que tienen puesto y puntos. Fama y Bonos son vitrina: se ven, no pagan. */
+const PLACED_BOARDS: readonly FameBoardKind[] = ['points', ...SCORING_BOARDS];
 
 function isScoring(kind: FameBoardKind): kind is ScoringBoard {
   return (SCORING_BOARDS as readonly string[]).includes(kind);
@@ -136,16 +150,33 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
   );
   const budget = monthlyPrizeBudgetUsd(poolCashUsd, poolNavUsd, huchaUsd);
   const prizes = useMemo(() => attachRankingPrizes(players, budget), [players, budget]);
+  const myKey = String(walletAddress || '').toLowerCase();
+  const mine = useMemo(
+    () => players.find((player) => String(player.address || '').toLowerCase() === myKey),
+    [players, myKey]
+  );
   const ranked = useMemo(
-    () => sortFameBoard(players, kind).filter((player) => fameBoardMetric(player, kind) > 0),
+    () =>
+      sortFameBoard(players, kind)
+        .filter((player) => fameBoardMetric(player, kind) > 0)
+        .slice(0, RANKING_TABLE_SIZE),
     [players, kind]
   );
-  const podium = ranked.slice(0, 3);
-  const rest = ranked.length > 3 ? ranked.slice(3) : [];
-  const totalPages = referralPageCount(rest.length, FAME_PAGE_SIZE);
+  const totalPages = referralPageCount(ranked.length, FAME_PAGE_SIZE);
   const safePage = clampReferralPage(page, totalPages);
-  const pageRows = sliceReferralPage(rest, safePage, FAME_PAGE_SIZE);
-  const mineStanding = standingBy.get(walletAddress.toLowerCase());
+  const pageRows = sliceReferralPage(ranked, safePage, FAME_PAGE_SIZE);
+  const pointsPlace = useMemo(() => {
+    if (!myKey) return 0;
+    const ordered = sortFameBoard(players, 'points').filter(
+      (player) => fameBoardMetric(player, 'points') > 0
+    );
+    const index = ordered.findIndex(
+      (player) => String(player.address || '').toLowerCase() === myKey
+    );
+    if (index < 0 || index >= RANKING_TABLE_SIZE) return 0;
+    return index + 1;
+  }, [players, myKey]);
+  const mineStanding = standingBy.get(myKey);
   const periodo = rankingPeriodAt(Date.now());
   const canClaim =
     isRankingConfigured() &&
@@ -169,13 +200,9 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
     refreshDirectory(wallets).catch(() => {});
   }, [ranked, walletAddress, refreshDirectory]);
 
-  const first = podium[0];
-  const second = podium[1];
-  const third = podium[2];
-
   const standingLine = (player: FamePlayer): string => {
     if (!isScoring(kind)) return '';
-    const standing = standingBy.get(player.address.toLowerCase());
+    const standing = standingBy.get(String(player.address || '').toLowerCase());
     const board = standing?.boards[kind];
     if (!board || board.place <= 0) return t('fameNoPlace');
     return t('fameStandingLine', {
@@ -190,89 +217,55 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
     if (player.delinquent) return t('famePrizeMora');
     if ((player.level || 0) < RANKING_UNLOCK_LEVEL) return t('fameBelowLevel');
     return t('famePrizeLine', {
-      amount: formatUSD(prizes.get(player.address.toLowerCase()) || 0),
+      amount: formatUSD(prizes.get(String(player.address || '').toLowerCase()) || 0),
     });
   };
 
-  const renderFace = (
-    player: FamePlayer,
-    size: number,
-    place: PodiumPlace | 0,
-    caption: string
-  ) => {
-    const profile = lookup(player.address);
-    const rank = getRankForLevel(player.level || 1);
-    const face = (
-      <ProfileAvatar
-        profile={profile}
-        wallet={player.address}
-        size={size}
-        level={rank.level}
-        rankName={t(rank.nameKey)}
-        showRankLabel
-        publicView
-      />
-    );
-    if (!place) return face;
+  /** Cantidad y puesto de la billetera que mira, para la lista «Sus resultados». */
+  const myNumberLine = (item: FameBoardKind): string => {
+    if (!mine) return '';
+    const amount = metricLine(mine, item, t);
+    if (!PLACED_BOARDS.includes(item)) return amount;
+    const place =
+      item === 'points'
+        ? pointsPlace
+        : isScoring(item)
+          ? mineStanding?.boards[item]?.place || 0
+          : 0;
+    const placeText = place > 0 ? t('fameMyPlace', { place }) : t('fameNoPlace');
+    return `${amount} · ${placeText}`;
+  };
+
+  const placeFrame = (place: number) => {
+    const top = placeOf(place);
+    if (top) {
+      const frame = TOP_FRAMES[top - 1] || TOP_FRAMES[TOP_FRAMES.length - 1];
+      return (
+        <RankFrame level={frame.level} size={30} showLabel={false}>
+          <AppText style={[styles.framePlace, { color: frame.light }]} numberOfLines={1}>
+            {place}
+          </AppText>
+        </RankFrame>
+      );
+    }
+    const division = divisionOfPlace(place);
     return (
-      <PodiumFrame place={place} label={caption} showLabel>
-        {face}
-      </PodiumFrame>
+      <DivisionFrame
+        division={division}
+        place={place}
+        size={34}
+        textColor={colors.text}
+        label={t('fameDivision', { roman: divisionRoman(division) })}
+      />
     );
   };
 
-  const renderPerson = (player: FamePlayer, place: number, size: number) => {
-    const profile = lookup(player.address);
-    const { name, code } = rankingIdentity(profile, player.address);
-    const mineRow = walletAddress && player.address.toLowerCase() === walletAddress.toLowerCase();
+  const levelFrame = (player: FamePlayer) => {
     const rankStyle = getRankForLevel(player.level || 1);
-    const boardPlace = placeOf(place);
-    const standing = standingLine(player);
-    const prize = prizeLine(player);
     return (
-      <View style={styles.person}>
-        {renderFace(
-          player,
-          size,
-          boardPlace,
-          t(boardPlace ? PLACE_LABEL[boardPlace] : 'fameBoardUser', { number: player.userNumber })
-        )}
-        <AppText style={[styles.name, { color: colors.text }]} numberOfLines={2}>
-          {name}
-          {mineRow ? ` · ${t('fameYou')}` : ''}
-        </AppText>
-        {name !== code ? (
-          <AppText style={[styles.code, { color: colors.textMuted }]} numberOfLines={1}>
-            {code}
-          </AppText>
-        ) : null}
-        <AppText style={[styles.meta, { color: colors.textMuted }]}>
-          {t('fameBoardUser', { number: player.userNumber })}
-          {place ? ` · #${place}` : ''}
-        </AppText>
-        <AppText
-          style={[styles.meta, { color: rankLabelColor(rankStyle, isDark) }]}
-          numberOfLines={2}
-        >
-          {formatRankLabel(rankStyle, t(rankStyle.nameKey))}
-        </AppText>
-        <AppText style={[styles.metric, { color: colors.primary }]} numberOfLines={2}>
-          {metricLine(player, kind, t)}
-        </AppText>
-        {standing ? (
-          <AppText style={[styles.meta, { color: colors.textMuted }]} numberOfLines={2}>
-            {standing}
-          </AppText>
-        ) : null}
-        {prize ? (
-          <AppText
-            style={[styles.meta, { color: player.delinquent ? colors.danger : colors.textMuted }]}
-            numberOfLines={2}
-          >
-            {prize}
-          </AppText>
-        ) : null}
-      </View>
+      <RankFrame level={rankStyle.level} size={18} showLabel={false}>
+        <RankGem rank={rankStyle} size={16} />
+      </RankFrame>
     );
   };
 
@@ -282,9 +275,6 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
         style={[styles.locked, { borderColor: colors.border, backgroundColor: colors.surface }]}
       >
         <AppIcon name="lock" size={22} color={colors.primary} />
-        <AppText style={[styles.lockedTitle, { color: colors.text }]}>
-          {t('fameBoardLocked')}
-        </AppText>
         <AppText style={[styles.live, { color: colors.textMuted, marginBottom: 0 }]}>
           {t('famePrizeLead')}
         </AppText>
@@ -294,9 +284,12 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
 
   return (
     <View>
-      <AppText style={[styles.live, { color: colors.textMuted }]}>{t('fameBoardLead')}</AppText>
       <AppText style={[styles.live, { color: colors.textMuted }]}>{t('fameBoardLive')}</AppText>
-      <View style={styles.chips}>
+
+      <View style={[styles.myBox, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+        <AppText style={[styles.myTitle, { color: colors.text }]}>
+          {t('fameMyNumbersTitle')}
+        </AppText>
         {FAME_BOARD_KINDS.map((item) => {
           const active = item === kind;
           return (
@@ -304,17 +297,22 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
               key={item}
               onPress={() => setKind(item)}
               style={[
-                styles.chip,
-                {
-                  borderColor: active ? colors.primary : colors.border,
-                  backgroundColor: colors.surface,
-                },
+                styles.myRow,
+                { borderColor: active ? colors.primary : colors.border },
+                active && { backgroundColor: colors.chip },
               ]}
               accessibilityRole="button"
-              accessibilityLabel={t(BOARD_TITLE[item])}
+              accessibilityState={{ selected: active }}
+              accessibilityLabel={`${t(BOARD_TITLE[item])} ${myNumberLine(item)}`}
             >
-              <AppText style={[styles.chipText, { color: active ? colors.primary : colors.text }]}>
+              <AppText
+                style={[styles.myName, { color: active ? colors.primary : colors.text }]}
+                numberOfLines={1}
+              >
                 {t(BOARD_TITLE[item])}
+              </AppText>
+              <AppText style={[styles.myValue, { color: colors.textMuted }]} numberOfLines={2}>
+                {myNumberLine(item)}
               </AppText>
             </TouchableOpacity>
           );
@@ -341,23 +339,11 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
         <AppText style={[styles.live, { color: colors.warnText }]}>{t('fameBoardPartial')}</AppText>
       ) : null}
 
-      {!isLoading && !podium.length && !rest.length ? (
+      {!isLoading && !ranked.length ? (
         <AppText style={[styles.live, { color: colors.textMuted }]}>{t('fameBoardEmpty')}</AppText>
       ) : null}
 
-      {podium.length ? (
-        <View
-          style={[styles.podium, { borderColor: colors.border, backgroundColor: colors.surface }]}
-        >
-          {first ? <View style={styles.firstSlot}>{renderPerson(first, 1, 64)}</View> : null}
-          <View style={styles.sideRow}>
-            <View style={styles.sideSlot}>{second ? renderPerson(second, 2, 48) : null}</View>
-            <View style={styles.sideSlot}>{third ? renderPerson(third, 3, 48) : null}</View>
-          </View>
-        </View>
-      ) : null}
-
-      {rest.length ? (
+      {ranked.length ? (
         <View>
           {totalPages > 1 ? (
             <AppText style={[styles.live, { color: colors.textMuted }]}>
@@ -365,7 +351,7 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
             </AppText>
           ) : null}
           {pageRows.map((player, index) => {
-            const place = 4 + (safePage - 1) * FAME_PAGE_SIZE + index;
+            const place = 1 + (safePage - 1) * FAME_PAGE_SIZE + index;
             const profile = lookup(player.address);
             const { name, code } = rankingIdentity(profile, player.address);
             const mineRow =
@@ -373,6 +359,7 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
             const rankStyle = getRankForLevel(player.level || 1);
             const standing = standingLine(player);
             const prize = prizeLine(player);
+            const top = placeOf(place);
             return (
               <View
                 key={`${kind}-${player.address}`}
@@ -381,8 +368,10 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
                   { borderColor: colors.border, backgroundColor: colors.surface },
                 ]}
               >
-                <AppText style={[styles.placeNum, { color: colors.textMuted }]}>#{place}</AppText>
-                {renderFace(player, 48, 0, '')}
+                <View style={styles.frames}>
+                  {placeFrame(place)}
+                  {levelFrame(player)}
+                </View>
                 <View style={styles.rowText}>
                   <AppText style={[styles.rowName, { color: colors.text }]} numberOfLines={2}>
                     {name}
@@ -399,6 +388,11 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
                   <AppText style={[styles.rowMeta, { color: colors.textMuted }]}>
                     {t('fameBoardUser', { number: player.userNumber })}
                   </AppText>
+                  {top ? (
+                    <AppText style={[styles.rowMeta, { color: colors.primary }]} numberOfLines={1}>
+                      {t(PLACE_LABEL[top])}
+                    </AppText>
+                  ) : null}
                   <AppText
                     style={[styles.rowMeta, { color: rankLabelColor(rankStyle, isDark) }]}
                     numberOfLines={1}
@@ -532,85 +526,54 @@ const styles = StyleSheet.create({
     padding: 16,
     gap: 10,
   },
-  lockedTitle: {
-    fontSize: 15,
-    fontWeight: '700',
-    lineHeight: 20,
-  },
-  chips: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-    marginBottom: 12,
-  },
-  chip: {
-    borderWidth: 1,
-    borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-  },
-  chipText: {
-    fontSize: 12,
-    fontWeight: '700',
-  },
-  podium: {
+  myBox: {
     borderWidth: 1,
     borderRadius: 16,
-    padding: 12,
-    marginBottom: 14,
+    padding: 10,
+    gap: 6,
+    marginBottom: 12,
   },
-  firstSlot: {
-    alignItems: 'center',
-    marginBottom: 8,
-  },
-  sideRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-evenly',
-    alignItems: 'flex-start',
-    gap: 8,
-  },
-  sideSlot: {
-    flex: 1,
-    alignItems: 'center',
-  },
-  person: {
-    alignItems: 'center',
-    gap: 4,
-    maxWidth: 160,
-  },
-  name: {
+  myTitle: {
     fontSize: 14,
     fontWeight: '800',
-    textAlign: 'center',
+    marginBottom: 2,
   },
-  code: {
-    fontFamily: 'monospace',
-    fontSize: 11,
-    fontWeight: '600',
-    textAlign: 'center',
+  myRow: {
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingVertical: 7,
+    paddingHorizontal: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
-  meta: {
-    fontSize: 11,
-    textAlign: 'center',
+  myName: {
+    fontSize: 13,
+    fontWeight: '800',
   },
-  metric: {
+  myValue: {
+    flex: 1,
     fontSize: 12,
-    fontWeight: '700',
-    textAlign: 'center',
+    textAlign: 'right',
   },
   row: {
     borderWidth: 1,
     borderRadius: 12,
-    padding: 10,
+    padding: 8,
     marginBottom: 8,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 8,
   },
-  placeNum: {
-    fontSize: 13,
+  frames: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  framePlace: {
+    fontSize: 15,
     fontWeight: '800',
-    width: 40,
+    textAlign: 'center',
   },
   rowText: {
     flex: 1,

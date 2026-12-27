@@ -605,7 +605,7 @@
   "adminPoolHealth": "유동성 {cash} · 대출 {out}",
   "adminReservaHealth": "충당금 {bote} · 잠금 {locked} · {apy}%",
   "fameBoardTitle": "순위",
-  "fameBoardLead": "100위짜리 표 7개: 포인트, 추천, 대출, 연속, 레벨, 명성, 보너스. 그중 네 개가 순위에 따라 LUSD를 지급합니다: 추천, 대출, 연속, 레벨. 각 표에서 결과가 순위를 정하고, 특정 표시를 넘으면 포인트가 곱해집니다; 순위가 더할 포인트를 정합니다. 포인트 표는 네 개를 합산하며 월간 상금을 나눕니다. 레벨 15부터 열립니다.",
+  "fameBoardLead": "400위짜리 표 7개를 각각 100위씩 네 부문으로 나눕니다: 포인트, 추천, 대출, 연속, 레벨, 명성, 보너스. 그중 네 개가 순위에 따라 LUSD를 지급합니다: 추천, 대출, 연속, 레벨. 각 표에서 결과가 순위를 정하고, 특정 표시를 넘으면 포인트가 곱해집니다; 순위가 더할 포인트를 정하며 부문마다 표시가 있습니다. 포인트 표는 네 개를 합산하며 월간 상금을 나눕니다. 레벨 15부터 열립니다.",
   "hubFameLead": "랭크에 따라 LUSD 획득.",
   "hubFameLeadLocked": "레벨 15부터 표시.",
   "fameBoardLocked": "이름과 순위는 레벨 15부터 표시됩니다. 이 구역은 계속 이용할 수 있습니다.",
@@ -838,7 +838,7 @@
   "fameMetricPoints": "{points} 점",
   "fameBoardPoints": "점수",
   "fameStandingLine": "{place}위 · ×{mult} · {points} 점",
-  "fameNoPlace": "첫 백 명 밖",
+  "fameNoPlace": "첫 사백 명 밖",
   "fameBelowLevel": "순위는 보관됩니다. 레벨 15부터 상금에 계산됩니다.",
   "fameRankPending": "순위 계약은 다음 배포에서 공개됩니다. 그때까지 이 표는 계산만 보여 주고 아무도 받지 못합니다.",
   "fameClaim": "이번 달 상금 받기",
@@ -851,5 +851,7 @@
   "publicNameInvalid": "그 익명 네트워크 이름은 유효하지 않습니다.",
   "resumeAccountTitle": "계좌 개설을 마치세요",
   "resumeAccountLead": "초대 코드가 저장되지 않았습니다. 없으면 비워 두세요.",
-  "fameMyNumbersTitle": "내 결과"
+  "fameMyNumbersTitle": "내 결과",
+  "fameDivision": "부문 {roman}",
+  "fameMyPlace": "{place}위"
 }

@@ -18,29 +18,60 @@ describe('QuatriviumRanking - tablas, puntos, hucha y reclamo', function () {
     expect(await ranking.puestoDe(user.address, REFERIDOS)).to.equal(1n);
     expect(await ranking.puestoDe(user.address, PRESTAMOS)).to.equal(0n);
     expect(await ranking.puestoDe(user.address, NIVEL)).to.equal(1n);
-    expect(await ranking.puntosDe(user.address)).to.equal(300n);
+    expect(await ranking.puntosDe(user.address)).to.equal(1200n);
     expect(await ranking.participantes()).to.equal(1n);
 
     await ranking.connect(user).entrar();
     expect(await ranking.puestoDe(user.address, REFERIDOS)).to.equal(1n);
-    expect(await ranking.puntosDe(user.address)).to.equal(300n);
+    expect(await ranking.puntosDe(user.address)).to.equal(1200n);
     expect(await ranking.participantes()).to.equal(1n);
   });
 
   it('multiplica los puntos con cada umbral alcanzado hasta por tres', async () => {
     const { ranking } = await deployProtocol();
-    expect(await ranking.umbral(REFERIDOS, 0)).to.equal(5n);
-    expect(await ranking.umbral(REFERIDOS, 4)).to.equal(1000n);
-    expect(await ranking.umbral(PRESTAMOS, 0)).to.equal(ethers.parseUnits('100', 18));
-    expect(await ranking.umbral(RACHA, 2)).to.equal(100n);
-    expect(await ranking.umbral(NIVEL, 4)).to.equal(200n);
-    expect(await ranking.multiplicadorBp(REFERIDOS, 4n)).to.equal(10000n);
-    expect(await ranking.multiplicadorBp(REFERIDOS, 5n)).to.equal(12500n);
-    expect(await ranking.multiplicadorBp(REFERIDOS, 25n)).to.equal(15000n);
-    expect(await ranking.multiplicadorBp(REFERIDOS, 100n)).to.equal(20000n);
-    expect(await ranking.multiplicadorBp(REFERIDOS, 400n)).to.equal(25000n);
-    expect(await ranking.multiplicadorBp(REFERIDOS, 1000n)).to.equal(30000n);
-    expect(await ranking.multiplicadorBp(PRESTAMOS, ethers.parseUnits('500', 18))).to.equal(15000n);
+    expect(await ranking.umbral(REFERIDOS, 0, 0)).to.equal(5n);
+    expect(await ranking.umbral(REFERIDOS, 0, 4)).to.equal(1000n);
+    expect(await ranking.umbral(PRESTAMOS, 0, 0)).to.equal(ethers.parseUnits('100', 18));
+    expect(await ranking.umbral(RACHA, 0, 2)).to.equal(100n);
+    expect(await ranking.umbral(NIVEL, 0, 4)).to.equal(200n);
+    expect(await ranking.multiplicadorBp(REFERIDOS, 0, 4n)).to.equal(10000n);
+    expect(await ranking.multiplicadorBp(REFERIDOS, 0, 5n)).to.equal(12500n);
+    expect(await ranking.multiplicadorBp(REFERIDOS, 0, 25n)).to.equal(15000n);
+    expect(await ranking.multiplicadorBp(REFERIDOS, 0, 100n)).to.equal(20000n);
+    expect(await ranking.multiplicadorBp(REFERIDOS, 0, 400n)).to.equal(25000n);
+    expect(await ranking.multiplicadorBp(REFERIDOS, 0, 1000n)).to.equal(30000n);
+    expect(await ranking.multiplicadorBp(PRESTAMOS, 0, ethers.parseUnits('500', 18))).to.equal(
+      15000n
+    );
+  });
+
+  it('reparte cada tabla en cuatro divisiones de cien puestos con sus propias marcas', async () => {
+    const { ranking } = await deployProtocol();
+    expect(await ranking.TAMANO()).to.equal(400n);
+    expect(await ranking.DIVISION()).to.equal(100n);
+    expect(await ranking.DIVISIONES()).to.equal(4n);
+    expect(await ranking.divisionDe(0)).to.equal(4n);
+    expect(await ranking.divisionDe(1)).to.equal(0n);
+    expect(await ranking.divisionDe(100)).to.equal(0n);
+    expect(await ranking.divisionDe(101)).to.equal(1n);
+    expect(await ranking.divisionDe(200)).to.equal(1n);
+    expect(await ranking.divisionDe(201)).to.equal(2n);
+    expect(await ranking.divisionDe(300)).to.equal(2n);
+    expect(await ranking.divisionDe(301)).to.equal(3n);
+    expect(await ranking.divisionDe(400)).to.equal(3n);
+    expect(await ranking.divisionDe(401)).to.equal(4n);
+    expect(await ranking.umbral(REFERIDOS, 1, 0)).to.equal(10n);
+    expect(await ranking.umbral(REFERIDOS, 2, 0)).to.equal(20n);
+    expect(await ranking.umbral(REFERIDOS, 3, 0)).to.equal(40n);
+    expect(await ranking.umbral(REFERIDOS, 3, 4)).to.equal(8000n);
+    expect(await ranking.umbral(REFERIDOS, 4, 0)).to.equal(0n);
+    expect(await ranking.umbral(NIVEL, 3, 0)).to.equal(120n);
+    expect(await ranking.multiplicadorBp(REFERIDOS, 0, 5n)).to.equal(12500n);
+    expect(await ranking.multiplicadorBp(REFERIDOS, 1, 5n)).to.equal(10000n);
+    expect(await ranking.multiplicadorBp(REFERIDOS, 1, 10n)).to.equal(12500n);
+    expect(await ranking.multiplicadorBp(PRESTAMOS, 1, ethers.parseUnits('500', 18))).to.equal(
+      12500n
+    );
   });
 
   it('guarda el 25 % del alta en la hucha y el bote nunca pasa de ella', async () => {

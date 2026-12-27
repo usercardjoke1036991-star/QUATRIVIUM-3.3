@@ -605,7 +605,7 @@
   "adminPoolHealth": "流动性 {cash} · 已贷出 {out}",
   "adminReservaHealth": "储备金 {bote} · 锁定 {locked} · {apy}%",
   "fameBoardTitle": "排行榜",
-  "fameBoardLead": "7 个百名排行榜：积分、推荐、贷款、连续、等级、声望和奖励。其中四个按名次发放 LUSD：推荐、贷款、连续和等级。每个榜中，你的结果决定排序，达到某些标记后积分会翻倍；名次决定加多少分。积分榜汇总四个榜，用来分配当月奖金。15 级起开放。",
+  "fameBoardLead": "7 个四百名排行榜，各分四个百名分区：积分、推荐、贷款、连续、等级、声望和奖励。其中四个按名次发放 LUSD：推荐、贷款、连续和等级。每个榜中，你的结果决定排序，达到某些标记后积分会翻倍；名次决定加多少分，每个分区有自己的标记。积分榜汇总四个榜，用来分配当月奖金。15 级起开放。",
   "hubFameLead": "按您的等级赚取 LUSD。",
   "hubFameLeadLocked": "自 15 级起可见。",
   "fameBoardLocked": "姓名与名次自 15 级起显示。本栏目仍可访问。",
@@ -838,7 +838,7 @@
   "fameMetricPoints": "{points} 分",
   "fameBoardPoints": "积分",
   "fameStandingLine": "第 {place} 名 · ×{mult} · {points} 分",
-  "fameNoPlace": "未进入前一百名",
+  "fameNoPlace": "未进入前四百名",
   "fameBelowLevel": "您的名次保留。15 级起才计入奖金。",
   "fameRankPending": "排名合约将在下次部署时发布。在此之前本榜只显示计算结果，无人可领取。",
   "fameClaim": "领取本月奖金",
@@ -851,5 +851,7 @@
   "publicNameInvalid": "该匿名网络名称无效。",
   "resumeAccountTitle": "完成开户",
   "resumeAccountLead": "邀请码没有保存。如果没有，请留空。",
-  "fameMyNumbersTitle": "您的结果"
+  "fameMyNumbersTitle": "您的结果",
+  "fameDivision": "第 {roman} 分区",
+  "fameMyPlace": "第 {place} 名"
 }

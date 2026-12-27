@@ -1,5 +1,51 @@
 # Auditoría de QUATRIVIUM
 
+## Sexta pasada (2026-12-27): la clasificación pasa a cuatro divisiones de cien puestos
+
+Cambio de diseño pedido por Jose: cada una de las siete clasificaciones pasa de cien a
+cuatrocientos puestos, repartidos en cuatro divisiones de cien (I: 1–100, II: 101–200,
+III: 201–300, IV: 301–400). Siguen pagando solo las cuatro tablas de puntos (Referidos,
+Préstamos, Racha y Nivel) y todo sale del mismo premio del mes.
+
+### App
+- `utils/rankingPoints.ts`: `RANKING_TABLE_SIZE = 400`, `RANKING_DIVISION_SIZE = 100`,
+  `RANKING_DIVISIONS = 4`; `divisionOfPlace`, `divisionRoman` y `divisionThresholds`. Los puntos
+  son (401 − puesto) × multiplicador y el multiplicador usa la escalera de la división del puesto:
+  la división I lleva la base de la tabla y cada división hacia abajo la duplica.
+- `constants/divisions.ts` y `components/DivisionFrame.tsx` (nuevos): los cuatro marcos de división
+  (oro, plata, bronce y hierro) con el número de puesto dentro y sin foto.
+- `components/FameLeaderboard.tsx`: la lista «Sus resultados» (siete filas en columna) muestra la
+  cantidad y el puesto de la billetera y además elige la tabla; se van las fichas horizontales. Las
+  filas no llevan foto: marco de división con el puesto y marco de nivel con la gema al lado. Los
+  tres primeros de cada tabla llevan los marcos I, II y III de la última piedra
+  (`rankGalleryRow('master')`). Se borraron `PodiumFrame.tsx`, `constants/podium.ts` y los
+  ayudantes de podio de `utils/fameRankings.ts`; el lead de la ventana ya no se repite dentro.
+- Textos en los 17 idiomas: `fameNoPlace` («Fuera de los cuatrocientos primeros») y `fameBoardLead`
+  (cuatrocientos puestos en cuatro divisiones) reescritos; claves nuevas `fameDivision` y
+  `fameMyPlace`. 855 claves, `check-i18n` en verde.
+
+### Contrato
+- `contracts/QuatriviumRanking.sol` (8.688 bytes): `TAMANO = 400`, `DIVISION = 100`,
+  `DIVISIONES = 4`; `divisionDe(puesto)`; `umbralBase(tabla, escalon)` y
+  `umbral(tabla, division, escalon)` (la base duplicada por cada división hacia abajo);
+  `multiplicadorBp(tabla, division, metrica)`; `puntosDe` usa la división de su puesto. La fila no
+  guarda el valor aparte: el valor del puesto es la mejor métrica de `_metrica`. Se añade `_largo`
+  (huecos llenos de cada tabla) para que los bucles solo recorran lo ocupado.
+
+### Verificación (sin APK y sin desplegar)
+- `check-i18n` verde (855 claves), `tsc --noEmit` limpio, `eslint` sin avisos, `prettier` limpio.
+- Hardhat: 526 pruebas en verde.
+- Forge: 94 pruebas en verde.
+- Gas de `entrar()`: 405.706 la primera vez, 200.557 la segunda y 122.123 al repetir. Antes de
+  `_largo` eran 3.553.702 · 1.264.406 · 4.138.861. El peor caso (tabla llena y entrada arriba del
+  todo) recorre 400 huecos.
+
+### Lo que hay que tener presente
+- El reparto del premio del mes no cambia de fórmula: sigue siendo proporcional a los puntos. Lo
+  que cambia es que la división I suma de 301 a 400 de base y tiene la escalera más fácil, así que
+  cobra más que la división IV desde el mismo premio.
+- La maqueta vieja `docs/capturas-propuestas/18-clasificacion-nivel-15.svg` sigue con cien puestos.
+
 ## Quinta pasada (2026-12-26): clasificación con puntos, hucha de premios y 500 de fama
 
 Se implementó el modelo acordado de clasificación y los dos arreglos de sostenibilidad, sin desplegar.

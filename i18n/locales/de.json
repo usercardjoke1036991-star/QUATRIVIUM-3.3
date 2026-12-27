@@ -605,7 +605,7 @@
   "adminPoolHealth": "Liquidität {cash} · Verliehen {out}",
   "adminReservaHealth": "Rückstellung {bote} · Gebunden {locked} · {apy}%",
   "fameBoardTitle": "Ranglisten",
-  "fameBoardLead": "7 Tabellen mit je hundert Plätzen: Punkte, Empfehlungen, Kredite, Serie, Stufe, Ruhm und Prämien. Vier zahlen LUSD nach Platz: Empfehlungen, Kredite, Serie und Stufe. In jeder ordnet Ihr Ergebnis die Tabelle, und beim Erreichen bestimmter Marken werden die Punkte vervielfacht; der Platz entscheidet, wie viele Punkte zählen. Die Tabelle Punkte summiert die vier und teilt den Monatspreis. Öffnet sich ab Stufe 15.",
+  "fameBoardLead": "7 Tabellen mit je vierhundert Plätzen, in vier Abteilungen zu hundert: Punkte, Empfehlungen, Kredite, Serie, Stufe, Ruhm und Prämien. Vier zahlen LUSD nach Platz: Empfehlungen, Kredite, Serie und Stufe. In jeder ordnet Ihr Ergebnis die Tabelle, und beim Erreichen bestimmter Marken werden die Punkte vervielfacht; der Platz entscheidet, wie viele Punkte zählen, und jede Abteilung hat ihre eigenen Marken. Die Tabelle Punkte summiert die vier und teilt den Monatspreis. Öffnet sich ab Stufe 15.",
   "hubFameLead": "Verdienen Sie LUSD für Ihren Rang.",
   "hubFameLeadLocked": "Sichtbar ab Stufe 15.",
   "fameBoardLocked": "Namen und Plätze werden ab Stufe 15 angezeigt. Dieser Bereich bleibt verfügbar.",
@@ -838,7 +838,7 @@
   "fameMetricPoints": "{points} Punkte",
   "fameBoardPoints": "Punkte",
   "fameStandingLine": "Platz {place} · ×{mult} · {points} Punkte",
-  "fameNoPlace": "Außerhalb der ersten hundert",
+  "fameNoPlace": "Außerhalb der ersten vierhundert",
   "fameBelowLevel": "Ihr Platz bleibt erhalten. Er zählt ab Stufe 15 für den Preis.",
   "fameRankPending": "Der Ranglistenvertrag wird beim nächsten Einsatz veröffentlicht. Bis dahin zeigt diese Tabelle nur die Rechnung und niemand erhält Geld.",
   "fameClaim": "Monatspreis abholen",
@@ -851,5 +851,7 @@
   "publicNameInvalid": "Dieser anonyme Netzname ist nicht gültig.",
   "resumeAccountTitle": "Schließen Sie Ihr Konto ab",
   "resumeAccountLead": "Der Einladungscode wurde nicht gespeichert. Wenn Sie keinen haben, lassen Sie das Feld leer.",
-  "fameMyNumbersTitle": "Ihre Ergebnisse"
+  "fameMyNumbersTitle": "Ihre Ergebnisse",
+  "fameDivision": "Abteilung {roman}",
+  "fameMyPlace": "Platz {place}"
 }

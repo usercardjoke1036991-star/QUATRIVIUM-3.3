@@ -21,7 +21,7 @@
 >
 > No incluye secretos. El ID de WalletConnect/Reown aparece solo como `54…ec`.
 
-> **Nota de estado (26 de diciembre de 2026).** Este informe es una foto del 29 de noviembre: los cinco PR apilados y las ramas `cursor/*` son historia. La rama de trabajo es `main`. Desde entonces el alta es de 15 LUSD, la mora y la liquidación esperan 30 días (la liquidación cobra el 5 % de lo cubierto, con tope en el fondo de seguro), el canje de fama de red es a 500 por 1 LUSD, el fundador no cobra fama de red, y la clasificación vive en `contracts/QuatriviumRanking.sol` con cuatro tablas de 100 puestos, puntos por el puesto, hucha de premios (25 % del neto que entra al fondo) y reclamo por botón. Los números vigentes están en `README.md`, `HANDOFF.md` y en la «Quinta pasada» de `AUDITORIA.md`: Credit 23515 bytes (1061 libres), Hardhat 525 en verde, Foundry 94 en verde. Nada está desplegado.
+> **Nota de estado (26 de diciembre de 2026).** Este informe es una foto del 29 de noviembre: los cinco PR apilados y las ramas `cursor/*` son historia. La rama de trabajo es `main`. Desde entonces el alta es de 15 LUSD, la mora y la liquidación esperan 30 días (la liquidación cobra el 5 % de lo cubierto, con tope en el fondo de seguro), el canje de fama de red es a 500 por 1 LUSD, el fundador no cobra fama de red, y la clasificación vive en `contracts/QuatriviumRanking.sol` con cuatro tablas de 400 puestos en divisiones de cien, puntos por el puesto, hucha de premios (25 % del neto que entra al fondo) y reclamo por botón. Los números vigentes están en `README.md`, `HANDOFF.md` y en la «Quinta pasada» de `AUDITORIA.md`: Credit 23515 bytes (1061 libres), Hardhat 526 en verde, Foundry 94 en verde. Nada está desplegado.
 
 ---
 

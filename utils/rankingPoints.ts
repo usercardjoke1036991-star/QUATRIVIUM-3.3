@@ -1,7 +1,13 @@
 import { sortFameBoard, type FamePlayer } from './fameRankings';
 
-/** Puestos que cobran en cada tabla. Del 1 al 100. */
-export const RANKING_TABLE_SIZE = 100;
+/** Puestos que cobran en cada tabla: cuatro divisiones de cien. Del 1 al 400. */
+export const RANKING_TABLE_SIZE = 400;
+/** Puestos que tiene cada división. */
+export const RANKING_DIVISION_SIZE = 100;
+/** Divisiones que tiene cada tabla: I, II, III y IV. */
+export const RANKING_DIVISIONS = 4;
+/** Nombres de las divisiones en números romanos, de la mejor a la última. */
+export const RANKING_DIVISION_ROMAN = ['I', 'II', 'III', 'IV'];
 /** Debajo de este nivel el puesto se ve pero no se acumula ni se cobra. */
 export const RANKING_UNLOCK_LEVEL = 15;
 /** 0,5 % de la caja libre por encima del suelo del 20 %. */
@@ -26,7 +32,7 @@ export function rankingPeriodAt(nowMs: number): number {
 export const SCORING_BOARDS = ['referrals', 'loans', 'streak', 'level'] as const;
 export type ScoringBoard = (typeof SCORING_BOARDS)[number];
 
-/** Escaleras acumuladas de cada tabla, de menor a mayor. */
+/** Escaleras de marcas de la división I, de menor a mayor. Cada división hacia abajo la duplica. */
 export const BOARD_THRESHOLDS: Record<ScoringBoard, readonly number[]> = {
   referrals: [5, 25, 100, 400, 1000],
   loans: [100, 500, 2000, 10000, 50000],
@@ -34,12 +40,13 @@ export const BOARD_THRESHOLDS: Record<ScoringBoard, readonly number[]> = {
   level: [15, 30, 60, 100, 200],
 };
 
-/** Cada umbral alcanzado suma un tramo al multiplicador: 1,25 · 1,50 · 2,00 · 2,50 · 3,00. */
+/** Cada marca alcanzada suma un tramo al multiplicador: 1,25 · 1,50 · 2,00 · 2,50 · 3,00. */
 export const THRESHOLD_STEPS: readonly number[] = [0.25, 0.25, 0.5, 0.5, 0.5];
 
 export interface BoardStanding {
   board: ScoringBoard;
   place: number;
+  division: number;
   metric: number;
   thresholds: number;
   multiplier: number;
@@ -58,7 +65,25 @@ function asNumber(value: unknown): number {
   return Number.isFinite(n) && n > 0 ? n : 0;
 }
 
-/** Lo que ordena cada tabla. La métrica solo ordena y abre umbrales; nunca es puntaje. */
+/** División de un puesto: 0 = I (1–100), 1 = II (101–200), 2 = III y 3 = IV (301–400). */
+export function divisionOfPlace(place: number): number {
+  const real = Math.floor(asNumber(place));
+  if (real < 1 || real > RANKING_TABLE_SIZE) return RANKING_DIVISIONS;
+  return Math.floor((real - 1) / RANKING_DIVISION_SIZE);
+}
+
+export function divisionRoman(division: number): string {
+  const index = Math.max(0, Math.min(RANKING_DIVISIONS, Math.floor(Number(division) || 0)));
+  return RANKING_DIVISION_ROMAN[index] ?? RANKING_DIVISION_ROMAN[RANKING_DIVISIONS - 1];
+}
+
+/** Marcas de una división: la base de la tabla por 2, 4 u 8 según lo abajo que esté. */
+export function divisionThresholds(board: ScoringBoard, division: number): number[] {
+  const level = Math.max(0, Math.min(RANKING_DIVISIONS - 1, Math.floor(Number(division) || 0)));
+  return BOARD_THRESHOLDS[board].map((threshold) => threshold * 2 ** level);
+}
+
+/** Lo que ordena cada tabla. La métrica solo ordena y abre marcas; nunca es puntaje. */
 export function boardMetric(player: FamePlayer, board: ScoringBoard): number {
   if (board === 'referrals') return asNumber(player.referrals);
   if (board === 'loans') return asNumber(player.paidUsd);
@@ -66,24 +91,24 @@ export function boardMetric(player: FamePlayer, board: ScoringBoard): number {
   return asNumber(player.level);
 }
 
-export function thresholdsReached(metric: number, board: ScoringBoard): number {
+export function thresholdsReached(metric: number, board: ScoringBoard, division = 0): number {
   const value = asNumber(metric);
   if (value <= 0) return 0;
   let hit = 0;
-  for (const threshold of BOARD_THRESHOLDS[board]) {
+  for (const threshold of divisionThresholds(board, division)) {
     if (value >= threshold) hit += 1;
   }
   return hit;
 }
 
-export function boardMultiplier(metric: number, board: ScoringBoard): number {
-  const hit = thresholdsReached(metric, board);
+export function boardMultiplier(metric: number, board: ScoringBoard, division = 0): number {
+  const hit = thresholdsReached(metric, board, division);
   let mult = 1;
   for (let i = 0; i < hit; i += 1) mult += THRESHOLD_STEPS[i] ?? 0;
   return Math.round(mult * 100) / 100;
 }
 
-/** 101 − puesto. Fuera del top 100 no hay puntos. */
+/** 401 − puesto. Fuera del top 400 no hay puntos. */
 export function placePoints(place: number): number {
   const real = Math.floor(asNumber(place));
   if (real < 1 || real > RANKING_TABLE_SIZE) return 0;
@@ -94,7 +119,7 @@ export function boardPoints(board: ScoringBoard, place: number, metric: number):
   const base = placePoints(place);
   if (base <= 0) return 0;
   if (asNumber(metric) <= 0) return 0;
-  return Math.round(base * boardMultiplier(metric, board));
+  return Math.round(base * boardMultiplier(metric, board, divisionOfPlace(place)));
 }
 
 export function eligibleForPrize(player: FamePlayer): boolean {
@@ -105,6 +130,7 @@ function emptyBoard(board: ScoringBoard, metric: number): BoardStanding {
   return {
     board,
     place: 0,
+    division: RANKING_DIVISIONS,
     metric,
     thresholds: 0,
     multiplier: 1,
@@ -139,12 +165,15 @@ export function rankingStandings(players: FamePlayer[]): RankingStanding[] {
       const metric = boardMetric(player, board);
       if (metric <= 0) return;
       const place = index + 1;
+      if (place > RANKING_TABLE_SIZE) return;
+      const division = divisionOfPlace(place);
       standing.boards[board] = {
         board,
         place,
+        division,
         metric,
-        thresholds: thresholdsReached(metric, board),
-        multiplier: boardMultiplier(metric, board),
+        thresholds: thresholdsReached(metric, board, division),
+        multiplier: boardMultiplier(metric, board, division),
         points: boardPoints(board, place, metric),
       };
     });

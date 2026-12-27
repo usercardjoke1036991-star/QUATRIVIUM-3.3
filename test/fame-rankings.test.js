@@ -3,7 +3,9 @@ const fs = require('fs');
 const path = require('path');
 
 const UNLOCK_LEVEL = 15;
-const TABLE_SIZE = 100;
+const TABLE_SIZE = 400;
+const DIVISION_SIZE = 100;
+const DIVISIONS = 4;
 const PRIZE_BUDGET_BP = 50;
 const PRIZE_FLOOR_BP = 2000;
 const SCORING = ['referrals', 'loans', 'streak', 'level'];
@@ -38,22 +40,29 @@ function sortFameBoard(players, kind) {
   });
 }
 
-function fameListAfterPodium(rows) {
-  return Array.isArray(rows) && rows.length > 3 ? rows.slice(3) : [];
-}
-
 function rankingVisible(level) {
   return Number.isFinite(level) && level >= UNLOCK_LEVEL;
 }
 
-function thresholdsReached(metric, board) {
-  const value = Number(metric) || 0;
-  if (value <= 0) return 0;
-  return THRESHOLDS[board].filter((threshold) => value >= threshold).length;
+function divisionOfPlace(place) {
+  const real = Math.floor(Number(place) || 0);
+  if (real < 1 || real > TABLE_SIZE) return DIVISIONS;
+  return Math.floor((real - 1) / DIVISION_SIZE);
 }
 
-function boardMultiplier(metric, board) {
-  const hit = thresholdsReached(metric, board);
+function divisionThresholds(board, division) {
+  const level = Math.max(0, Math.min(DIVISIONS - 1, Math.floor(Number(division) || 0)));
+  return THRESHOLDS[board].map((threshold) => threshold * 2 ** level);
+}
+
+function thresholdsReached(metric, board, division = 0) {
+  const value = Number(metric) || 0;
+  if (value <= 0) return 0;
+  return divisionThresholds(board, division).filter((threshold) => value >= threshold).length;
+}
+
+function boardMultiplier(metric, board, division = 0) {
+  const hit = thresholdsReached(metric, board, division);
   let mult = 1;
   for (let i = 0; i < hit; i += 1) mult += STEPS[i] || 0;
   return Math.round(mult * 100) / 100;
@@ -69,7 +78,7 @@ function boardPoints(board, place, metric) {
   const base = placePoints(place);
   if (base <= 0) return 0;
   if ((Number(metric) || 0) <= 0) return 0;
-  return Math.round(base * boardMultiplier(metric, board));
+  return Math.round(base * boardMultiplier(metric, board, divisionOfPlace(place)));
 }
 
 function monthlyPrizeBudgetUsd(cash, nav, hucha) {
@@ -90,7 +99,9 @@ function attachRankingPoints(players) {
     sortFameBoard(list, board).forEach((row, index) => {
       const metric = fameBoardMetric(row, board);
       if (metric <= 0) return;
-      totals.set(row.address, totals.get(row.address) + boardPoints(board, index + 1, metric));
+      const place = index + 1;
+      if (place > TABLE_SIZE) return;
+      totals.set(row.address, totals.get(row.address) + boardPoints(board, place, metric));
     });
   }
   return list.map((row) => ({ ...row, points: totals.get(row.address) || 0 }));
@@ -155,9 +166,32 @@ describe('fame rankings', () => {
     expect(sortFameBoard(withPoints, 'points')[0].address).to.equal('0x2');
   });
 
-  it('keeps the long list under the podium', () => {
-    const ranked = sortFameBoard(sample, 'referrals');
-    expect(fameListAfterPodium(ranked).map((row) => row.address)).to.deep.equal(['0x4']);
+  it('divides each table into four divisions of a hundred places', () => {
+    expect(divisionOfPlace(1)).to.equal(0);
+    expect(divisionOfPlace(100)).to.equal(0);
+    expect(divisionOfPlace(101)).to.equal(1);
+    expect(divisionOfPlace(200)).to.equal(1);
+    expect(divisionOfPlace(201)).to.equal(2);
+    expect(divisionOfPlace(300)).to.equal(2);
+    expect(divisionOfPlace(301)).to.equal(3);
+    expect(divisionOfPlace(400)).to.equal(3);
+    expect(divisionOfPlace(401)).to.equal(DIVISIONS);
+    expect(divisionThresholds('referrals', 0)).to.deep.equal([5, 25, 100, 400, 1000]);
+    expect(divisionThresholds('referrals', 1)).to.deep.equal([10, 50, 200, 800, 2000]);
+    expect(divisionThresholds('referrals', 2)).to.deep.equal([20, 100, 400, 1600, 4000]);
+    expect(divisionThresholds('referrals', 3)).to.deep.equal([40, 200, 800, 3200, 8000]);
+    expect(divisionThresholds('level', 3)).to.deep.equal([120, 240, 480, 800, 1600]);
+    expect(boardMultiplier(5, 'referrals', 0)).to.equal(1.25);
+    expect(boardMultiplier(5, 'referrals', 1)).to.equal(1);
+    expect(boardMultiplier(10, 'referrals', 1)).to.equal(1.25);
+    const divisions = fs.readFileSync(
+      path.join(__dirname, '..', 'constants', 'divisions.ts'),
+      'utf8'
+    );
+    expect(divisions).to.include("roman: 'I'");
+    expect(divisions).to.include("roman: 'II'");
+    expect(divisions).to.include("roman: 'III'");
+    expect(divisions).to.include("roman: 'IV'");
   });
 
   it('unlocks ranking names at level 15 and keeps the room available', () => {
@@ -169,10 +203,11 @@ describe('fame rankings', () => {
     expect(home).to.include("id: 'fame'");
   });
 
-  it('gives points by place and multiplies them with the table thresholds', () => {
-    expect(placePoints(1)).to.equal(100);
-    expect(placePoints(100)).to.equal(1);
-    expect(placePoints(101)).to.equal(0);
+  it('gives points by place and multiplies them with the division marks', () => {
+    expect(placePoints(1)).to.equal(400);
+    expect(placePoints(100)).to.equal(301);
+    expect(placePoints(400)).to.equal(1);
+    expect(placePoints(401)).to.equal(0);
     expect(boardPoints('referrals', 1, 0)).to.equal(0);
     expect(boardMultiplier(4, 'referrals')).to.equal(1);
     expect(boardMultiplier(5, 'referrals')).to.equal(1.25);
@@ -181,10 +216,12 @@ describe('fame rankings', () => {
     expect(boardMultiplier(400, 'referrals')).to.equal(2.5);
     expect(boardMultiplier(1000, 'referrals')).to.equal(3);
     expect(boardMultiplier(50000, 'loans')).to.equal(3);
-    expect(boardPoints('referrals', 5, 25)).to.equal(144);
-    expect(boardPoints('loans', 20, 500)).to.equal(122);
-    expect(boardPoints('streak', 10, 30)).to.equal(137);
-    expect(boardPoints('level', 6, 30)).to.equal(143);
+    expect(boardPoints('referrals', 5, 25)).to.equal(594);
+    expect(boardPoints('loans', 20, 500)).to.equal(572);
+    expect(boardPoints('streak', 10, 30)).to.equal(587);
+    expect(boardPoints('level', 6, 30)).to.equal(593);
+    expect(boardPoints('referrals', 105, 25)).to.equal(370);
+    expect(boardPoints('referrals', 305, 25)).to.equal(96);
   });
 
   it('adds the four tables into the general board and never past the table size', () => {
@@ -194,7 +231,7 @@ describe('fame rankings', () => {
     const withPoints = attachRankingPoints(crowd);
     const top = withPoints.find((row) => row.address === '0x1');
     const out = withPoints.find((row) => row.address === `0x${TABLE_SIZE + 1}`);
-    expect(top.points).to.equal(100 * 2 + 100 * 1.25);
+    expect(top.points).to.equal(400 * 2.5 + 400 * 1.25);
     expect(placePoints(TABLE_SIZE + 1)).to.equal(0);
     expect(out.points).to.be.lessThan(top.points);
   });
@@ -224,32 +261,41 @@ describe('fame rankings', () => {
     expect(sum).to.be.closeTo(100, 0.0001);
   });
 
-  it('keeps ranking frames distinct from gem frames and referral history', () => {
-    const podium = fs.readFileSync(
-      path.join(__dirname, '..', 'components', 'PodiumFrame.tsx'),
+  it('keeps division frames, level frames and top three frames apart from photos', () => {
+    const division = fs.readFileSync(
+      path.join(__dirname, '..', 'components', 'DivisionFrame.tsx'),
       'utf8'
     );
-    expect(podium).to.include('Medalla de ranking');
-    expect(podium).to.not.include("from './RankFrame'");
-    expect(podium).to.not.include("from './RankGem'");
-    expect(podium).to.not.include('assets/logo.png');
+    expect(division).to.include('Marco de división');
+    expect(division).to.include('lleva el número de puesto');
+    expect(division).to.not.include("from './RankFrame'");
+    expect(division).to.not.include("from './RankGem'");
+    expect(division).to.not.include('assets/logo.png');
+    expect(division).to.not.include('Image');
     const board = fs.readFileSync(
       path.join(__dirname, '..', 'components', 'FameLeaderboard.tsx'),
       'utf8'
     );
-    expect(board).to.include('firstSlot');
-    expect(board).to.include('sideRow');
-    expect(board).to.include('PodiumFrame');
-    expect(board).to.include('ProfileAvatar');
-    expect(board).to.include('publicView');
+    expect(board).to.include('DivisionFrame');
+    expect(board).to.include("from './RankFrame'");
+    expect(board).to.include("from './RankGem'");
+    expect(board).to.include("rankGalleryRow('master')");
+    expect(board).to.include('fameMyNumbersTitle');
+    expect(board).to.include('fameMyPlace');
+    expect(board).to.include('fameDivision');
+    expect(board).to.include('FAME_BOARD_KINDS.map');
     expect(board).to.include('labelForProfile');
     expect(board).to.include('rankingIdentity');
     expect(board).to.include("kind === 'level'");
     expect(board).to.include("kind === 'streak'");
-    expect(board).to.include('fameBoardLocked');
+    expect(board).to.include('famePrizeLead');
     expect(board).to.include('RANKING_TABLE_SIZE');
     expect(board).to.include('fameClaim');
     expect(board).to.include('rankLabelColor');
+    expect(board).to.include('placeFrame');
+    expect(board).to.include('levelFrame');
+    expect(board).to.not.include('PodiumFrame');
+    expect(board).to.not.include('ProfileAvatar');
     expect(board).to.not.include('ReferralHistory');
     const home = fs.readFileSync(path.join(__dirname, '..', 'app', 'index.tsx'), 'utf8');
     expect(home).to.include('FameLeaderboard');
@@ -258,7 +304,9 @@ describe('fame rankings', () => {
     expect(utils).to.include("'bonuses'");
     expect(utils).to.include("'points'");
     const points = fs.readFileSync(path.join(__dirname, '..', 'utils', 'rankingPoints.ts'), 'utf8');
-    expect(points).to.include('RANKING_TABLE_SIZE = 100');
+    expect(points).to.include('RANKING_TABLE_SIZE = 400');
+    expect(points).to.include('RANKING_DIVISION_SIZE = 100');
+    expect(points).to.include('RANKING_DIVISIONS = 4');
     expect(points).to.include('RANKING_UNLOCK_LEVEL = 15');
     expect(points).to.include('RANKING_PRIZE_BUDGET_BP = 50');
     expect(points).to.include('RANKING_HUCHA_BP = 2500');
@@ -270,17 +318,22 @@ describe('fame rankings', () => {
     expect(points).to.include('level: [15, 30, 60, 100, 200]');
     expect(points).to.include('THRESHOLD_STEPS: readonly number[] = [0.25, 0.25, 0.5, 0.5, 0.5]');
     expect(points).to.include('RANKING_TABLE_SIZE + 1 - real');
+    expect(points).to.include('divisionThresholds');
     const ranking = fs.readFileSync(
       path.join(__dirname, '..', 'contracts', 'QuatriviumRanking.sol'),
       'utf8'
     );
-    expect(ranking).to.include('TAMANO = 100');
+    expect(ranking).to.include('TAMANO = 400');
+    expect(ranking).to.include('DIVISION = 100');
+    expect(ranking).to.include('DIVISIONES = 4');
     expect(ranking).to.include('NIVEL_MINIMO = 15');
     expect(ranking).to.include('BOTE_BP = 50');
     expect(ranking).to.include('PISO_BP = 2000');
     expect(ranking).to.include('RESCATE_DIAS = 30');
     expect(ranking).to.include('VENCE_DIAS = 60');
     expect(ranking).to.include('COMISION_BP = 1000');
+    expect(ranking).to.include('function divisionDe(');
+    expect(ranking).to.include('function umbralBase(');
     expect(ranking).to.include('function puntosDe(');
     expect(ranking).to.include('function reclamarPor(');
     const credit = fs.readFileSync(

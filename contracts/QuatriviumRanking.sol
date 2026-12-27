@@ -22,10 +22,13 @@ interface IFamaRachaRanking {
 }
 
 /// @title QuatriviumRanking
-/// @notice Clasificación de cuatro tablas de cien puestos. La métrica solo ordena y abre
-///         umbrales; los puntos salen del puesto (101 − puesto) y cada umbral alcanzado
-///         multiplica los puntos de esa tabla. El bote del mes se reparte en proporción a
-///         los puntos de quien puede cobrar (nivel 15 en adelante y sin mora).
+/// @notice Clasificación de cuatro tablas de cuatrocientos puestos. Cada tabla tiene cuatro
+///         divisiones de cien puestos: I (1–100), II (101–200), III (201–300) y IV (301–400).
+///         La métrica solo ordena y abre marcas; los puntos salen del puesto (401 − puesto) y
+///         las marcas alcanzadas multiplican los puntos de esa tabla. Cada división tiene su
+///         propia escalera de marcas: la división I usa la base de la tabla y cada división
+///         hacia abajo la duplica. El premio del mes se reparte en proporción a los puntos de
+///         quien puede cobrar (nivel 15 en adelante y sin mora).
 /// @dev Sin administradores. El dinero del premio vive en la hucha del núcleo
 ///      (`QuatriviumCredit.huchaPremios`), que se llena con el 25 % de lo que entra al fondo.
 ///      Nada de este contrato puede tocar el capital del fondo de préstamos.
@@ -35,8 +38,12 @@ contract QuatriviumRanking is ReentrancyGuard {
     uint8 public constant TABLA_RACHA = 2;
     uint8 public constant TABLA_NIVEL = 3;
     uint256 public constant TABLAS = 4;
-    /// @notice Puestos que cobran en cada tabla.
-    uint256 public constant TAMANO = 100;
+    /// @notice Puestos de cada tabla: cuatro divisiones de cien.
+    uint256 public constant TAMANO = 400;
+    /// @notice Puestos de cada división.
+    uint256 public constant DIVISION = 100;
+    /// @notice Divisiones de cada tabla: I, II, III y IV.
+    uint256 public constant DIVISIONES = 4;
     /// @notice Debajo de este nivel el puesto se guarda pero no suma para el premio.
     uint256 public constant NIVEL_MINIMO = 15;
     /// @notice 0,5 % de la caja libre por encima del suelo del 20 %.
@@ -55,9 +62,10 @@ contract QuatriviumRanking is ReentrancyGuard {
     address public immutable credit;
     address public immutable fama;
 
-    mapping(uint8 => address[100]) private _tablas;
-    mapping(uint8 => uint256[100]) private _valores;
-    /// @notice Puesto 1..100 de cada persona en cada tabla. Cero si está fuera.
+    mapping(uint8 => address[400]) private _tablas;
+    /// @notice Huecos llenos de cada tabla: los puestos 1..largo están ocupados.
+    uint256[4] private _largo;
+    /// @notice Puesto 1..400 de cada persona en cada tabla. Cero si está fuera.
     mapping(address => mapping(uint8 => uint256)) public puestoDe;
     /// @notice Mejor métrica vista de cada persona en cada tabla. Nunca baja.
     mapping(address => uint256[4]) private _metrica;
@@ -95,10 +103,19 @@ contract QuatriviumRanking is ReentrancyGuard {
         fama = fama_;
     }
 
+    // ---------------------------------------------------------------- divisiones
+
+    /// @notice División de un puesto: 0 = I (1–100), 1 = II, 2 = III y 3 = IV (301–400).
+    /// @dev Fuera de la tabla devuelve DIVISIONES, que no tiene marcas ni puntos.
+    function divisionDe(uint256 puesto) public pure returns (uint8) {
+        if (puesto == 0 || puesto > TAMANO) return uint8(DIVISIONES);
+        return uint8((puesto - 1) / DIVISION);
+    }
+
     // ---------------------------------------------------------------- umbrales
 
-    /// @notice Escalera de umbrales acumulados de cada tabla.
-    function umbral(uint8 tabla, uint8 escalon) public pure returns (uint256) {
+    /// @notice Escalera base de marcas de cada tabla: la de la división I.
+    function umbralBase(uint8 tabla, uint8 escalon) public pure returns (uint256) {
         if (escalon > 4) return 0;
         if (tabla == TABLA_REFERIDOS) {
             uint256[5] memory t = [uint256(5), 25, 100, 400, 1000];
@@ -116,7 +133,13 @@ contract QuatriviumRanking is ReentrancyGuard {
         return t[escalon];
     }
 
-    /// @notice Tramo que suma cada umbral alcanzado: +0,25 · +0,25 · +0,5 · +0,5 · +0,5.
+    /// @notice Marca de una división: la base de la tabla se duplica por cada división hacia abajo.
+    function umbral(uint8 tabla, uint8 division, uint8 escalon) public pure returns (uint256) {
+        if (division >= DIVISIONES) return 0;
+        return umbralBase(tabla, escalon) << division;
+    }
+
+    /// @notice Tramo que suma cada marca alcanzada: +0,25 · +0,25 · +0,5 · +0,5 · +0,5.
     function escalonBp(uint8 escalon) public pure returns (uint256) {
         if (escalon == 0) return 2500;
         if (escalon == 1) return 2500;
@@ -125,10 +148,10 @@ contract QuatriviumRanking is ReentrancyGuard {
     }
 
     /// @notice Multiplicador en puntos básicos: 10.000 (×1) hasta 30.000 (×3).
-    function multiplicadorBp(uint8 tabla, uint256 metrica) public pure returns (uint256 mult) {
+    function multiplicadorBp(uint8 tabla, uint8 division, uint256 metrica) public pure returns (uint256 mult) {
         mult = 10000;
         for (uint8 i = 0; i < 5; ++i) {
-            uint256 u = umbral(tabla, i);
+            uint256 u = umbral(tabla, division, i);
             if (u != 0 && metrica >= u) mult += escalonBp(i);
         }
     }
@@ -161,57 +184,59 @@ contract QuatriviumRanking is ReentrancyGuard {
         emit RankingEntrada(msg.sender, m[0], m[1], m[2], m[3]);
     }
 
+    /// @dev La fila siempre queda llena desde el puesto 1: el hueco se corre para abajo.
+    ///      El valor de cada puesto es la mejor métrica guardada, así que no se repite aparte;
+    ///      el bucle solo recorre los huecos llenos (`_largo`), no los cuatrocientos.
     function _colocar(uint8 t, address who, uint256 valor) internal {
-        address[100] storage fila = _tablas[t];
-        uint256[100] storage nums = _valores[t];
+        address[400] storage fila = _tablas[t];
+        uint256 largo = _largo[t];
         uint256 actual = puestoDe[who][t];
+        uint256 desde = TAMANO;
         if (actual != 0) {
             uint256 idx = actual - 1;
-            for (uint256 i = idx; i + 1 < TAMANO; ++i) {
+            for (uint256 i = idx; i + 1 < largo; ++i) {
                 fila[i] = fila[i + 1];
-                nums[i] = nums[i + 1];
             }
-            fila[TAMANO - 1] = address(0);
-            nums[TAMANO - 1] = 0;
+            fila[largo - 1] = address(0);
+            largo -= 1;
             puestoDe[who][t] = 0;
-            _reindexar(t, idx);
+            desde = idx;
         }
 
-        uint256 pos = TAMANO;
-        for (uint256 i = 0; i < TAMANO; ++i) {
-            if (nums[i] < valor) {
+        uint256 pos = largo;
+        for (uint256 i = 0; i < largo; ++i) {
+            if (_metrica[fila[i]][t] < valor) {
                 pos = i;
                 break;
             }
         }
         if (pos >= TAMANO) {
+            _largo[t] = largo;
+            _reindexar(t, desde, largo);
             _revisarParticipacion(who);
             return;
         }
+        if (pos < desde) desde = pos;
 
-        address salio = fila[TAMANO - 1];
-        for (uint256 i = TAMANO - 1; i > pos; --i) {
+        address salio = largo == TAMANO ? fila[TAMANO - 1] : address(0);
+        uint256 fin = largo < TAMANO ? largo : TAMANO - 1;
+        for (uint256 i = fin; i > pos; --i) {
             fila[i] = fila[i - 1];
-            nums[i] = nums[i - 1];
         }
         fila[pos] = who;
-        nums[pos] = valor;
+        if (largo < TAMANO) largo += 1;
+        _largo[t] = largo;
         if (salio != address(0) && salio != who) puestoDe[salio][t] = 0;
-        _reindexar(t, pos);
+        _reindexar(t, desde, largo);
         _revisarParticipacion(salio);
         _revisarParticipacion(who);
         emit TablaActualizada(t, who, valor, pos + 1);
     }
 
-    function _reindexar(uint8 t, uint256 desde) internal {
-        address[100] storage fila = _tablas[t];
-        for (uint256 i = desde; i < TAMANO; ++i) {
-            address quien = fila[i];
-            if (quien == address(0)) {
-                puestoDe[quien][t] = 0;
-                continue;
-            }
-            puestoDe[quien][t] = i + 1;
+    function _reindexar(uint8 t, uint256 desde, uint256 largo) internal {
+        address[400] storage fila = _tablas[t];
+        for (uint256 i = desde; i < largo; ++i) {
+            puestoDe[fila[i]][t] = i + 1;
         }
     }
 
@@ -241,8 +266,8 @@ contract QuatriviumRanking is ReentrancyGuard {
         }
     }
 
-    /// @notice La fila de una tabla, del puesto 1 al 100.
-    function tabla(uint8 t) external view returns (address[100] memory) {
+    /// @notice La fila de una tabla, del puesto 1 al 400.
+    function tabla(uint8 t) external view returns (address[400] memory) {
         return _tablas[t];
     }
 
@@ -252,12 +277,13 @@ contract QuatriviumRanking is ReentrancyGuard {
 
     // ------------------------------------------------------------------ puntos
 
-    /// @notice (101 − puesto) × multiplicador de esa tabla. Fuera del top 100: cero.
+    /// @notice (401 − puesto) × multiplicador de la división de ese puesto. Fuera del top 400: cero.
     function puntosDe(address who) public view returns (uint256 total) {
         for (uint8 t = 0; t < TABLAS; ++t) {
             uint256 p = puestoDe[who][t];
             if (p == 0 || p > TAMANO) continue;
-            uint256 mult = multiplicadorBp(t, _metrica[who][t]);
+            uint8 division = divisionDe(p);
+            uint256 mult = multiplicadorBp(t, division, _metrica[who][t]);
             total += ((TAMANO + 1 - p) * mult) / 10000;
         }
     }

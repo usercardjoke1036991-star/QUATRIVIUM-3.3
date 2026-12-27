@@ -66,35 +66,4 @@ export function sortFameBoard(players: FamePlayer[], kind: FameBoardKind): FameP
   });
 }
 
-export function podiumPlayers(players: FamePlayer[], kind: FameBoardKind): FamePlayer[] {
-  return sortFameBoard(players, kind)
-    .filter((row) => fameBoardMetric(row, kind) > 0)
-    .slice(0, 3);
-}
-
 export type PodiumPlace = 1 | 2 | 3;
-
-export function podiumPlace(rank: number): PodiumPlace | 0 {
-  if (rank === 1) return 1;
-  if (rank === 2) return 2;
-  if (rank === 3) return 3;
-  return 0;
-}
-
-export function rankedFameRows(
-  players: FamePlayer[],
-  kind: FameBoardKind
-): {
-  player: FamePlayer;
-  rank: number;
-  place: PodiumPlace | 0;
-}[] {
-  return sortFameBoard(players, kind).map((player, index) => {
-    const rank = index + 1;
-    return { player, rank, place: podiumPlace(rank) };
-  });
-}
-
-export function fameListAfterPodium<T>(rows: T[]): T[] {
-  return Array.isArray(rows) && rows.length > 3 ? rows.slice(3) : [];
-}

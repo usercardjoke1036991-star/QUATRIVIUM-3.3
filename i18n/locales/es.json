@@ -605,7 +605,7 @@
   "adminPoolHealth": "Liquidez {cash} · Prestado {out}",
   "adminReservaHealth": "Provisión de Reserva {bote} · Bloqueado {locked} · {apy}%",
   "fameBoardTitle": "Clasificación",
-  "fameBoardLead": "7 clasificaciones de cien puestos: Puntos, Referidos, Préstamos, Racha, Nivel, Fama y Bonos. Cuatro dan LUSD según el puesto: Referidos, Préstamos, Racha y Nivel. En cada una, su resultado ordena la tabla y, al pasar ciertas marcas, los puntos se multiplican; el puesto decide cuántos puntos suma. La tabla Puntos suma las cuatro y con ella se reparte el premio del mes. Se abre desde el nivel 15.",
+  "fameBoardLead": "7 clasificaciones de cuatrocientos puestos, en cuatro divisiones de cien: Puntos, Referidos, Préstamos, Racha, Nivel, Fama y Bonos. Cuatro dan LUSD según el puesto: Referidos, Préstamos, Racha y Nivel. En cada una, su resultado ordena la tabla y, al pasar ciertas marcas, los puntos se multiplican; el puesto decide cuántos puntos suma y cada división tiene sus propias marcas. La tabla Puntos suma las cuatro y con ella se reparte el premio del mes. Se abre desde el nivel 15.",
   "hubFameLead": "Gane LUSD por su rango.",
   "hubFameLeadLocked": "Visible desde el nivel 15.",
   "fameBoardLocked": "Los nombres y las posiciones se muestran a partir del nivel 15. Esta sección permanece disponible.",
@@ -838,7 +838,7 @@
   "fameMetricPoints": "{points} puntos",
   "fameBoardPoints": "Puntos",
   "fameStandingLine": "Puesto {place} · ×{mult} · {points} puntos",
-  "fameNoPlace": "Fuera de los cien primeros",
+  "fameNoPlace": "Fuera de los cuatrocientos primeros",
   "fameBelowLevel": "Su puesto se guarda. Cuenta para el premio desde el nivel 15.",
   "fameRankPending": "El contrato de la clasificación se publica con el próximo despliegue. Hasta entonces esta tabla muestra el cálculo y nadie cobra.",
   "fameClaim": "Reclamar premio del mes",
@@ -851,5 +851,7 @@
   "publicNameInvalid": "Ese nombre de red anónimo no es válido.",
   "resumeAccountTitle": "Termine de abrir su cuenta",
   "resumeAccountLead": "Faltó guardar el código con el que lo invitaron. Si no tiene, déjelo vacío.",
-  "fameMyNumbersTitle": "Sus resultados"
+  "fameMyNumbersTitle": "Sus resultados",
+  "fameDivision": "División {roman}",
+  "fameMyPlace": "Puesto {place}"
 }

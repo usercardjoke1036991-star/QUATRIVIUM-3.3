@@ -605,7 +605,7 @@
   "adminPoolHealth": "Thanh khoản {cash} · Đã cho vay {out}",
   "adminReservaHealth": "Dự phòng {bote} · Khóa {locked} · {apy}%",
   "fameBoardTitle": "Bảng xếp hạng",
-  "fameBoardLead": "7 bảng trăm vị trí: Điểm, Giới thiệu, Khoản vay, Chuỗi, Cấp, Danh tiếng và Thưởng. Bốn bảng trả LUSD theo vị trí: Giới thiệu, Khoản vay, Chuỗi và Cấp. Trong mỗi bảng, kết quả của bạn quyết định thứ tự và khi vượt các mốc, điểm được nhân lên; vị trí quyết định thêm bao nhiêu điểm. Bảng Điểm cộng bốn bảng lại và chia thưởng tháng. Mở từ cấp 15.",
+  "fameBoardLead": "7 bảng bốn trăm vị trí, mỗi bảng có bốn phần trăm vị trí: Điểm, Giới thiệu, Khoản vay, Chuỗi, Cấp, Danh tiếng và Thưởng. Bốn bảng trả LUSD theo vị trí: Giới thiệu, Khoản vay, Chuỗi và Cấp. Trong mỗi bảng, kết quả của bạn quyết định thứ tự và khi vượt các mốc, điểm được nhân lên; vị trí quyết định thêm bao nhiêu điểm và mỗi phần có mốc riêng. Bảng Điểm cộng bốn bảng lại và chia thưởng tháng. Mở từ cấp 15.",
   "hubFameLead": "Nhận LUSD theo hạng của bạn.",
   "hubFameLeadLocked": "Hiện từ cấp 15.",
   "fameBoardLocked": "Tên và vị trí hiện từ cấp 15. Mục này vẫn khả dụng.",
@@ -838,7 +838,7 @@
   "fameMetricPoints": "{points} điểm",
   "fameBoardPoints": "Điểm",
   "fameStandingLine": "Hạng {place} · ×{mult} · {points} điểm",
-  "fameNoPlace": "Ngoài một trăm hạng đầu",
+  "fameNoPlace": "Ngoài bốn trăm hạng đầu",
   "fameBelowLevel": "Thứ hạng của bạn được giữ. Nó tính cho phần thưởng từ cấp 15.",
   "fameRankPending": "Hợp đồng xếp hạng sẽ công bố ở lần triển khai tới. Đến lúc đó bảng này chỉ hiện phép tính và không ai được trả.",
   "fameClaim": "Nhận thưởng tháng này",
@@ -851,5 +851,7 @@
   "publicNameInvalid": "Tên mạng ẩn danh đó không hợp lệ.",
   "resumeAccountTitle": "Hoàn tất mở tài khoản",
   "resumeAccountLead": "Mã mời chưa được lưu. Nếu không có, hãy để trống.",
-  "fameMyNumbersTitle": "Kết quả của bạn"
+  "fameMyNumbersTitle": "Kết quả của bạn",
+  "fameDivision": "Phần {roman}",
+  "fameMyPlace": "Vị trí {place}"
 }

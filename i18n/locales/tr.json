@@ -605,7 +605,7 @@
   "adminPoolHealth": "Likidite {cash} · Ödünç {out}",
   "adminReservaHealth": "Karşılık {bote} · Kilitli {locked} · {apy}%",
   "fameBoardTitle": "Sıralamalar",
-  "fameBoardLead": "Yüz sıralık 7 tablo: Puan, Davet, Kredi, Seri, Seviye, Şöhret ve Bonus. Dördü sıraya göre LUSD öder: Davet, Kredi, Seri ve Seviye. Her tabloda sonucunuz sırayı belirler ve belirli işaretleri geçince puanlar çarpılır; sıra kaç puan ekleneceğini belirler. Puan tablosu dördünü toplar ve aylık ödülü paylaştırır. 15. seviyeden açılır.",
+  "fameBoardLead": "Dört yüz sıralık 7 tablo, her biri yüz sıralık dört bölümden: Puan, Davet, Kredi, Seri, Seviye, Şöhret ve Bonus. Dördü sıraya göre LUSD öder: Davet, Kredi, Seri ve Seviye. Her tabloda sonucunuz sırayı belirler ve belirli işaretleri geçince puanlar çarpılır; sıra kaç puan ekleneceğini belirler ve her bölümün kendi işaretleri vardır. Puan tablosu dördünü toplar ve aylık ödülü paylaştırır. 15. seviyeden açılır.",
   "hubFameLead": "Derecenize göre LUSD kazanın.",
   "hubFameLeadLocked": "15. seviyeden itibaren görünür.",
   "fameBoardLocked": "Adlar ve sıralar 15. seviyeden itibaren gösterilir. Bu bölüm kullanılabilir kalır.",
@@ -838,7 +838,7 @@
   "fameMetricPoints": "{points} puan",
   "fameBoardPoints": "Puan",
   "fameStandingLine": "{place}. sıra · ×{mult} · {points} puan",
-  "fameNoPlace": "İlk yüzün dışında",
+  "fameNoPlace": "İlk dört yüzün dışında",
   "fameBelowLevel": "Sıranız korunur. 15. seviyeden itibaren ödüle sayılır.",
   "fameRankPending": "Sıralama sözleşmesi sonraki dağıtımda yayımlanır. O zamana kadar bu tablo yalnızca hesabı gösterir ve kimse ödeme almaz.",
   "fameClaim": "Ayın ödülünü al",
@@ -851,5 +851,7 @@
   "publicNameInvalid": "O anonim ağ adı geçerli değil.",
   "resumeAccountTitle": "Hesabınızı açmayı tamamlayın",
   "resumeAccountLead": "Davet kodu kaydedilmedi. Yoksa boş bırakın.",
-  "fameMyNumbersTitle": "Sonuçlarınız"
+  "fameMyNumbersTitle": "Sonuçlarınız",
+  "fameDivision": "Bölüm {roman}",
+  "fameMyPlace": "Sıra {place}"
 }

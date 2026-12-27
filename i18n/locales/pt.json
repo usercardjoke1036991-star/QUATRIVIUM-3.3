@@ -605,7 +605,7 @@
   "adminPoolHealth": "Liquidez {cash} · Emprestado {out}",
   "adminReservaHealth": "Provisão da Reserva {bote} · Bloqueado {locked} · {apy}%",
   "fameBoardTitle": "Classificações",
-  "fameBoardLead": "7 classificações de cem postos: Pontos, Referidos, Empréstimos, Sequência, Nível, Fama e Bónus. Quatro dão LUSD segundo o posto: Referidos, Empréstimos, Sequência e Nível. Em cada uma, o seu resultado ordena a tabela e, ao passar certas marcas, os pontos multiplicam-se; o posto decide quantos pontos soma. A tabela Pontos soma as quatro e com ela se reparte o prémio do mês. Abre-se desde o nível 15.",
+  "fameBoardLead": "7 classificações de quatrocentos postos, em quatro divisões de cem: Pontos, Referidos, Empréstimos, Sequência, Nível, Fama e Bónus. Quatro dão LUSD segundo o posto: Referidos, Empréstimos, Sequência e Nível. Em cada uma, o seu resultado ordena a tabela e, ao passar certas marcas, os pontos multiplicam-se; o posto decide quantos pontos soma e cada divisão tem as suas marcas. A tabela Pontos soma as quatro e com ela se reparte o prémio do mês. Abre-se desde o nível 15.",
   "hubFameLead": "Ganhe LUSD pelo seu rango.",
   "hubFameLeadLocked": "Visível a partir do nível 15.",
   "fameBoardLocked": "Nomes e posições aparecem a partir do nível 15. Esta seção permanece disponível.",
@@ -838,7 +838,7 @@
   "fameMetricPoints": "{points} pontos",
   "fameBoardPoints": "Pontos",
   "fameStandingLine": "Lugar {place} · ×{mult} · {points} pontos",
-  "fameNoPlace": "Fora dos cem primeiros",
+  "fameNoPlace": "Fora dos quatrocentos primeiros",
   "fameBelowLevel": "O seu lugar fica guardado. Conta para o prémio a partir do nível 15.",
   "fameRankPending": "O contrato da classificação publica-se no próximo lançamento. Até lá esta tabela mostra o cálculo e ninguém recebe.",
   "fameClaim": "Cobrar prémio do mês",
@@ -851,5 +851,7 @@
   "publicNameInvalid": "Esse nome de rede anónimo não é válido.",
   "resumeAccountTitle": "Termine de abrir a sua conta",
   "resumeAccountLead": "Faltou guardar o código com que o convidaram. Se não tem, deixe-o vazio.",
-  "fameMyNumbersTitle": "Seus resultados"
+  "fameMyNumbersTitle": "Seus resultados",
+  "fameDivision": "Divisão {roman}",
+  "fameMyPlace": "Posto {place}"
 }
