@@ -32,11 +32,9 @@ export function CreditAccessGate({
   return (
     <View style={styles.body}>
       <BrandLogo size={64} style={styles.logo} />
-      <AppText style={[styles.title, { color: colors.text }]}>{t('creditAccessTitle')}</AppText>
       <AppText style={[styles.lead, { color: colors.textMuted }]}>
         {t(alreadyInWallet ? 'creditAccessAlreadyInWallet' : 'creditAccessGateLead')}
       </AppText>
-      <AppText style={[styles.meta, { color: colors.textMuted }]}>{t('creditAccessLead')}</AppText>
       <AppText style={[styles.meta, { color: colors.textMuted }]}>{t('altaSplitNote')}</AppText>
       {walletAddress ? <LinkedWalletCard internalWallet={walletAddress} compact /> : null}
       {!canPay ? (

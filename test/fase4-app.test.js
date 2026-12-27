@@ -83,24 +83,25 @@ describe('Fase 4 — app soberana', function () {
     );
     const es = JSON.parse(read('i18n/locales/es.json'));
     expect(es.altaSplitNote).to.match(/15 LUSD/);
-    expect(es.altaSplitNote).to.match(/Reserva/);
-    expect(es.altaSplitNote).to.match(/fondo de crédito/);
     expect(es.altaSplitNote).to.match(/invitador/);
+    expect(es.altaSplitNote).to.match(/bienvenida/);
     expect(es.altaSplitNote).to.not.match(/resto entra al pool/);
   });
 
-  it('muestra el 15 % del fundador, el 5 % del seguro y la gracia de 48 h', function () {
+  it('muestra la tasa, el interés y el total del nivel sin las viejas notas del reparto', function () {
     expect(interestToFounder(1)).to.equal(0.15);
     expect(insuranceOfInflow(1)).to.equal(0.05);
     const card = read('components/LoanTierCard.tsx');
-    expect(card).to.include("t('loanFounderShare')");
-    expect(card).to.include("t('loanInsuranceShare')");
-    expect(card).to.include("t('loanSequencerGrace')");
+    expect(card).to.include("t('interestRate'");
+    expect(card).to.include("t('interestAmount'");
+    expect(card).to.include("t('totalRepay'");
+    expect(card).to.not.include("t('loanFounderShare')");
+    expect(card).to.not.include("t('loanInsuranceShare')");
+    expect(card).to.not.include("t('loanSequencerGrace')");
     const es = JSON.parse(read('i18n/locales/es.json'));
-    expect(es.loanFounderShare).to.match(/15/);
-    expect(es.loanInsuranceShare).to.match(/5/);
-    expect(es.loanSequencerGrace).to.match(/48/);
-    expect(es.loanSequencerGrace.toLowerCase()).to.match(/arbitrum/);
+    expect(es.loanFounderShare).to.equal(undefined);
+    expect(es.loanInsuranceShare).to.equal(undefined);
+    expect(es.loanSequencerGrace).to.equal(undefined);
   });
 
   it('explica la Reserva de 30 días con capital que vuelve, desde el nivel 10', function () {
@@ -214,10 +215,12 @@ describe('Fase 4 — app soberana', function () {
     expect(langs.length).to.equal(17);
     const needed = [
       'altaSplitNote',
-      'loanFounderShare',
-      'loanInsuranceShare',
-      'loanSequencerGrace',
-      'reservaPotDepends',
+      'resumeAccountTitle',
+      'resumeAccountLead',
+      'publicNameHint',
+      'publicNameInvalid',
+      'passwordRuleNoSpace',
+      'fameMyNumbersTitle',
       'apkHashMismatch',
       'apkUnverified',
       'adminStatusLead',

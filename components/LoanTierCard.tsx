@@ -8,18 +8,9 @@ import { useTheme } from '../theme/ThemeContext';
 import { formatRankLabel, getRankForLevel } from '../constants/ranks';
 import { RankMedal } from './RankMedal';
 import { AppIcon } from './icons';
-import {
-  commissionRowsForLoan,
-  formatCommissionUSD,
-  ACTIVATION_BONUS_USD,
-} from '../constants/commissions';
+import { commissionRowsForLoan, formatCommissionUSD } from '../constants/commissions';
 import { AppText } from './AppText';
-import {
-  isMilestoneLevel,
-  MAX_LEVEL_BONUS_EVERY,
-  MAX_LOAN_LEVEL,
-  milestoneBonusUsd,
-} from '../constants/loanTiers';
+import { MAX_LEVEL_BONUS_EVERY, MAX_LOAN_LEVEL, milestoneBonusUsd } from '../constants/loanTiers';
 
 interface LoanTierCardProps {
   tier: LoanTier;
@@ -74,7 +65,6 @@ export const LoanTierCard: React.FC<LoanTierCardProps> = ({
   onPayAll,
   onPayCount,
   onPayLoan,
-  showMilestoneBonus = false,
 }) => {
   const { t } = useI18n();
   const { colors } = useTheme();
@@ -92,7 +82,6 @@ export const LoanTierCard: React.FC<LoanTierCardProps> = ({
   const rank = getRankForLevel(tier.id);
   const rankLabel = formatRankLabel(rank, t(rank.nameKey));
   const earnRows = commissionRowsForLoan(tier.usdAmount, appliedBps);
-  const curveRaisesRate = appliedBps > tier.interestBps;
   const remainingInstallments = Math.max(0, cuotasTotales - cuotasPagadas);
   const cooldownLeft = useLiveCooldown(ultimoPrestamoTimestamp, cooldownRestante);
   const waitingNextLoan = cooldownLeft > 0 && !hasActiveLoan && !locked;
@@ -163,22 +152,8 @@ export const LoanTierCard: React.FC<LoanTierCardProps> = ({
           <AppText style={[styles.tierRate, { color: colors.text }]}>
             {t('interestRate', { rate: String(appliedBps / 100) })}
           </AppText>
-          {curveRaisesRate ? (
-            <AppText style={[styles.tierMeta, { color: colors.textMuted }]}>
-              {t('interestRateCurveNote', { floor: String(tier.interestBps / 100) })}
-            </AppText>
-          ) : null}
           <AppText style={[styles.tierMeta, { color: colors.textMuted }]}>
             {t('interestAmount', { amount: formatUSD(interest) })}
-          </AppText>
-          <AppText style={[styles.tierMeta, { color: colors.textMuted }]}>
-            {t('loanFounderShare')}
-          </AppText>
-          <AppText style={[styles.tierMeta, { color: colors.textMuted }]}>
-            {t('loanInsuranceShare')}
-          </AppText>
-          <AppText style={[styles.tierMeta, { color: colors.textMuted }]}>
-            {t('loanSequencerGrace')}
           </AppText>
           <AppText style={[styles.tierTotal, { color: colors.text }]}>
             {t('totalRepay', { amount: formatUSD(totalRepay) })}
@@ -200,11 +175,6 @@ export const LoanTierCard: React.FC<LoanTierCardProps> = ({
           <AppText style={[styles.tierMeta, { color: colors.textMuted }]}>
             {t('term')}: {tier.term}
           </AppText>
-          {showMilestoneBonus && isMilestoneLevel(tier.id) ? (
-            <AppText style={[styles.tierMeta, { color: colors.textMuted }]}>
-              {t('milestoneBonusOnTier', { amount: formatUSD(milestoneBonusUsd(tier.id)) })}
-            </AppText>
-          ) : null}
           {isMaxLevel ? (
             <AppText style={[styles.tierMeta, { color: colors.success }]}>
               {t('maxLevelNote', {
@@ -231,11 +201,6 @@ export const LoanTierCard: React.FC<LoanTierCardProps> = ({
               {commsOpen ? '–' : '+'}
             </AppText>
           </Pressable>
-          {tier.id === 1 ? (
-            <AppText style={[styles.earnNote, { color: colors.success }]}>
-              {t('referralEarnLevel1First', { bonus: formatCommissionUSD(ACTIVATION_BONUS_USD) })}
-            </AppText>
-          ) : null}
           {commsOpen
             ? earnRows.map((band) => (
                 <AppText key={band.range} style={[styles.earnBand, { color: colors.success }]}>

@@ -93,7 +93,7 @@ describe('sponsor lock at signup', function () {
     expect(onboarding).to.include(
       'const askSponsor = !isRegistered && !sponsorLocked && registrationKnown'
     );
-    expect(onboarding).to.include('signupInviteLead');
+    expect(onboarding).to.include('resumeAccountLead');
     expect(onboarding).to.include('lockSponsorOnce');
     expect(onboarding).to.match(
       /beforeClaim=\{async \(\) => \{[\s\S]*lockSponsorOnce\(walletAddress, inviteDraft, true\)/

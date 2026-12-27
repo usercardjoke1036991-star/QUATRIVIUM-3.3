@@ -485,10 +485,9 @@ function HomeScreenWithHooks() {
         <AppWindow
           visible={room === 'wallet'}
           title={t('sectionAccount')}
-          lead={t('sectionAccountLead')}
           onClose={() => setRoom(null)}
         >
-          <AppSubsection title={t('subsectionWallet')} icon="plug">
+          <View>
             <WalletSection
               walletAddress={walletAddress}
               bnbBalance={balances.bnbBalance}
@@ -497,7 +496,7 @@ function HomeScreenWithHooks() {
               isLoading={txLoading}
               onSent={refetch}
             />
-          </AppSubsection>
+          </View>
           {isConnected ? (
             <AppSubsection title={t('subsectionBalances')} icon="wallet">
               {tokens.length > 1 ? (

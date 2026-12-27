@@ -3,7 +3,7 @@ import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-nat
 import { useI18n } from '../i18n/LanguageContext';
 import { useTheme } from '../theme/ThemeContext';
 import { AppIcon } from './icons';
-import { claimUsername, checkUsernameAvailable } from '../services/accountUsername';
+import { claimUsername } from '../services/accountUsername';
 import { isValidUsername, normalizeUsername } from '../utils/usernamePolicy';
 import { AppText, AppTextInput } from './AppText';
 
@@ -38,11 +38,6 @@ export const UsernameSection: React.FC<UsernameSectionProps> = ({
     try {
       if (beforeClaim) await beforeClaim();
       const next = normalizeUsername(username);
-      const free = await checkUsernameAvailable(walletAddress, next);
-      if (!free) {
-        setError(t('usernameTaken'));
-        return;
-      }
       const saved = await claimUsername(walletAddress, next);
       await Promise.resolve(onClaimed(saved));
       setEditing(false);
@@ -79,7 +74,7 @@ export const UsernameSection: React.FC<UsernameSectionProps> = ({
             onChangeText={(value) => setUsername(normalizeUsername(value))}
             autoCapitalize="none"
             autoCorrect={false}
-            placeholder="usuario"
+            placeholder={t('usernameField')}
             placeholderTextColor={colors.textMuted}
             maxLength={20}
             style={[

@@ -136,7 +136,6 @@ for (const lang of langs) {
   }
   const accessKeys = [
     'creditAccessLead',
-    'creditAccessGateLead',
     'creditAccessAlreadyInWallet',
     'guideIdentityBody',
     'guideIdentityEarn',

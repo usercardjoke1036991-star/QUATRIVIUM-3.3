@@ -52,7 +52,7 @@ export function LockedLoanCatalog({ tiers, labelTier, ...cardProps }: LockedLoan
               style={styles.bandHead}
             >
               <AppText style={[styles.bandTitle, { color: colors.text }]}>
-                {t('level')} {band.from}–{band.to}
+                {t('level')} {band.items[0]?.id ?? band.from}–{band.to}
               </AppText>
               <AppText style={[styles.bandMeta, { color: colors.textMuted }]}>
                 {band.items.length} · {open ? '–' : '+'}

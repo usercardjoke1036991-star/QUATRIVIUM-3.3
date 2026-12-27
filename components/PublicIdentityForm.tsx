@@ -75,7 +75,7 @@ export const PublicIdentityForm: React.FC<PublicIdentityFormProps> = ({
   const submit = async () => {
     const name = normalizeDisplayName(displayName);
     if (!isValidDisplayName(name)) {
-      setError(t('usernameInvalid'));
+      setError(t('publicNameInvalid'));
       return;
     }
     if (!canSubmitPublicIdentity(name, publicPhoto)) {
@@ -123,6 +123,7 @@ export const PublicIdentityForm: React.FC<PublicIdentityFormProps> = ({
           { backgroundColor: colors.inputBg, borderColor: colors.inputBorder, color: colors.text },
         ]}
       />
+      <AppText style={[styles.hint, { color: colors.textMuted }]}>{t('publicNameHint')}</AppText>
       <TouchableOpacity
         onPress={() => void pickPhoto()}
         style={[styles.photoBtn, { borderColor: colors.border, backgroundColor: colors.surface }]}
@@ -185,6 +186,10 @@ const styles = StyleSheet.create({
     width: 120,
     height: 120,
     borderRadius: 60,
+  },
+  hint: {
+    fontSize: 12,
+    textAlign: 'center',
   },
   error: {
     fontSize: 13,

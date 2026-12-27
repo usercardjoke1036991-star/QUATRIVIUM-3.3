@@ -162,10 +162,6 @@ export const UserMetrics: React.FC<UserMetricsProps> = ({
                     </AppText>
                   )}
                 </TouchableOpacity>
-              ) : claimableMilestone > 0 ? (
-                <AppText style={[styles.loanMeta, { color: colors.textMuted }]}>
-                  {t('poolBonusPending')}
-                </AppText>
               ) : null}
             </View>
           ) : null}

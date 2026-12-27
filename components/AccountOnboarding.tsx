@@ -195,15 +195,14 @@ export const AccountOnboarding: React.FC<AccountOnboardingProps> = ({
     try {
       const resolved = resolveSponsorInput(inviteDraft, walletAddress);
       if (!resolved.ok) {
-        setInviteError(resolved.reason === 'self' ? t('cannotSelfInvite') : t('invalidSponsor'));
+        setInviteError(t('invalidSponsor'));
         return;
       }
       await lockSponsorOnce(walletAddress, inviteDraft, true);
       onInviteLocked?.();
       setSponsorLocked(true);
-    } catch (err) {
-      const reason = err instanceof Error ? err.message : '';
-      setInviteError(reason === 'self' ? t('cannotSelfInvite') : t('invalidSponsor'));
+    } catch {
+      setInviteError(t('invalidSponsor'));
     }
   };
 
@@ -217,9 +216,11 @@ export const AccountOnboarding: React.FC<AccountOnboardingProps> = ({
           nestedScrollEnabled
         >
           <BrandLogo size={64} style={styles.logo} />
-          <AppText style={[styles.title, { color: colors.text }]}>{t('signupInviteLabel')}</AppText>
+          <AppText style={[styles.title, { color: colors.text }]}>
+            {t('resumeAccountTitle')}
+          </AppText>
           <AppText style={[styles.inviteLead, { color: colors.textMuted }]}>
-            {t('signupInviteLead')}
+            {t('resumeAccountLead')}
           </AppText>
           <AppTextInput
             value={inviteDraft}
@@ -243,27 +244,27 @@ export const AccountOnboarding: React.FC<AccountOnboardingProps> = ({
           {inviteError ? (
             <AppText style={[styles.inviteError, { color: colors.danger }]}>{inviteError}</AppText>
           ) : null}
-          <UsernameSection
-            walletAddress={walletAddress}
-            claimedUsername={username}
-            beforeClaim={async () => {
-              const resolved = resolveSponsorInput(inviteDraft, walletAddress);
-              if (!resolved.ok) {
-                setInviteError(
-                  resolved.reason === 'self' ? t('cannotSelfInvite') : t('invalidSponsor')
-                );
-                throw new Error('invite');
-              }
-              await lockSponsorOnce(walletAddress, inviteDraft, true);
-              onInviteLocked?.();
-            }}
-            onClaimed={async (value) => {
-              await lockSponsorOnce(walletAddress, inviteDraft, true);
-              onInviteLocked?.();
-              setSponsorLocked(true);
-              setUsername(value);
-            }}
-          />
+          {username ? null : (
+            <UsernameSection
+              walletAddress={walletAddress}
+              claimedUsername=""
+              beforeClaim={async () => {
+                const resolved = resolveSponsorInput(inviteDraft, walletAddress);
+                if (!resolved.ok) {
+                  setInviteError(t('invalidSponsor'));
+                  throw new Error('invite');
+                }
+                await lockSponsorOnce(walletAddress, inviteDraft, true);
+                onInviteLocked?.();
+              }}
+              onClaimed={async (value) => {
+                await lockSponsorOnce(walletAddress, inviteDraft, true);
+                onInviteLocked?.();
+                setSponsorLocked(true);
+                setUsername(value);
+              }}
+            />
+          )}
           <TouchableOpacity
             style={[styles.continue, { backgroundColor: colors.primary }]}
             onPress={() => {

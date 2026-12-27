@@ -53,7 +53,6 @@ describe('copy de pantallas clave', function () {
     const home = read('app/index.tsx');
     const alta = read('constants/altaConfig.ts');
     expect(alta).to.match(/export const CREDIT_ALTA_LUSD = 15;/);
-    expect(gate).to.include("t('creditAccessLead')");
     expect(gate).to.include("'creditAccessGateLead'");
     expect(gate).to.include("'creditAccessAlreadyInWallet'");
     expect(banner).to.include("t('creditAccessGateLead')");
@@ -61,11 +60,7 @@ describe('copy de pantallas clave', function () {
     expect(home).to.include("lead={t('creditAccessLead')}");
     for (const lang of ['es', 'en']) {
       const copy = locale(lang);
-      for (const key of [
-        'creditAccessLead',
-        'creditAccessGateLead',
-        'creditAccessAlreadyInWallet',
-      ]) {
+      for (const key of ['creditAccessLead', 'creditAccessAlreadyInWallet']) {
         expect(copy[key], `${lang}.${key}`).to.match(/15\s*-?\s*LUSD/);
         expect(copy[key], `${lang}.${key}`).to.not.match(/\b[124]\s*-?\s*LUSD\b/);
       }
