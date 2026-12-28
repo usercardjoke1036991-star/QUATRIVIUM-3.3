@@ -366,7 +366,6 @@
   "errActiveLoanDestroy": "Rimborsa il prestito attivo prima di distruggere questo wallet. I fondi restanti vanno al pool.",
   "errDead": "Questo wallet è già stato distrutto. Crea un nuovo conto nell’app.",
   "errFounderDestroy": "Il conto fondatore non può essere distrutto.",
-  "errCooldown48h": "Devono trascorrere 48 ore tra un credito e l’altro. Questa condizione riguarda il Suo conto, non la liquidità del fondo.",
   "errInsufficientLiquidity": "La liquidità disponibile non copre l’importo di questo livello. Può richiedere un livello inferiore o attendere che il fondo riceva ulteriore cassa.",
   "errUnsupportedToken": "Questo token non è abilitato sul contratto deployato.",
   "errTokenMismatch": "Il token non corrisponde al tuo prestito attivo.",
@@ -500,11 +499,11 @@
   "hubDonateLead": "Sostegno.",
   "sectionDonateLead": "Donare somma fama.",
   "donateSupportTotal": "Sostegno donato",
-  "bonusCatalogLead": "All’ultimo livello 1000 il ciclo può ripetersi: ogni 100 richieste si guadagna un bonus di 20 000 LUSD.",
+  "bonusCatalogLead": "All’ultimo livello 1000 il ciclo può ripetersi: ogni 5 richieste si guadagna un bonus di 20 000 LUSD.",
   "bonusLocked": "Bloccato finché non raggiunge questo livello.",
   "bonusReady": "Pronto da riscuotere.",
   "bonusClaimed": "Già riscosso.",
-  "bonusMaxCycle": "Per riscuotere di nuovo il bonus del livello 1000 deve completare i 100 pagamenti puntuali di questo livello.",
+  "bonusMaxCycle": "Per riscuotere di nuovo il bonus del livello 1000 deve completare i 5 pagamenti puntuali di questo livello.",
   "bonusMaxCycleLabel": "Ciclo del bonus",
   "openBonuses": "Vedi tutti i bonus",
   "donateTitle": "Donare",
@@ -723,7 +722,7 @@
   "guideCanje": "Cambio",
   "guideCanjeBody": "500 di reputazione di rete valgono 1 LUSD dal fondo comune. La reputazione per donazioni o finanziamenti non è convertibile; quella di serie si ritira in Racha.",
   "guideBonuses": "Bonus di livello",
-  "guideBonusesBody": "Ogni 100 livelli può esserci un bonus del fondo, se la liquidità è sopra il minimo di riserva.\nLivello 100: 400 LUSD\nLivello 200: 4 000 LUSD\nLivello 300: 7 000 LUSD\nLivello 400: 8 500 LUSD\nLivello 500: 9 000 LUSD\nLivello 600: 11 500 LUSD\nLivello 700: 13 500 LUSD\nLivello 800: 16 000 LUSD\nLivello 900: 18 000 LUSD\nLivello 1000: 20 000 LUSD\nAl 1000, ogni 100 pagamenti puntuali si può riscuotere di nuovo.",
+  "guideBonusesBody": "Ogni 100 livelli può esserci un bonus del fondo, se la liquidità è sopra il minimo di riserva.\nLivello 100: 400 LUSD\nLivello 200: 4 000 LUSD\nLivello 300: 7 000 LUSD\nLivello 400: 8 500 LUSD\nLivello 500: 9 000 LUSD\nLivello 600: 11 500 LUSD\nLivello 700: 13 500 LUSD\nLivello 800: 16 000 LUSD\nLivello 900: 18 000 LUSD\nLivello 1000: 20 000 LUSD\nAl 1000, ogni 5 pagamenti puntuali si può riscuotere di nuovo.",
   "guideReserva": "Riserva",
   "guideReservaBody": "Dal livello 10 può immobilizzare LUSD per 30 giorni, una posizione alla volta. Alla scadenza il capitale torna sul suo conto. Su quel periodo si applica un rendimento stimato fino al 12 % annuo.",
   "guideRanks": "Classifiche",
@@ -853,5 +852,6 @@
   "resumeAccountLead": "Non è stato salvato il codice con cui l’hanno invitata. Se non ne ha, lo lasci vuoto.",
   "fameMyNumbersTitle": "I tuoi risultati",
   "fameDivision": "Divisione {roman}",
-  "fameMyPlace": "Posto {place}"
+  "fameMyPlace": "Posto {place}",
+  "errCooldown24h": "Devono trascorrere 24 ore tra un credito e l’altro. Questa condizione riguarda il Suo conto, non la liquidità del fondo."
 }

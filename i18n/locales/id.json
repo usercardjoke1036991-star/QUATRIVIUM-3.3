@@ -366,7 +366,6 @@
   "errActiveLoanDestroy": "Lunasi pinjaman aktif sebelum menghancurkan dompet ini. Sisa dana masuk ke pool.",
   "errDead": "Dompet ini sudah dihancurkan. Buat akun baru di aplikasi.",
   "errFounderDestroy": "Akun pendiri tidak bisa dihancurkan.",
-  "errCooldown48h": "Harus berlalu 48 jam antara kredit. Ketentuan ini berlaku untuk akun Anda, bukan likuiditas dana.",
   "errInsufficientLiquidity": "Likuiditas tersedia tidak menutupi jumlah tingkat ini. Anda dapat mengajukan tingkat yang lebih rendah atau menunggu dana menerima kas tambahan.",
   "errUnsupportedToken": "Token ini tidak diaktifkan pada kontrak yang terpasang.",
   "errTokenMismatch": "Token tidak cocok dengan pinjaman aktif Anda.",
@@ -500,11 +499,11 @@
   "hubDonateLead": "Dukungan.",
   "sectionDonateLead": "Donasi menambah ketenaran.",
   "donateSupportTotal": "Dukungan yang disumbangkan",
-  "bonusCatalogLead": "Pada tingkat terakhir 1000 siklus dapat diulang: setiap 100 pengajuan memperoleh bonus 20 000 LUSD.",
+  "bonusCatalogLead": "Pada tingkat terakhir 1000 siklus dapat diulang: setiap 5 pengajuan memperoleh bonus 20 000 LUSD.",
   "bonusLocked": "Terkunci sampai Anda mencapai level ini.",
   "bonusReady": "Siap diklaim.",
   "bonusClaimed": "Sudah diklaim.",
-  "bonusMaxCycle": "Untuk mengambil lagi bonus level 1000, Anda harus menyelesaikan 100 pembayaran tepat waktu di level ini.",
+  "bonusMaxCycle": "Untuk mengambil lagi bonus level 1000, Anda harus menyelesaikan 5 pembayaran tepat waktu di level ini.",
   "bonusMaxCycleLabel": "Siklus bonus",
   "openBonuses": "Lihat semua bonus",
   "donateTitle": "Donasi",
@@ -723,7 +722,7 @@
   "guideCanje": "Penukaran",
   "guideCanjeBody": "500 fama jaringan sama dengan 1 LUSD dari dana bersama. Fama donasi atau setoran tidak dapat ditukar; fama rentetan diambil di Racha.",
   "guideBonuses": "Bonus level",
-  "guideBonusesBody": "Setiap 100 tingkat mungkin ada bonus dana, jika likuiditas di atas cadangan minimum.\nTingkat 100: 400 LUSD\nTingkat 200: 4 000 LUSD\nTingkat 300: 7 000 LUSD\nTingkat 400: 8 500 LUSD\nTingkat 500: 9 000 LUSD\nTingkat 600: 11 500 LUSD\nTingkat 700: 13 500 LUSD\nTingkat 800: 16 000 LUSD\nTingkat 900: 18 000 LUSD\nTingkat 1000: 20 000 LUSD\nDi 1000, setiap 100 pembayaran tepat waktu dapat diklaim lagi.",
+  "guideBonusesBody": "Setiap 100 tingkat mungkin ada bonus dana, jika likuiditas di atas cadangan minimum.\nTingkat 100: 400 LUSD\nTingkat 200: 4 000 LUSD\nTingkat 300: 7 000 LUSD\nTingkat 400: 8 500 LUSD\nTingkat 500: 9 000 LUSD\nTingkat 600: 11 500 LUSD\nTingkat 700: 13 500 LUSD\nTingkat 800: 16 000 LUSD\nTingkat 900: 18 000 LUSD\nTingkat 1000: 20 000 LUSD\nDi 1000, setiap 5 pembayaran tepat waktu dapat diklaim lagi.",
   "guideReserva": "Cadangan",
   "guideReservaBody": "Dari tingkat 10 Anda dapat mengunci LUSD selama 30 hari, satu posisi sekaligus. Pada jatuh tempo modal kembali ke akun Anda. Berlaku imbal hasil perkiraan hingga 12 % per tahun untuk periode itu.",
   "guideRanks": "Peringkat",
@@ -853,5 +852,6 @@
   "resumeAccountLead": "Kode undangan tidak tersimpan. Jika tidak punya, biarkan kosong.",
   "fameMyNumbersTitle": "Hasil Anda",
   "fameDivision": "Divisi {roman}",
-  "fameMyPlace": "Posisi {place}"
+  "fameMyPlace": "Posisi {place}",
+  "errCooldown24h": "Harus berlalu 24 jam antara kredit. Ketentuan ini berlaku untuk akun Anda, bukan likuiditas dana."
 }

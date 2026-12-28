@@ -72,8 +72,8 @@ describe('QuatriviumCredit - 1000 loan levels', function () {
       expect(row.plazo).to.equal(plazo);
       expect(row.tasa).to.equal(tasa);
     }
-    for (const id of [1, 9, 10, 100, 1000]) {
-      const need = id <= 1 ? 3n : id < 10 ? 5n : BigInt(5 * (id - 9));
+    for (const id of [1, 9, 10, 100, 500, 501, 1000]) {
+      const need = id <= 500 ? 5n : 3n;
       expect(await ladder.requiredCount(id), `ladder L${id}`).to.equal(need);
       expect(await leveling.requiredCount(id), `leveling L${id}`).to.equal(need);
     }

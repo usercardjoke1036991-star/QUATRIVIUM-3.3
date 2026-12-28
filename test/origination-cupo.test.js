@@ -92,7 +92,7 @@ describe('QuatriviumCredit - el pool manda', function () {
     ).to.be.revertedWithoutReason();
   });
 
-  it('after the first stamped loan, 48h and the 80% cap apply', async () => {
+  it('after the first stamped loan, 24h and the 80% cap apply', async () => {
     const { token, contract, owner, user, extra, third, tokenAddr } = await deployHarness();
     await seedPool(token, contract, owner, '130.3');
     await registerAndFund(token, contract, user, '80');

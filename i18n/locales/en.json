@@ -366,7 +366,6 @@
   "errActiveLoanDestroy": "Repay the active loan before closing this account.",
   "errDead": "This account was closed. Create a new account.",
   "errFounderDestroy": "The founder account cannot be destroyed.",
-  "errCooldown48h": "A period of 48 hours must elapse between credits. This condition applies to your account, not to fund liquidity.",
   "errInsufficientLiquidity": "Available liquidity does not cover this level. You may request a lower level or wait until the fund receives more cash.",
   "errUnsupportedToken": "This token is not enabled.",
   "errTokenMismatch": "The token does not match your active loan.",
@@ -500,11 +499,11 @@
   "hubDonateLead": "Support.",
   "sectionDonateLead": "Donating adds fame.",
   "donateSupportTotal": "Donated support",
-  "bonusCatalogLead": "At the last level, 1000, the cycle can repeat: every 100 requests earn a 20,000 LUSD bonus.",
+  "bonusCatalogLead": "At the last level, 1000, the cycle can repeat: every 5 requests earn a 20,000 LUSD bonus.",
   "bonusLocked": "Locked until you reach this level.",
   "bonusReady": "Ready to claim.",
   "bonusClaimed": "Already claimed.",
-  "bonusMaxCycle": "To claim the level 1000 bonus again you must complete the 100 on-time payments of this level.",
+  "bonusMaxCycle": "To claim the level 1000 bonus again you must complete the 5 on-time payments of this level.",
   "bonusMaxCycleLabel": "Bonus cycle",
   "openBonuses": "See all bonuses",
   "donateTitle": "Donate",
@@ -723,7 +722,7 @@
   "guideCanje": "Exchange",
   "guideCanjeBody": "500 network fame equals 1 LUSD from the common pool. Fame from donating or funding is not redeemable; streak fame is claimed in Racha.",
   "guideBonuses": "Level bonuses",
-  "guideBonusesBody": "Every 100 levels there may be a pool bonus, if liquidity is above the reserve minimum.\nLevel 100: 400 LUSD\nLevel 200: 4,000 LUSD\nLevel 300: 7,000 LUSD\nLevel 400: 8,500 LUSD\nLevel 500: 9,000 LUSD\nLevel 600: 11,500 LUSD\nLevel 700: 13,500 LUSD\nLevel 800: 16,000 LUSD\nLevel 900: 18,000 LUSD\nLevel 1000: 20,000 LUSD\nAt 1000, every 100 timely payments can claim it again.",
+  "guideBonusesBody": "Every 100 levels there may be a pool bonus, if liquidity is above the reserve minimum.\nLevel 100: 400 LUSD\nLevel 200: 4,000 LUSD\nLevel 300: 7,000 LUSD\nLevel 400: 8,500 LUSD\nLevel 500: 9,000 LUSD\nLevel 600: 11,500 LUSD\nLevel 700: 13,500 LUSD\nLevel 800: 16,000 LUSD\nLevel 900: 18,000 LUSD\nLevel 1000: 20,000 LUSD\nAt 1000, every 5 timely payments can claim it again.",
   "guideReserva": "Reserve",
   "guideReservaBody": "From level 10 you can lock LUSD for 30 days, one position at a time. At maturity the capital returns to your account. An estimated return of up to 12% per year applies to that period.",
   "guideRanks": "Rankings",
@@ -853,5 +852,6 @@
   "resumeAccountLead": "The code you were invited with was not saved. If you do not have one, leave it empty.",
   "fameMyNumbersTitle": "Your results",
   "fameDivision": "Division {roman}",
-  "fameMyPlace": "Place {place}"
+  "fameMyPlace": "Place {place}",
+  "errCooldown24h": "A period of 24 hours must elapse between credits. This condition applies to your account, not to fund liquidity."
 }

@@ -4,8 +4,8 @@ pragma solidity ^0.8.24;
 /**
  * @title QuatriviumLeveling
  * @notice Misma curva de solicitudes que el núcleo + bonos de hito cada 100 niveles.
- *         L1 → 3; L2–9 → 5; desde $100 (L10) → 5, 10, 15…; L1000 no sube.
- *         En L1000 las solicitudes se acumulan; cada 100 pagos a tiempo se puede volver a cobrar el hito 1000.
+ *         L1–500 → 5 solicitudes; L501–1000 → 3; L1000 no sube.
+ *         En L1000 las solicitudes se acumulan; cada 5 pagos a tiempo se puede volver a cobrar el hito 1000.
  *         Bono proporcional: 400 / 4k / 7k / 8.5k / 9k / 11.5k / 13.5k / 16k / 18k / 20k.
  */
 contract QuatriviumLeveling {
@@ -14,17 +14,14 @@ contract QuatriviumLeveling {
     uint256 public constant BONO_HITOS_TOTAL = 107900e18;
     uint256 public constant MAX_NIVEL = 1000;
     uint256 public constant DIVISION_SIZE = 100;
-    uint256 public constant L1000_BONO_CADA = 100;
+    uint256 public constant L1000_BONO_CADA = 5;
     uint256 public constant RANKING_PREMIO_BP = 150;
     uint256 internal constant PISO_CAJA_BP = 2000;
 
+    /// @notice 5 solicitudes por nivel del 1 al 500 y 3 del 501 al 1000.
     function requiredCount(uint256 nivel) public pure returns (uint256) {
         if (nivel < 1 || nivel > MAX_NIVEL) return 0;
-        if (nivel <= 1) return 3;
-        if (nivel < 10) return 5;
-        unchecked {
-            return 5 * (nivel - 9);
-        }
+        return nivel <= 500 ? 5 : 3;
     }
 
     function hitoAlcanzado(uint256 nivel) public pure returns (uint256) {

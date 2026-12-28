@@ -366,7 +366,6 @@
   "errActiveLoanDestroy": "Zahlen Sie den aktiven Kredit zurück, bevor Sie dieses Wallet zerstören. Verbleibende Mittel gehen in den Pool.",
   "errDead": "Dieses Wallet wurde bereits zerstört. Erstellen Sie in der App ein neues Konto.",
   "errFounderDestroy": "Das Gründerkonto kann nicht zerstört werden.",
-  "errCooldown48h": "Zwischen Krediten müssen 48 Stunden vergehen. Diese Bedingung gilt für Ihr Konto, nicht für die Fondsliquidität.",
   "errInsufficientLiquidity": "Die verfügbare Liquidität reicht für diesen Betrag nicht aus. Sie können eine niedrigere Stufe beantragen oder warten, bis der Fonds weitere Mittel erhält.",
   "errUnsupportedToken": "Dieser Token ist im bereitgestellten Vertrag nicht aktiviert.",
   "errTokenMismatch": "Der Token stimmt nicht mit Ihrem aktiven Kredit überein.",
@@ -500,11 +499,11 @@
   "hubDonateLead": "Unterstützung.",
   "sectionDonateLead": "Spenden erhöht den Ruhm.",
   "donateSupportTotal": "Gespendete Unterstützung",
-  "bonusCatalogLead": "Auf der letzten Stufe 1000 kann der Zyklus sich wiederholen: alle 100 Anträge geben einen Bonus von 20 000 LUSD.",
+  "bonusCatalogLead": "Auf der letzten Stufe 1000 kann der Zyklus sich wiederholen: alle 5 Anträge geben einen Bonus von 20 000 LUSD.",
   "bonusLocked": "Gesperrt, bis Sie diese Stufe erreichen.",
   "bonusReady": "Bereit zum Einlösen.",
   "bonusClaimed": "Bereits eingelöst.",
-  "bonusMaxCycle": "Um die Prämie der Stufe 1000 erneut abzuholen, müssen Sie die 100 pünktlichen Zahlungen dieser Stufe abschließen.",
+  "bonusMaxCycle": "Um die Prämie der Stufe 1000 erneut abzuholen, müssen Sie die 5 pünktlichen Zahlungen dieser Stufe abschließen.",
   "bonusMaxCycleLabel": "Bonuszyklus",
   "openBonuses": "Alle Prämien sehen",
   "donateTitle": "Spenden",
@@ -723,7 +722,7 @@
   "guideCanje": "Umtausch",
   "guideCanjeBody": "500 Netzwerk-Reputation entsprechen 1 LUSD aus dem Gemeinschaftsfonds. Reputation aus Spende oder Einzahlung ist nicht einlösbar; Serien-Reputation wird in Racha abgeholt.",
   "guideBonuses": "Stufenboni",
-  "guideBonusesBody": "Alle 100 Stufen kann es einen Fondsbonus geben, wenn die Liquidität über dem Mindestreservebetrag liegt.\nStufe 100: 400 LUSD\nStufe 200: 4 000 LUSD\nStufe 300: 7 000 LUSD\nStufe 400: 8 500 LUSD\nStufe 500: 9 000 LUSD\nStufe 600: 11 500 LUSD\nStufe 700: 13 500 LUSD\nStufe 800: 16 000 LUSD\nStufe 900: 18 000 LUSD\nStufe 1000: 20 000 LUSD\nAuf 1000 kann alle 100 pünktlichen Zahlungen erneut beansprucht werden.",
+  "guideBonusesBody": "Alle 100 Stufen kann es einen Fondsbonus geben, wenn die Liquidität über dem Mindestreservebetrag liegt.\nStufe 100: 400 LUSD\nStufe 200: 4 000 LUSD\nStufe 300: 7 000 LUSD\nStufe 400: 8 500 LUSD\nStufe 500: 9 000 LUSD\nStufe 600: 11 500 LUSD\nStufe 700: 13 500 LUSD\nStufe 800: 16 000 LUSD\nStufe 900: 18 000 LUSD\nStufe 1000: 20 000 LUSD\nAuf 1000 kann alle 5 pünktlichen Zahlungen erneut beansprucht werden.",
   "guideReserva": "Reserve",
   "guideReservaBody": "Ab Stufe 10 können Sie LUSD 30 Tage binden, jeweils eine Position. Bei Fälligkeit kehrt das Kapital auf Ihr Konto zurück. Für diesen Zeitraum gilt eine geschätzte Rendite von bis zu 12 % jährlich.",
   "guideRanks": "Ranglisten",
@@ -853,5 +852,6 @@
   "resumeAccountLead": "Der Einladungscode wurde nicht gespeichert. Wenn Sie keinen haben, lassen Sie das Feld leer.",
   "fameMyNumbersTitle": "Ihre Ergebnisse",
   "fameDivision": "Abteilung {roman}",
-  "fameMyPlace": "Platz {place}"
+  "fameMyPlace": "Platz {place}",
+  "errCooldown24h": "Zwischen Krediten müssen 24 Stunden vergehen. Diese Bedingung gilt für Ihr Konto, nicht für die Fondsliquidität."
 }

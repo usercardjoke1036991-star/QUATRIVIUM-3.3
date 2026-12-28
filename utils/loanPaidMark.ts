@@ -4,7 +4,7 @@ function key(wallet: string): string {
   return `quatrivium.loanPaidAt.v1.${wallet.toLowerCase()}`;
 }
 
-/** Marca el segundo en que un pago cerró el crédito. Cada cierre reinicia las 48 h. */
+/** Marca el segundo en que un pago cerró el crédito. Cada cierre reinicia las 24 h. */
 export async function markLoanFullyPaid(
   wallet: string,
   nowSec: number = Math.floor(Date.now() / 1000)

@@ -80,7 +80,7 @@ describe('QuatriviumCredit - Liquidation', function () {
     expect(await contract.castigado(user.address)).to.equal(principal);
   });
 
-  it('keeps a written-off user blocked until he repays, then waits 48 h from the repayment', async () => {
+  it('keeps a written-off user blocked until he repays, then waits 24 h from the repayment', async () => {
     const {
       token,
       contract,

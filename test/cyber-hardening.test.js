@@ -725,7 +725,7 @@ describe('biometric availability', function () {
 });
 
 describe('loan cooldown from timestamp', function () {
-  const PRESTAMO_COOLDOWN_SECS = 48 * 60 * 60;
+  const PRESTAMO_COOLDOWN_SECS = 24 * 60 * 60;
 
   function cooldownRestanteDesdeTimestamp(ultimoPrestamoTimestamp, nowSec) {
     if (!Number.isFinite(ultimoPrestamoTimestamp) || ultimoPrestamoTimestamp <= 0) {
@@ -738,14 +738,14 @@ describe('loan cooldown from timestamp', function () {
     expect(cooldownRestanteDesdeTimestamp(0, 1_700_000_000)).to.equal(0);
   });
 
-  it('counts remaining seconds until 48h after the last loan', function () {
+  it('counts remaining seconds until 24h after the last loan', function () {
     const last = 1_700_000_000;
     expect(cooldownRestanteDesdeTimestamp(last, last + 3_600)).to.equal(
       PRESTAMO_COOLDOWN_SECS - 3_600
     );
   });
 
-  it('is zero once the 48h window has elapsed', function () {
+  it('is zero once the 24h window has elapsed', function () {
     const last = 1_700_000_000;
     expect(cooldownRestanteDesdeTimestamp(last, last + PRESTAMO_COOLDOWN_SECS)).to.equal(0);
     expect(cooldownRestanteDesdeTimestamp(last, last + PRESTAMO_COOLDOWN_SECS + 10)).to.equal(0);
@@ -758,7 +758,7 @@ describe('loan cooldown from timestamp', function () {
     );
   }
 
-  it('starts another 48h when the loan is paid after the request window ended', function () {
+  it('starts another 24h when the loan is paid after the request window ended', function () {
     const requested = 1_700_000_000;
     const paid = requested + PRESTAMO_COOLDOWN_SECS + 86_400;
     const now = paid + 3_600;

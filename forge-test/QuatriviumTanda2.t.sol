@@ -60,9 +60,9 @@ contract QuatriviumTanda2Test is Tanda1Base {
         assertEq(int256(token.balanceOf(ana)) - int256(anaAntes) - int256(total), -34 ether, "ana no gana: pierde el interes");
         assertGe(_pool(), poolAntes, "el pool recupera el principal");
         _assertNav();
-        assertFalse(_pide(ana, 0), "48 h desde el pago");
-        vm.warp(vm.getBlockTimestamp() + 48 hours);
-        assertTrue(_pide(ana, 0), "pasadas 48 h vuelve a pedir");
+        assertFalse(_pide(ana, 0), "24 h desde el pago");
+        vm.warp(vm.getBlockTimestamp() + 24 hours);
+        assertTrue(_pide(ana, 0), "pasadas 24 h vuelve a pedir");
         (uint256 nivel,,) = credit.obtenerProgresoUsuario(ana);
         assertEq(nivel, 10, "conserva el nivel");
     }
@@ -79,17 +79,17 @@ contract QuatriviumTanda2Test is Tanda1Base {
         assertEq(token.balanceOf(otra) - antes, 5 ether, "premio de la segunda billetera");
     }
 
-    /// Las 48 h cuentan desde el pago que cierra, no desde el pedido.
+    /// Las 24 h cuentan desde el pago que cierra, no desde el pedido.
     function test_cooldown_desde_el_pago() public {
         address bea = _user("bea", address(0));
         _borrow(bea, 1);
         _vencerMas(bea, 0);
         _payAll(bea);
         assertFalse(_pide(bea, 1), "recien pagado no pide");
-        vm.warp(vm.getBlockTimestamp() + 48 hours - 1);
-        assertFalse(_pide(bea, 1), "a 48 h menos 1 s no pide");
+        vm.warp(vm.getBlockTimestamp() + 24 hours - 1);
+        assertFalse(_pide(bea, 1), "a 24 h menos 1 s no pide");
         vm.warp(vm.getBlockTimestamp() + 1);
-        assertTrue(_pide(bea, 1), "a las 48 h pide");
+        assertTrue(_pide(bea, 1), "a las 24 h pide");
     }
 
     /// A los 30 días del vencimiento los beneficios se congelan, aunque nadie lo marque.

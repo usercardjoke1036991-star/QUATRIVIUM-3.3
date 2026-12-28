@@ -170,7 +170,7 @@ describe('QuatriviumCredit - Morosity', function () {
     expect(cash + outstanding).to.equal(liquidity + fondo + hucha);
   });
 
-  it('does not waive the founder 48h wait between loans', async () => {
+  it('does not waive the founder 24h wait between loans', async () => {
     const { token, contract, owner, tokenAddr, contractAddr } = await deployProtocol();
     await seedPool(token, contract, owner, '500');
     await enableFounderBorrow(token, contract, owner);

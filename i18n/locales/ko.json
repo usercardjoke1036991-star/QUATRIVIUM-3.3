@@ -366,7 +366,6 @@
   "errActiveLoanDestroy": "이 지갑을 파기하기 전에 진행 중인 대출을 상환하세요. 남은 자금은 풀로 갑니다.",
   "errDead": "이 지갑은 이미 파기되었습니다. 앱에서 새 계정을 만드세요.",
   "errFounderDestroy": "창립자 계정은 파기할 수 없습니다.",
-  "errCooldown48h": "신용과 신용 사이에 48시간이 지나야 합니다. 이 조건은 펀드 유동성이 아니라 귀하의 계정에 적용됩니다.",
   "errInsufficientLiquidity": "가용 유동성이 해당 수준의 금액을 충당하지 않습니다. 더 낮은 수준을 신청하거나 펀드에 현금이 유입될 때까지 기다리십시오.",
   "errUnsupportedToken": "배포된 컨트랙트에서 이 토큰이 활성화되어 있지 않습니다.",
   "errTokenMismatch": "토큰이 진행 중인 대출과 일치하지 않습니다.",
@@ -500,11 +499,11 @@
   "hubDonateLead": "후원.",
   "sectionDonateLead": "기부는 명성을 더합니다.",
   "donateSupportTotal": "기부한 후원",
-  "bonusCatalogLead": "마지막 1000등급에서는 주기를 반복할 수 있습니다. 신청 100건마다 20 000 LUSD 보너스를 받습니다.",
+  "bonusCatalogLead": "마지막 1000등급에서는 주기를 반복할 수 있습니다. 신청 5건마다 20 000 LUSD 보너스를 받습니다.",
   "bonusLocked": "이 레벨에 도달할 때까지 잠겨 있습니다.",
   "bonusReady": "수령 가능.",
   "bonusClaimed": "이미 수령함.",
-  "bonusMaxCycle": "레벨 1000 보너스를 다시 받으려면 이 레벨의 100회 정시 상환을 완료해야 합니다.",
+  "bonusMaxCycle": "레벨 1000 보너스를 다시 받으려면 이 레벨의 5회 정시 상환을 완료해야 합니다.",
   "bonusMaxCycleLabel": "보너스 주기",
   "openBonuses": "모든 보너스 보기",
   "donateTitle": "기부",
@@ -723,7 +722,7 @@
   "guideCanje": "교환",
   "guideCanjeBody": "네트워크 평판 500 = 공동 기금의 1 LUSD. 기부·출자 평판은 환전할 수 없고, 연속 평판은 Racha에서 받습니다.",
   "guideBonuses": "레벨 보너스",
-  "guideBonusesBody": "100등급마다 유동성이 최소 준비금을 넘으면 기금 보너스가 있을 수 있습니다.\n100등급: 400 LUSD\n200등급: 4 000 LUSD\n300등급: 7 000 LUSD\n400등급: 8 500 LUSD\n500등급: 9 000 LUSD\n600등급: 11 500 LUSD\n700등급: 13 500 LUSD\n800등급: 16 000 LUSD\n900등급: 18 000 LUSD\n1000등급: 20 000 LUSD\n1000에서는 제때 지불 100번마다 다시 받을 수 있습니다.",
+  "guideBonusesBody": "100등급마다 유동성이 최소 준비금을 넘으면 기금 보너스가 있을 수 있습니다.\n100등급: 400 LUSD\n200등급: 4 000 LUSD\n300등급: 7 000 LUSD\n400등급: 8 500 LUSD\n500등급: 9 000 LUSD\n600등급: 11 500 LUSD\n700등급: 13 500 LUSD\n800등급: 16 000 LUSD\n900등급: 18 000 LUSD\n1000등급: 20 000 LUSD\n1000에서는 제때 지불 5번마다 다시 받을 수 있습니다.",
   "guideReserva": "리저브",
   "guideReservaBody": "10등급부터 LUSD를 30일 잠글 수 있습니다. 한 번에 하나의 포지션입니다. 만기에 자본이 계정으로 돌아옵니다. 그 기간에 연 최대 12 % 예상 수익이 적용됩니다.",
   "guideRanks": "순위",
@@ -853,5 +852,6 @@
   "resumeAccountLead": "초대 코드가 저장되지 않았습니다. 없으면 비워 두세요.",
   "fameMyNumbersTitle": "내 결과",
   "fameDivision": "부문 {roman}",
-  "fameMyPlace": "{place}위"
+  "fameMyPlace": "{place}위",
+  "errCooldown24h": "신용과 신용 사이에 24시간이 지나야 합니다. 이 조건은 펀드 유동성이 아니라 귀하의 계정에 적용됩니다."
 }

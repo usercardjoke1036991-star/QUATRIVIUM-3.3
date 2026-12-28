@@ -1,5 +1,59 @@
 # Auditoría de QUATRIVIUM
 
+## Séptima pasada (2026-12-28): solicitudes por nivel, espera de 24 h y repetidor del 1000 cada 5 pagos
+
+Cambio pedido por Jose después de varios análisis de sostenibilidad: subir de nivel ya no pide un
+préstamo más por cada nivel desde el 10. El nivel pide 5 solicitudes puntuales del 1 al 500 y 3 del
+501 al 1000. La espera entre préstamos pasa de 48 h a 24 h en todos los niveles, y el hito del nivel
+1000 (20.000 LUSD) se repite cada 5 pagos puntuales en vez de cada 100.
+
+### App
+- `constants/loanTiers.ts`: `requiredCountForLevel` devuelve 5 hasta el nivel 500 y 3 desde el 501;
+  `requiredCountForLiveLevel` delega en esa tabla; `MAX_LEVEL_BONUS_EVERY = 5`; la fila del nivel 1
+  del catálogo base pasa de 3 a 5 solicitudes. Se quita `USD100_LEVEL`, que ya no se usaba.
+- `utils/creditCooldown.ts`: `PRESTAMO_COOLDOWN_SECS = 24 * 60 * 60`.
+- `utils/txErrors.ts` y los 17 idiomas: la clave `errCooldown48h` pasa a `errCooldown24h` («Espere
+  24 horas…»); `bonusCatalogLead`, `bonusMaxCycle` y la última línea de `guideBonusesBody` hablan de
+  5 pagos puntuales. 855 claves, `check-i18n` en verde.
+- `i18n/legalCopy.ts`: la frase de los Términos que pedía 48 horas entre préstamos dice 24 horas en
+  las 17 lenguas. El resto del texto legal no se tocó.
+- `utils/loanPaidMark.ts`: el comentario de la marca de pago cerrado dice 24 h.
+
+### Contrato
+- `contracts/QuatriviumCredit.sol`: `COOLDOWN_PRESTAMO = 24 hours` y el mensaje «cooldown 24h»;
+  constantes `SOLICITUDES_NIVEL = 5`, `SOLICITUDES_NIVEL_ALTO = 3`,
+  `NIVEL_CAMBIO_SOLICITUDES = 500`, `MAX_NIVEL_REPETIR = 5` y `HITO_MAX_PASO = 100`. En
+  `_subirNivelSiATiempo`, las solicitudes que pide el nivel son 5 o 3 según el tramo y, en el nivel
+  máximo, `hitoCobrado` vuelve a 900 cada 5 pagos puntuales (`% MAX_NIVEL_REPETIR`), no cada 100.
+  Se corrigieron dos comentarios que hablaban de 48 h donde ya no las hay.
+- `contracts/LoanLadder.sol` y `contracts/QuatriviumLeveling.sol`: `requiredCount` con el mismo 5/3;
+  `L1000_BONO_CADA = 5`.
+- Siguen intactos el alta, las tasas, el plazo y el monto de cada nivel y el reparto del interés: lo
+  único que cambia es cuántos préstamos pide cada nivel, cuánto se espera entre uno y otro y cada
+  cuántos pagos se repite el hito del 1000.
+- Bytecode (Forge y Hardhat, Paris, sin CBOR): Credit 23520 bytes, 1056 libres de 24576, sha256
+  `fd1cbdb227b93cdb`; Ranking 8688, sha256 `7939e2c8f650f58e`; harness 24533, 43 libres, sha256
+  `73717e6aeb74b34c`.
+
+### Verificación (sin APK y sin desplegar)
+- `check-i18n` verde (855 claves), `tsc --noEmit` limpio, `eslint` sin avisos, `prettier` limpio.
+- Hardhat: 526 pruebas en verde.
+- Forge (`FOUNDRY_PROFILE=ci --fuzz-runs 64`): 94 pruebas en verde.
+- Pruebas retocadas: `test/levelProgress.test.js` (5 y 3, repetidor de 5), `test/loanLevels.test.js`
+  (los niveles de la tabla piden 5 o 3), `test/hardening.test.js` (cinco pagos para subir del nivel
+  1), `test/cyber-hardening.test.js`, `test/morosity.test.js`, `test/origination-cupo.test.js`,
+  `test/liquidation.test.js` y `forge-test/QuatriviumTanda2.t.sol` (espera de 24 h).
+
+### Lo que hay que tener presente
+- El nivel 1 pide 5 pagos puntuales de 1 LUSD (con su interés del 100 %): el usuario devuelve 5 veces
+  1 LUSD antes de pedir el segundo nivel. No hay dos préstamos a la vez: `montoActivo == 0` en
+  `_pedir` y cada pago entero suma una solicitud.
+- Los Términos dicen todavía que el crédito «podrá cerrarse como impagado» 48 horas después del
+  vencimiento. El contrato espera 30 días (`GRACIA_MORA`). Queda anotado para corregir el texto
+  cuando Jose lo decida; no se tocó en esta pasada.
+- La maqueta vieja de la escalera y las capturas siguen con las reglas anteriores; se rehacen cuando
+  se pida.
+
 ## Sexta pasada (2026-12-27): la clasificación pasa a cuatro divisiones de cien puestos
 
 Cambio de diseño pedido por Jose: cada una de las siete clasificaciones pasa de cien a
@@ -133,12 +187,12 @@ Rama `main`. La medición de este apartado se actualizó el 26 de diciembre de 2
 
 | Pieza | Bytes | Libres |
 | --- | --- | --- |
-| QuatriviumCredit (Forge y Hardhat, mismo bytecode Paris, sha256 `071740fc77df0c04`) | 23515 | 1061 |
+| QuatriviumCredit (Forge y Hardhat, mismo bytecode Paris, sha256 `fd1cbdb227b93cdb`) | 23520 | 1056 |
 | QuatriviumReserva (Forge y Hardhat, mismo bytecode, sha256 `86d9936bc2958316`) | 10307 | 14269 |
 | QuatriviumFamaCaja (sha256 `3baf1e2ed97c0e71`) | 7724 | 16852 |
 | QuatriviumAlta (sha256 `44a61a5ee58c7806`) | 4103 | 20473 |
-| QuatriviumRanking (sha256 `8acecc9f574430af`) | 8367 | 16209 |
-| QuatriviumCreditHarness (sha256 `7ef7e74c802e2e56`) | 24528 | 48 |
+| QuatriviumRanking (sha256 `7939e2c8f650f58e`) | 8688 | 15888 |
+| QuatriviumCreditHarness (sha256 `73717e6aeb74b34c`) | 24533 | 43 |
 
 Un pago de 40 generaciones sigue por debajo de 3 000 000 de gas (el test lo imprime y lo exige). Foundry con `FOUNDRY_PROFILE=ci --fuzz-runs 64`: 94 pruebas en verde, 0 fallos. Los invariantes corrieron 256 veces, 204800 llamadas y 0 reversiones. Hardhat: 525 pruebas en verde, 0 fallos.
 
@@ -265,7 +319,7 @@ No se creó APK en esta pasada (pedido expreso). Todo lo demás se corrigió y s
 | `referralRepScoreShort` | «Red», sin número, aunque el código pasaba `{network}`. | — | «Red: {network}» (17 idiomas). |
 | `referralRepLead` | 100 puntos sin condiciones. | `FamaLib.dispersarInteres` exige `cobradorListo(padre)` (alta y primer nivel 1 pagados) y que no esté congelado. | Usa `{points}` y añade la condición (17 idiomas). |
 
-Cifras y promesas verificadas como ciertas: alta 15 = 10/2/1/1/1 con código y 12/2/1 sin código; 15 % fundador; 5 % seguro; 48 h de cooldown y de gracia de liquidación; 30 días de gracia de mora; hitos 100–1000 (400/4 000/7 000/8 500/9 000/11 500/13 500/16 000/18 000/20 000) con repetición del 1000 (el contrato devuelve `hitoCobrado` a 900 cada 100 pagos puntuales en el nivel máximo); racha 7/30/100/365 → 5/25/100/500; 100 de fama por LUSD; 250 fama = 1 LUSD; 100 de fama por día de racha; requisitos 3 / 5 / 5 × (nivel − 9) y 1 000 niveles; Reserva 30 días, 12 % máximo, tramos 50/500, boost 10/20 %, tope diario 50 LUSD; comisiones 15/8/6/4/2 % y 0,8/0,4 % hasta 40 generaciones; «si Arbitrum se cae no se liquida» (feed obligatorio en 42161 y `SequencerNoListo`); solo dos `fetch` en la app (hora de cadena y JSON-RPC).
+Cifras y promesas verificadas como ciertas: alta 15 = 10/2/1/1/1 con código y 12/2/1 sin código; 15 % fundador; 5 % seguro; 24 h de cooldown (eran 48 h en las pasadas anteriores); 30 días de gracia de mora; hitos 100–1000 (400/4 000/7 000/8 500/9 000/11 500/13 500/16 000/18 000/20 000) con repetición del 1000 (el contrato devuelve `hitoCobrado` a 900 cada 5 pagos puntuales en el nivel máximo); racha 7/30/100/365 → 5/25/100/500; 100 de fama por LUSD; 250 fama = 1 LUSD; 100 de fama por día de racha; requisitos 5 (nivel 1–500) y 3 (nivel 501–1000) y 1 000 niveles; Reserva 30 días, 12 % máximo, tramos 50/500, boost 10/20 %, tope diario 50 LUSD; comisiones 15/8/6/4/2 % y 0,8/0,4 % hasta 40 generaciones; «si Arbitrum se cae no se liquida» (feed obligatorio en 42161 y `SequencerNoListo`); solo dos `fetch` en la app (hora de cadena y JSON-RPC).
 
 ### Hallazgo de diseño abierto: fama de caja sin fuente
 

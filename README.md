@@ -10,7 +10,7 @@ Clasificación (`QuatriviumRanking`): cuatro tablas de cuatrocientos puestos, re
 
 Sin Rust y sin pruebas de conocimiento cero. Sin servidor y sin tienda de aplicaciones. El mensaje privado por Nostr está oculto: no hay cifrado NIP-17/44.
 
-El detalle cerrado, el mapa y lo que falta están en `HANDOFF.md`. Hardhat 525 en verde. Foundry 94 en verde con `FOUNDRY_PROFILE=ci --fuzz-runs 64`. El mismo bytecode en Forge y en Hardhat (Paris, sin CBOR): Credit 23515 bytes, 1061 libres de 24576, sha256 `071740fc77df0c04`; Reserva 10307, 14269 libres, sha256 `86d9936bc2958316`; FamaCaja 7724, sha256 `3baf1e2ed97c0e71`; Alta 4103, sha256 `44a61a5ee58c7806`; Ranking 8367, sha256 `8acecc9f574430af`; Apk 789. El harness mide 24528, 48 libres, sha256 `7ef7e74c802e2e56`.
+El detalle cerrado, el mapa y lo que falta están en `HANDOFF.md`. Hardhat 526 en verde. Foundry 94 en verde con `FOUNDRY_PROFILE=ci --fuzz-runs 64`. El mismo bytecode en Forge y en Hardhat (Paris, sin CBOR): Credit 23520 bytes, 1056 libres de 24576, sha256 `fd1cbdb227b93cdb`; Reserva 10307, 14269 libres, sha256 `86d9936bc2958316`; FamaCaja 7724, sha256 `3baf1e2ed97c0e71`; Alta 4103, sha256 `44a61a5ee58c7806`; Ranking 8688, sha256 `7939e2c8f650f58e`; Apk 789. El harness mide 24533, 43 libres, sha256 `73717e6aeb74b34c`.
 
 ## Probar
 

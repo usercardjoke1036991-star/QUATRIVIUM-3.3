@@ -366,7 +366,6 @@
   "errActiveLoanDestroy": "销毁此钱包前请先还清进行中的贷款。剩余资金将进入资金池。",
   "errDead": "此钱包已被销毁。请在应用中创建新账户。",
   "errFounderDestroy": "创始人账户无法销毁。",
-  "errCooldown48h": "两笔信贷之间须间隔 48 小时。此条件适用于您的账户，而非基金流动性。",
   "errInsufficientLiquidity": "可用流动性不足以覆盖该等级金额。您可以申请更低等级，或等待基金获得更多现金。",
   "errUnsupportedToken": "已部署的合约尚未启用该代币。",
   "errTokenMismatch": "代币与您进行中的贷款不匹配。",
@@ -500,11 +499,11 @@
   "hubDonateLead": "支持。",
   "sectionDonateLead": "捐赠增加声望。",
   "donateSupportTotal": "已捐赠支持",
-  "bonusCatalogLead": "在最后的 1000 级，周期可以重复：每 100 次申请可获 20 000 LUSD 的奖金。",
+  "bonusCatalogLead": "在最后的 1000 级，周期可以重复：每 5 次申请可获 20 000 LUSD 的奖金。",
   "bonusLocked": "达到此等级前锁定。",
   "bonusReady": "可领取。",
   "bonusClaimed": "已领取。",
-  "bonusMaxCycle": "要再次领取 1000 级的奖励，需完成本级 100 次按时还款。",
+  "bonusMaxCycle": "要再次领取 1000 级的奖励，需完成本级 5 次按时还款。",
   "bonusMaxCycleLabel": "奖励周期",
   "openBonuses": "查看所有奖励",
   "donateTitle": "捐赠",
@@ -723,7 +722,7 @@
   "guideCanje": "兑换",
   "guideCanjeBody": "500 网络声望等于公共资金的 1 LUSD。捐赠或注资声望不可兑换；连续声望在 Racha 领取。",
   "guideBonuses": "等级奖励",
-  "guideBonusesBody": "每 100 级可能有一次基金奖金，前提是流动性高于储备下限。\n100 级：400 LUSD\n200 级：4 000 LUSD\n300 级：7 000 LUSD\n400 级：8 500 LUSD\n500 级：9 000 LUSD\n600 级：11 500 LUSD\n700 级：13 500 LUSD\n800 级：16 000 LUSD\n900 级：18 000 LUSD\n1000 级：20 000 LUSD\n在 1000 级，每 100 次按时付款可再次领取。",
+  "guideBonusesBody": "每 100 级可能有一次基金奖金，前提是流动性高于储备下限。\n100 级：400 LUSD\n200 级：4 000 LUSD\n300 级：7 000 LUSD\n400 级：8 500 LUSD\n500 级：9 000 LUSD\n600 级：11 500 LUSD\n700 级：13 500 LUSD\n800 级：16 000 LUSD\n900 级：18 000 LUSD\n1000 级：20 000 LUSD\n在 1000 级，每 5 次按时付款可再次领取。",
   "guideReserva": "储备",
   "guideReservaBody": "自 10 级起可锁定 LUSD 30 天，一次一个仓位。期满时本金退回您的账户。该期间适用最高约 12% 年化的估计收益。",
   "guideRanks": "排行榜",
@@ -853,5 +852,6 @@
   "resumeAccountLead": "邀请码没有保存。如果没有，请留空。",
   "fameMyNumbersTitle": "您的结果",
   "fameDivision": "第 {roman} 分区",
-  "fameMyPlace": "第 {place} 名"
+  "fameMyPlace": "第 {place} 名",
+  "errCooldown24h": "两笔信贷之间须间隔 24 小时。此条件适用于您的账户，而非基金流动性。"
 }

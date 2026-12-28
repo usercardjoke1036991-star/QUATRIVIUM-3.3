@@ -366,7 +366,6 @@
   "errActiveLoanDestroy": "Trả khoản vay đang hoạt động trước khi hủy ví này. Tiền còn lại vào quỹ.",
   "errDead": "Ví này đã bị hủy. Tạo tài khoản mới trong ứng dụng.",
   "errFounderDestroy": "Không thể hủy tài khoản người sáng lập.",
-  "errCooldown48h": "Phải cách 48 giờ giữa các khoản tín dụng. Điều kiện này áp dụng cho tài khoản của bạn, không phải thanh khoản của quỹ.",
   "errInsufficientLiquidity": "Thanh khoản khả dụng không đủ cho số tiền của cấp này. Bạn có thể yêu cầu cấp thấp hơn hoặc chờ quỹ nhận thêm tiền.",
   "errUnsupportedToken": "Token này chưa được bật trên hợp đồng đã triển khai.",
   "errTokenMismatch": "Token không khớp khoản vay đang hoạt động.",
@@ -500,11 +499,11 @@
   "hubDonateLead": "Hỗ trợ.",
   "sectionDonateLead": "Quyên góp cộng danh tiếng.",
   "donateSupportTotal": "Hỗ trợ đã đóng góp",
-  "bonusCatalogLead": "Ở cấp cuối 1000, chu kỳ có thể lặp lại: mỗi 100 yêu cầu nhận thưởng 20 000 LUSD.",
+  "bonusCatalogLead": "Ở cấp cuối 1000, chu kỳ có thể lặp lại: mỗi 5 yêu cầu nhận thưởng 20 000 LUSD.",
   "bonusLocked": "Khóa đến khi quý vị đạt cấp này.",
   "bonusReady": "Sẵn sàng nhận.",
   "bonusClaimed": "Đã nhận.",
-  "bonusMaxCycle": "Để nhận lại thưởng cấp 1000, bạn phải hoàn tất 100 lần trả đúng hạn của cấp này.",
+  "bonusMaxCycle": "Để nhận lại thưởng cấp 1000, bạn phải hoàn tất 5 lần trả đúng hạn của cấp này.",
   "bonusMaxCycleLabel": "Chu kỳ thưởng",
   "openBonuses": "Xem tất cả thưởng",
   "donateTitle": "Ủng hộ",
@@ -723,7 +722,7 @@
   "guideCanje": "Đổi",
   "guideCanjeBody": "500 uy tín mạng bằng 1 LUSD từ quỹ chung. Uy tín quyên góp hay góp vốn không quy đổi được; uy tín chuỗi nhận ở Racha.",
   "guideBonuses": "Thưởng cấp",
-  "guideBonusesBody": "Mỗi 100 cấp có thể có thưởng quỹ, nếu thanh khoản trên mức dự trữ tối thiểu.\nCấp 100: 400 LUSD\nCấp 200: 4 000 LUSD\nCấp 300: 7 000 LUSD\nCấp 400: 8 500 LUSD\nCấp 500: 9 000 LUSD\nCấp 600: 11 500 LUSD\nCấp 700: 13 500 LUSD\nCấp 800: 16 000 LUSD\nCấp 900: 18 000 LUSD\nCấp 1000: 20 000 LUSD\nỞ 1000, mỗi 100 lần thanh toán đúng hạn có thể nhận lại.",
+  "guideBonusesBody": "Mỗi 100 cấp có thể có thưởng quỹ, nếu thanh khoản trên mức dự trữ tối thiểu.\nCấp 100: 400 LUSD\nCấp 200: 4 000 LUSD\nCấp 300: 7 000 LUSD\nCấp 400: 8 500 LUSD\nCấp 500: 9 000 LUSD\nCấp 600: 11 500 LUSD\nCấp 700: 13 500 LUSD\nCấp 800: 16 000 LUSD\nCấp 900: 18 000 LUSD\nCấp 1000: 20 000 LUSD\nỞ 1000, mỗi 5 lần thanh toán đúng hạn có thể nhận lại.",
   "guideReserva": "Dự trữ",
   "guideReservaBody": "Từ cấp 10, quý vị có thể khóa LUSD 30 ngày, một vị thế mỗi lúc. Đến hạn vốn trở về tài khoản. Lợi suất ước tính tối đa 12 %/năm được áp dụng cho kỳ đó.",
   "guideRanks": "Bảng xếp hạng",
@@ -853,5 +852,6 @@
   "resumeAccountLead": "Mã mời chưa được lưu. Nếu không có, hãy để trống.",
   "fameMyNumbersTitle": "Kết quả của bạn",
   "fameDivision": "Phần {roman}",
-  "fameMyPlace": "Vị trí {place}"
+  "fameMyPlace": "Vị trí {place}",
+  "errCooldown24h": "Phải cách 24 giờ giữa các khoản tín dụng. Điều kiện này áp dụng cho tài khoản của bạn, không phải thanh khoản của quỹ."
 }

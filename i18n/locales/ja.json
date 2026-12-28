@@ -366,7 +366,6 @@
   "errActiveLoanDestroy": "このウォレットを破棄する前に進行中のローンを返済してください。残りの資金はプールに入ります。",
   "errDead": "このウォレットは既に破棄されています。アプリで新しい口座を作成してください。",
   "errFounderDestroy": "創業者口座は破棄できません。",
-  "errCooldown48h": "与信と与信の間に48時間を置く必要があります。この条件はお客様の口座に適用され、ファンドの流動性ではありません。",
   "errInsufficientLiquidity": "利用可能な流動性がこのレベルの金額を賄いません。下位レベルを申し込むか、ファンドへの資金流入をお待ちください。",
   "errUnsupportedToken": "デプロイ済みのコントラクトではこのトークンは有効ではありません。",
   "errTokenMismatch": "トークンが進行中のローンと一致しません。",
@@ -500,11 +499,11 @@
   "hubDonateLead": "支援。",
   "sectionDonateLead": "寄付は名声を加えます。",
   "donateSupportTotal": "寄付した支援",
-  "bonusCatalogLead": "最後の等級1000では周期を繰り返せます。100回の申込ごとに 20 000 LUSD のボーナスを得られます。",
+  "bonusCatalogLead": "最後の等級1000では周期を繰り返せます。5回の申込ごとに 20 000 LUSD のボーナスを得られます。",
   "bonusLocked": "このレベルに達するまでロックされています。",
   "bonusReady": "受取可能です。",
   "bonusClaimed": "受取済みです。",
-  "bonusMaxCycle": "レベル 1000 のボーナスを再び受け取るには、このレベルの 100 回の期日通りの返済を完了する必要があります。",
+  "bonusMaxCycle": "レベル 1000 のボーナスを再び受け取るには、このレベルの 5 回の期日通りの返済を完了する必要があります。",
   "bonusMaxCycleLabel": "ボーナス周期",
   "openBonuses": "すべてのボーナスを見る",
   "donateTitle": "寄付",
@@ -723,7 +722,7 @@
   "guideCanje": "交換",
   "guideCanjeBody": "ネットワーク評判 500 = 共通資金から 1 LUSD。寄付・資金提供の評判は換金不可、連続記録の評判は Racha で受け取ります。",
   "guideBonuses": "レベルボーナス",
-  "guideBonusesBody": "100等級ごとに、流動性が最低準備を上回れば基金ボーナスがあり得ます。\n等級100：400 LUSD\n等級200：4 000 LUSD\n等級300：7 000 LUSD\n等級400：8 500 LUSD\n等級500：9 000 LUSD\n等級600：11 500 LUSD\n等級700：13 500 LUSD\n等級800：16 000 LUSD\n等級900：18 000 LUSD\n等級1000：20 000 LUSD\n1000では、期限どおりの支払い100回ごとに再請求できます。",
+  "guideBonusesBody": "100等級ごとに、流動性が最低準備を上回れば基金ボーナスがあり得ます。\n等級100：400 LUSD\n等級200：4 000 LUSD\n等級300：7 000 LUSD\n等級400：8 500 LUSD\n等級500：9 000 LUSD\n等級600：11 500 LUSD\n等級700：13 500 LUSD\n等級800：16 000 LUSD\n等級900：18 000 LUSD\n等級1000：20 000 LUSD\n1000では、期限どおりの支払い5回ごとに再請求できます。",
   "guideReserva": "リザーブ",
   "guideReservaBody": "等級10から LUSD を30日間ロックできます（一度に一ポジション）。満期時に資本は口座に戻ります。その期間には年率最高12％の目安収益が適用されます。",
   "guideRanks": "ランキング",
@@ -853,5 +852,6 @@
   "resumeAccountLead": "招待コードが保存されませんでした。ない場合は空欄のままで。",
   "fameMyNumbersTitle": "あなたの結果",
   "fameDivision": "部門 {roman}",
-  "fameMyPlace": "{place} 位"
+  "fameMyPlace": "{place} 位",
+  "errCooldown24h": "与信と与信の間に24時間を置く必要があります。この条件はお客様の口座に適用され、ファンドの流動性ではありません。"
 }

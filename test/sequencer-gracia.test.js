@@ -64,7 +64,7 @@ describe('Sequencer de Arbitrum y liquidaciones', function () {
     expect(await contract.castigado(user.address)).to.equal(ethers.parseUnits('1', 18));
   });
 
-  it('una caída de 20 h leída de la ronda anterior suma 48 h + 20 h + 1 h', async () => {
+  it('una caída de 20 h leída de la ronda anterior suma 720 h + 20 h + 1 h', async () => {
     const { contract, user, liquidator, tokenAddr, sequencer, info } = await prestar();
     const vuelta = info.vencimiento + 720n * BigInt(HORA) + 20n * BigInt(HORA);
     const caida = vuelta - 20n * BigInt(HORA);

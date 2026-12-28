@@ -48,7 +48,7 @@ const REVERT_KEYS: [string, TranslationKey][] = [
   ['active loan', 'errActiveLoanDestroy'],
   ['dead', 'errDead'],
   ['founder', 'errFounderDestroy'],
-  ['cooldown 48h', 'errCooldown48h'],
+  ['cooldown 24h', 'errCooldown24h'],
   ['insufficient liquidity', 'errInsufficientLiquidity'],
   ['unsupported token', 'errUnsupportedToken'],
   ['token mismatch', 'errTokenMismatch'],

@@ -366,7 +366,6 @@
   "errActiveLoanDestroy": "Pague el préstamo activo antes de cerrar esta cuenta.",
   "errDead": "Esta cuenta fue cerrada. Cree una cuenta nueva.",
   "errFounderDestroy": "La cuenta fundadora no se puede destruir.",
-  "errCooldown48h": "Debe transcurrir el período de 48 horas entre créditos. Esta condición corresponde a su cuenta, no a la liquidez del fondo.",
   "errInsufficientLiquidity": "La liquidez disponible no cubre el monto de este nivel. Puede solicitar un nivel inferior o esperar a que el fondo reciba más caja.",
   "errUnsupportedToken": "Este token no está habilitado.",
   "errTokenMismatch": "El token no coincide con su préstamo activo.",
@@ -500,11 +499,11 @@
   "hubDonateLead": "Apoyo.",
   "sectionDonateLead": "Donar suma fama.",
   "donateSupportTotal": "Apoyo donado",
-  "bonusCatalogLead": "En el último nivel 1000 el ciclo se puede repetir: cada 100 solicitudes se gana un bono de 20 000 LUSD.",
+  "bonusCatalogLead": "En el último nivel 1000 el ciclo se puede repetir: cada 5 solicitudes se gana un bono de 20 000 LUSD.",
   "bonusLocked": "Bloqueado hasta llegar a este nivel.",
   "bonusReady": "Listo para cobrar.",
   "bonusClaimed": "Ya cobrado.",
-  "bonusMaxCycle": "Para volver a cobrar el bono del nivel 1000 tiene que completar los 100 pagos a tiempo de este nivel.",
+  "bonusMaxCycle": "Para volver a cobrar el bono del nivel 1000 tiene que completar los 5 pagos a tiempo de este nivel.",
   "bonusMaxCycleLabel": "Ciclo del bono",
   "openBonuses": "Ver todos los bonos",
   "donateTitle": "Donar",
@@ -723,7 +722,7 @@
   "guideCanje": "Canje",
   "guideCanjeBody": "500 de fama de red equivalen a 1 LUSD del fondo común. La fama de donar o aportar no se canjea; la de racha se cobra en Racha.",
   "guideBonuses": "Bonos de nivel",
-  "guideBonusesBody": "Cada 100 niveles puede haber un bono del fondo, si hay liquidez por encima del mínimo de reserva.\nNivel 100: 400 LUSD\nNivel 200: 4 000 LUSD\nNivel 300: 7 000 LUSD\nNivel 400: 8 500 LUSD\nNivel 500: 9 000 LUSD\nNivel 600: 11 500 LUSD\nNivel 700: 13 500 LUSD\nNivel 800: 16 000 LUSD\nNivel 900: 18 000 LUSD\nNivel 1000: 20 000 LUSD\nEn el 1000, cada 100 pagos puntuales se puede volver a cobrar.",
+  "guideBonusesBody": "Cada 100 niveles puede haber un bono del fondo, si hay liquidez por encima del mínimo de reserva.\nNivel 100: 400 LUSD\nNivel 200: 4 000 LUSD\nNivel 300: 7 000 LUSD\nNivel 400: 8 500 LUSD\nNivel 500: 9 000 LUSD\nNivel 600: 11 500 LUSD\nNivel 700: 13 500 LUSD\nNivel 800: 16 000 LUSD\nNivel 900: 18 000 LUSD\nNivel 1000: 20 000 LUSD\nEn el 1000, cada 5 pagos puntuales se puede volver a cobrar.",
   "guideReserva": "Reserva",
   "guideReservaBody": "Desde el nivel 10 puede inmovilizar LUSD durante 30 días, una posición a la vez. Al vencimiento el capital vuelve a su cuenta. Se aplica un rendimiento estimado de hasta el 12 % anual sobre ese periodo.",
   "guideRanks": "Clasificación",
@@ -853,5 +852,6 @@
   "resumeAccountLead": "Faltó guardar el código con el que lo invitaron. Si no tiene, déjelo vacío.",
   "fameMyNumbersTitle": "Sus resultados",
   "fameDivision": "División {roman}",
-  "fameMyPlace": "Puesto {place}"
+  "fameMyPlace": "Puesto {place}",
+  "errCooldown24h": "Debe transcurrir el período de 24 horas entre créditos. Esta condición corresponde a su cuenta, no a la liquidez del fondo."
 }

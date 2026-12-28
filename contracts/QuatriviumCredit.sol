@@ -38,7 +38,7 @@ contract QuatriviumCredit is ReentrancyGuard {
 
     uint256 public constant TIMELOCK_DELAY = 72 hours;
     uint256 public constant PAUSA_PRESTAMOS = 7 days;
-    uint256 public constant COOLDOWN_PRESTAMO = 48 hours;
+    uint256 public constant COOLDOWN_PRESTAMO = 24 hours;
     /// @notice Premio al liquidador: 5 % de lo que cubra el fondo de seguro.
     uint256 public constant PREMIO_LIQUIDACION_BP = 500;
     uint256 public constant SEQUENCER_GRACIA = 1 hours;
@@ -47,6 +47,14 @@ contract QuatriviumCredit is ReentrancyGuard {
     uint256 public constant ORIGINATION_WINDOW = 1 days;
     uint256 public constant MAX_ADMINS = 3;
     uint256 internal constant MAX_NIVEL_TOTAL = 1000;
+    /// @notice Solicitudes por nivel: 5 del nivel 1 al 500 y 3 del 501 al 1000.
+    uint256 public constant SOLICITUDES_NIVEL = 5;
+    uint256 public constant SOLICITUDES_NIVEL_ALTO = 3;
+    uint256 public constant NIVEL_CAMBIO_SOLICITUDES = 500;
+    /// @notice En el nivel 1000 el bono se repite cada 5 pagos a tiempo.
+    uint256 public constant MAX_NIVEL_REPETIR = 5;
+    /// @notice El hito 1000 se vuelve a poder cobrar cuando hitoCobrado baja a 900.
+    uint256 internal constant HITO_MAX_PASO = 100;
 
     /// @notice 1 LUSD del sello de primera (reservaPrimera) que respalda el primer L1.
     uint256 public constant BONO_ACTIVACION = 1e18;
@@ -527,7 +535,7 @@ contract QuatriviumCredit is ReentrancyGuard {
         require(pedido >= 1 && pedido <= desbloqueado && pedido <= MAX_NIVEL_TOTAL, "nivel locked");
         require(
             block.timestamp >= progreso.ultimoPrestamoTimestamp + COOLDOWN_PRESTAMO,
-            "cooldown 48h"
+            "cooldown 24h"
         );
 
         Level memory L = _tier(pedido);
@@ -663,12 +671,16 @@ contract QuatriviumCredit is ReentrancyGuard {
         }
         progresoPago.solicitudesCompletadas++;
         if (unlocked >= MAX_NIVEL_TOTAL) {
-            if (progresoPago.solicitudesCompletadas % 100 == 0 && hitoCobrado[deudor] >= MAX_NIVEL_TOTAL) {
-                hitoCobrado[deudor] = MAX_NIVEL_TOTAL - 100;
+            if (
+                progresoPago.solicitudesCompletadas % MAX_NIVEL_REPETIR == 0
+                    && hitoCobrado[deudor] >= MAX_NIVEL_TOTAL
+            ) {
+                hitoCobrado[deudor] = MAX_NIVEL_TOTAL - HITO_MAX_PASO;
             }
             return;
         }
-        uint256 solicitudesRequeridas = unlocked <= 1 ? 3 : (unlocked < 10 ? 5 : 5 * (unlocked - 9));
+        uint256 solicitudesRequeridas =
+            unlocked <= NIVEL_CAMBIO_SOLICITUDES ? SOLICITUDES_NIVEL : SOLICITUDES_NIVEL_ALTO;
         if (progresoPago.solicitudesCompletadas >= solicitudesRequeridas) {
             progresoPago.solicitudesCompletadas = 0;
             progresoPago.nivelActual++;
@@ -904,7 +916,7 @@ contract QuatriviumCredit is ReentrancyGuard {
     }
 
     /// @dev answer 0 = sequencer arriba. La caída sale de la ronda anterior, no de un contador.
-    ///      Sin feed solo cuenta la gracia de 48 h. Un feed que revierte o trae startedAt en cero pospone.
+    ///      Sin feed solo cuenta GRACIA_MORA (30 días). Un feed que revierte o trae startedAt en cero pospone.
     function _syncSequencer(uint256 vencimiento) internal view returns (uint256 extra, bool posponer) {
         if (address(sequencerFeed) == address(0)) return (0, false);
         // slither-disable-next-line unused-return // updatedAt y answeredInRound no cambian la gracia
@@ -986,7 +998,7 @@ contract QuatriviumCredit is ReentrancyGuard {
         castigado[deudor] = principalRestante;
 
         _aplicarMoraSiVencido(deudor);
-        // La quita fija de reputación no sale aquí a las 48 h: espera GRACIA_MORA.
+        // La quita fija de reputación no sale en la liquidación: espera GRACIA_MORA.
         _aplicarCastigoReputacionMora(deudor);
 
         emit LiquidationExecuted(msg.sender, deudor, tokenAddress, restante, premio);

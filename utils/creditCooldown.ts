@@ -1,5 +1,5 @@
-/** Igual que `QuatriviumCredit.COOLDOWN_PRESTAMO` (48 hours). */
-export const PRESTAMO_COOLDOWN_SECS = 48 * 60 * 60;
+/** Igual que `QuatriviumCredit.COOLDOWN_PRESTAMO` (24 hours). */
+export const PRESTAMO_COOLDOWN_SECS = 24 * 60 * 60;
 
 /**
  * Countdown local. `obtenerCooldownRestante` cambia cada segundo y
@@ -16,9 +16,9 @@ export function cooldownRestanteDesdeTimestamp(
 }
 
 /**
- * La cadena cuenta 48 h desde el pedido. La pantalla también cuenta 48 h
+ * La cadena cuenta 24 h desde el pedido. La pantalla también cuenta 24 h
  * desde el pago que cierra el crédito: si no, el reloj solo se ve en el
- * primer ciclo, cuando el pago cae todavía dentro de esas 48 h.
+ * primer ciclo, cuando el pago cae todavía dentro de esas 24 h.
  */
 export function esperaParaVolverAPedir(
   ultimoPrestamoTimestamp: number,

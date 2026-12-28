@@ -2,8 +2,6 @@ export const MAX_LOAN_LEVEL = 1000;
 export const MAX_LOAN_USD = 1_000_000;
 export const CORE_LOAN_LEVEL = 100;
 export const CORE_LOAN_USD = 10_000;
-/** Primer nivel de 100 USDT. Desde aquí cada peldaño pide 5 solicitudes más. */
-export const USD100_LEVEL = 10;
 /** Bono de pool al llegar a cada hito de 100 niveles (100, 200… 1000). */
 export const MILESTONE_EVERY = 100;
 /** Misma tabla que QuatriviumLeveling.bonoDeHito / QuatriviumFamaLib.bonoDeHito. */
@@ -26,24 +24,19 @@ export const MILESTONE_BONUS_TOTAL_USD = Object.values(MILESTONE_BONUS_BY_LEVEL)
 );
 export const LADDER_STEP_USD = 1_100;
 export const LADDER_RATE_DROPS = 394;
-/** Bono de hito 1000: cada 100 pagos a tiempo en el último nivel, sin reiniciar el contador. */
-export const MAX_LEVEL_BONUS_EVERY = 100;
+/** Bono de hito 1000: cada 5 pagos a tiempo en el último nivel, sin reiniciar el contador. */
+export const MAX_LEVEL_BONUS_EVERY = 5;
 export const ONCHAIN_TIER_SCAN = CORE_LOAN_LEVEL;
 
-/** L1 → 3; L2–9 → 5; L10–999 → 5, 10, 15…; L1000 no sube y acumula; bono extra cada 100. */
+/** L1–500 → 5 solicitudes; L501–1000 → 3; L1000 no sube y acumula; bono extra cada 5 pagos. */
 export function requiredCountForLevel(id: number): number {
   if (id < 1 || id > MAX_LOAN_LEVEL) return 0;
-  if (id <= 1) return 3;
-  if (id < USD100_LEVEL) return 5;
-  return 5 * (id - 9);
+  return id <= 500 ? 5 : 3;
 }
 
-/** Contrato live de 100 niveles: L1 → 3 y el resto → 5. */
+/** Igual en el contrato live de 100 niveles: todas las filas de 1 a 100 piden 5. */
 export function requiredCountForLiveLevel(id: number, maxLevel = MAX_LOAN_LEVEL): number {
-  if (maxLevel <= CORE_LOAN_LEVEL) {
-    if (id < 1 || id > CORE_LOAN_LEVEL) return 0;
-    return id <= 1 ? 3 : 5;
-  }
+  if (id < 1 || id > maxLevel) return 0;
   return requiredCountForLevel(id);
 }
 
@@ -114,7 +107,7 @@ export interface LoanTier {
 
 /** Niveles 1–100: tablas fijas. 101–1000 se generan con la misma fórmula que LoanLadder.sol. */
 export const CORE_LOAN_TIER_ROWS: readonly Omit<LoanTier, 'name' | 'term'>[] = [
-  { id: 1, usdAmount: 1, termDays: 7, requiredCount: 3, interestBps: 10000, installments: 1 },
+  { id: 1, usdAmount: 1, termDays: 7, requiredCount: 5, interestBps: 10000, installments: 1 },
   { id: 2, usdAmount: 2, termDays: 10, requiredCount: 5, interestBps: 9500, installments: 1 },
   { id: 3, usdAmount: 5, termDays: 15, requiredCount: 5, interestBps: 8000, installments: 1 },
   { id: 4, usdAmount: 10, termDays: 20, requiredCount: 5, interestBps: 7000, installments: 1 },

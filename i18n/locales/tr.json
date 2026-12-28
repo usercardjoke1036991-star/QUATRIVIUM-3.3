@@ -366,7 +366,6 @@
   "errActiveLoanDestroy": "Bu cüzdanı yok etmeden önce aktif krediyi ödeyin. Kalan fonlar havuza gider.",
   "errDead": "Bu cüzdan zaten yok edildi. Uygulamada yeni bir hesap oluşturun.",
   "errFounderDestroy": "Kurucu hesap yok edilemez.",
-  "errCooldown48h": "Krediler arasında 48 saat geçmelidir. Bu koşul hesabınıza aittir; fon likiditesine değil.",
   "errInsufficientLiquidity": "Kullanılabilir likidite bu seviyenin tutarını karşılamıyor. Daha düşük bir seviye talep edebilir veya fonun daha fazla nakit almasını bekleyebilirsiniz.",
   "errUnsupportedToken": "Bu token yayımlanan sözleşmede etkin değil.",
   "errTokenMismatch": "Token aktif kredinizle eşleşmiyor.",
@@ -500,11 +499,11 @@
   "hubDonateLead": "Destek.",
   "sectionDonateLead": "Bağış ün ekler.",
   "donateSupportTotal": "Bağışlanan destek",
-  "bonusCatalogLead": "Son düzey 1000’de döngü yinelenebilir: her 100 başvuru 20 000 LUSD bonus kazandırır.",
+  "bonusCatalogLead": "Son düzey 1000’de döngü yinelenebilir: her 5 başvuru 20 000 LUSD bonus kazandırır.",
   "bonusLocked": "Bu seviyeye ulaşana kadar kilitli.",
   "bonusReady": "Talep edilmeye hazır.",
   "bonusClaimed": "Zaten alındı.",
-  "bonusMaxCycle": "1000. seviye bonusunu yeniden almak için bu seviyenin 100 zamanında ödemesini tamamlamalısınız.",
+  "bonusMaxCycle": "1000. seviye bonusunu yeniden almak için bu seviyenin 5 zamanında ödemesini tamamlamalısınız.",
   "bonusMaxCycleLabel": "Bonus döngüsü",
   "openBonuses": "Tüm bonusları görün",
   "donateTitle": "Bağış yap",
@@ -723,7 +722,7 @@
   "guideCanje": "Takas",
   "guideCanjeBody": "500 ağ itibarı ortak fondan 1 LUSD eder. Bağış veya katkı itibarı nakde çevrilemez; seri itibarı Racha'da alınır.",
   "guideBonuses": "Seviye bonusları",
-  "guideBonusesBody": "Her 100 düzeyde, likidite en düşük rezervin üstündeyse fon bonusu olabilir.\nDüzey 100: 400 LUSD\nDüzey 200: 4 000 LUSD\nDüzey 300: 7 000 LUSD\nDüzey 400: 8 500 LUSD\nDüzey 500: 9 000 LUSD\nDüzey 600: 11 500 LUSD\nDüzey 700: 13 500 LUSD\nDüzey 800: 16 000 LUSD\nDüzey 900: 18 000 LUSD\nDüzey 1000: 20 000 LUSD\n1000’de her 100 zamanında ödemede yeniden alınabilir.",
+  "guideBonusesBody": "Her 100 düzeyde, likidite en düşük rezervin üstündeyse fon bonusu olabilir.\nDüzey 100: 400 LUSD\nDüzey 200: 4 000 LUSD\nDüzey 300: 7 000 LUSD\nDüzey 400: 8 500 LUSD\nDüzey 500: 9 000 LUSD\nDüzey 600: 11 500 LUSD\nDüzey 700: 13 500 LUSD\nDüzey 800: 16 000 LUSD\nDüzey 900: 18 000 LUSD\nDüzey 1000: 20 000 LUSD\n1000’de her 5 zamanında ödemede yeniden alınabilir.",
   "guideReserva": "Rezerv",
   "guideReservaBody": "10. düzeyden itibaren LUSD’yi 30 gün kilitleyebilirsiniz, aynı anda bir pozisyon. Vadesinde sermaye hesabınıza döner. O dönem için yılda en fazla %12 tahmini getiri uygulanır.",
   "guideRanks": "Sıralamalar",
@@ -853,5 +852,6 @@
   "resumeAccountLead": "Davet kodu kaydedilmedi. Yoksa boş bırakın.",
   "fameMyNumbersTitle": "Sonuçlarınız",
   "fameDivision": "Bölüm {roman}",
-  "fameMyPlace": "Sıra {place}"
+  "fameMyPlace": "Sıra {place}",
+  "errCooldown24h": "Krediler arasında 24 saat geçmelidir. Bu koşul hesabınıza aittir; fon likiditesine değil."
 }

@@ -13,13 +13,10 @@ contract LoanLadder {
     uint256 public constant CORE_BPS = 800;
     uint256 public constant RATE_DROPS = 394;
 
+    /// @notice 5 solicitudes por nivel del 1 al 500 y 3 del 501 al 1000.
     function requiredCount(uint256 id) external pure returns (uint256) {
         if (id < 1 || id > MAX_NIVEL) return 0;
-        if (id <= 1) return 3;
-        if (id < 10) return 5;
-        unchecked {
-            return 5 * (id - 9);
-        }
+        return id <= 500 ? 5 : 3;
     }
 
     function params(uint256 id) external pure returns (uint256 monto, uint256 plazo, uint256 tasa) {

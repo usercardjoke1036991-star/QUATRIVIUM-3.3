@@ -33,7 +33,7 @@ const es: LegalDoc = {
   terms: sections(
     [
       'El crédito',
-      'El sistema comprende mil niveles que progresan conforme usted paga puntualmente. Solo puede mantener un crédito activo a la vez y, entre el pago que cierra uno y la solicitud del siguiente, deben transcurrir 48 horas. Antes de confirmar, la aplicación le muestra el monto, el plazo y el interés. El alta de 15 LUSD se paga una sola vez.',
+      'El sistema comprende mil niveles que progresan conforme usted paga puntualmente. Solo puede mantener un crédito activo a la vez y, entre el pago que cierra uno y la solicitud del siguiente, deben transcurrir 24 horas. Antes de confirmar, la aplicación le muestra el monto, el plazo y el interés. El alta de 15 LUSD se paga una sola vez.',
     ],
     [
       'Su billetera',
@@ -69,7 +69,7 @@ const en: LegalDoc = {
   terms: sections(
     [
       'Credit',
-      'The system comprises one thousand levels that progress as you pay on time. You can keep only one active credit at a time and, between the payment that closes one and requesting the next, 48 hours must pass. Before confirming, the app shows you the amount, term and interest. The 15 LUSD fee is paid only once.',
+      'The system comprises one thousand levels that progress as you pay on time. You can keep only one active credit at a time and, between the payment that closes one and requesting the next, 24 hours must pass. Before confirming, the app shows you the amount, term and interest. The 15 LUSD fee is paid only once.',
     ],
     [
       'Your wallet',
@@ -105,7 +105,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         '信贷',
-        '系统设有一千个等级，随着您按时付款而提升。同一时间只能保留一笔有效信贷，并且从结清一笔的付款到申请下一笔之间必须经过 48 小时。确认前，应用会向您显示金额、期限和利息。15 LUSD 开通费只支付一次。',
+        '系统设有一千个等级，随着您按时付款而提升。同一时间只能保留一笔有效信贷，并且从结清一笔的付款到申请下一笔之间必须经过 24 小时。确认前，应用会向您显示金额、期限和利息。15 LUSD 开通费只支付一次。',
       ],
       ['您的钱包', '信贷通过应用钱包收取和偿还。提现会发送到您已关联的地址。'],
       [
@@ -137,7 +137,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'ऋण',
-        'सिस्टम में एक हज़ार स्तर हैं जो आपके समय पर भुगतान करने पर आगे बढ़ते हैं। एक समय में केवल एक सक्रिय ऋण रख सकते हैं और एक को बंद करने वाले भुगतान से अगले के अनुरोध के बीच 48 घंटे बीतने चाहिए। पुष्टि से पहले ऐप आपको राशि, अवधि और ब्याज दिखाती है। 15 LUSD का प्रवेश शुल्क केवल एक बार दिया जाता है।',
+        'सिस्टम में एक हज़ार स्तर हैं जो आपके समय पर भुगतान करने पर आगे बढ़ते हैं। एक समय में केवल एक सक्रिय ऋण रख सकते हैं और एक को बंद करने वाले भुगतान से अगले के अनुरोध के बीच 24 घंटे बीतने चाहिए। पुष्टि से पहले ऐप आपको राशि, अवधि और ब्याज दिखाती है। 15 LUSD का प्रवेश शुल्क केवल एक बार दिया जाता है।',
       ],
       [
         'आपका बटुआ',
@@ -172,7 +172,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'الائتمان',
-        'يتألف النظام من ألف مستوى تتقدّم كلما دفعتم في الموعد. لا يمكنكم الاحتفاظ إلا بائتمان نشط واحد في كل مرة، وبين الدفعة التي تغلق واحداً وطلب التالي يجب أن تمرّ 48 ساعة. قبل التأكيد، يعرض لكم التطبيق المبلغ والمدة والفائدة. يُدفع تفعيل 15 LUSD مرة واحدة فقط.',
+        'يتألف النظام من ألف مستوى تتقدّم كلما دفعتم في الموعد. لا يمكنكم الاحتفاظ إلا بائتمان نشط واحد في كل مرة، وبين الدفعة التي تغلق واحداً وطلب التالي يجب أن تمرّ 24 ساعة. قبل التأكيد، يعرض لكم التطبيق المبلغ والمدة والفائدة. يُدفع تفعيل 15 LUSD مرة واحدة فقط.',
       ],
       [
         'محفظتك',
@@ -207,7 +207,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'ঋণ',
-        'ব্যবস্থায় এক হাজার স্তর আছে যা আপনি সময়মতো পরিশোধ করলে এগোয়। একবারে কেবল একটি সক্রিয় ঋণ রাখা যায়, এবং একটিকে বন্ধ করা পরিশোধ থেকে পরের আবেদনের মধ্যে ৪৮ ঘণ্টা পার হতে হবে। নিশ্চিত করার আগে অ্যাপ আপনাকে পরিমাণ, মেয়াদ ও সুদ দেখায়। ১৫ LUSD প্রবেশ ফি একবারই দেওয়া হয়।',
+        'ব্যবস্থায় এক হাজার স্তর আছে যা আপনি সময়মতো পরিশোধ করলে এগোয়। একবারে কেবল একটি সক্রিয় ঋণ রাখা যায়, এবং একটিকে বন্ধ করা পরিশোধ থেকে পরের আবেদনের মধ্যে ২৪ ঘণ্টা পার হতে হবে। নিশ্চিত করার আগে অ্যাপ আপনাকে পরিমাণ, মেয়াদ ও সুদ দেখায়। ১৫ LUSD প্রবেশ ফি একবারই দেওয়া হয়।',
       ],
       [
         'আপনার ওয়ালেট',
@@ -242,7 +242,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'O crédito',
-        'O sistema compreende mil níveis que progridem conforme paga pontualmente. Só pode manter um crédito ativo de cada vez e, entre o pagamento que fecha um e o pedido do seguinte, devem decorrer 48 horas. Antes de confirmar, a aplicação mostra-lhe o montante, o prazo e o juro. A adesão de 15 LUSD paga-se uma única vez.',
+        'O sistema compreende mil níveis que progridem conforme paga pontualmente. Só pode manter um crédito ativo de cada vez e, entre o pagamento que fecha um e o pedido do seguinte, devem decorrer 24 horas. Antes de confirmar, a aplicação mostra-lhe o montante, o prazo e o juro. A adesão de 15 LUSD paga-se uma única vez.',
       ],
       [
         'A sua carteira',
@@ -277,7 +277,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'Кредит',
-        'В системе тысяча уровней, которые продвигаются по мере своевременной оплаты. Одновременно можно держать только один активный кредит, и между платежом, закрывающим один, и запросом следующего должно пройти 48 часов. Перед подтверждением приложение показывает вам сумму, срок и проценты. Вступительный взнос 15 LUSD платится один раз.',
+        'В системе тысяча уровней, которые продвигаются по мере своевременной оплаты. Одновременно можно держать только один активный кредит, и между платежом, закрывающим один, и запросом следующего должно пройти 24 часов. Перед подтверждением приложение показывает вам сумму, срок и проценты. Вступительный взнос 15 LUSD платится один раз.',
       ],
       [
         'Ваш кошелёк',
@@ -312,7 +312,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'قرض',
-        'نظام میں ایک ہزار درجے ہیں جو آپ کے وقت پر ادائیگی کرنے کے ساتھ آگے بڑھتے ہیں۔ ایک وقت میں صرف ایک فعال قرض رکھ سکتے ہیں اور ایک کو بند کرنے والی ادائیگی سے اگلے کی درخواست کے درمیان 48 گھنٹے گزرنے چاہیے۔ تصدیق سے پہلے ایپ آپ کو رقم، مدت اور سود دکھاتی ہے۔ 15 LUSD کا داخلہ صرف ایک بار ادا کیا جاتا ہے۔',
+        'نظام میں ایک ہزار درجے ہیں جو آپ کے وقت پر ادائیگی کرنے کے ساتھ آگے بڑھتے ہیں۔ ایک وقت میں صرف ایک فعال قرض رکھ سکتے ہیں اور ایک کو بند کرنے والی ادائیگی سے اگلے کی درخواست کے درمیان 24 گھنٹے گزرنے چاہیے۔ تصدیق سے پہلے ایپ آپ کو رقم، مدت اور سود دکھاتی ہے۔ 15 LUSD کا داخلہ صرف ایک بار ادا کیا جاتا ہے۔',
       ],
       [
         'آپ کا والیٹ',
@@ -347,7 +347,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'Kredit',
-        'Sistem terdiri dari seribu tingkat yang maju saat Anda membayar tepat waktu. Anda hanya dapat memegang satu kredit aktif pada satu waktu dan, antara pembayaran yang menutup satu dan pengajuan berikutnya, harus berlalu 48 jam. Sebelum mengonfirmasi, aplikasi menampilkan jumlah, jangka waktu, dan bunga. Biaya aktivasi 15 LUSD dibayar satu kali.',
+        'Sistem terdiri dari seribu tingkat yang maju saat Anda membayar tepat waktu. Anda hanya dapat memegang satu kredit aktif pada satu waktu dan, antara pembayaran yang menutup satu dan pengajuan berikutnya, harus berlalu 24 jam. Sebelum mengonfirmasi, aplikasi menampilkan jumlah, jangka waktu, dan bunga. Biaya aktivasi 15 LUSD dibayar satu kali.',
       ],
       [
         'Dompet Anda',
@@ -382,7 +382,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'Le crédit',
-        'Le système comprend mille niveaux qui progressent au fur et à mesure que vous payez ponctuellement. Vous ne pouvez tenir qu’un seul crédit actif à la fois et, entre le paiement qui en clôt un et la demande du suivant, 48 heures doivent s’écouler. Avant de confirmer, l’application vous montre le montant, le délai et l’intérêt. L’activation de 15 LUSD se paie une seule fois.',
+        'Le système comprend mille niveaux qui progressent au fur et à mesure que vous payez ponctuellement. Vous ne pouvez tenir qu’un seul crédit actif à la fois et, entre le paiement qui en clôt un et la demande du suivant, 24 heures doivent s’écouler. Avant de confirmer, l’application vous montre le montant, le délai et l’intérêt. L’activation de 15 LUSD se paie une seule fois.',
       ],
       [
         'Votre portefeuille',
@@ -417,7 +417,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         '与信',
-        'システムは千の等級からなり、お客さまが期限どおりに支払うにつれて進みます。同時に保持できる有効な与信は 1 つだけで、1 つを閉じる支払いから次の申し込みまでの間に 48 時間が経過する必要があります。確認の前に、アプリは金額、期間、利息を表示します。15 LUSD の有効化は一度だけ支払います。',
+        'システムは千の等級からなり、お客さまが期限どおりに支払うにつれて進みます。同時に保持できる有効な与信は 1 つだけで、1 つを閉じる支払いから次の申し込みまでの間に 24 時間が経過する必要があります。確認の前に、アプリは金額、期間、利息を表示します。15 LUSD の有効化は一度だけ支払います。',
       ],
       [
         'お客様のウォレット',
@@ -452,7 +452,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'Der Kredit',
-        'Das System umfasst tausend Stufen, die fortschreiten, während Sie pünktlich zahlen. Sie können nur einen aktiven Kredit gleichzeitig halten, und zwischen der Zahlung, die einen schließt, und dem Antrag auf den nächsten müssen 48 Stunden vergehen. Vor der Bestätigung zeigt Ihnen die App Betrag, Laufzeit und Zinsen. Die Aufnahme von 15 LUSD wird nur einmal gezahlt.',
+        'Das System umfasst tausend Stufen, die fortschreiten, während Sie pünktlich zahlen. Sie können nur einen aktiven Kredit gleichzeitig halten, und zwischen der Zahlung, die einen schließt, und dem Antrag auf den nächsten müssen 24 Stunden vergehen. Vor der Bestätigung zeigt Ihnen die App Betrag, Laufzeit und Zinsen. Die Aufnahme von 15 LUSD wird nur einmal gezahlt.',
       ],
       [
         'Ihre Wallet',
@@ -487,7 +487,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         '신용',
-        '시스템은 천 개의 등급으로 이루어지며 회원님이 제때 지불함에 따라 진행됩니다. 한 번에 하나의 활성 신용만 유지할 수 있고, 하나를 닫는 지불과 다음 신청 사이에는 48시간이 지나야 합니다. 확인 전에 앱은 금액, 기간, 이자를 보여 줍니다. 15 LUSD 활성화는 한 번만 지불합니다.',
+        '시스템은 천 개의 등급으로 이루어지며 회원님이 제때 지불함에 따라 진행됩니다. 한 번에 하나의 활성 신용만 유지할 수 있고, 하나를 닫는 지불과 다음 신청 사이에는 24시간이 지나야 합니다. 확인 전에 앱은 금액, 기간, 이자를 보여 줍니다. 15 LUSD 활성화는 한 번만 지불합니다.',
       ],
       ['귀하의 지갑', '신용은 앱 지갑에서 받고 갚습니다. 출금은 연결한 주소로 보내집니다.'],
       [
@@ -519,7 +519,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'Kredi',
-        'Sistem, zamanında ödedikçe ilerleyen bin düzeyden oluşur. Aynı anda yalnızca bir etkin kredi tutabilirsiniz ve birini kapatan ödemeden sonrakinin talebine kadar 48 saat geçmelidir. Onaylamadan önce uygulama size tutarı, süreyi ve faizi gösterir. 15 LUSD giriş ücreti yalnızca bir kez ödenir.',
+        'Sistem, zamanında ödedikçe ilerleyen bin düzeyden oluşur. Aynı anda yalnızca bir etkin kredi tutabilirsiniz ve birini kapatan ödemeden sonrakinin talebine kadar 24 saat geçmelidir. Onaylamadan önce uygulama size tutarı, süreyi ve faizi gösterir. 15 LUSD giriş ücreti yalnızca bir kez ödenir.',
       ],
       [
         'Cüzdanınız',
@@ -554,7 +554,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'Tín dụng',
-        'Hệ thống gồm một nghìn cấp tiến triển khi quý vị thanh toán đúng hạn. Quý vị chỉ có thể giữ một khoản tín dụng đang hoạt động mỗi lúc và, giữa lần thanh toán đóng một khoản và yêu cầu khoản tiếp theo, phải trôi qua 48 giờ. Trước khi xác nhận, ứng dụng hiển thị cho quý vị số tiền, thời hạn và lãi. Phí vào 15 LUSD chỉ được trả một lần.',
+        'Hệ thống gồm một nghìn cấp tiến triển khi quý vị thanh toán đúng hạn. Quý vị chỉ có thể giữ một khoản tín dụng đang hoạt động mỗi lúc và, giữa lần thanh toán đóng một khoản và yêu cầu khoản tiếp theo, phải trôi qua 24 giờ. Trước khi xác nhận, ứng dụng hiển thị cho quý vị số tiền, thời hạn và lãi. Phí vào 15 LUSD chỉ được trả một lần.',
       ],
       [
         'Ví của bạn',
@@ -589,7 +589,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
     terms: sections(
       [
         'Il credito',
-        'Il sistema comprende mille livelli che avanzano man mano che paga puntualmente. Può tenere un solo credito attivo alla volta e, tra il pagamento che ne chiude uno e la richiesta del successivo, devono trascorrere 48 ore. Prima di confermare, l’applicazione le mostra importo, durata e interesse. L’attivazione di 15 LUSD si paga una sola volta.',
+        'Il sistema comprende mille livelli che avanzano man mano che paga puntualmente. Può tenere un solo credito attivo alla volta e, tra il pagamento che ne chiude uno e la richiesta del successivo, devono trascorrere 24 ore. Prima di confermare, l’applicazione le mostra importo, durata e interesse. L’attivazione di 15 LUSD si paga una sola volta.',
       ],
       [
         'Il suo portafoglio',

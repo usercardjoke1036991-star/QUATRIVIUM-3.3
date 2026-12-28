@@ -4,9 +4,7 @@ const { deployProtocol, seedPool, registerAndFund, assertNavInvariant } = requir
 
 function requiredCountPlanned(id) {
   if (id < 1 || id > 1000) return 0;
-  if (id <= 1) return 3;
-  if (id < 10) return 5;
-  return 5 * (id - 9);
+  return id <= 500 ? 5 : 3;
 }
 
 const HITO_USDT = {
@@ -49,17 +47,19 @@ async function deployHarness() {
 }
 
 describe('QuatriviumLeveling - hermano de solicitudes', function () {
-  it('adds 5 required loans per level after $100', async () => {
+  it('asks for 5 loans per level up to 500 and 3 from 501 to 1000', async () => {
     const Factory = await ethers.getContractFactory('QuatriviumLeveling');
     const leveling = await Factory.deploy();
-    expect(await leveling.requiredCount(1)).to.equal(3n);
+    expect(await leveling.requiredCount(1)).to.equal(5n);
     expect(await leveling.requiredCount(9)).to.equal(5n);
     expect(await leveling.requiredCount(10)).to.equal(5n);
-    expect(await leveling.requiredCount(11)).to.equal(10n);
-    expect(await leveling.requiredCount(100)).to.equal(455n);
-    expect(await leveling.requiredCount(101)).to.equal(460n);
-    expect(await leveling.requiredCount(999)).to.equal(4950n);
-    expect(await leveling.requiredCount(1000)).to.equal(4955n);
+    expect(await leveling.requiredCount(11)).to.equal(5n);
+    expect(await leveling.requiredCount(100)).to.equal(5n);
+    expect(await leveling.requiredCount(101)).to.equal(5n);
+    expect(await leveling.requiredCount(500)).to.equal(5n);
+    expect(await leveling.requiredCount(501)).to.equal(3n);
+    expect(await leveling.requiredCount(999)).to.equal(3n);
+    expect(await leveling.requiredCount(1000)).to.equal(3n);
     expect(await leveling.bonoDeHito(100)).to.equal(bonusOf(100));
     expect(await leveling.bonoDeHito(200)).to.equal(bonusOf(200));
     expect(await leveling.bonoDeHito(1000)).to.equal(ethers.parseUnits('20000', 18));
@@ -84,7 +84,7 @@ describe('QuatriviumLeveling - hermano de solicitudes', function () {
     expect(await leveling.siguienteHito(900, 1000)).to.equal(1000n);
     expect(await leveling.siguienteHito(1000, 1000)).to.equal(0n);
     expect(await leveling.DIVISION_SIZE()).to.equal(100n);
-    expect(await leveling.L1000_BONO_CADA()).to.equal(100n);
+    expect(await leveling.L1000_BONO_CADA()).to.equal(5n);
     expect(
       await leveling.presupuestoPremioMensual(
         ethers.parseUnits('400', 18),
@@ -209,7 +209,7 @@ describe('QuatriviumCredit - bono de hito cada 100 niveles', function () {
     expect(await contract.hitoCobrado(user.address)).to.equal(0n);
   });
 
-  it('lets the max-level bonus be claimed again every 100 on-time loans without resetting the count', async () => {
+  it('lets the max-level bonus be claimed again every 5 on-time loans without resetting the count', async () => {
     const { token, contract, owner, user, tokenAddr, contractAddr } = await deployHarness();
     await seedPool(token, contract, owner, '8000');
     await token.mint(owner.address, ethers.parseUnits('150000', 18));
@@ -224,12 +224,12 @@ describe('QuatriviumCredit - bono de hito cada 100 niveles', function () {
 
     const [monto] = await contract.niveles(1000);
     const now = (await ethers.provider.getBlock('latest')).timestamp;
-    await contract.forceSolicitudes(user.address, 99);
+    await contract.forceSolicitudes(user.address, 4);
     await contract.forceLoanClock(user.address, monto, now + 3600);
     await contract.forcePagoATiempo(user.address);
     expect(await contract.hitoCobrado(user.address)).to.equal(900n);
     const progress = await contract.obtenerProgresoUsuario(user.address);
-    expect(progress[1]).to.equal(100n);
+    expect(progress[1]).to.equal(5n);
 
     await expect(contract.connect(user).cobrarBonoHito(tokenAddr))
       .to.emit(contract, 'BonoHitoPagado')

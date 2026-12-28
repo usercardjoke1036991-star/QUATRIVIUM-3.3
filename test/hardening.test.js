@@ -60,7 +60,7 @@ describe('QuatriviumCredit - hardening', function () {
     await seedPool(token, contract, owner, '500');
     await registerAndFund(token, contract, user, '20');
 
-    for (let i = 0; i < 3; i += 1) {
+    for (let i = 0; i < 5; i += 1) {
       if (i > 0) await advanceCooldown();
       await contract.connect(user).solicitarPrestamo(tokenAddr, 0);
       const debt = await contract.obtenerDeuda(user.address);
