@@ -41,9 +41,6 @@ export const LanguageWelcome: React.FC<{ children: React.ReactNode }> = ({ child
         <AppText style={[styles.title, { color: colors.text, textAlign: align }]}>
           {t('chooseLanguage')}
         </AppText>
-        <AppText style={[styles.lead, { color: colors.textMuted, textAlign: align }]}>
-          {t('chooseLanguageLead')}
-        </AppText>
         {LANGUAGES.map((item) => {
           const active = item.code === lang;
           return (

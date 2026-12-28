@@ -15,8 +15,7 @@ export function PasswordRulesHint({ value }: PasswordRulesHintProps) {
   const flags = passwordRuleFlags(value);
   const rows: { ok: boolean; label: string; info?: boolean }[] = [
     { ok: flags.min, label: t('passwordRuleMin') },
-    { ok: true, label: t('passwordRuleNoSpace'), info: true },
-    { ok: true, label: t('passwordRuleMax'), info: true },
+    { ok: flags.max, label: t('passwordRuleMax') },
     { ok: flags.upper, label: t('passwordRuleUpper') },
     { ok: flags.number, label: t('passwordRuleNumber') },
     { ok: flags.symbol, label: t('passwordRuleSymbol') },

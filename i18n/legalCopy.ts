@@ -23,7 +23,7 @@ const es: LegalDoc = {
     ],
     [
       'Información registrada en la red',
-      'Sus créditos, su reputación, sus invitaciones y sus bloqueos de Reserva quedan registrados en la red pública, donde son visibles.',
+      'Sus créditos, fama, referidos y sus depósitos a plazo fijo en la aplicación quedan registrados en la red pública.',
     ],
     [
       'Permisos',
@@ -41,7 +41,7 @@ const es: LegalDoc = {
     ],
     [
       'Pagos y retrasos',
-      'Si no paga dentro del plazo, 48 horas después del vencimiento el crédito podrá cerrarse como impagado. La deuda permanecerá pendiente y no podrá solicitar un nuevo crédito hasta saldarla. Dispone de 30 días desde el vencimiento para pagar sin afectar su reputación. Transcurrido ese plazo, se descontarán 200 puntos una sola vez y, por cada día adicional sin pago, 10 puntos por nivel.',
+      'Si no paga dentro del plazo, la deuda queda vencida: no podrá solicitar un nuevo crédito hasta saldarla y ese pago no cuenta para subir de nivel. Dispone de 30 días desde el vencimiento para pagar sin afectar su reputación. Transcurrido ese plazo, el préstamo podrá darse por impagado en la contabilidad (la deuda no se borra), se retienen sus comisiones y bonos de red y se descontarán 200 puntos una sola vez y, por cada día adicional sin pago, 10 puntos por nivel.',
     ],
     [
       'Invitaciones, bonos, fondo y Reserva',

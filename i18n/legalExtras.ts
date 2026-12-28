@@ -50,15 +50,15 @@ const docs: Record<Lang, ExtraDoc> = {
   es: sections(
     [
       'Datos en este teléfono y en la red pública',
-      'La frase de 24 palabras es la llave de su cuenta. Queda en el respaldo que usted haga; no se escribe en la red. PIN, huella y contraseña solo desbloquean este teléfono. Las direcciones, el crédito, la reputación, las invitaciones y los bloqueos de Reserva quedan en la red pública. La foto de perfil puede permanecer en este teléfono; no se envía a nuestros archivos.',
+      'La frase de 24 palabras es la llave de su cuenta. Solo usted la conoce; conviene que la guarde en un lugar seguro. Las direcciones quedan en la red pública, donde son visibles. La foto de perfil no se envía a ningún servidor.',
     ],
     [
-      'Permisos y terceros',
-      'La aplicación puede solicitar acceso a la galería para la foto de perfil, a las notificaciones para los avisos de pago y a la biometría para desbloquear este teléfono. Si vincula una billetera externa, también rigen las políticas de ese servicio y de su capa de conexión. No vendemos sus datos, no leemos su agenda para cobrar y no utilizamos su ubicación para aprobar un crédito.',
+      'Terceros',
+      'Si vincula una billetera externa, también rigen las políticas de ese servicio y de su capa de conexión. No vendemos sus datos, no leemos su agenda para cobrar y no utilizamos su ubicación para aprobar un crédito.',
     ],
     [
       'Conservación, menores y derechos',
-      'Los datos locales y el registro de avisos se conservan únicamente mientras la cuenta los necesite. Lo escrito en la red pública no se puede borrar. El servicio es solo para mayores de 18 años. No atendemos a menores a sabiendas.',
+      'Los datos locales y el registro de avisos se conservan únicamente mientras la cuenta los necesite. Lo escrito en la red pública es inmutable. El servicio es solo para mayores de 18 años.',
     ],
     [
       'Cambios de esta política',
@@ -66,15 +66,15 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Reserva',
-      'Reserva permite bloquear LUSD durante 30 días. El monto bloqueado vuelve a su cuenta al terminar el periodo. Si la provisión de Reserva dispone de fondos, podrá añadirse un rendimiento estimado de hasta el 12 % anual sobre esos días; dicho rendimiento no está garantizado y puede ser cero. Reserva no es un depósito bancario, ni un plazo fijo, ni un producto de inversión. Se puede bloquear desde el nivel 10.',
+      'Reserva permite bloquear LUSD durante 30 días. El monto bloqueado vuelve a su cuenta al terminar el periodo. Reserva no es un depósito bancario. Se puede bloquear desde el nivel 10.',
     ],
     [
       'Fondo común y donaciones',
       'El LUSD que ingresa al fondo común permanece allí de forma inmutable para financiar los créditos. Aportar o donar no constituye un producto que pueda retirarse. Donar es voluntario: se destina al fondo del proyecto para su crecimiento y no entra al fondo común. No hay compras dentro de la aplicación: el valor se mueve en la red pública.',
     ],
     [
-      'Riesgos y la ley de su país',
-      'LUSD y las comisiones de red pueden cambiar de valor. Las transferencias en la red son inmutables. Si pierde la frase de respaldo, pierde el acceso a su cuenta. Quatrivium Finance brinda el puente de acceso; el protocolo se ejecuta en la red. El crédito, los referidos y Reserva pueden estar regulados en el país donde usted reside. Usted es responsable de usar la aplicación únicamente donde esté permitido. Estos textos son informativos; no constituyen una licencia, no son asesoría legal y no garantizan que el servicio esté autorizado en todos los países.',
+      'La ley de su país',
+      'Las transferencias en la red son inmutables. Si pierde la frase de respaldo, pierde el acceso a su cuenta. Quatrivium Finance brinda el puente de acceso; el protocolo se ejecuta en la red. El crédito, los referidos y Reserva pueden estar regulados en el país donde usted reside. Usted es responsable de usar la aplicación únicamente donde esté permitido. Estos textos son informativos; no constituyen una licencia, no son asesoría legal y no garantizan que el servicio esté autorizado en todos los países.',
     ],
     [
       'Límites del servicio',

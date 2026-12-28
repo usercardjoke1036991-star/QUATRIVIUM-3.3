@@ -1183,11 +1183,10 @@ export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
             ) : (
               <AppIcon name="lock" size={28} color={colors.primary} />
             )}
-            <AppText style={[styles.title, { color: colors.text }]}>
-              {sessionReady
-                ? t('saveSession')
-                : welcomeStage
-                  ? t('welcomeTitle')
+            {welcomeStage ? null : (
+              <AppText style={[styles.title, { color: colors.text }]}>
+                {sessionReady
+                  ? t('saveSession')
                   : restoreStage
                     ? t(signInOnDevice ? 'signIn' : 'restoreAccount')
                     : publicIdentityStage
@@ -1199,43 +1198,46 @@ export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
                           : askingSignIn
                             ? t('signIn')
                             : t('lockUnlock')}
-            </AppText>
-            <AppText style={[styles.lead, { color: colors.textMuted }]}>
-              {sessionTaken
-                ? t('sessionOpenedElsewhere')
-                : sessionReady
-                  ? t('saveSessionLead')
-                  : welcomeStage
-                    ? t(deviceClaimed ? 'deviceAlreadyBoundLead' : 'welcomeLead')
-                    : restoreStage
-                      ? t(
-                          signInOnDevice
-                            ? 'signInOnDeviceLead'
-                            : deviceClaimed
-                              ? 'deviceReinstallLead'
-                              : 'restoreAccountLead'
-                        )
-                      : publicIdentityStage
-                        ? t('publicIdentityLead')
-                        : phraseRevealStage
-                          ? t('createPhraseLead')
-                          : credentialsStage
-                            ? t('createCredentialsLead')
-                            : askingSignIn && !signInExtra
-                              ? t('signInLead')
-                              : lockMs > 0
-                                ? t(
-                                    lockWaitCopy(lockMs)?.key || 'lockCooldown',
-                                    lockWaitCopy(lockMs)?.vars
-                                  )
-                                : unlockMode === 'password'
-                                  ? t('lockUnlockLeadPassword')
-                                  : unlockMode === 'authenticator'
-                                    ? t('lockUnlockLeadAuth')
-                                    : unlockMode === 'biometric'
-                                      ? t('lockBiometric')
-                                      : t('lockUnlockLead')}
-            </AppText>
+              </AppText>
+            )}
+            {welcomeStage && !deviceClaimed ? null : (
+              <AppText style={[styles.lead, { color: colors.textMuted }]}>
+                {sessionTaken
+                  ? t('sessionOpenedElsewhere')
+                  : sessionReady
+                    ? t('saveSessionLead')
+                    : welcomeStage
+                      ? t('deviceAlreadyBoundLead')
+                      : restoreStage
+                        ? t(
+                            signInOnDevice
+                              ? 'signInOnDeviceLead'
+                              : deviceClaimed
+                                ? 'deviceReinstallLead'
+                                : 'restoreAccountLead'
+                          )
+                        : publicIdentityStage
+                          ? t('publicIdentityLead')
+                          : phraseRevealStage
+                            ? t('createPhraseLead')
+                            : credentialsStage
+                              ? t('createCredentialsLead')
+                              : askingSignIn && !signInExtra
+                                ? t('signInLead')
+                                : lockMs > 0
+                                  ? t(
+                                      lockWaitCopy(lockMs)?.key || 'lockCooldown',
+                                      lockWaitCopy(lockMs)?.vars
+                                    )
+                                  : unlockMode === 'password'
+                                    ? t('lockUnlockLeadPassword')
+                                    : unlockMode === 'authenticator'
+                                      ? t('lockUnlockLeadAuth')
+                                      : unlockMode === 'biometric'
+                                        ? t('lockBiometric')
+                                        : t('lockUnlockLead')}
+              </AppText>
+            )}
             {!phraseRevealStage &&
             !credentialsStage &&
             !welcomeStage &&
