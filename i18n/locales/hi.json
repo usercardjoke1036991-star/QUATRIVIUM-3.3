@@ -810,6 +810,7 @@
   "linkWalletAddressLabel": "आपके बाहरी वॉलेट का पता",
   "linkWalletAddressInvalid": "पता अमान्य है। यह 0x से शुरू होना चाहिए और इसमें 42 अक्षर होने चाहिए।",
   "linkWalletAddressSelf": "वह ऐप्लिकेशन का पता है। अपने बाहरी वॉलेट का पता लिखें।",
+  "linkWalletExternal": "बाहरी वॉलेट",
   "linkTestStart": "सत्यापन राशि बनाएं",
   "linkTestSend": "संकेतित वॉलेट से ऐप वॉलेट को बिल्कुल यही राशि भेजें। आपके पास {minutes} मिनट हैं।",
   "linkTestCopyAmount": "राशि कॉपी करें",

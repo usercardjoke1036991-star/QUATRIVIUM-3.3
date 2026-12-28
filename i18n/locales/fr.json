@@ -810,6 +810,7 @@
   "linkWalletAddressLabel": "Adresse de votre portefeuille externe",
   "linkWalletAddressInvalid": "Adresse non valide. Elle doit commencer par 0x et compter 42 caractères.",
   "linkWalletAddressSelf": "C’est l’adresse de l’application. Écrivez celle de votre portefeuille externe.",
+  "linkWalletExternal": "Portefeuille externe",
   "linkTestStart": "Générer un montant de vérification",
   "linkTestSend": "Envoyez ce montant exact vers le portefeuille de l'app, depuis le portefeuille indiqué. Vous avez {minutes} minutes.",
   "linkTestCopyAmount": "Copier le montant",

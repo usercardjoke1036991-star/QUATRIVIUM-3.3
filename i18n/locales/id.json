@@ -810,6 +810,7 @@
   "linkWalletAddressLabel": "Alamat dompet eksternal Anda",
   "linkWalletAddressInvalid": "Alamat tidak valid. Harus diawali 0x dan terdiri dari 42 karakter.",
   "linkWalletAddressSelf": "Itu alamat aplikasi. Tulis alamat dompet eksternal Anda.",
+  "linkWalletExternal": "Dompet eksternal",
   "linkTestStart": "Buat jumlah verifikasi",
   "linkTestSend": "Kirim jumlah persis ini ke dompet aplikasi dari dompet yang Anda isi. Anda punya {minutes} menit.",
   "linkTestCopyAmount": "Salin jumlah",

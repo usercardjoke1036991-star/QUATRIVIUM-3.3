@@ -810,6 +810,7 @@
   "linkWalletAddressLabel": "Endereço da sua carteira externa",
   "linkWalletAddressInvalid": "Endereço inválido. Deve começar por 0x e ter 42 caracteres.",
   "linkWalletAddressSelf": "Esse é o endereço da aplicação. Escreva o da sua carteira externa.",
+  "linkWalletExternal": "Carteira externa",
   "linkTestStart": "Gerar quantia de verificação",
   "linkTestSend": "Envie esta quantia exata para a carteira do app, a partir da carteira que indicou. Tem {minutes} minutos.",
   "linkTestCopyAmount": "Copiar valor",

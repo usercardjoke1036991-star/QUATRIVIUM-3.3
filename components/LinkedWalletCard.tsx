@@ -39,7 +39,7 @@ export function LinkedWalletCard({ internalWallet, compact = false }: LinkedWall
         { borderColor: colors.border, backgroundColor: colors.surface },
       ]}
     >
-      <AppText style={[styles.title, { color: colors.text }]}>{t('wallet')}</AppText>
+      <AppText style={[styles.title, { color: colors.text }]}>{t('linkWalletExternal')}</AppText>
       <AppText style={[styles.meta, { color: colors.textMuted }]}>
         {t('linkWalletNetworkLive')}
       </AppText>

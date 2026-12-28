@@ -810,6 +810,7 @@
   "linkWalletAddressLabel": "عنوان محفظتك الخارجية",
   "linkWalletAddressInvalid": "العنوان غير صالح. يجب أن يبدأ بـ 0x وأن يتكون من 42 حرفًا.",
   "linkWalletAddressSelf": "هذا عنوان التطبيق. اكتب عنوان محفظتك الخارجية.",
+  "linkWalletExternal": "محفظة خارجية",
   "linkTestStart": "إنشاء مبلغ التحقق",
   "linkTestSend": "أرسل هذا المبلغ الدقيق إلى محفظة التطبيق من المحفظة التي أدخلتها. لديك {minutes} دقيقة.",
   "linkTestCopyAmount": "نسخ المبلغ",

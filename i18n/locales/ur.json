@@ -810,6 +810,7 @@
   "linkWalletAddressLabel": "آپ کے بیرونی والیٹ کا پتہ",
   "linkWalletAddressInvalid": "پتہ درست نہیں۔ یہ 0x سے شروع ہونا چاہیے اور اس میں 42 حروف ہونے چاہییں۔",
   "linkWalletAddressSelf": "یہ ایپلیکیشن کا پتہ ہے۔ اپنے بیرونی والٹ کا پتہ لکھیں۔",
+  "linkWalletExternal": "بیرونی والٹ",
   "linkTestStart": "تصدیقی رقم بنائیں",
   "linkTestSend": "درج کیے گئے والٹ سے ایپ والٹ کو بالکل یہی رقم بھیجیں۔ آپ کے پاس {minutes} منٹ ہیں۔",
   "linkTestCopyAmount": "رقم کاپی کریں",

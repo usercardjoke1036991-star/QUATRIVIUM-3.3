@@ -810,6 +810,7 @@
   "linkWalletAddressLabel": "您的外部钱包地址",
   "linkWalletAddressInvalid": "地址无效。必须以 0x 开头，共 42 个字符。",
   "linkWalletAddressSelf": "这是应用程序的地址。请填写您外部钱包的地址。",
+  "linkWalletExternal": "外部钱包",
   "linkTestStart": "生成验证金额",
   "linkTestSend": "请从您填写的钱包向应用钱包发送这个准确金额。您有 {minutes} 分钟。",
   "linkTestCopyAmount": "复制金额",

@@ -810,6 +810,7 @@
   "linkWalletAddressLabel": "Adresse Ihrer externen Wallet",
   "linkWalletAddressInvalid": "Ungültige Adresse. Sie muss mit 0x beginnen und 42 Zeichen haben.",
   "linkWalletAddressSelf": "Das ist die Adresse der Anwendung. Schreiben Sie die Ihres externen Wallets.",
+  "linkWalletExternal": "Externe Wallet",
   "linkTestStart": "Prüfbetrag erzeugen",
   "linkTestSend": "Senden Sie genau diesen Betrag von der angegebenen Wallet an die App-Wallet. Sie haben {minutes} Minuten.",
   "linkTestCopyAmount": "Betrag kopieren",

@@ -810,6 +810,7 @@
   "linkWalletAddressLabel": "外部ウォレットのアドレス",
   "linkWalletAddressInvalid": "アドレスが正しくありません。0x で始まる 42 文字である必要があります。",
   "linkWalletAddressSelf": "それはアプリのアドレスです。外部ウォレットのアドレスを入力してください。",
+  "linkWalletExternal": "外部ウォレット",
   "linkTestStart": "確認金額を作成",
   "linkTestSend": "指定したウォレットからアプリウォレットへ、この正確な金額を送金してください。残り {minutes} 分です。",
   "linkTestCopyAmount": "金額をコピー",

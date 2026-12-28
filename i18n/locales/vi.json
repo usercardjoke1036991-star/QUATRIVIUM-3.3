@@ -810,6 +810,7 @@
   "linkWalletAddressLabel": "Địa chỉ ví ngoài của bạn",
   "linkWalletAddressInvalid": "Địa chỉ không hợp lệ. Địa chỉ phải bắt đầu bằng 0x và có 42 ký tự.",
   "linkWalletAddressSelf": "Đó là địa chỉ của ứng dụng. Hãy ghi địa chỉ ví bên ngoài của bạn.",
+  "linkWalletExternal": "Ví bên ngoài",
   "linkTestStart": "Tạo số tiền xác minh",
   "linkTestSend": "Gửi đúng số tiền này từ ví bạn đã nhập đến ví của ứng dụng. Bạn có {minutes} phút.",
   "linkTestCopyAmount": "Sao chép số tiền",

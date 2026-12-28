@@ -810,6 +810,7 @@
   "linkWalletAddressLabel": "আপনার বাহ্যিক ওয়ালেটের ঠিকানা",
   "linkWalletAddressInvalid": "ঠিকানাটি সঠিক নয়। এটি 0x দিয়ে শুরু হতে হবে এবং 42 অক্ষরের হতে হবে।",
   "linkWalletAddressSelf": "এটি অ্যাপ্লিকেশনের ঠিকানা। আপনার বাইরের ওয়ালেটের ঠিকানা লিখুন।",
+  "linkWalletExternal": "বাইরের ওয়ালেট",
   "linkTestStart": "যাচাই পরিমাণ তৈরি করুন",
   "linkTestSend": "উল্লেখ করা ওয়ালেট থেকে অ্যাপ ওয়ালেটে ঠিক এই পরিমাণ পাঠান। আপনার {minutes} মিনিট আছে।",
   "linkTestCopyAmount": "পরিমাণ কপি করুন",

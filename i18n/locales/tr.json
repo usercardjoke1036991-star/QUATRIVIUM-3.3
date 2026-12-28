@@ -810,6 +810,7 @@
   "linkWalletAddressLabel": "Harici cüzdan adresiniz",
   "linkWalletAddressInvalid": "Geçersiz adres. 0x ile başlamalı ve 42 karakter olmalıdır.",
   "linkWalletAddressSelf": "Bu uygulamanın adresi. Harici cüzdanınızın adresini yazın.",
+  "linkWalletExternal": "Harici cüzdan",
   "linkTestStart": "Doğrulama tutarı oluştur",
   "linkTestSend": "Belirttiğiniz cüzdandan uygulama cüzdanına tam olarak bu tutarı gönderin. {minutes} dakikanız var.",
   "linkTestCopyAmount": "Tutarı kopyala",
