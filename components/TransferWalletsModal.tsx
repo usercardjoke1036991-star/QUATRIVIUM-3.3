@@ -291,6 +291,7 @@ export const TransferWalletsModal: React.FC<TransferWalletsModalProps> = ({
           <AppText style={[styles.chipText, { color: colors.text }]}>ETH</AppText>
         </TouchableOpacity>
       </View>
+      <AppText style={[styles.meta, { color: colors.text }]}>{t('amount')}</AppText>
       <AppTextInput
         value={amount}
         onChangeText={setAmount}
