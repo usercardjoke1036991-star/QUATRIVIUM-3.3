@@ -674,7 +674,7 @@
   "canjeLead": "Donar o aportar suma fama de perfil, pero no es canjeable. Solo la fama de red se convierte en LUSD.",
   "canjeHow": "Donar o aportar da {fameUsdt} de fama por cada 1 LUSD, sin canje. La fama de red se convierte: {rate} de fama = 1 LUSD.",
   "canjeRedeemed": "Ya convertida: {points}",
-  "canjeLegacy": "El canje de fama aún no está disponible en esta red.",
+  "canjeLegacy": "Todavía no puede canjear: revise las condiciones.",
   "canjeAmount": "Importe a convertir",
   "canjeNeed": "Le faltan {points} de fama para este importe",
   "canjeNeedPoints": "Fama disponible insuficiente.",
@@ -683,7 +683,7 @@
   "hubCanje": "Canje",
   "hubCanjeLead": "Convierta fama de red en LUSD.",
   "sectionCanje": "Canje de fama",
-  "sectionCanjeLead": "500 de fama de red equivalen a 1 LUSD del fondo común. La fama, al ser canjeada, no desaparece: su único valor queda para la acumulación del ranking y será visible allí y en su perfil.",
+  "sectionCanjeLead": "Con 500 de fama de su red de referidos puede canjear 1 LUSD del fondo común. La fama se suma y puede verla en su clasificación y en su perfil. Por cada LUSD que done o aporte se le otorgan 100 de fama.",
   "canjeSuccess": "Conversión realizada.",
   "reservaLockOnce": "Solo puede mantener una posición activa. Al confirmar Inmovilizar, el capital queda retenido 30 días; no podrá abrir otra Reserva hasta desbloquear. Al vencimiento podrá restituir el dinero principal o renovar la misma posición.",
   "reservaCommissionLead": "Mientras la posición esté activa, las comisiones de su línea generacional pueden incorporar un extra. Ese extra se paga desde el fondo de préstamos. El porcentaje depende del capital inmovilizado:",
@@ -735,7 +735,7 @@
   "guidePoolBody": "Es el fondo que financia los préstamos. Financia créditos, canjes, bonos y el extra de Reserva.",
   "canjeViaCaja": "Fama por donar o aportar (no canjeable): {points}",
   "canjeViaRed": "Fama de red: {points}",
-  "canjeViaRacha": "Fama de racha: {points}. Se cobra en Racha.",
+  "canjeViaRacha": "Fama de racha: {points}. Se reclama en Racha.",
   "canjeRedAvailable": "Red disponible para cambiar: {points}",
   "rachaClaimDay": "Cobrar {days} días · {amount}",
   "rachaDayClaimed": "Ya cobrado: {days} días · {amount}",
@@ -830,7 +830,7 @@
   "errRateChanged": "La tasa de interés cambió. Vuelva a intentar para ver la tasa nueva.",
   "canjeCondTitle": "Condiciones para canjear",
   "canjeCondAlta": "Alta pagada",
-  "canjeCondNivel1": "Nivel 1 pagado",
+  "canjeCondNivel1": "Registro en la red completo",
   "canjeCondLimpio": "Sin mora, congelado ni vencido",
   "canjeCondFama": "Mínimo 500 de fama (múltiplo de 500)",
   "canjeCondBlocked": "Falta una condición para canjear.",
@@ -870,5 +870,6 @@
   "fameClaimedOther": "Recompensa cobrada para otro",
   "selloVencidoNote": "El sello de primera venció a los 7 días sin usarse: esa 1 LUSD vuelve a la caja general.",
   "selloLiberarBtn": "Liberar sello vencido",
-  "selloLiberarDone": "Sello liberado"
+  "selloLiberarDone": "Sello liberado",
+  "canjeMax": "Máximo a convertir: {amount}"
 }

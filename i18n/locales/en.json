@@ -870,5 +870,6 @@
   "fameClaimedOther": "Reward claimed for another",
   "selloVencidoNote": "The first seal expired after 7 days unused: that 1 LUSD goes back to the general pool.",
   "selloLiberarBtn": "Release expired seal",
-  "selloLiberarDone": "Seal released"
+  "selloLiberarDone": "Seal released",
+  "canjeMax": "Maximum to convert: {amount}"
 }

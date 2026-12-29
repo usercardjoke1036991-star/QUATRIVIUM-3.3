@@ -870,5 +870,6 @@
   "fameClaimedOther": "Recompensa cobrada para otro",
   "selloVencidoNote": "El sello de primera venció a los 7 días sin usarse: esa 1 LUSD vuelve a la caja general.",
   "selloLiberarBtn": "Liberar sello vencido",
-  "selloLiberarDone": "Sello liberado"
+  "selloLiberarDone": "Sello liberado",
+  "canjeMax": "Máximo a convertir: {amount}"
 }

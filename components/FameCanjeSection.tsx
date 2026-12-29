@@ -3,7 +3,6 @@ import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-nat
 import {
   CANJE_LUSD_BUTTONS,
   FAMA_CANJE_POR_LUSD,
-  FAMA_PER_LUSD,
   famaNeededForUsdt,
   maxCanjeUsdt,
 } from '../constants/fama';
@@ -67,7 +66,6 @@ export function FameCanjeSection({
 
   return (
     <View style={styles.stack}>
-      <AppText style={[styles.lead, { color: colors.textMuted }]}>{t('canjeLead')}</AppText>
       <AppText style={[styles.meta, { color: colors.textMuted }]}>{t('canjeCondTitle')}</AppText>
       <View style={styles.stack}>
         {conditions.map((condition) => (
@@ -82,12 +80,6 @@ export function FameCanjeSection({
       {!conditionsOk ? (
         <AppText style={[styles.warn, { color: colors.warnText }]}>{t('canjeCondBlocked')}</AppText>
       ) : null}
-      <AppText style={[styles.meta, { color: colors.textMuted }]}>
-        {t('canjeHow', {
-          fameUsdt: String(FAMA_PER_LUSD),
-          rate: String(FAMA_CANJE_POR_LUSD),
-        })}
-      </AppText>
       <AppText style={[styles.stat, { color: colors.text }]}>
         {t('canjeViaCaja', { points: String(famaVisible) })}
       </AppText>
@@ -164,7 +156,7 @@ export function FameCanjeSection({
       ) : null}
       {maxUsdt > 0 ? (
         <AppText style={[styles.meta, { color: colors.textMuted }]}>
-          {t('canjeButton', { amount: formatUSD(maxUsdt) })}
+          {t('canjeMax', { amount: formatUSD(maxUsdt) })}
         </AppText>
       ) : null}
 
