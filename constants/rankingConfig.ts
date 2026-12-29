@@ -6,12 +6,16 @@ export const RANKING_ABI = [
   'function entrar()',
   'function puntosDe(address usuario) view returns (uint256)',
   'function puestoDe(address usuario, uint8 tabla) view returns (uint256)',
+  'function elegible(address usuario) view returns (bool)',
   'function periodoActual() view returns (uint256)',
   'function bote() view returns (uint256)',
+  'function boteFijado(uint256 periodo) view returns (uint256)',
+  'function puntosFijados(uint256 periodo) view returns (uint256)',
   'function premioDe(address usuario, uint256 periodo) view returns (uint256)',
   'function reclamado(uint256 periodo, address usuario) view returns (bool)',
   'function reclamar(uint256 periodo)',
   'function reclamarPor(address usuario, uint256 periodo)',
+  'function cerrarPeriodo(uint256 periodo)',
 ];
 
 function envAddr(name: string): string {

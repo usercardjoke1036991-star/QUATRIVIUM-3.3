@@ -288,7 +288,7 @@ describe('fame rankings', () => {
     expect(board).to.include('rankingIdentity');
     expect(board).to.include("kind === 'level'");
     expect(board).to.include("kind === 'streak'");
-    expect(board).to.include('famePrizeLead');
+    expect(board).to.not.include('famePrizeLead');
     expect(board).to.include('RANKING_TABLE_SIZE');
     expect(board).to.include('fameClaim');
     expect(board).to.include('rankLabelColor');
@@ -400,6 +400,25 @@ describe('fame rankings', () => {
     expect(ui).to.include('fameLockedLead');
     expect(ui).to.include('fameBoardPageOf');
     expect(ui).to.include('famePrizeRules');
+    expect(ui).to.include('disabled={!canClaim || claiming}');
+    expect(ui).to.include('colors.chip');
+    expect(ui).to.include('fameEnterBtn');
+    expect(ui).to.include('fameCloseMonthBtn');
+    expect(ui).to.include('fameClaimOtherBtn');
+    const rankingOnChain = fs.readFileSync(
+      path.join(__dirname, '..', 'hooks', 'useRankingOnChain.ts'),
+      'utf8'
+    );
+    expect(rankingOnChain).to.include('rankingStatus');
+    expect(rankingOnChain).to.include('rankingPreviousClaims');
+    const service = fs.readFileSync(
+      path.join(__dirname, '..', 'services', 'quatriviumCreditService.ts'),
+      'utf8'
+    );
+    expect(service).to.include('entrarRanking');
+    expect(service).to.include('cerrarPeriodoRanking');
+    expect(service).to.include('reclamarPor');
+    expect(service).to.include('liberarSelloPrimeraSiExpiro');
     const loans = fs.readFileSync(
       path.join(__dirname, '..', 'components', 'LoanTierCard.tsx'),
       'utf8'

@@ -261,7 +261,31 @@ export const useWeb3Transactions = () => {
     return executeTransaction(
       'reclamarPremioRanking',
       () => QuatriviumCreditService.reclamarPremioRanking(periodo, paraQuien),
-      t('fameClaimed')
+      paraQuien ? t('fameClaimedOther') : t('fameClaimed')
+    );
+  };
+
+  const entrarRanking = async () => {
+    return executeTransaction(
+      'entrarRanking',
+      () => QuatriviumCreditService.entrarRanking(),
+      t('fameEnterDone')
+    );
+  };
+
+  const cerrarPeriodoRanking = async (periodo: number) => {
+    return executeTransaction(
+      'cerrarPeriodoRanking',
+      () => QuatriviumCreditService.cerrarPeriodoRanking(periodo),
+      t('fameCloseMonthDone')
+    );
+  };
+
+  const liberarSelloPrimera = async (tokenAddress: string) => {
+    return executeTransaction(
+      'liberarSelloPrimera',
+      () => QuatriviumCreditService.liberarSelloPrimera(tokenAddress),
+      t('selloLiberarDone')
     );
   };
 
@@ -276,6 +300,9 @@ export const useWeb3Transactions = () => {
     canjearFamaRed,
     cobrarBonoRacha,
     reclamarPremioRanking,
+    entrarRanking,
+    cerrarPeriodoRanking,
+    liberarSelloPrimera,
     pagarPrestamo,
     pagarCuotas,
     depositarLiquidez,

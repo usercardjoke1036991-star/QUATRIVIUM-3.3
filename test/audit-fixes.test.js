@@ -72,7 +72,7 @@ describe('audit fixes', function () {
     expect(es.liquidarLead).to.match(/no paga el principal/i);
     expect(es.liquidarConfirm).to.match(/no transferirá el principal/i);
     expect(es.liquidarConfirm).to.match(/5 % de lo que cubra el seguro/i);
-    expect(es.liquidarDone).to.match(/premio del seguro/i);
+    expect(es.liquidarDone).to.match(/comisión del seguro/i);
     expect(es.settingsAdminLead).to.match(/cofundador/i);
     const en = JSON.parse(read('i18n/locales/en.json'));
     expect(en.settingsAdminLead).to.match(/cofounder/i);

@@ -22,6 +22,8 @@ import { FameLeaderboard } from '../components/FameLeaderboard';
 import { LoanTierCard } from '../components/LoanTierCard';
 import { LockedLoanCatalog } from '../components/LockedLoanCatalog';
 import { AdminPanel } from '../components/AdminPanel';
+import { LiquidateDebtorSection } from '../components/LiquidateDebtorSection';
+import { ExpiredSealSection } from '../components/ExpiredSealSection';
 import { AdminStatusReadout } from '../components/AdminStatusReadout';
 import { ApkIntegrityNote } from '../components/ApkIntegrityNote';
 import { ActivateCreditSection } from '../components/ActivateCreditSection';
@@ -33,6 +35,7 @@ import { BrandLogo } from '../components/BrandLogo';
 import { ReferralSection } from '../components/ReferralSection';
 import { SettingsButton } from '../components/SettingsButton';
 import { useEquippedFrame } from '../hooks/useEquippedFrame';
+import { useExpiredSeal } from '../hooks/useExpiredSeal';
 import { isFounderWallet } from '../utils/founderWallet';
 import { AppSubsection } from '../components/AppSection';
 import { AppWindow } from '../components/AppWindow';
@@ -232,8 +235,12 @@ function HomeScreenWithHooks() {
     handleCancelFundador,
     handleCancelProposal,
     handleLiquidarDeudor,
+    handleLiquidarDeudorAbierto,
     handleMarcarMorosoSiVencido,
     handleReclamarPremioRanking,
+    handleEntrarRanking,
+    handleCerrarPeriodoRanking,
+    handleLiberarSelloPrimera,
   } = useHomeHandlers({
     walletAddress,
     userInfo,
@@ -261,6 +268,11 @@ function HomeScreenWithHooks() {
   const needRegister = !waitingChain && !userInfo.isRegistered && !founderHere;
   const servicesOpen = !waitingChain && !needPay && !needRegister;
   useBusy(txLoading);
+  const sealExpired = useExpiredSeal(
+    room === 'credit' && servicesOpen,
+    walletAddress || '',
+    txLoading
+  );
 
   const roomLocked = (id: HomeRoom) =>
     id !== 'wallet' && id !== 'alta' && id !== 'admin' && !servicesOpen;
@@ -605,6 +617,22 @@ function HomeScreenWithHooks() {
               />
             </AppSubsection>
           ) : null}
+          {sealExpired ? (
+            <ExpiredSealSection
+              isLoading={txLoading}
+              onLiberar={() => (servicesOpen ? void handleLiberarSelloPrimera() : denyUse())}
+            />
+          ) : null}
+          <AppSubsection title={t('liquidarTitle')} icon="warning" defaultOpen={false}>
+            <LiquidateDebtorSection
+              tokenSymbol={selectedToken.symbol}
+              tokenAddress={selectedToken.address}
+              isLoading={txLoading}
+              onLiquidar={(debtor, token) =>
+                servicesOpen ? void handleLiquidarDeudorAbierto(debtor, token) : denyUse()
+              }
+            />
+          </AppSubsection>
         </AppWindow>
 
         <AppWindow
@@ -735,6 +763,13 @@ function HomeScreenWithHooks() {
             claiming={txLoading}
             onClaim={(periodo) =>
               servicesOpen ? void handleReclamarPremioRanking(periodo) : denyUse()
+            }
+            onClaimOther={(periodo, who) =>
+              servicesOpen ? void handleReclamarPremioRanking(periodo, who) : denyUse()
+            }
+            onEnter={() => (servicesOpen ? void handleEntrarRanking() : denyUse())}
+            onClosePeriod={(periodo) =>
+              servicesOpen ? void handleCerrarPeriodoRanking(periodo) : denyUse()
             }
           />
         </AppWindow>

@@ -2465,7 +2465,7 @@ describe('account entry — password, email and session', () => {
     expect(es.guideCanjeBody).to.include('no se canjea');
     expect(es.canjeViaCaja).to.include('no canjeable');
     expect(es.liquidarLead).to.include('5 %');
-    expect(es.liquidarDone).to.include('premio del seguro');
+    expect(es.liquidarDone).to.include('comisión del seguro');
     expect(es.historyMoraFame).to.include('Reputación');
     expect(es.referralRepScoreShort).to.include('{network}');
     expect(en.referralRepScoreShort).to.include('{network}');

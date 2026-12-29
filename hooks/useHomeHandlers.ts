@@ -152,6 +152,9 @@ export const useHomeHandlers = ({
     canjearFamaRed,
     cobrarBonoRacha,
     reclamarPremioRanking,
+    entrarRanking,
+    cerrarPeriodoRanking,
+    liberarSelloPrimera,
     pagarPrestamo,
     pagarCuotas,
     depositarLiquidez,
@@ -936,6 +939,18 @@ export const useHomeHandlers = ({
     });
   };
 
+  /** Liquida un préstamo vencido desde cualquier billetera; el contrato lo permite pasada la gracia. */
+  const handleLiquidarDeudorAbierto = async (debtorAddress: string, tokenAddr: string) => {
+    if (!walletAddress) {
+      Alert.alert(t('connect'), t('appWalletNotReady'));
+      return;
+    }
+    if (!ensureCreditReady()) return;
+    if (!(await ensureGasForTx())) return;
+    const result = await liquidarDeudor(debtorAddress, tokenAddr);
+    if (result.success) refetch();
+  };
+
   const handleMarcarMorosoSiVencido = async (debtorAddress: string) => {
     await runAsAdmin(async () => {
       const result = await marcarMorosoSiVencido(debtorAddress);
@@ -943,23 +958,71 @@ export const useHomeHandlers = ({
     });
   };
 
+  const confirmarCobroPorOtro = (who: string) =>
+    new Promise<boolean>((resolve) => {
+      Alert.alert(t('fameBoardTitle'), t('fameClaimOtherConfirm'), [
+        { text: t('cancel'), style: 'cancel', onPress: () => resolve(false) },
+        { text: t('ready'), onPress: () => resolve(true) },
+      ]);
+      void who;
+    });
+
   /** Reclama el bote del mes en la clasificación. Solo nivel 15 en adelante y sin mora. */
-  const handleReclamarPremioRanking = async (periodo: number) => {
+  const handleReclamarPremioRanking = async (periodo: number, paraQuien?: string) => {
     if (!walletAddress) {
       Alert.alert(t('connect'), t('appWalletNotReady'));
       return;
     }
     if (!ensureCreditReady()) return;
-    if (userInfo.isDelinquent) {
-      Alert.alert(t('delinquent'), t('famePrizeMora'));
-      return;
-    }
-    if (userInfo.userProgress.nivelActual < RANKING_UNLOCK_LEVEL) {
-      Alert.alert(t('fameBoardTitle'), t('fameBelowLevel'));
-      return;
+    if (!paraQuien) {
+      if (userInfo.isDelinquent) {
+        Alert.alert(t('delinquent'), t('famePrizeMora'));
+        return;
+      }
+      if (userInfo.userProgress.nivelActual < RANKING_UNLOCK_LEVEL) {
+        Alert.alert(t('fameBoardTitle'), t('fameBelowLevel'));
+        return;
+      }
     }
     if (!(await ensureGasForTx())) return;
-    const result = await reclamarPremioRanking(periodo);
+    if (paraQuien && !(await confirmarCobroPorOtro(paraQuien))) return;
+    const result = await reclamarPremioRanking(periodo, paraQuien);
+    if (result.success) refetch();
+  };
+
+  /** Anota el puesto de la billetera en el contrato de clasificación. */
+  const handleEntrarRanking = async () => {
+    if (!walletAddress) {
+      Alert.alert(t('connect'), t('appWalletNotReady'));
+      return;
+    }
+    if (!ensureCreditReady()) return;
+    if (!(await ensureGasForTx())) return;
+    const result = await entrarRanking();
+    if (result.success) refetch();
+  };
+
+  /** Cierra el mes vencido en el contrato de clasificación. Lo puede hacer cualquiera. */
+  const handleCerrarPeriodoRanking = async (periodo: number) => {
+    if (!walletAddress) {
+      Alert.alert(t('connect'), t('appWalletNotReady'));
+      return;
+    }
+    if (!ensureCreditReady()) return;
+    if (!(await ensureGasForTx())) return;
+    const result = await cerrarPeriodoRanking(periodo);
+    if (result.success) refetch();
+  };
+
+  /** Libera el sello de primera vencido de la propia billetera (vuelve a la caja general). */
+  const handleLiberarSelloPrimera = async () => {
+    if (!walletAddress) {
+      Alert.alert(t('connect'), t('appWalletNotReady'));
+      return;
+    }
+    if (!ensureCreditReady()) return;
+    if (!(await ensureGasForTx())) return;
+    const result = await liberarSelloPrimera(selectedToken.address);
     if (result.success) refetch();
   };
 
@@ -996,7 +1059,11 @@ export const useHomeHandlers = ({
     handleCancelFundador,
     handleCancelProposal,
     handleLiquidarDeudor,
+    handleLiquidarDeudorAbierto,
     handleMarcarMorosoSiVencido,
     handleReclamarPremioRanking,
+    handleEntrarRanking,
+    handleCerrarPeriodoRanking,
+    handleLiberarSelloPrimera,
   };
 };

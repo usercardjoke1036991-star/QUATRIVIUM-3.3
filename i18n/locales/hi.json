@@ -858,5 +858,17 @@
   "fameMyNumbersTitle": "आपके परिणाम",
   "fameDivision": "विभाग {roman}",
   "fameMyPlace": "पायदान {place}",
-  "errCooldown24h": "ऋणों के बीच 24 घंटे बीतने चाहिए। यह शर्त आपके खाते पर लागू होती है, फंड की तरलता पर नहीं।"
+  "errCooldown24h": "ऋणों के बीच 24 घंटे बीतने चाहिए। यह शर्त आपके खाते पर लागू होती है, फंड की तरलता पर नहीं।",
+  "fameEnterBtn": "Actualizar mi puesto",
+  "fameEnterNote": "Para contar en el contrato, su puesto se anota con una transacción.",
+  "fameEnterDone": "Puesto actualizado en la clasificación",
+  "fameCloseMonthBtn": "Cerrar el mes anterior",
+  "fameCloseMonthNote": "El mes anterior no está cerrado: mientras nadie lo cierre, el bote del mes puede cambiar.",
+  "fameCloseMonthDone": "Mes anterior cerrado",
+  "fameClaimOtherBtn": "Cobrar por este usuario (10 %)",
+  "fameClaimOtherConfirm": "¿Cobrar la recompensa de este usuario? Quien cobra se queda el 10 % y el resto va a su cuenta.",
+  "fameClaimedOther": "Recompensa cobrada para otro",
+  "selloVencidoNote": "El sello de primera venció a los 7 días sin usarse: esa 1 LUSD vuelve a la caja general.",
+  "selloLiberarBtn": "Liberar sello vencido",
+  "selloLiberarDone": "Sello liberado"
 }

@@ -4,6 +4,7 @@ import { useI18n } from '../i18n/LanguageContext';
 import type { TranslationKey } from '../i18n/translations';
 import { useTheme } from '../theme/ThemeContext';
 import { useFameLeaderboard } from '../hooks/useFameLeaderboard';
+import { useRankingOnChain } from '../hooks/useRankingOnChain';
 import { useUserProfile } from '../profile/ProfileContext';
 import { labelForProfile } from '../services/userProfile';
 import {
@@ -60,6 +61,9 @@ interface FameLeaderboardProps {
   huchaUsd?: number;
   claiming?: boolean;
   onClaim?: (periodo: number) => void;
+  onClaimOther?: (periodo: number, who: string) => void;
+  onEnter?: () => void;
+  onClosePeriod?: (periodo: number) => void;
 }
 
 const BOARD_TITLE: Record<FameBoardKind, TranslationKey> = {
@@ -132,6 +136,9 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
   huchaUsd,
   claiming = false,
   onClaim,
+  onClaimOther,
+  onEnter,
+  onClosePeriod,
 }) => {
   const { t } = useI18n();
   const { colors, isDark } = useTheme();
@@ -181,6 +188,16 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
     Boolean(onClaim) &&
     Boolean(mineStanding?.eligible) &&
     (mineStanding?.total || 0) > 0;
+  const claimAddresses = useMemo(
+    () => (kind === 'points' && unlocked ? pageRows.map((player) => player.address) : []),
+    [kind, unlocked, pageRows]
+  );
+  const { status: chainStatus, claims: prevClaims } = useRankingOnChain(
+    enabled && unlocked,
+    walletAddress,
+    claimAddresses,
+    data
+  );
 
   useEffect(() => {
     setPage(1);
@@ -364,7 +381,50 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
         {FAME_BOARD_KINDS.map((item) => myRowFor(item, true))}
       </View>
 
-      <AppText style={[styles.live, { color: colors.textMuted }]}>{t('famePrizeLead')}</AppText>
+      {chainStatus && !chainStatus.entered && onEnter ? (
+        <View style={styles.chainBox}>
+          <AppText style={[styles.live, { color: colors.warnText }]}>{t('fameEnterNote')}</AppText>
+          <TouchableOpacity
+            disabled={claiming}
+            onPress={onEnter}
+            style={[
+              styles.chainBtn,
+              { backgroundColor: colors.primary },
+              claiming && styles.pageDisabled,
+            ]}
+            accessibilityRole="button"
+            accessibilityLabel={t('fameEnterBtn')}
+          >
+            <AppText style={[styles.claimText, { color: colors.onPrimary }]}>
+              {t('fameEnterBtn')}
+            </AppText>
+          </TouchableOpacity>
+        </View>
+      ) : null}
+
+      {chainStatus && chainStatus.needsClose && onClosePeriod ? (
+        <View style={styles.chainBox}>
+          <AppText style={[styles.live, { color: colors.warnText }]}>
+            {t('fameCloseMonthNote')}
+          </AppText>
+          <TouchableOpacity
+            disabled={claiming}
+            onPress={() => onClosePeriod(chainStatus.previousPeriod)}
+            style={[
+              styles.chainBtn,
+              { backgroundColor: colors.chip },
+              claiming && styles.pageDisabled,
+            ]}
+            accessibilityRole="button"
+            accessibilityLabel={t('fameCloseMonthBtn')}
+          >
+            <AppText style={[styles.claimText, { color: colors.text }]}>
+              {t('fameCloseMonthBtn')}
+            </AppText>
+          </TouchableOpacity>
+        </View>
+      ) : null}
+
       <AppText style={[styles.live, { color: colors.textMuted }]}>{t('famePrizeRules')}</AppText>
 
       {players.length ? (
@@ -409,6 +469,13 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
             const rankStyle = getRankForLevel(player.level || 1);
             const standing = standingLine(player);
             const prize = prizeLine(player);
+            const otherClaim =
+              kind === 'points' ? prevClaims[player.address.toLowerCase()] : undefined;
+            const canClaimOther =
+              Boolean(onClaimOther) &&
+              Boolean(chainStatus) &&
+              Boolean(otherClaim && otherClaim.prizeUsd > 0 && !otherClaim.claimed) &&
+              player.address.toLowerCase() !== myKey;
             const top = placeOf(place);
             return (
               <View
@@ -471,6 +538,25 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
                       {prize}
                     </AppText>
                   ) : null}
+                  {canClaimOther ? (
+                    <TouchableOpacity
+                      disabled={claiming}
+                      onPress={() => {
+                        if (chainStatus) onClaimOther?.(chainStatus.previousPeriod, player.address);
+                      }}
+                      style={[
+                        styles.otherClaim,
+                        { borderColor: colors.primary },
+                        claiming && styles.pageDisabled,
+                      ]}
+                      accessibilityRole="button"
+                      accessibilityLabel={t('fameClaimOtherBtn')}
+                    >
+                      <AppText style={[styles.otherClaimText, { color: colors.primary }]}>
+                        {t('fameClaimOtherBtn')}
+                      </AppText>
+                    </TouchableOpacity>
+                  ) : null}
                 </View>
               </View>
             );
@@ -528,23 +614,24 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
         </View>
       ) : null}
 
-      {canClaim ? (
-        <TouchableOpacity
-          disabled={claiming}
-          onPress={() => onClaim?.(periodo)}
-          style={[
-            styles.claim,
-            { backgroundColor: colors.primary },
-            claiming && styles.pageDisabled,
-          ]}
-          accessibilityRole="button"
-          accessibilityLabel={t('fameClaim')}
+      <TouchableOpacity
+        disabled={!canClaim || claiming}
+        onPress={() => onClaim?.(periodo)}
+        style={[
+          styles.claim,
+          { backgroundColor: canClaim ? colors.primary : colors.chip },
+          claiming && styles.pageDisabled,
+        ]}
+        accessibilityRole="button"
+        accessibilityLabel={t('fameClaim')}
+        accessibilityState={{ disabled: !canClaim || claiming }}
+      >
+        <AppText
+          style={[styles.claimText, { color: canClaim ? colors.onPrimary : colors.textMuted }]}
         >
-          <AppText style={[styles.claimText, { color: colors.onPrimary }]}>
-            {t('fameClaim')}
-          </AppText>
-        </TouchableOpacity>
-      ) : null}
+          {t('fameClaim')}
+        </AppText>
+      </TouchableOpacity>
 
       <TouchableOpacity
         onPress={() => void refetch()}
@@ -683,6 +770,27 @@ const styles = StyleSheet.create({
   claimText: {
     fontSize: 14,
     fontWeight: '800',
+  },
+  chainBox: {
+    marginBottom: 12,
+    gap: 8,
+  },
+  chainBtn: {
+    borderRadius: 12,
+    paddingVertical: 10,
+    alignItems: 'center',
+  },
+  otherClaim: {
+    marginTop: 6,
+    borderWidth: 1,
+    borderRadius: 8,
+    paddingVertical: 6,
+    paddingHorizontal: 8,
+    alignSelf: 'flex-start',
+  },
+  otherClaimText: {
+    fontSize: 12,
+    fontWeight: '700',
   },
   warn: {
     fontSize: 13,

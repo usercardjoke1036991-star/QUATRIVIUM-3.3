@@ -642,6 +642,95 @@ export const QuatriviumCreditService = {
     return waitMined(tx);
   },
 
+  /** Anota la métrica actual de la billetera en las cuatro tablas del contrato de clasificación. */
+  entrarRanking: async () => {
+    const rankingAddr = getKnownRankingAddress();
+    if (!isRankingConfigured() || !isAddress(rankingAddr)) throw new Error('ranking-no-publicado');
+    const { signer } = await requireInternalSigner();
+    const ranking = new Contract(rankingAddr, RANKING_ABI, signer);
+    await ranking.entrar.staticCall();
+    const tx = await ranking.entrar();
+    return waitMined(tx);
+  },
+
+  /** Fija el bote y los puntos de un mes vencido. Lo puede llamar cualquiera. */
+  cerrarPeriodoRanking: async (periodo: number) => {
+    const rankingAddr = getKnownRankingAddress();
+    if (!isRankingConfigured() || !isAddress(rankingAddr)) throw new Error('ranking-no-publicado');
+    if (!Number.isInteger(periodo) || periodo < 0) throw new Error('invalid-amount');
+    const { signer } = await requireInternalSigner();
+    const ranking = new Contract(rankingAddr, RANKING_ABI, signer);
+    const actual = Number(await ranking.periodoActual());
+    if (periodo >= actual) throw new Error('invalid-amount');
+    await ranking.cerrarPeriodo.staticCall(periodo);
+    const tx = await ranking.cerrarPeriodo(periodo);
+    return waitMined(tx);
+  },
+
+  /** Lectura: periodo actual, si la billetera está anotada y si el mes anterior quedó sin cerrar. */
+  rankingStatus: async (wallet: string) => {
+    const rankingAddr = getKnownRankingAddress();
+    if (!isRankingConfigured() || !isAddress(rankingAddr) || !isAddress(wallet)) return null;
+    try {
+      const provider = await assertTrustedRpc(getProviderWithFallback());
+      const ranking = new Contract(rankingAddr, RANKING_ABI, provider);
+      const actual = Number(await ranking.periodoActual());
+      const prev = actual > 0 ? actual - 1 : 0;
+      const puestos = await Promise.all([0, 1, 2, 3].map((t) => ranking.puestoDe(wallet, t)));
+      const entered = puestos.some((p) => Number(p) > 0);
+      const [botePrev, puntosPrev] = await Promise.all([
+        ranking.boteFijado(prev),
+        ranking.puntosFijados(prev),
+      ]);
+      return {
+        period: actual,
+        previousPeriod: prev,
+        entered,
+        needsClose: actual > 0 && Number(botePrev) === 0 && Number(puntosPrev) === 0,
+      };
+    } catch {
+      return null;
+    }
+  },
+
+  /** Lectura: recompensas del mes anterior sin reclamar, por dirección, para cobrar por otro. */
+  rankingPreviousClaims: async (addresses: string[]) => {
+    const rankingAddr = getKnownRankingAddress();
+    const out: Record<string, { prizeUsd: number; claimed: boolean }> = {};
+    if (!isRankingConfigured() || !isAddress(rankingAddr) || !addresses.length) return out;
+    try {
+      const provider = await assertTrustedRpc(getProviderWithFallback());
+      const ranking = new Contract(rankingAddr, RANKING_ABI, provider);
+      const actual = Number(await ranking.periodoActual());
+      const prev = actual > 0 ? actual - 1 : 0;
+      const rows = await Promise.all(
+        addresses.map(
+          async (address): Promise<[string, { prizeUsd: number; claimed: boolean }] | null> => {
+            if (!isAddress(address)) return null;
+            try {
+              const [monto, ya] = await Promise.all([
+                ranking.premioDe(address, prev),
+                ranking.reclamado(prev, address),
+              ]);
+              return [
+                address.toLowerCase(),
+                { prizeUsd: Number(formatUnits(BigInt(monto), 18)) || 0, claimed: Boolean(ya) },
+              ];
+            } catch {
+              return null;
+            }
+          }
+        )
+      );
+      for (const row of rows) {
+        if (row) out[row[0]] = row[1];
+      }
+      return out;
+    } catch {
+      return out;
+    }
+  },
+
   pagar: async (amountInWei: string, tokenAddress: string) => {
     assertToken(tokenAddress);
     assertAmount(amountInWei);
@@ -818,6 +907,35 @@ export const QuatriviumCreditService = {
     assertProposalId(id);
     const { signer } = await requireSigner();
     const tx = await contractWith(signer).cancelAdminAction(id);
+    return waitMined(tx);
+  },
+
+  /** Lectura: si la billetera tiene un sello de primera vencido (7 días) sin usar. */
+  selloVencido: async (wallet: string) => {
+    if (!isContractConfigured() || !isAddress(getContractAddress()) || !isAddress(wallet)) {
+      return false;
+    }
+    try {
+      const provider = await assertTrustedRpc(getProviderWithFallback());
+      const credit = contractWith(provider);
+      const [reservado, expira] = await Promise.all([
+        credit.reservaPrimera(wallet),
+        credit.reservaPrimeraExpira(wallet),
+      ]);
+      const ahora = Math.floor(Date.now() / 1000);
+      return Number(reservado) > 0 && Number(expira) > 0 && ahora > Number(expira);
+    } catch {
+      return false;
+    }
+  },
+
+  /** Libera el sello de primera vencido de la propia billetera. Lo puede llamar cualquiera. */
+  liberarSelloPrimera: async (tokenAddress: string) => {
+    assertToken(tokenAddress);
+    const { signer } = await requireInternalSigner();
+    const credit = contractWith(signer);
+    const yo = await signer.getAddress();
+    const tx = await credit.liberarSelloPrimeraSiExpiro(tokenAddress, yo);
     return waitMined(tx);
   },
 
