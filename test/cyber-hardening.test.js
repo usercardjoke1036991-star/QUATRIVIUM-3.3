@@ -2105,7 +2105,7 @@ describe('account entry — password, email and session', () => {
     expect(es.adminTwoOfThree).to.match(/pierde|hackean/);
     expect(es.creditAccessLead.length).to.be.below(120);
     expect(es.linkWalletNeedFunds).to.match(/[Vv]incule una billetera/);
-    expect(es.externalPaysLead).to.match(/billetera de la app/);
+    expect(es.externalPaysLead).to.match(/billetera de su cuenta Quatrivium/);
     expect(es.appWalletFailed.length).to.be.below(50);
     expect(es.appWalletInTitle).to.equal('Depositar');
     expect(es.yourLpPosition).to.match(/aporte|posici/i);
@@ -2196,7 +2196,7 @@ describe('account entry — password, email and session', () => {
       path.join(__dirname, '..', 'components', 'LinkedWalletCard.tsx'),
       'utf8'
     );
-    expect(card).to.include("t('wallet')");
+    expect(card).to.include("t('linkWalletExternal')");
     expect(card).to.include('linkWalletBind');
     expect(card).to.include('t(boundLabel)');
     expect(card).to.not.include('linkedWalletHubNeed');

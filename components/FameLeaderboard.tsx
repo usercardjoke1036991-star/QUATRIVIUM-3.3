@@ -134,10 +134,7 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
 }) => {
   const { t } = useI18n();
   const { colors, isDark } = useTheme();
-  const { data, isLoading, error, refetch } = useFameLeaderboard(
-    enabled && unlocked,
-    walletAddress
-  );
+  const { data, isLoading, error, refetch } = useFameLeaderboard(enabled, walletAddress);
   const { lookup, refreshDirectory } = useUserProfile();
   const [kind, setKind] = useState<FameBoardKind>('points');
   const [page, setPage] = useState(1);
@@ -269,15 +266,75 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
     );
   };
 
+  /** Fila de «Sus resultados». Solo es botón cuando la tabla ya se puede abrir. */
+  const myRowFor = (item: FameBoardKind, interactive: boolean) => {
+    const active = interactive && item === kind;
+    const name = (
+      <AppText
+        style={[styles.myName, { color: active ? colors.primary : colors.text }]}
+        numberOfLines={1}
+      >
+        {t(BOARD_TITLE[item])}
+      </AppText>
+    );
+    const value = (
+      <AppText style={[styles.myValue, { color: colors.textMuted }]} numberOfLines={2}>
+        {myNumberLine(item)}
+      </AppText>
+    );
+    if (!interactive) {
+      return (
+        <View key={item} style={[styles.myRow, { borderColor: colors.border }]}>
+          {name}
+          {value}
+        </View>
+      );
+    }
+    return (
+      <TouchableOpacity
+        key={item}
+        onPress={() => setKind(item)}
+        style={[
+          styles.myRow,
+          { borderColor: active ? colors.primary : colors.border },
+          active && { backgroundColor: colors.chip },
+        ]}
+        accessibilityRole="button"
+        accessibilityState={{ selected: active }}
+        accessibilityLabel={`${t(BOARD_TITLE[item])} ${myNumberLine(item)}`}
+      >
+        {name}
+        {value}
+      </TouchableOpacity>
+    );
+  };
+
   if (!unlocked) {
     return (
-      <View
-        style={[styles.locked, { borderColor: colors.border, backgroundColor: colors.surface }]}
-      >
-        <AppIcon name="lock" size={22} color={colors.primary} />
-        <AppText style={[styles.live, { color: colors.textMuted, marginBottom: 0 }]}>
-          {t('famePrizeLead')}
-        </AppText>
+      <View>
+        <View
+          style={[
+            styles.locked,
+            { borderColor: colors.border, backgroundColor: colors.surface, marginBottom: 12 },
+          ]}
+        >
+          <AppIcon name="lock" size={22} color={colors.primary} />
+          <AppText style={[styles.live, { color: colors.textMuted, marginBottom: 0 }]}>
+            {t('fameLockedLead')}
+          </AppText>
+        </View>
+        <View
+          style={[styles.myBox, { borderColor: colors.border, backgroundColor: colors.surface }]}
+        >
+          <AppText style={[styles.myTitle, { color: colors.text }]}>
+            {t('fameMyNumbersTitle')}
+          </AppText>
+          {FAME_BOARD_KINDS.map((item) => myRowFor(item, false))}
+        </View>
+        {isLoading && !players.length ? <ActivityIndicator color={colors.primary} /> : null}
+        {error ? (
+          <AppText style={[styles.warn, { color: colors.danger }]}>{t('configWarn')}</AppText>
+        ) : null}
       </View>
     );
   }
@@ -290,36 +347,11 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
         <AppText style={[styles.myTitle, { color: colors.text }]}>
           {t('fameMyNumbersTitle')}
         </AppText>
-        {FAME_BOARD_KINDS.map((item) => {
-          const active = item === kind;
-          return (
-            <TouchableOpacity
-              key={item}
-              onPress={() => setKind(item)}
-              style={[
-                styles.myRow,
-                { borderColor: active ? colors.primary : colors.border },
-                active && { backgroundColor: colors.chip },
-              ]}
-              accessibilityRole="button"
-              accessibilityState={{ selected: active }}
-              accessibilityLabel={`${t(BOARD_TITLE[item])} ${myNumberLine(item)}`}
-            >
-              <AppText
-                style={[styles.myName, { color: active ? colors.primary : colors.text }]}
-                numberOfLines={1}
-              >
-                {t(BOARD_TITLE[item])}
-              </AppText>
-              <AppText style={[styles.myValue, { color: colors.textMuted }]} numberOfLines={2}>
-                {myNumberLine(item)}
-              </AppText>
-            </TouchableOpacity>
-          );
-        })}
+        {FAME_BOARD_KINDS.map((item) => myRowFor(item, true))}
       </View>
 
       <AppText style={[styles.live, { color: colors.textMuted }]}>{t('famePrizeLead')}</AppText>
+      <AppText style={[styles.live, { color: colors.textMuted }]}>{t('famePrizeRules')}</AppText>
 
       {players.length ? (
         <AppText style={[styles.live, { color: colors.textMuted }]}>
@@ -345,11 +377,15 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
 
       {ranked.length ? (
         <View>
-          {totalPages > 1 ? (
-            <AppText style={[styles.live, { color: colors.textMuted }]}>
-              {t('famePageOf', { page: String(safePage), pages: String(totalPages) })}
-            </AppText>
-          ) : null}
+          <AppText style={[styles.live, { color: colors.textMuted }]}>
+            {totalPages > 1
+              ? t('fameBoardPageOf', {
+                  board: t(BOARD_TITLE[kind]),
+                  page: String(safePage),
+                  pages: String(totalPages),
+                })
+              : t(BOARD_TITLE[kind])}
+          </AppText>
           {pageRows.map((player, index) => {
             const place = 1 + (safePage - 1) * FAME_PAGE_SIZE + index;
             const profile = lookup(player.address);

@@ -727,7 +727,7 @@ function HomeScreenWithHooks() {
           lead={
             rankingVisible(userInfo.userProgress.nivelActual)
               ? t('fameBoardLead')
-              : t('fameBoardLocked')
+              : `${t('fameBoardLead')} ${t('fameBoardLocked')}`
           }
           onClose={() => setRoom(null)}
         >

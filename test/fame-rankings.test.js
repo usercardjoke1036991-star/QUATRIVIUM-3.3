@@ -396,9 +396,10 @@ describe('fame rankings', () => {
       path.join(__dirname, '..', 'components', 'FameLeaderboard.tsx'),
       'utf8'
     );
-    expect(ui.replace(/\s+/g, ' ')).to.include(
-      'useFameLeaderboard( enabled && unlocked, walletAddress )'
-    );
+    expect(ui.replace(/\s+/g, ' ')).to.include('useFameLeaderboard(enabled, walletAddress)');
+    expect(ui).to.include('fameLockedLead');
+    expect(ui).to.include('fameBoardPageOf');
+    expect(ui).to.include('famePrizeRules');
     const loans = fs.readFileSync(
       path.join(__dirname, '..', 'components', 'LoanTierCard.tsx'),
       'utf8'
