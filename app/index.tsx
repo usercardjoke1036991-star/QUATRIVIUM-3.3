@@ -777,7 +777,6 @@ function HomeScreenWithHooks() {
         <AppWindow
           visible={room === 'bonuses'}
           title={t('sectionBonuses')}
-          lead={t('sectionBonusesLead')}
           onClose={() => setRoom(null)}
         >
           <AppSubsection title={t('sectionBonuses')} icon="star">
