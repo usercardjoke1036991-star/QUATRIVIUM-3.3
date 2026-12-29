@@ -724,11 +724,6 @@ function HomeScreenWithHooks() {
         <AppWindow
           visible={room === 'fame'}
           title={t('fameBoardTitle')}
-          lead={
-            rankingVisible(userInfo.userProgress.nivelActual)
-              ? t('fameBoardLead')
-              : `${t('fameBoardLead')} ${t('fameBoardLocked')}`
-          }
           onClose={() => setRoom(null)}
         >
           <FameLeaderboard

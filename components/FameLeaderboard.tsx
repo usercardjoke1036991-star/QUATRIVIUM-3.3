@@ -46,6 +46,7 @@ import {
 } from '../utils/referralPages';
 import { AppIcon } from './icons';
 import { AppText } from './AppText';
+import { AppSubsection } from './AppSection';
 import { DivisionFrame } from './DivisionFrame';
 import { RankFrame } from './RankFrame';
 import { RankGem } from './RankGem';
@@ -309,9 +310,21 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
     );
   };
 
+  /** Ventanita plegable con la introducción de la clasificación. */
+  const intro = (
+    <View style={styles.intro}>
+      <AppSubsection title={t('fameIntroTitle')} defaultOpen={false}>
+        <AppText style={[styles.live, { color: colors.textMuted, marginBottom: 0 }]}>
+          {t('fameBoardLead')}
+        </AppText>
+      </AppSubsection>
+    </View>
+  );
+
   if (!unlocked) {
     return (
       <View>
+        {intro}
         <View
           style={[
             styles.locked,
@@ -341,6 +354,7 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
 
   return (
     <View>
+      {intro}
       <AppText style={[styles.live, { color: colors.textMuted }]}>{t('fameBoardLive')}</AppText>
 
       <View style={[styles.myBox, { borderColor: colors.border, backgroundColor: colors.surface }]}>
@@ -532,10 +546,6 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
         </TouchableOpacity>
       ) : null}
 
-      <AppText style={[styles.live, { color: colors.textMuted, marginTop: 10 }]}>
-        {t('fameTableNote', { size: RANKING_TABLE_SIZE })}
-      </AppText>
-
       <TouchableOpacity
         onPress={() => void refetch()}
         style={styles.refresh}
@@ -555,6 +565,9 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 18,
     marginBottom: 10,
+  },
+  intro: {
+    marginBottom: 12,
   },
   locked: {
     borderWidth: 1,

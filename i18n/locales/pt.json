@@ -604,6 +604,7 @@
   "adminPoolHealth": "Liquidez {cash} · Emprestado {out}",
   "adminReservaHealth": "Provisão da Reserva {bote} · Bloqueado {locked} · {apy}%",
   "fameBoardTitle": "Classificações",
+  "fameIntroTitle": "Introducción",
   "fameBoardLead": "7 classificações de quatrocentos postos, em quatro divisões de cem: Pontos, Referidos, Empréstimos, Sequência, Nível, Fama e Bónus. Quatro dão LUSD segundo o posto: Referidos, Empréstimos, Sequência e Nível. Em cada uma, o seu resultado ordena a tabela e, ao passar certas marcas, os pontos multiplicam-se; o posto decide quantos pontos soma e cada divisão tem as suas marcas. A tabela Pontos soma as quatro e com ela se reparte o prémio do mês. Abre-se desde o nível 15.",
   "hubFameLead": "Ganhe LUSD pelo seu rango.",
   "hubFameLeadLocked": "Visível a partir do nível 15.",

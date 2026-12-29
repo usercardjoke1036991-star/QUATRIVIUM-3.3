@@ -604,6 +604,7 @@
   "adminPoolHealth": "Likuiditas {cash} · Dipinjamkan {out}",
   "adminReservaHealth": "Provisi {bote} · Terkunci {locked} · {apy}%",
   "fameBoardTitle": "Peringkat",
+  "fameIntroTitle": "Introducción",
   "fameBoardLead": "7 tabel empat ratus posisi, masing-masing dengan empat divisi seratus: Poin, Rujukan, Pinjaman, Rangkaian, Level, Ketenaran, dan Bonus. Empat memberi LUSD menurut posisi: Rujukan, Pinjaman, Rangkaian, dan Level. Di setiap tabel, hasil Anda mengurutkan tabel dan, saat melewati tanda tertentu, poinnya dikalikan; posisi menentukan berapa poin yang ditambahkan dan setiap divisi punya tandanya sendiri. Tabel Poin menjumlahkan keempatnya dan darinya hadiah bulanan dibagi. Terbuka sejak level 15.",
   "hubFameLead": "Dapatkan LUSD sesuai peringkat Anda.",
   "hubFameLeadLocked": "Terlihat dari level 15.",

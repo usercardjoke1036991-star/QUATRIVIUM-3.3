@@ -604,6 +604,7 @@
   "adminPoolHealth": "유동성 {cash} · 대출 {out}",
   "adminReservaHealth": "충당금 {bote} · 잠금 {locked} · {apy}%",
   "fameBoardTitle": "순위",
+  "fameIntroTitle": "Introducción",
   "fameBoardLead": "400위짜리 표 7개를 각각 100위씩 네 부문으로 나눕니다: 포인트, 추천, 대출, 연속, 레벨, 명성, 보너스. 그중 네 개가 순위에 따라 LUSD를 지급합니다: 추천, 대출, 연속, 레벨. 각 표에서 결과가 순위를 정하고, 특정 표시를 넘으면 포인트가 곱해집니다; 순위가 더할 포인트를 정하며 부문마다 표시가 있습니다. 포인트 표는 네 개를 합산하며 월간 상금을 나눕니다. 레벨 15부터 열립니다.",
   "hubFameLead": "랭크에 따라 LUSD 획득.",
   "hubFameLeadLocked": "레벨 15부터 표시.",

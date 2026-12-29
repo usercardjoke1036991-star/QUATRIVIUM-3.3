@@ -604,6 +604,7 @@
   "adminPoolHealth": "Liquidity {cash} · Lent {out}",
   "adminReservaHealth": "Reserve provision {bote} · Locked {locked} · {apy}%",
   "fameBoardTitle": "Rankings",
+  "fameIntroTitle": "Introduction",
   "fameBoardLead": "7 tables of four hundred places, in four divisions of a hundred: Points, Referrals, Loans, Streak, Level, Fame and Bonuses. Four pay LUSD according to place: Referrals, Loans, Streak and Level. In each one, your result orders the table and, on passing certain marks, the points are multiplied; the place decides how many points you add and each division has its own marks. The Points table adds up the four and it is what shares the monthly prize. Opens from level 15.",
   "hubFameLead": "Earn LUSD for your rank.",
   "hubFameLeadLocked": "Visible from level 15.",

@@ -604,6 +604,7 @@
   "adminPoolHealth": "流动性 {cash} · 已贷出 {out}",
   "adminReservaHealth": "储备金 {bote} · 锁定 {locked} · {apy}%",
   "fameBoardTitle": "排行榜",
+  "fameIntroTitle": "Introducción",
   "fameBoardLead": "7 个四百名排行榜，各分四个百名分区：积分、推荐、贷款、连续、等级、声望和奖励。其中四个按名次发放 LUSD：推荐、贷款、连续和等级。每个榜中，你的结果决定排序，达到某些标记后积分会翻倍；名次决定加多少分，每个分区有自己的标记。积分榜汇总四个榜，用来分配当月奖金。15 级起开放。",
   "hubFameLead": "按您的等级赚取 LUSD。",
   "hubFameLeadLocked": "自 15 级起可见。",

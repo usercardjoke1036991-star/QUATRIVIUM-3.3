@@ -604,6 +604,7 @@
   "adminPoolHealth": "Liquidität {cash} · Verliehen {out}",
   "adminReservaHealth": "Rückstellung {bote} · Gebunden {locked} · {apy}%",
   "fameBoardTitle": "Ranglisten",
+  "fameIntroTitle": "Introducción",
   "fameBoardLead": "7 Tabellen mit je vierhundert Plätzen, in vier Abteilungen zu hundert: Punkte, Empfehlungen, Kredite, Serie, Stufe, Ruhm und Prämien. Vier zahlen LUSD nach Platz: Empfehlungen, Kredite, Serie und Stufe. In jeder ordnet Ihr Ergebnis die Tabelle, und beim Erreichen bestimmter Marken werden die Punkte vervielfacht; der Platz entscheidet, wie viele Punkte zählen, und jede Abteilung hat ihre eigenen Marken. Die Tabelle Punkte summiert die vier und teilt den Monatspreis. Öffnet sich ab Stufe 15.",
   "hubFameLead": "Verdienen Sie LUSD für Ihren Rang.",
   "hubFameLeadLocked": "Sichtbar ab Stufe 15.",

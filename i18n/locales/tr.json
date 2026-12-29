@@ -604,6 +604,7 @@
   "adminPoolHealth": "Likidite {cash} · Ödünç {out}",
   "adminReservaHealth": "Karşılık {bote} · Kilitli {locked} · {apy}%",
   "fameBoardTitle": "Sıralamalar",
+  "fameIntroTitle": "Introducción",
   "fameBoardLead": "Dört yüz sıralık 7 tablo, her biri yüz sıralık dört bölümden: Puan, Davet, Kredi, Seri, Seviye, Şöhret ve Bonus. Dördü sıraya göre LUSD öder: Davet, Kredi, Seri ve Seviye. Her tabloda sonucunuz sırayı belirler ve belirli işaretleri geçince puanlar çarpılır; sıra kaç puan ekleneceğini belirler ve her bölümün kendi işaretleri vardır. Puan tablosu dördünü toplar ve aylık ödülü paylaştırır. 15. seviyeden açılır.",
   "hubFameLead": "Derecenize göre LUSD kazanın.",
   "hubFameLeadLocked": "15. seviyeden itibaren görünür.",

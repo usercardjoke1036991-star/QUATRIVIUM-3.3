@@ -604,6 +604,7 @@
   "adminPoolHealth": "Thanh khoản {cash} · Đã cho vay {out}",
   "adminReservaHealth": "Dự phòng {bote} · Khóa {locked} · {apy}%",
   "fameBoardTitle": "Bảng xếp hạng",
+  "fameIntroTitle": "Introducción",
   "fameBoardLead": "7 bảng bốn trăm vị trí, mỗi bảng có bốn phần trăm vị trí: Điểm, Giới thiệu, Khoản vay, Chuỗi, Cấp, Danh tiếng và Thưởng. Bốn bảng trả LUSD theo vị trí: Giới thiệu, Khoản vay, Chuỗi và Cấp. Trong mỗi bảng, kết quả của bạn quyết định thứ tự và khi vượt các mốc, điểm được nhân lên; vị trí quyết định thêm bao nhiêu điểm và mỗi phần có mốc riêng. Bảng Điểm cộng bốn bảng lại và chia thưởng tháng. Mở từ cấp 15.",
   "hubFameLead": "Nhận LUSD theo hạng của bạn.",
   "hubFameLeadLocked": "Hiện từ cấp 15.",

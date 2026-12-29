@@ -604,6 +604,7 @@
   "adminPoolHealth": "Liquidité {cash} · Prêté {out}",
   "adminReservaHealth": "Provision de la Réserve {bote} · Bloqué {locked} · {apy}%",
   "fameBoardTitle": "Classements",
+  "fameIntroTitle": "Introducción",
   "fameBoardLead": "7 classements de quatre cents places, en quatre divisions de cent : Points, Parrainages, Prêts, Série, Niveau, Renommée et Bonus. Quatre versent des LUSD selon la place : Parrainages, Prêts, Série et Niveau. Dans chacun, votre résultat ordonne le classement et, en passant certains paliers, les points sont multipliés ; la place décide combien de points vous ajoutez et chaque division a ses propres paliers. Le classement Points additionne les quatre et c’est lui qui partage le prix du mois. S’ouvre à partir du niveau 15.",
   "hubFameLead": "Gagnez des LUSD selon votre rang.",
   "hubFameLeadLocked": "Visible à partir du niveau 15.",

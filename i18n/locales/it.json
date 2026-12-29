@@ -604,6 +604,7 @@
   "adminPoolHealth": "Liquidità {cash} · Prestato {out}",
   "adminReservaHealth": "Accantonamento {bote} · Bloccato {locked} · {apy}%",
   "fameBoardTitle": "Classifiche",
+  "fameIntroTitle": "Introducción",
   "fameBoardLead": "7 classifiche da quattrocento posti, in quattro divisioni da cento: Punti, Invitati, Prestiti, Serie, Livello, Fama e Bonus. Quattro danno LUSD secondo il posto: Invitati, Prestiti, Serie e Livello. In ciascuna, il suo risultato ordina la classifica e, superando certe soglie, i punti si moltiplicano; il posto decide quanti punti somma e ogni divisione ha le sue soglie. La classifica Punti somma le quattro ed è quella che ripartisce il premio del mese. Si apre dal livello 15.",
   "hubFameLead": "Guadagni LUSD per il suo grado.",
   "hubFameLeadLocked": "Visibile dal livello 15.",

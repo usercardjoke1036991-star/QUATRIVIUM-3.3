@@ -604,6 +604,7 @@
   "adminPoolHealth": "流動性 {cash} · 貸出 {out}",
   "adminReservaHealth": "引当金 {bote} · 拘束 {locked} · {apy}%",
   "fameBoardTitle": "ランキング",
+  "fameIntroTitle": "Introducción",
   "fameBoardLead": "400 位の 7 つの表を、それぞれ 100 位ずつの 4 つの部門に分けます：ポイント、紹介、ローン、連続、レベル、名声、ボーナス。うち 4 つは順位に応じて LUSD を支払います：紹介、ローン、連続、レベル。各表では結果が順位を決め、一定の目印を超えるとポイントが倍になります。順位が加算ポイントを決め、部門ごとに目印があります。ポイント表は 4 つを合計し、月間報酬を分けます。レベル 15 から開きます。",
   "hubFameLead": "ランクに応じて LUSD を稼ぐ。",
   "hubFameLeadLocked": "レベル 15 から表示。",
