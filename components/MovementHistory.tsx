@@ -192,12 +192,14 @@ const HistorySection: React.FC<{
   loading: boolean;
   page: number;
   onPage: (page: number) => void;
+  /** Solo Acceso de pago único no pagina: no crece (un pago por cuenta). */
+  paged?: boolean;
   children?: React.ReactNode;
-}> = ({ title, icon, rows, empty, loading, page, onPage, children }) => {
+}> = ({ title, icon, rows, empty, loading, page, onPage, paged = true, children }) => {
   const { colors } = useTheme();
-  const totalPages = referralPageCount(rows.length, SECTION_PAGE_SIZE);
+  const totalPages = paged ? referralPageCount(rows.length, SECTION_PAGE_SIZE) : 0;
   const safePage = clampReferralPage(page, totalPages);
-  const visibleRows = sliceReferralPage(rows, safePage, SECTION_PAGE_SIZE);
+  const visibleRows = paged ? sliceReferralPage(rows, safePage, SECTION_PAGE_SIZE) : rows;
   return (
     <AppSubsection title={title} defaultOpen icon={icon}>
       {!loading && !rows.length ? (
@@ -344,6 +346,7 @@ export const MovementHistory: React.FC<{
         loading={loading}
         page={pages.access}
         onPage={sectionPage('access')}
+        paged={false}
       />
     </View>
   );
