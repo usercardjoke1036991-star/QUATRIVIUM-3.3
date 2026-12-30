@@ -1400,22 +1400,24 @@ export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
                   <AppText style={styles.primaryText}>{t('signIn')}</AppText>
                 )}
               </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => {
-                  setError('');
-                  setPasswordInput('');
-                  setAskingSignIn(false);
-                  setNeedsSetup(true);
-                  setSetupStage('restore');
-                  setRestorePhrase('');
-                  setAccountUsername('');
-                }}
-                style={styles.switchMode}
-              >
-                <AppText style={[styles.switchText, { color: colors.primary }]}>
-                  {t('lockForgotPassword')}
-                </AppText>
-              </TouchableOpacity>
+              {hasPassword || deviceClaimed ? (
+                <TouchableOpacity
+                  onPress={() => {
+                    setError('');
+                    setPasswordInput('');
+                    setAskingSignIn(false);
+                    setNeedsSetup(true);
+                    setSetupStage('restore');
+                    setRestorePhrase('');
+                    setAccountUsername('');
+                  }}
+                  style={styles.switchMode}
+                >
+                  <AppText style={[styles.switchText, { color: colors.primary }]}>
+                    {t('restoreAccount')}
+                  </AppText>
+                </TouchableOpacity>
+              ) : null}
               {!hasPassword ? (
                 <>
                   {!deviceClaimed ? (
@@ -1756,7 +1758,7 @@ export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
                     <AppText style={styles.primaryText}>{t('lockKdfWait')}</AppText>
                   </>
                 ) : (
-                  <AppText style={styles.primaryText}>{t('lockUnlock')}</AppText>
+                  <AppText style={styles.primaryText}>{t('lockSubmit')}</AppText>
                 )}
               </TouchableOpacity>
             </View>
@@ -1787,7 +1789,7 @@ export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
                     <AppText style={styles.primaryText}>{t('lockKdfWait')}</AppText>
                   </>
                 ) : (
-                  <AppText style={styles.primaryText}>{t('lockUnlock')}</AppText>
+                  <AppText style={styles.primaryText}>{t('lockSubmit')}</AppText>
                 )}
               </TouchableOpacity>
             </View>
@@ -2026,26 +2028,6 @@ export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
             >
               <AppText style={[styles.switchText, { color: colors.primary }]}>
                 {t('restoreAccount')}
-              </AppText>
-            </TouchableOpacity>
-          ) : null}
-
-          {!setup && !sessionReady && (!askingSignIn || signInExtra) && hasPassword ? (
-            <TouchableOpacity
-              onPress={() => {
-                setAskingSignIn(false);
-                setNeedsSetup(true);
-                setSetupStage('restore');
-                setLocked(false);
-                setError('');
-                setRestorePhrase('');
-                setPasswordInput('');
-                setAccountUsername('');
-              }}
-              style={styles.switchMode}
-            >
-              <AppText style={[styles.switchText, { color: colors.primary }]}>
-                {t('lockForgotPassword')}
               </AppText>
             </TouchableOpacity>
           ) : null}

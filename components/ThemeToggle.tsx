@@ -59,6 +59,7 @@ export const ThemeToggle: React.FC<{ hideLabel?: boolean }> = ({ hideLabel = fal
       {!hideLabel && (
         <AppText style={[styles.label, { color: colors.textMuted }]}>{t('appearance')}</AppText>
       )}
+      <AppText style={[styles.lead, { color: colors.textMuted }]}>{t('appearanceLead')}</AppText>
       <View style={styles.row}>
         {options.map((item) => {
           const active = draft === item.value;
@@ -118,6 +119,11 @@ const styles = StyleSheet.create({
     fontSize: 12,
     marginBottom: 8,
     fontWeight: '500',
+  },
+  lead: {
+    fontSize: 12,
+    lineHeight: 17,
+    marginBottom: 10,
   },
   row: {
     flexDirection: 'row',

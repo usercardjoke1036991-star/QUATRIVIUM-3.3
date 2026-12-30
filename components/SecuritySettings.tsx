@@ -213,7 +213,7 @@ export const SecuritySettings: React.FC = () => {
           }}
           accessibilityRole="button"
         >
-          <AppText style={[styles.back, { color: colors.primary }]}>{t('settingsBack')}</AppText>
+          <AppText style={[styles.back, { color: colors.primary }]}>{t('securityTitle')}</AppText>
         </TouchableOpacity>
         <AppText style={[styles.section, { color: colors.text }]}>{t(panelTitle[panel])}</AppText>
         {panel === 'pin' ? (
