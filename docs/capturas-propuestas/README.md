@@ -20,6 +20,9 @@ vigentes de `i18n/locales/es.json`.
   muestra abierta para poder leer el texto.
 - En las filas de la Clasificación, la cuenta en mora lleva la etiqueta roja «En mora» junto al
   nombre y, en la tabla Puntos, el aviso «En mora: este mes no puede reclamar.».
+- En el Historial, cada sección (Préstamos, Transferencias, Bonos, Apoyo y Acceso de crédito)
+  pagina de 8 en 8 con «Página {page} de {pages}» y el paginador ‹ 1 2 … n ›; el paginador solo
+  se pinta si la sección tiene más de una página. Mora va dentro de Préstamos y no pagina.
 - Los montos de la tabla de comisiones de la Red de referidos son del préstamo de ejemplo
   (nivel 10: $100 al 34 % → interés $34).
 
@@ -43,6 +46,7 @@ vigentes de `i18n/locales/es.json`.
 | `20-canje.png` | Canje de fama | entrada nueva, condiciones (con «Registro en la red completo»), fama por donar o aportar, fama de red, «Fama de racha: 0. Se reclama en Racha.», red disponible, ya convertida, montos de $1.00 a $1.000.00, importe, «Recibirá …», «Máximo a convertir: …» y el botón «Convertir …» |
 | `21-red-referidos.png` | Red de referidos | entrada con «Recibe comisión…», «Invitar», «Historial de referidos» (comisiones, bono por alta y total), «Ver personas», «Puntos de reputación» (sin la frase repetida) y «Comisiones al pagar» con la tabla «Generación · Del interés · Monto al pagar» y los ejemplos por nivel |
 | `22-historial.png` | Historial | entrada nueva, «Historial reciente.», Préstamos (Préstamo y Pago) con Mora dentro (sin «Al fondo»), Transferencias, Bonos, Apoyo y Acceso de crédito |
+| `22-historial-paginas.png` | Historial con páginas | una sección con más de 8 filas: «Página 2 de 3» y el paginador ‹ 1 2 3 › debajo de las tarjetas (cada sección pagina de 8 en 8; si hay una sola página no se pinta el paginador) |
 | `22-historial-vacio.png` | Historial (sin movimientos) | los textos de vacío de cada sección: «Sin préstamos.», «Sin mora.», «Sin transferencias.», «Sin bonos.», «Sin donaciones.» y «Sin pagos de acceso.» |
 
 En las 6 maquetas por tabla de la Clasificación se repite la entrada, la tabla viva,
