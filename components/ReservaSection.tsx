@@ -225,7 +225,9 @@ export function ReservaSection({
         ) : null}
         {preview?.configured && preview.apyKnown ? (
           <AppText style={[styles.meta, { color: colors.textMuted }]}>
-            {t('reservaApyNow', { apy: ((preview.apyBps || 0) / 100).toFixed(2) })}
+            {t('reservaApyNow', {
+              apy: ((preview.apyBps || 0) / 100).toFixed(2).replace('.', ','),
+            })}
           </AppText>
         ) : null}
         {boostPreview ? (

@@ -59,7 +59,7 @@ const en: LegalDoc = {
     ],
     [
       'Information recorded on the network',
-      'Your credits, reputation, invitations and Reserva locks are recorded on the public network, where they are visible.',
+      'Your credits, fame, referrals and your fixed-term deposits in the app are recorded on the public network.',
     ],
     [
       'Permissions',
@@ -77,7 +77,7 @@ const en: LegalDoc = {
     ],
     [
       'Payments and delays',
-      'If you do not pay within the term, 48 hours after the due date the credit may be closed as unpaid. The debt will remain outstanding and you cannot request a new credit until you settle it. You have 30 days from the due date to pay without affecting your reputation. After that period, 200 points will be deducted once and, for each additional day unpaid, 10 points per level.',
+      'If you do not pay within the term, the debt becomes overdue: you cannot request a new credit until you settle it, and that payment does not count toward leveling up. You have 30 days from the due date to pay without affecting your reputation. After that period, the loan may be recorded as unpaid in the accounts (the debt is not erased), your network commissions and bonuses are withheld, and 200 points will be deducted once and, for each additional day unpaid, 10 points per level.',
     ],
     [
       'Invitations, bonuses, fund and Reserva',
@@ -96,7 +96,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
         '什么是 Quatrivium',
         'Quatrivium 在 Arbitrum One 这一公开网络上提供 LUSD 信贷额度。每笔信贷的条款在该网络上自动执行。',
       ],
-      ['记录在网络上的信息', '您的信贷、声誉、邀请以及储备锁定会记录在公开网络上，并可见。'],
+      ['记录在网络上的信息', '您的贷款、声望、推荐以及在应用中的定期存款都会记录在公共网络上。'],
       [
         '权限',
         '应用可能请求访问图库以设置头像、访问通知以发送付款提醒，以及访问生物识别（指纹或面容）以解锁。',
@@ -110,7 +110,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ['您的钱包', '信贷通过应用钱包收取和偿还。提现会发送到您已关联的地址。'],
       [
         '付款与逾期',
-        '如果您未在期限内付款，到期 48 小时后信贷可能作为未付关闭。债务将保持未结，在结清前无法申请新信贷。您有从到期日起 30 天的时间付款而不影响声誉。期限过后，将一次性扣除 200 分；此后每多一天未付款，按等级每天扣 10 分。',
+        '如果您未在期限内付款，债务即告逾期：在结清之前无法申请新信贷，且该付款不计入升级。您有从到期日起 30 天的时间付款而不影响声誉。期限过后，该贷款可能在账目上记为未付（债务不会消除），您的网络佣金和奖金将被扣留，并将一次性扣除 200 分；此后每多一天未付款，按等级每天扣 10 分。',
       ],
       [
         '邀请、奖金、基金与储备',
@@ -127,7 +127,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'नेटवर्क पर दर्ज जानकारी',
-        'आपके ऋण, प्रतिष्ठा, आमंत्रण और रिज़र्व लॉक सार्वजनिक नेटवर्क पर दर्ज होते हैं, जहाँ वे दिखते हैं।',
+        'आपके ऋण, प्रतिष्ठा, रेफ़रल और एप में आपकी सावधि जमा सार्वजनिक नेटवर्क पर दर्ज होती हैं।',
       ],
       [
         'अनुमतियाँ',
@@ -145,7 +145,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'भुगतान और देरी',
-        'यदि आप अवधि के भीतर भुगतान नहीं करते, तो देय तिथि के 48 घंटे बाद ऋण अदत्त के रूप में बंद किया जा सकता है। कर्ज़ देय रहेगा और जब तक आप उसे चुकाते नहीं, नया ऋण नहीं माँग सकते। आपके पास देय तिथि से 30 दिन हैं भुगतान करने के लिए बिना प्रतिष्ठा प्रभावित किए। उस अवधि के बाद एक बार 200 अंक काटे जाएँगे और हर अतिरिक्त बिना भुगतान वाले दिन पर, प्रति स्तर 10 अंक।',
+        'यदि आप अवधि के भीतर भुगतान नहीं करते, तो ऋण बकाया हो जाता है: जब तक आप उसे चुकाते नहीं, नया ऋण नहीं माँग सकते और वह भुगतान स्तर बढ़ाने में नहीं गिना जाता। आपके पास देय तिथि से 30 दिन हैं भुगतान करने के लिए बिना प्रतिष्ठा प्रभावित किए। उस अवधि के बाद, ऋण को लेखों में अदत्त दर्ज किया जा सकता है (ऋण मिटता नहीं), आपके नेटवर्क कमीशन और बोनस रोक लिए जाएँगे, और एक बार 200 अंक काटे जाएँगे तथा हर अतिरिक्त बिना भुगतान वाले दिन पर, प्रति स्तर 10 अंक।',
       ],
       [
         'आमंत्रण, बोनस, कोष और रिज़र्व',
@@ -162,7 +162,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'المعلومات المسجّلة على الشبكة',
-        'تُسجَّل ائتماناتك وسمعتك ودعواتك وأقفال الاحتياطي على الشبكة العامة، حيث تكون مرئية.',
+        'تُسجَّل قروضك وشهرتك وإحالاتك وودائعك لأجل محدد في التطبيق على الشبكة العامة.',
       ],
       [
         'الأذونات',
@@ -180,7 +180,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'المدفوعات والتأخير',
-        'إذا لم تدفعوا داخل المهلة، بعد 48 ساعة من الاستحقاق يمكن إغلاق الائتمان كغير مدفوع. يبقى الدين قائماً ولا يمكن طلب ائتمان جديد حتى تسديده. لديكم 30 يوماً من الاستحقاق للدفع دون التأثير في سمعتكم. بعد انقضاء تلك المهلة، تُخصم 200 نقطة مرة واحدة، وعن كل يوم إضافي دون دفع، 10 نقاط لكل مستوى.',
+        'إذا لم تدفعوا داخل المهلة، يصبح الدين متأخراً: لا يمكنكم طلب ائتمان جديد حتى تسديده، ولا يُحتسب ذلك الدفع لرفع المستوى. لديكم 30 يوماً من الاستحقاق للدفع دون التأثير في سمعتكم. بعد انقضاء تلك المهلة، قد يُسجَّل القرض كغير مدفوع في الحسابات (لا يُلغى الدين)، وتُحتجز عمولاتكم ومكافآتكم من الشبكة، وتُخصم 200 نقطة مرة واحدة، وعن كل يوم إضافي دون دفع، 10 نقاط لكل مستوى.',
       ],
       [
         'الدعوات والجوائز والصندوق والاحتياطي',
@@ -197,7 +197,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'নেটওয়ার্কে নথিভুক্ত তথ্য',
-        'আপনার ঋণ, সুনাম, আমন্ত্রণ ও রিজার্ভ লক পাবলিক নেটওয়ার্কে নথিভুক্ত হয়, যেখানে তা দেখা যায়।',
+        'আপনার ঋণ, খ্যাতি, রেফারেল এবং অ্যাপে আপনার নির্দিষ্ট মেয়াদের আমানত সর্বজনীন নেটওয়ার্কে লিপিবদ্ধ হয়।',
       ],
       [
         'অনুমতি',
@@ -215,7 +215,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'পরিশোধ ও বিলম্ব',
-        'সময়ের মধ্যে পরিশোধ না করলে, মেয়াদের ৪৮ ঘণ্টা পর ঋণ অনাদায়ী হিসেবে বন্ধ হতে পারে। ঋণ বকেয়া থাকে এবং নিষ্পত্তি না করা পর্যন্ত নতুন ঋণ চাওয়া যায় না। সুনাম অক্ষত রেখে পরিশোধের জন্য মেয়াদ থেকে আপনার ৩০ দিন আছে। সেই সময় পেরোলে ২০০ পয়েন্ট একবার কাটা হবে এবং প্রতিটি অতিরিক্ত অনাদায়ী দিনে প্রতি স্তরে ১০ পয়েন্ট।',
+        'সময়ের মধ্যে পরিশোধ না করলে, ঋণটি বকেয়া হয়ে যায়: এটি পরিশোধ না করা পর্যন্ত নতুন ঋণ চাওয়া যায় না এবং সেই পরিশোধ স্তর বাড়ানোর জন্য গণ্য হয় না। মেয়াদ থেকে আপনার ৩০ দিন আছে সুনাম অক্ষত রেখে পরিশোধের জন্য। সেই সময় পেরোলে, ঋণটি হিসাবরক্ষণে অনাদায়ী হিসেবে নথিভুক্ত হতে পারে (ঋণ মুছে যায় না), আপনার নেটওয়ার্ক কমিশন ও বোনাস আটকে রাখা হবে, এবং ২০০ পয়েন্ট একবার কাটা হবে এবং প্রতিটি অতিরিক্ত অনাদায়ী দিনে প্রতি স্তরে ১০ পয়েন্ট।',
       ],
       [
         'আমন্ত্রণ, বোনাস, তহবিল ও রিজার্ভ',
@@ -232,7 +232,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Informação registada na rede',
-        'Os seus créditos, a sua reputação, os seus convites e os bloqueios de Reserva ficam registados na rede pública, onde são visíveis.',
+        'Os seus créditos, fama, indicações e os seus depósitos a prazo fixo na aplicação ficam registrados na rede pública.',
       ],
       [
         'Permissões',
@@ -250,7 +250,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Pagamentos e atrasos',
-        'Se não pagar dentro do prazo, 48 horas após o vencimento o crédito poderá fechar-se como incumprido. A dívida permanecerá pendente e não poderá pedir um novo crédito até a saldar. Dispõe de 30 dias desde o vencimento para pagar sem afetar a sua reputação. Decorrido esse prazo, serão descontados 200 pontos uma única vez e, por cada dia adicional sem pagamento, 10 pontos por nível.',
+        'Se não pagar dentro do prazo, a dívida fica vencida: não pode pedir um novo crédito até a saldar e esse pagamento não conta para subir de nível. Dispõe de 30 dias desde o vencimento para pagar sem afetar a sua reputação. Decorrido esse prazo, o empréstimo poderá ser registado como incumprido na contabilidade (a dívida não é apagada), as suas comissões e bónus de rede ficam retidos e serão descontados 200 pontos uma única vez e, por cada dia adicional sem pagamento, 10 pontos por nível.',
       ],
       [
         'Convites, bónus, fundo e Reserva',
@@ -267,7 +267,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Информация, записанная в сети',
-        'Ваши кредиты, репутация, приглашения и блокировки Резерва записываются в публичную сеть, где они видны.',
+        'Ваши кредиты, слава, рефералы и ваши срочные вклады в приложении записываются в публичной сети.',
       ],
       [
         'Разрешения',
@@ -285,7 +285,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Платежи и просрочки',
-        'Если вы не платите в срок, через 48 часов после даты платежа кредит может быть закрыт как неоплаченный. Долг останется, и запросить новый кредит нельзя до его погашения. У вас есть 30 дней с даты платежа, чтобы заплатить без влияния на репутацию. По истечении этого срока один раз списываются 200 баллов и, за каждый дополнительный день без оплаты, 10 баллов за уровень.',
+        'Если вы не платите в срок, долг становится просроченным: запросить новый кредит нельзя, пока вы его не погасите, и этот платёж не засчитывается для повышения уровня. У вас есть 30 дней с даты платежа, чтобы заплатить без влияния на репутацию. По истечении этого срока кредит может быть учтён как неоплаченный (долг не аннулируется), ваши сетевые комиссии и бонусы удерживаются, а один раз списываются 200 баллов и, за каждый дополнительный день без оплаты, 10 баллов за уровень.',
       ],
       [
         'Приглашения, бонусы, фонд и Резерв',
@@ -302,7 +302,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'نیٹ ورک پر درج معلومات',
-        'آپ کے قرض، ساکھ، دعوتیں اور ریزرو لاک عوامی نیٹ ورک پر درج ہوتے ہیں، جہاں وہ نظر آتے ہیں۔',
+        'آپ کے قرضے، شہرت، حوالہ جات اور ایپ میں آپ کی مدتی جمع رقوم عوامی نیٹ ورک پر درج ہوتی ہیں۔',
       ],
       [
         'اجازتیں',
@@ -320,7 +320,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'ادائیگی اور تاخیر',
-        'اگر آپ مدت کے اندر ادائیگی نہ کریں، مقررہ تاریخ کے 48 گھنٹے بعد قرض نادہندہ کے طور پر بند کیا جا سکتا ہے۔ قرض باقی رہے گا اور جب تک اسے ادا نہ کریں نیا قرض نہیں مانگ سکتے۔ تاریخِ ادائیگی سے آپ کے پاس 30 دن ہیں کہ شہرت متاثر کیے بغیر ادا کریں۔ اس مدت کے بعد ایک بار 200 پوائنٹس کاٹے جائیں گے اور ہر اضافی بغیر ادائیگی والے دن پر فی درجہ 10 پوائنٹس۔',
+        'اگر آپ مدت کے اندر ادائیگی نہ کریں تو قرض نادہندہ ہو جاتا ہے: جب تک اسے ادا نہ کریں نیا قرض نہیں مانگ سکتے اور وہ ادائیگی درجہ بڑھانے میں شمار نہیں ہوتی۔ تاریخِ ادائیگی سے آپ کے پاس 30 دن ہیں کہ شہرت متاثر کیے بغیر ادا کریں۔ اس مدت کے بعد قرضہ کھاتوں میں نادہندہ درج ہو سکتا ہے (قرض ختم نہیں ہوتا)، آپ کے نیٹ ورک کمیشن اور بونس روک لیے جائیں گے اور ایک بار 200 پوائنٹس کاٹے جائیں گے اور ہر اضافی بغیر ادائیگی والے دن پر فی درجہ 10 پوائنٹس۔',
       ],
       [
         'دعوتیں، بونس، فنڈ اور ریزرو',
@@ -337,7 +337,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Informasi yang dicatat di jaringan',
-        'Kredit, reputasi, undangan, dan kunci Reserva Anda dicatat di jaringan publik dan dapat dilihat.',
+        'Kredit, ketenaran, referensi, dan setoran berjangka tetap Anda di aplikasi tercatat di jaringan publik.',
       ],
       [
         'Izin',
@@ -355,7 +355,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Pembayaran dan keterlambatan',
-        'Jika Anda tidak membayar dalam jangka waktu, 48 jam setelah jatuh tempo kredit dapat ditutup sebagai tidak terbayar. Utang tetap tertunggak dan Anda tidak dapat mengajukan kredit baru sampai melunasinya. Anda memiliki 30 hari sejak jatuh tempo untuk membayar tanpa memengaruhi reputasi. Setelah periode itu, 200 poin dipotong satu kali dan, untuk setiap hari tambahan tanpa pembayaran, 10 poin per tingkat.',
+        'Jika Anda tidak membayar dalam jangka waktu, utang menjadi jatuh tempo: Anda tidak dapat mengajukan kredit baru sampai melunasinya dan pembayaran itu tidak dihitung untuk menaikkan tingkat. Anda memiliki 30 hari sejak jatuh tempo untuk membayar tanpa memengaruhi reputasi. Setelah periode itu, pinjaman dapat dicatat sebagai tidak terbayar dalam pembukuan (utang tidak dihapus), komisi dan bonus jaringan Anda ditahan, dan 200 poin dipotong satu kali serta, untuk setiap hari tambahan tanpa pembayaran, 10 poin per tingkat.',
       ],
       [
         'Undangan, bonus, dana, dan Reserva',
@@ -372,7 +372,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Informations inscrites sur le réseau',
-        'Vos crédits, votre réputation, vos invitations et vos blocages de Réserve sont inscrits sur le réseau public, où ils sont visibles.',
+        "Vos crédits, votre renommée, vos parrainages et vos dépôts à terme fixe dans l'application sont inscrits sur le réseau public.",
       ],
       [
         'Autorisations',
@@ -390,7 +390,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Paiements et retards',
-        'Si vous ne payez pas dans le délai, 48 heures après l’échéance le crédit pourra être clôturé comme impayé. La dette restera due et vous ne pourrez pas demander un nouveau crédit tant que vous ne l’aurez pas soldée. Vous disposez de 30 jours à compter de l’échéance pour payer sans affecter votre réputation. Passé ce délai, 200 points seront déduits une seule fois et, pour chaque jour supplémentaire sans paiement, 10 points par niveau.',
+        'Si vous ne payez pas dans le délai, la dette devient échue : vous ne pourrez pas demander un nouveau crédit avant de l’avoir soldée et ce paiement ne compte pas pour monter de niveau. Vous disposez de 30 jours à compter de l’échéance pour payer sans affecter votre réputation. Passé ce délai, le prêt pourra être enregistré comme impayé en comptabilité (la dette n’est pas effacée), vos commissions et bonus de réseau sont retenus et 200 points seront déduits une seule fois et, pour chaque jour supplémentaire sans paiement, 10 points par niveau.',
       ],
       [
         'Invitations, bonus, fonds et Réserve',
@@ -407,7 +407,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'ネットワークに記録される情報',
-        'お客様の与信、評判、招待、リザーブのロックは公開ネットワークに記録され、閲覧できます。',
+        'お客様のローン、名声、紹介、およびアプリ内の定期預金は公開ネットワークに記録されます。',
       ],
       [
         '権限',
@@ -425,7 +425,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         '支払いと遅延',
-        '期限内に支払わない場合、満期から 48 時間後に与信は未払いとして閉じられることがあります。負債は残り、完済するまで新しい与信を申し込めません。満期から 30 日間は評判に影響させずに支払えます。その期間を過ぎると、200 点が一度だけ差し引かれ、未払いの追加 1 日ごとに等級ごと 10 点が差し引かれます。',
+        '期限内に支払わない場合、負債は期限超過となります。完済するまで新しい与信を申し込めず、その支払いはレベルアップに算入されません。満期から 30 日間は評判に影響させずに支払えます。その期間を過ぎると、貸付は会計上未払いとして記録されることがあり（負債は消えません）、ネットワークの手数料とボーナスは保留され、200 点が一度だけ差し引かれ、未払いの追加 1 日ごとに等級ごと 10 点が差し引かれます。',
       ],
       [
         '招待、ボーナス、ファンド、リザーブ',
@@ -442,7 +442,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Im Netzwerk gespeicherte Informationen',
-        'Ihre Kredite, Ihre Reputation, Ihre Einladungen und Ihre Reserva-Sperren werden im öffentlichen Netzwerk gespeichert und sind dort sichtbar.',
+        'Ihre Kredite, Ihr Ruhm, Ihre Empfehlungen und Ihre Festgeldanlagen in der App werden im öffentlichen Netzwerk festgehalten.',
       ],
       [
         'Berechtigungen',
@@ -460,7 +460,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Zahlungen und Verzögerungen',
-        'Wenn Sie nicht innerhalb der Frist zahlen, kann der Kredit 48 Stunden nach Fälligkeit als unbezahlt geschlossen werden. Die Schuld bleibt offen und Sie können keinen neuen Kredit beantragen, bis Sie sie beglichen haben. Sie haben 30 Tage ab Fälligkeit, um ohne Auswirkung auf Ihren Ruf zu zahlen. Nach Ablauf dieser Frist werden einmalig 200 Punkte abgezogen und für jeden weiteren Tag ohne Zahlung 10 Punkte je Stufe.',
+        'Wenn Sie nicht innerhalb der Frist zahlen, wird die Schuld fällig: Sie können keinen neuen Kredit beantragen, bis Sie sie beglichen haben, und diese Zahlung zählt nicht für den Stufenaufstieg. Sie haben 30 Tage ab Fälligkeit, um ohne Auswirkung auf Ihren Ruf zu zahlen. Nach Ablauf dieser Frist kann der Kredit in der Buchhaltung als unbezahlt verbucht werden (die Schuld wird nicht gelöscht), Ihre Netzwerkprovisionen und -boni werden einbehalten und einmalig 200 Punkte abgezogen sowie für jeden weiteren Tag ohne Zahlung 10 Punkte je Stufe.',
       ],
       [
         'Einladungen, Boni, Fonds und Reserva',
@@ -477,7 +477,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         '네트워크에 기록되는 정보',
-        '귀하의 신용, 평판, 초대, 리저브 잠금은 공개 네트워크에 기록되며 누구나 볼 수 있습니다.',
+        '귀하의 대출, 명성, 추천, 그리고 앱 안의 정기 예치는 공개 네트워크에 기록됩니다.',
       ],
       [
         '권한',
@@ -492,7 +492,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ['귀하의 지갑', '신용은 앱 지갑에서 받고 갚습니다. 출금은 연결한 주소로 보내집니다.'],
       [
         '결제와 연체',
-        '기한 안에 지불하지 않으면 만기 48시간 후 신용은 미지급으로 닫힐 수 있습니다. 채무는 남으며 갚을 때까지 새 신용을 신청할 수 없습니다. 만기부터 30일 동안은 평판에 영향을 주지 않고 지불할 수 있습니다. 그 기간이 지나면 200점이 한 번 차감되고, 지불하지 않은 추가 하루마다 등급당 10점이 차감됩니다.',
+        '기한 안에 지불하지 않으면 채무는 연체 상태가 됩니다: 갚을 때까지 새 신용을 신청할 수 없으며 그 지불은 등급 상승에 산입되지 않습니다. 만기부터 30일 동안은 평판에 영향을 주지 않고 지불할 수 있습니다. 그 기간이 지나면 대출은 회계상 미지급으로 기록될 수 있으며(채무는 지워지지 않습니다), 네트워크 수수료와 보너스는 보류되고 200점이 한 번 차감되며, 지불하지 않은 추가 하루마다 등급당 10점이 차감됩니다.',
       ],
       [
         '초대, 보너스, 기금, 리저브',
@@ -509,7 +509,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Ağda kayıtlı bilgiler',
-        'Kredileriniz, itibarınız, davetleriniz ve Rezerv kilitleriniz herkese açık ağa kaydedilir ve orada görülebilir.',
+        'Kredileriniz, şöhretiniz, davetleriniz ve uygulamadaki vadeli mevduatlarınız genel ağda kaydedilir.',
       ],
       [
         'İzinler',
@@ -527,7 +527,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Ödemeler ve gecikmeler',
-        'Süre içinde ödeme yapmazsanız vade tarihinden 48 saat sonra kredi ödenmemiş olarak kapatılabilir. Borç açık kalır ve ödenene kadar yeni kredi talep edemezsiniz. Vadeden itibaren itibarınızı etkilemeden ödeme yapmak için 30 gününüz vardır. Bu süre geçtikten sonra 200 puan bir kez düşülür ve ödenmeyen her ek gün için düzey başına 10 puan düşülür.',
+        'Süre içinde ödeme yapmazsanız borç vadesi geçmiş olur: ödenene kadar yeni kredi talep edemezsiniz ve o ödeme seviye atlamaya sayılmaz. Vadeden itibaren itibarınızı etkilemeden ödeme yapmak için 30 gününüz vardır. Bu süre geçtikten sonra kredi muhasebede ödenmemiş olarak kaydedilebilir (borç silinmez), ağ komisyonlarınız ve bonuslarınız tutulur, 200 puan bir kez düşülür ve ödenmeyen her ek gün için düzey başına 10 puan düşülür.',
       ],
       [
         'Davetler, bonuslar, fon ve Rezerv',
@@ -544,7 +544,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Thông tin ghi trên mạng',
-        'Tín dụng, uy tín, lời mời và các lần khóa Dự trữ của bạn được ghi trên mạng công khai và có thể nhìn thấy.',
+        'Các khoản vay, danh tiếng, giới thiệu và các khoản tiền gửi kỳ hạn cố định của bạn trong ứng dụng được ghi trên mạng công khai.',
       ],
       [
         'Quyền truy cập',
@@ -562,7 +562,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Thanh toán và chậm trễ',
-        'Nếu quý vị không thanh toán trong thời hạn, 48 giờ sau ngày đến hạn khoản tín dụng có thể bị đóng là chưa thanh toán. Khoản nợ vẫn còn và quý vị không thể yêu cầu tín dụng mới cho đến khi trả xong. Quý vị có 30 ngày kể từ ngày đến hạn để thanh toán mà không ảnh hưởng uy tín. Sau thời hạn đó, 200 điểm sẽ bị trừ một lần và, cho mỗi ngày chưa thanh toán thêm, 10 điểm mỗi cấp.',
+        'Nếu quý vị không thanh toán trong thời hạn, khoản nợ trở thành quá hạn: quý vị không thể yêu cầu tín dụng mới cho đến khi trả xong và khoản thanh toán đó không được tính để lên cấp. Quý vị có 30 ngày kể từ ngày đến hạn để thanh toán mà không ảnh hưởng uy tín. Sau thời hạn đó, khoản vay có thể được ghi nhận là chưa thanh toán trong sổ sách (khoản nợ không bị xóa), hoa hồng và thưởng mạng của quý vị bị giữ lại, 200 điểm bị trừ một lần và, cho mỗi ngày chưa thanh toán thêm, 10 điểm mỗi cấp.',
       ],
       [
         'Lời mời, thưởng, quỹ và Dự trữ',
@@ -579,7 +579,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Informazioni registrate sulla rete',
-        'I suoi crediti, la sua reputazione, i suoi inviti e i blocchi di Riserva vengono registrati sulla rete pubblica, dove sono visibili.',
+        "I Suoi crediti, fama, referral e i Suoi depositi a termine fisso nell'applicazione restano registrati sulla rete pubblica.",
       ],
       [
         'Permessi',
@@ -597,7 +597,7 @@ export const legalCopy: Record<Lang, LegalDoc> = {
       ],
       [
         'Pagamenti e ritardi',
-        'Se non paga entro il termine, 48 ore dopo la scadenza il credito potrà chiudersi come insoluto. Il debito resta pendente e non può richiedere un nuovo credito finché non lo salda. Ha 30 giorni dalla scadenza per pagare senza incidere sulla reputazione. Trascorso quel termine, verranno detratti 200 punti una sola volta e, per ogni giorno aggiuntivo senza pagamento, 10 punti per livello.',
+        'Se non paga entro il termine, il debito diventa scaduto: non può richiedere un nuovo credito finché non lo salda e quel pagamento non conta per salire di livello. Ha 30 giorni dalla scadenza per pagare senza incidere sulla reputazione. Trascorso quel termine, il prestito potrà essere registrato come insoluto in contabilità (il debito non viene cancellato), le sue commissioni e i bonus di rete vengono trattenuti e verranno detratti 200 punti una sola volta e, per ogni giorno aggiuntivo senza pagamento, 10 punti per livello.',
       ],
       [
         'Inviti, bonus, fondo e Riserva',

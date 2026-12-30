@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-native';
 import {
   FAMA_POR_DIA_RACHA,
@@ -15,6 +15,7 @@ import { AppIcon } from './icons';
 export interface RachaView {
   dias: number;
   diasMax: number;
+  ultimoDia: number;
   famaDias: number;
   hitoCobrado: number;
   siguienteHito: number;
@@ -26,16 +27,43 @@ interface RachaSectionProps {
   racha: RachaView;
   canUse: boolean;
   isPaying?: boolean;
+  visible?: boolean;
   onClaim: () => void;
 }
 
-export function RachaSection({ racha, canUse, isPaying = false, onClaim }: RachaSectionProps) {
+function formatClock(ms: number): string {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const days = Math.floor(total / 86400);
+  const hours = Math.floor((total % 86400) / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const seconds = total % 60;
+  const hms = [hours, minutes, seconds].map((part) => String(part).padStart(2, '0')).join(':');
+  return days > 0 ? `${days} d ${hms}` : hms;
+}
+
+export function RachaSection({
+  racha,
+  canUse,
+  isPaying = false,
+  visible = true,
+  onClaim,
+}: RachaSectionProps) {
   const { t } = useI18n();
   const { colors } = useTheme();
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (!visible) return undefined;
+    setNow(Date.now());
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [visible]);
+
+  const graceEndMs = racha.ultimoDia > 0 ? (racha.ultimoDia + 3) * 86_400_000 : 0;
+  const inGraceNow = racha.graciaVigente && now < graceEndMs;
 
   return (
     <View style={styles.stack}>
-      <AppText style={[styles.lead, { color: colors.textMuted }]}>{t('rachaLead')}</AppText>
       <AppText style={[styles.meta, { color: colors.textMuted }]}>
         {t('rachaHow', {
           fame: String(FAMA_POR_DIA_RACHA),
@@ -53,7 +81,11 @@ export function RachaSection({ racha, canUse, isPaying = false, onClaim }: Racha
       </AppText>
       <AppText style={[styles.meta, { color: colors.textMuted }]}>{t('rachaDecayNote')}</AppText>
       <AppText style={[styles.meta, { color: colors.textMuted }]}>
-        {racha.graciaVigente ? t('rachaGraceOn') : t('rachaGraceOff')}
+        {racha.ultimoDia <= 0
+          ? t('rachaNoStreakYet')
+          : inGraceNow
+            ? t('rachaGraceTimer', { time: formatClock(graceEndMs - now) })
+            : t('rachaGraceOutTimer', { time: formatClock(now - graceEndMs) })}
       </AppText>
 
       {RACHA_HITOS.map((hito, index) => {
@@ -103,7 +135,6 @@ export function RachaSection({ racha, canUse, isPaying = false, onClaim }: Racha
 
 const styles = StyleSheet.create({
   stack: { gap: 8 },
-  lead: { fontSize: 14, lineHeight: 20 },
   meta: { fontSize: 13, lineHeight: 18 },
   stat: { fontSize: 22, fontWeight: '700' },
   warn: { fontSize: 13, lineHeight: 18 },

@@ -116,11 +116,6 @@ export const ActivateCreditSection: React.FC<ActivateCreditSectionProps> = ({
         </View>
       ) : (
         <View>
-          {!contractReady ? (
-            <AppText style={[styles.note, { color: colors.warnText }]}>
-              {t('liveCreditNotReady')}
-            </AppText>
-          ) : null}
           <TouchableOpacity
             disabled={blocked}
             onPress={() => {

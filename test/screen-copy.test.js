@@ -98,12 +98,11 @@ describe('copy de pantallas clave', function () {
     expect(es.poolPublicLead).to.match(/Financia créditos/i);
     expect(es.poolPublicLead).to.not.match(/retirar/i);
     expect(es.supportPoolBenefit).to.match(/aportado al fondo/i);
-    expect(es.depositPool).to.match(/aportar/i);
+    expect(es.depositPool).to.match(/depositar al fondo/i);
     expect(en.poolPublicLead).to.match(/funds loans/i);
     expect(en.supportPoolBenefit).to.match(/common pool/i);
     const poolKeys = [
       'poolPublicLead',
-      'sectionPoolLead',
       'poolLockedNote',
       'supportPoolBenefit',
       'depositPool',

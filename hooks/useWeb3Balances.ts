@@ -129,6 +129,7 @@ export interface UserInfo {
   racha: {
     dias: number;
     diasMax: number;
+    ultimoDia: number;
     famaDias: number;
     hitoCobrado: number;
     siguienteHito: number;
@@ -223,6 +224,7 @@ const EMPTY_USER_INFO: UserInfo = {
   racha: {
     dias: 0,
     diasMax: 0,
+    ultimoDia: 0,
     famaDias: 0,
     hitoCobrado: 0,
     siguienteHito: 0,

@@ -16,15 +16,15 @@ const docs: Record<Lang, ExtraDoc> = {
   en: sections(
     [
       'Data on this device and on the public network',
-      'The 24-word phrase is the key to your account. It stays in the backup you make; it is not written on the network. PIN, fingerprint and password only unlock this phone. Addresses, credit, reputation, invitations and Reserva locks stay on the public network. A profile photo may stay on this phone; it is not sent to our files.',
+      'The 24-word phrase is the key to your account. Only you know it; keep it in a safe place. Addresses stay on the public network, where they are visible. The profile photo is not sent to any server.',
     ],
     [
-      'Permissions and third parties',
-      'The app may request access to the gallery for the profile photo, to notifications for payment alerts and to biometrics to unlock this phone. If you link an external wallet, the policies of that service and of its connection layer also apply. We do not sell your data, do not read your contacts to collect a debt and do not use your location to approve credit.',
+      'Third parties',
+      'If you link an external wallet, the policies of that service and of its connection layer also apply. We do not sell your data, do not read your contacts to collect a debt and do not use your location to approve credit.',
     ],
     [
       'Retention, children and your rights',
-      'Local data and notice records are kept only while the account needs them. What is written on the public network cannot be erased. The service is only for people 18 or older. We do not knowingly serve children.',
+      'Local data and notice records are kept only while the account needs them. What is written on the public network is immutable. The service is only for people aged 18 or older.',
     ],
     [
       'Changes to this policy',
@@ -32,15 +32,15 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Reserva',
-      'Reserva lets you lock LUSD for 30 days. The locked amount returns to your account at the end of the period. If the Reserva provision has funds, an estimated yield of up to 12% per year may be added for those days; such yield is not guaranteed and may be zero. Reserva is not a bank deposit, nor a fixed term, nor an investment product. Locking is available from level 10.',
+      'Reserva lets you lock LUSD for 30 days. The locked amount returns to your account at the end of the period. Reserva is not a bank deposit. Locking is available from level 10.',
     ],
     [
       'Common fund and donations',
       'LUSD entering the common fund remains there immutably to fund credits. Contributing or donating does not constitute a product that can be withdrawn. Donating is voluntary: it goes to the project fund for its growth and does not enter the common fund. There are no purchases inside the app: value moves on the public network.',
     ],
     [
-      'Risks and the law where you live',
-      'LUSD and network fees may change in value. Transfers on the network are immutable. If you lose the backup phrase, you lose access to your account. Quatrivium Finance provides the access bridge; the protocol runs on the network. Credit, referrals and Reserva may be regulated in the country where you reside. You are responsible for using the app only where it is permitted. These texts are informative; they do not constitute a licence, they are not legal advice and they do not guarantee that the service is authorised in every country.',
+      'The law where you live',
+      'Transfers on the network are immutable. If you lose the backup phrase, you lose access to your account. Quatrivium Finance provides the access bridge; the protocol runs on the network. Credit, referrals and Reserva may be regulated in the country where you reside. You are responsible for using the app only where it is permitted. These texts are informative; they do not constitute a licence, they are not legal advice and they do not guarantee that the service is authorised in every country.',
     ],
     [
       'Limits of the service',
@@ -84,28 +84,28 @@ const docs: Record<Lang, ExtraDoc> = {
   zh: sections(
     [
       '本手机与公开网络上的数据',
-      '24 个词是账户钥匙。留在您所做的备份中；不写入网络。PIN、指纹和密码只用于解锁本手机。地址、信贷、声誉、邀请与储备锁定留在公开网络上。头像可留在本手机；不会发送到我们的档案。',
+      '24 个词的短语是您账户的钥匙。只有您知道它；请把它保存在安全的地方。地址留在公共网络上，在那里可见。头像不会发送到任何服务器。',
     ],
     [
-      '权限与第三方',
-      '应用可以请求访问图库以设置头像、访问通知以获取付款提醒，以及访问生物识别以解锁本手机。如果关联外部钱包，该服务的政策及其连接层同样适用。我们不出售您的数据，不读取您的通讯录来催收，也不使用您的位置来批准信贷。',
+      '第三方',
+      '如果关联外部钱包，该服务的政策及其连接层同样适用。我们不出售您的数据，不读取您的通讯录来催收，也不使用您的位置来批准信贷。',
     ],
     [
       '保存期限、未成年人与权利',
-      '本地数据和通知记录仅在账户需要时保存。写入公开网络的内容无法删除。服务仅限 18 岁以上。我们不会在知情情况下向未成年人提供服务。',
+      '本地数据和通知记录仅在账户需要时保存。写在公共网络上的内容不可更改。本服务仅限 18 岁及以上人士。',
     ],
     ['本政策的变更', '如果本政策发生重大变更，应用会要求您阅读并接受新版本后再继续。'],
     [
       '储备',
-      '储备允许锁定 LUSD 30 天。锁定的金额在期满后回到您的账户。如果储备的准备金有资金，这些天可加计最高约每年 12% 的估计收益；该收益不保证，可能为零。储备不是银行存款，也不是定期存款，也不是投资产品。可从 10 级起锁定。',
+      '储备允许锁定 LUSD 30 天。锁定的金额在期限结束后回到您的账户。储备不是银行存款。从 10 级起可以锁定。',
     ],
     [
       '共同基金与捐赠',
       '进入共同基金的 LUSD 以不可变的方式留在那里用于资助信贷。出资或捐赠不构成可提取的产品。捐赠是自愿的：用于项目基金以促进其发展，不进入共同基金。应用内没有购买：价值在公开网络上流动。',
     ],
     [
-      '风险与所在地法律',
-      'LUSD 和网络手续费的价值可能变化。网络上的转账不可变。如果您丢失备用短语，就会失去对账户的访问。Quatrivium Finance 提供接入桥梁；协议在网络上执行。信贷、推荐和储备可能在您居住的国家受到监管。您有责任仅在允许的地方使用该应用。这些文本仅供参考；不构成许可，不是法律建议，也不保证服务在所有国家均获授权。',
+      '您所在国家的法律',
+      '网络上的转账不可变。如果您丢失备用短语，就会失去对账户的访问。Quatrivium Finance 提供接入桥梁；协议在网络上执行。信贷、推荐和储备可能在您居住的国家受到监管。您有责任仅在允许的地方使用该应用。这些文本仅供参考；不构成许可，不是法律建议，也不保证服务在所有国家均获授权。',
     ],
     [
       '服务限制',
@@ -115,15 +115,15 @@ const docs: Record<Lang, ExtraDoc> = {
   hi: sections(
     [
       'इस उपकरण और सार्वजनिक नेटवर्क पर डेटा',
-      '24 शब्द खाते की कुंजी हैं। ये आपके बनाए बैकअप में रहते हैं; नेटवर्क पर नहीं लिखे जाते। पिन, फ़िंगरप्रिंट और पासवर्ड केवल यह फ़ोन खोलते हैं। पता, ऋण, प्रतिष्ठा, आमंत्रण और रिज़र्व लॉक सार्वजनिक नेटवर्क पर रहते हैं। प्रोफ़ाइल फ़ोटो इस फ़ोन पर रह सकती है; हमारी फाइलों में नहीं भेजी जाती।',
+      '24 शब्दों का वाक्यांश आपके खाते की कुंजी है। इसे केवल आप जानते हैं; इसे सुरक्षित जगह पर रखें। पते सार्वजनिक नेटवर्क पर रहते हैं, जहाँ वे दिखते हैं। प्रोफ़ाइल तस्वीर किसी सर्वर पर नहीं भेजी जाती।',
     ],
     [
-      'अनुमतियाँ और तृतीय पक्ष',
-      'ऐप प्रोफ़ाइल फ़ोटो के लिए गैलरी, भुगतान सूचनाओं के लिए नोटिफ़िकेशन और इस फ़ोन को खोलने के लिए बायोमेट्रिक्स का अनुरोध कर सकती है। बाहरी बटुआ जोड़ने पर उस सेवा और उसकी कनेक्शन परत की नीतियाँ भी लागू होती हैं। हम आपका डेटा नहीं बेचते, वसूली के लिए आपकी संपर्क सूची नहीं पढ़ते और ऋण मंज़ूर करने के लिए आपके स्थान का उपयोग नहीं करते।',
+      'तीसरे पक्ष',
+      'बाहरी बटुआ जोड़ने पर उस सेवा और उसकी कनेक्शन परत की नीतियाँ भी लागू होती हैं। हम आपका डेटा नहीं बेचते, वसूली के लिए आपकी संपर्क सूची नहीं पढ़ते और ऋण मंज़ूर करने के लिए आपके स्थान का उपयोग नहीं करते।',
     ],
     [
       'अवधि, नाबालिग और आपके अधिकार',
-      'स्थानीय डेटा और सूचना अभिलेख केवल तब तक रखे जाते हैं जब तक खाते को उनकी आवश्यकता हो। सार्वजनिक नेटवर्क पर लिखा हुआ मिटाया नहीं जा सकता। सेवा केवल 18 वर्ष या अधिक आयु के लिए है। हम जानबूझकर नाबालिगों को सेवा नहीं देते।',
+      'स्थानीय डेटा और सूचना रजिस्टर केवल तब तक रखे जाते हैं जब तक खाते को उनकी ज़रूरत हो। सार्वजनिक नेटवर्क पर लिखा हुआ अपरिवर्तनीय है। सेवा केवल 18 वर्ष या अधिक आयु के लोगों के लिए है।',
     ],
     [
       'इस नीति में परिवर्तन',
@@ -131,15 +131,15 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'रिज़र्व',
-      'Reserva LUSD को 30 दिन के लिए स्थिर करने देता है। स्थिर राशि अवधि समाप्त होने पर आपके खाते में लौटती है। यदि Reserva के प्रावधान में धन है, तो उन दिनों पर प्रति वर्ष 12 % तक का अनुमानित प्रतिफल जोड़ा जा सकता है; वह प्रतिफल गारंटीकृत नहीं है और शून्य हो सकता है। Reserva न बैंक जमा है, न सावधि जमा, न निवेश उत्पाद। स्तर 10 से स्थिर कर सकते हैं।',
+      'Reserva से LUSD को 30 दिनों के लिए स्थिर किया जा सकता है। स्थिर राशि अवधि के अंत में आपके खाते में लौटती है। Reserva बैंक जमा नहीं है। स्तर 10 से स्थिर करना शुरू होता है।',
     ],
     [
       'साझा कोष और दान',
       'साझा कोष में आने वाला LUSD ऋणों के वित्तपोषण के लिए अपरिवर्तनीय रूप से वहीं रहता है। अंशदान या दान ऐसा उत्पाद नहीं है जिसे निकाला जा सके। दान स्वैच्छिक है: यह परियोजना कोष में उसकी वृद्धि के लिए जाता है और साझा कोष में नहीं आता। ऐप के भीतर कोई खरीदारी नहीं है: मूल्य सार्वजनिक नेटवर्क पर चलता है।',
     ],
     [
-      'जोखिम और आपके देश का कानून',
-      'LUSD और नेटवर्क शुल्क का मूल्य बदल सकता है। नेटवर्क पर स्थानांतरण अपरिवर्तनीय हैं। बैकअप वाक्यांश खोने पर आप अपने खाते तक पहुँच खो देते हैं। Quatrivium Finance पहुँच का पुल प्रदान करता है; प्रोटोकॉल नेटवर्क पर चलता है। ऋण, रेफ़रल और Reserva उस देश में विनियमित हो सकते हैं जहाँ आप रहते हैं। केवल अनुमत स्थान पर ऐप का उपयोग करने की ज़िम्मेदारी आपकी है। ये पाठ सूचनात्मक हैं; ये लाइसेंस नहीं हैं, कानूनी सलाह नहीं हैं और यह गारंटी नहीं देते कि सेवा हर देश में अधिकृत है।',
+      'आपके देश का कानून',
+      'नेटवर्क पर स्थानांतरण अपरिवर्तनीय हैं। बैकअप वाक्यांश खोने पर आप अपने खाते तक पहुँच खो देते हैं। Quatrivium Finance पहुँच का पुल प्रदान करता है; प्रोटोकॉल नेटवर्क पर चलता है। ऋण, रेफ़रल और Reserva उस देश में विनियमित हो सकते हैं जहाँ आप रहते हैं। केवल अनुमत स्थान पर ऐप का उपयोग करने की ज़िम्मेदारी आपकी है। ये पाठ सूचनात्मक हैं; ये लाइसेंस नहीं हैं, कानूनी सलाह नहीं हैं और यह गारंटी नहीं देते कि सेवा हर देश में अधिकृत है।',
     ],
     [
       'सेवा की सीमाएँ',
@@ -149,15 +149,15 @@ const docs: Record<Lang, ExtraDoc> = {
   ar: sections(
     [
       'البيانات على هذا الجهاز وعلى الشبكة العامة',
-      'عبارة الكلمات الـ24 هي مفتاح حسابكم. تبقى في النسخة الاحتياطية التي تُنشئونها؛ ولا تُكتب على الشبكة. PIN والبصمة وكلمة المرور تفتح هذا الهاتف فقط. العناوين والائتمان والسمعة والدعوات وأقفال Reserva تبقى على الشبكة العامة. قد تبقى صورة الملف على هذا الهاتف؛ ولا تُرسل إلى ملفاتنا.',
+      'عبارة الكلمات الـ24 هي مفتاح حسابك. لا يعرفها إلا أنت؛ احفظها في مكان آمن. تبقى العناوين على الشبكة العامة حيث تكون مرئية. لا تُرسَل صورة الملف الشخصي إلى أي خادم.',
     ],
     [
-      'الأذونات والأطراف الثالثة',
-      'قد تطلب التطبيق الوصول إلى المعرض لصورة الملف، وإلى الإشعارات لتنبيهات الدفع، وإلى البيومترية لفتح هذا الهاتف. إذا ربطتم محفظة خارجية، تنطبق أيضاً سياسات تلك الخدمة وطبقة اتصالها. لا نبيع بياناتكم، ولا نقرأ جهات اتصالكم للتحصيل، ولا نستخدم موقعكم لموافقة ائتمان.',
+      'الأطراف الثالثة',
+      'إذا ربطتم محفظة خارجية، تنطبق أيضاً سياسات تلك الخدمة وطبقة اتصالها. لا نبيع بياناتكم، ولا نقرأ جهات اتصالكم للتحصيل، ولا نستخدم موقعكم لموافقة ائتمان.',
     ],
     [
       'الاحتفاظ والأطفال وحقوقك',
-      'تُحفظ البيانات المحلية وسجل التنبيهات فقط ما دام الحساب يحتاجها. ما يُكتب على الشبكة العامة لا يمكن محوه. الخدمة فقط لمن عمرهم 18 عاماً أو أكثر. لا نخدم القُصّر عن علم.',
+      'تُحفظ البيانات المحلية وسجل الإشعارات ما دام الحساب يحتاج إليها فقط. ما يُكتب على الشبكة العامة غير قابل للتغيير. الخدمة مخصصة فقط لمن هم في سن 18 أو أكثر.',
     ],
     [
       'التغييرات في هذه السياسة',
@@ -165,15 +165,15 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'الاحتياطي',
-      'Reserva يسمح بتجميد LUSD لمدة 30 يوماً. يعود المبلغ المجمّد إلى حسابكم عند انتهاء المدة. إذا كان لدى مخصص Reserva أموال، يمكن إضافة عائد تقديري حتى 12 % سنوياً عن تلك الأيام؛ ذلك العائد غير مضمون وقد يكون صفراً. Reserva ليس وديعة بنكية ولا أجل ثابتاً ولا منتج استثمار. يمكن التجميد من المستوى 10.',
+      'Reserva يتيح تجميد LUSD لمدة 30 يوماً. يعود المبلغ المجمّد إلى حسابك عند انتهاء المدة. Reserva ليس وديعة بنكية. يمكن التجميد من المستوى 10.',
     ],
     [
       'الصندوق المشترك والتبرعات',
       'يبقى LUSD الذي يدخل الصندوق المشترك هناك بشكل غير قابل للتغيير لتمويل الائتمانات. المساهمة أو التبرع لا يشكلان منتجاً قابلاً للسحب. التبرع تطوعي: يُخصص لصندوق المشروع لنموه ولا يدخل الصندوق المشترك. لا توجد مشتريات داخل التطبيق: القيمة تتحرك على الشبكة العامة.',
     ],
     [
-      'المخاطر وقانون بلدك',
-      'يمكن أن تتغير قيمة LUSD وعمولات الشبكة. التحويلات على الشبكة غير قابلة للتغيير. إذا فقدتم عبارة النسخ الاحتياطي، تفقدون الوصول إلى حسابكم. Quatrivium Finance يوفّر جسر الوصول؛ والبروتوكول يعمل على الشبكة. قد يخضع الائتمان والإحالات وReserva للتنظيم في البلد الذي تقيمون فيه. أنتم مسؤولون عن استخدام التطبيق فقط حيث يُسمح. هذه النصوص إعلامية؛ لا تشكّل ترخيصاً ولا استشارة قانونية ولا تضمن أن الخدمة مرخّصة في جميع البلدان.',
+      'قانون بلدك',
+      'التحويلات على الشبكة غير قابلة للتغيير. إذا فقدتم عبارة النسخ الاحتياطي، تفقدون الوصول إلى حسابكم. Quatrivium Finance يوفّر جسر الوصول؛ والبروتوكول يعمل على الشبكة. قد يخضع الائتمان والإحالات وReserva للتنظيم في البلد الذي تقيمون فيه. أنتم مسؤولون عن استخدام التطبيق فقط حيث يُسمح. هذه النصوص إعلامية؛ لا تشكّل ترخيصاً ولا استشارة قانونية ولا تضمن أن الخدمة مرخّصة في جميع البلدان.',
     ],
     [
       'حدود الخدمة',
@@ -183,15 +183,15 @@ const docs: Record<Lang, ExtraDoc> = {
   bn: sections(
     [
       'এই ফোন ও পাবলিক নেটওয়ার্কের ডেটা',
-      '২৪ শব্দ অ্যাকাউন্টের চাবি। এগুলো আপনার তৈরি ব্যাকআপে থাকে; নেটওয়ার্কে লেখা হয় না। পিন, ফিঙ্গারপ্রিন্ট ও পাসওয়ার্ড কেবল এই ফোন খোলে। ঠিকানা, ঋণ, সুনাম, আমন্ত্রণ ও রিজার্ভ লক পাবলিক নেটওয়ার্কে থাকে। প্রোফাইল ছবি এই ফোনে থাকতে পারে; আমাদের ফাইলে পাঠানো হয় না।',
+      '24 শব্দের বাক্যাংশটি আপনার অ্যাকাউন্টের চাবি। কেবল আপনিই এটি জানেন; নিরাপদ জায়গায় রাখুন। ঠিকানাগুলো সর্বজনীন নেটওয়ার্কে থাকে, যেখানে সেগুলো দৃশ্যমান। প্রোফাইল ছবি কোনো সার্ভারে পাঠানো হয় না।',
     ],
     [
-      'অনুমতি ও তৃতীয় পক্ষ',
-      'অ্যাপ প্রোফাইল ছবির জন্য গ্যালারি, পেমেন্ট সতর্কতার জন্য নোটিফিকেশন এবং এই ফোন খোলার জন্য বায়োমেট্রিক চাইতে পারে। বাইরের ওয়ালেট সংযুক্ত করলে সেই সেবা ও তার সংযোগ স্তরের নীতিও প্রযোজ্য। আমরা আপনার তথ্য বিক্রি করি না, আদায়ের জন্য আপনার ঠিকানা বই পড়ি না এবং ঋণ অনুমোদনে আপনার অবস্থান ব্যবহার করি না।',
+      'তৃতীয় পক্ষ',
+      'বাইরের ওয়ালেট সংযুক্ত করলে সেই সেবা ও তার সংযোগ স্তরের নীতিও প্রযোজ্য। আমরা আপনার তথ্য বিক্রি করি না, আদায়ের জন্য আপনার ঠিকানা বই পড়ি না এবং ঋণ অনুমোদনে আপনার অবস্থান ব্যবহার করি না।',
     ],
     [
       'সংরক্ষণ, শিশু ও আপনার অধিকার',
-      'স্থানীয় তথ্য ও সতর্কতা তালিকা কেবলই সংরক্ষিত থাকে যতক্ষণ অ্যাকাউন্টের প্রয়োজন হয়। পাবলিক নেটওয়ার্কে লেখা মুছে ফেলা যায় না। সেবা কেবল ১৮ বছর বা তার বেশি বয়সীদের জন্য। আমরা জেনে অপ্রাপ্তবয়স্কদের সেবা দিই না।',
+      'স্থানীয় ডেটা ও বিজ্ঞপ্তির নথি কেবল ততদিন রাখা হয় যতদিন অ্যাকাউন্টের প্রয়োজন হয়। সর্বজনীন নেটওয়ার্কে লেখা কিছু অপরিবর্তনীয়। সেবাটি কেবল 18 বছর বা তার বেশি বয়সীদের জন্য।',
     ],
     [
       'এই নীতির পরিবর্তন',
@@ -199,15 +199,15 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'রিজার্ভ',
-      'Reserva ৩০ দিনের জন্য LUSD আটকাতে দেয়। আটকানো পরিমাণ মেয়াদ শেষে আপনার অ্যাকাউন্টে ফেরে। Reserva-র সংরক্ষণে তহবিল থাকলে সেই দিনগুলোর জন্য বছরে ১২ % পর্যন্ত আনুমানিক আয় যোগ হতে পারে; সেই আয় নিশ্চিত নয় এবং শূন্যও হতে পারে। Reserva ব্যাংক আমানত নয়, নির্দিষ্ট মেয়াদ নয় এবং বিনিয়োগ পণ্যও নয়। ১০ স্তর থেকে আটকানো যায়।',
+      'Reserva দিয়ে LUSD 30 দিনের জন্য স্থির করা যায়। স্থির করা অর্থ মেয়াদ শেষে আপনার অ্যাকাউন্টে ফিরে আসে। Reserva কোনো ব্যাংক আমানত নয়। স্তর 10 থেকে স্থির করা যায়।',
     ],
     [
       'সাধারণ তহবিল ও দান',
       'সাধারণ তহবিলে আসা LUSD ঋণের অর্থায়নের জন্য অপরিবর্তনীয়ভাবে সেখানেই থাকে। অবদান বা দান উত্তোলনযোগ্য পণ্য নয়। দান স্বেচ্ছায়: তা প্রকল্প তহবিলে বৃদ্ধির জন্য যায় এবং সাধারণ তহবিলে ঢোকে না। অ্যাপের ভেতরে خرید নেই: মূল্য পাবলিক নেটওয়ার্কে চলে।',
     ],
     [
-      'ঝুঁকি ও আপনার দেশের আইন',
-      'LUSD ও নেটওয়ার্ক ফি-র মূল্য বদলাতে পারে। নেটওয়ার্কে স্থানান্তর অপরিবর্তনীয়। ব্যাকআপ বাক্যাংশ হারালে অ্যাকাউন্টে প্রবেশ হারাবেন। Quatrivium Finance প্রবেশের সেতু দেয়; প্রোটোকল নেটওয়ার্কে চলে। ঋণ, রেফারেল ও Reserva আপনি যে দেশে থাকেন সেখানে নিয়ন্ত্রিত হতে পারে। কেবল অনুমোদিত জায়গায় অ্যাপ ব্যবহারের দায়িত্ব আপনার। এই লেখা তথ্যমূলক; এগুলো লাইসেন্স নয়, আইনি পরামর্শ নয় এবং সব দেশে সেবা অনুমোদিত হওয়ার নিশ্চয়তা নয়।',
+      'আপনার দেশের আইন',
+      'নেটওয়ার্কে স্থানান্তর অপরিবর্তনীয়। ব্যাকআপ বাক্যাংশ হারালে অ্যাকাউন্টে প্রবেশ হারাবেন। Quatrivium Finance প্রবেশের সেতু দেয়; প্রোটোকল নেটওয়ার্কে চলে। ঋণ, রেফারেল ও Reserva আপনি যে দেশে থাকেন সেখানে নিয়ন্ত্রিত হতে পারে। কেবল অনুমোদিত জায়গায় অ্যাপ ব্যবহারের দায়িত্ব আপনার। এই লেখা তথ্যমূলক; এগুলো লাইসেন্স নয়, আইনি পরামর্শ নয় এবং সব দেশে সেবা অনুমোদিত হওয়ার নিশ্চয়তা নয়।',
     ],
     [
       'সেবার সীমা',
@@ -217,15 +217,15 @@ const docs: Record<Lang, ExtraDoc> = {
   pt: sections(
     [
       'Dados neste telefone e na rede pública',
-      'A frase de 24 palavras é a chave da sua conta. Fica no backup que fizer; não se escreve na rede. PIN, impressão digital e palavra-passe só desbloqueiam este telefone. Os endereços, o crédito, a reputação, os convites e os bloqueios de Reserva ficam na rede pública. A foto de perfil pode permanecer neste telefone; não é enviada para os nossos ficheiros.',
+      'A frase de 24 palavras é a chave da sua conta. Só você a conhece; convém guardá-la em um lugar seguro. Os endereços ficam na rede pública, onde são visíveis. A foto de perfil não é enviada a nenhum servidor.',
     ],
     [
-      'Permissões e terceiros',
-      'A aplicação pode solicitar acesso à galeria para a foto de perfil, às notificações para os avisos de pagamento e à biometria para desbloquear este telefone. Se vincular uma carteira externa, também vigoram as políticas desse serviço e da sua camada de ligação. Não vendemos os seus dados, não lemos a sua agenda para cobrar e não utilizamos a sua localização para aprovar um crédito.',
+      'Terceiros',
+      'Se vincular uma carteira externa, também vigoram as políticas desse serviço e da sua camada de ligação. Não vendemos os seus dados, não lemos a sua agenda para cobrar e não utilizamos a sua localização para aprovar um crédito.',
     ],
     [
       'Conservação, menores e os seus direitos',
-      'Os dados locais e o registo de avisos conservam-se apenas enquanto a conta deles necessitar. O que está escrito na rede pública não se pode apagar. O serviço é só para maiores de 18 anos. Não atendemos menores com conhecimento.',
+      'Os dados locais e o registro de avisos conservam-se apenas enquanto a conta os precisar. O que está escrito na rede pública é imutável. O serviço é só para maiores de 18 anos.',
     ],
     [
       'Alterações desta política',
@@ -233,15 +233,15 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Reserva',
-      'A Reserva permite imobilizar LUSD durante 30 dias. O montante imobilizado regressa à sua conta no fim do período. Se a provisão da Reserva dispuser de fundos, poderá acrescentar-se um rendimento estimado de até 12 % ao ano sobre esses dias; esse rendimento não é garantido e pode ser zero. A Reserva não é um depósito bancário, nem um prazo fixo, nem um produto de investimento. Pode imobilizar-se a partir do nível 10.',
+      'A Reserva permite bloquear LUSD durante 30 dias. O valor bloqueado volta para a sua conta ao terminar o período. A Reserva não é um depósito bancário. Pode-se bloquear a partir do nível 10.',
     ],
     [
       'Fundo comum e donativos',
       'O LUSD que entra no fundo comum permanece lá de forma imutável para financiar os créditos. Aportar ou doar não constitui um produto que possa ser retirado. Doar é voluntário: destina-se ao fundo do projeto para o seu crescimento e não entra no fundo comum. Não há compras dentro da aplicação: o valor move-se na rede pública.',
     ],
     [
-      'Riscos e a lei do seu país',
-      'O valor de LUSD e as comissões de rede podem mudar. As transferências na rede são imutáveis. Se perder a frase de reserva, perde o acesso à sua conta. A Quatrivium Finance faculta a ponte de acesso; o protocolo executa-se na rede. O crédito, as indicações e a Reserva podem estar regulados no país onde reside. É responsável por usar a aplicação apenas onde estiver permitido. Estes textos são informativos; não constituem uma licença, não são aconselhamento jurídico e não garantem que o serviço esteja autorizado em todos os países.',
+      'A lei do seu país',
+      'As transferências na rede são imutáveis. Se perder a frase de reserva, perde o acesso à sua conta. A Quatrivium Finance faculta a ponte de acesso; o protocolo executa-se na rede. O crédito, as indicações e a Reserva podem estar regulados no país onde reside. É responsável por usar a aplicação apenas onde estiver permitido. Estes textos são informativos; não constituem uma licença, não são aconselhamento jurídico e não garantem que o serviço esteja autorizado em todos os países.',
     ],
     [
       'Limites do serviço',
@@ -251,15 +251,15 @@ const docs: Record<Lang, ExtraDoc> = {
   ru: sections(
     [
       'Данные на этом телефоне и в публичной сети',
-      'Фраза из 24 слов — ключ от вашего счёта. Она остаётся в резервной копии, которую вы сделаете; в сеть она не записывается. PIN, отпечаток и пароль открывают только этот телефон. Адреса, кредит, репутация, приглашения и блокировки Reserva остаются в публичной сети. Фото профиля может оставаться на этом телефоне; оно не отправляется в наши архивы.',
+      'Фраза из 24 слов — ключ к вашему счёту. Её знаете только вы; храните её в надёжном месте. Адреса остаются в публичной сети, где они видны. Фото профиля не отправляется ни на один сервер.',
     ],
     [
-      'Разрешения и третьи стороны',
-      'Приложение может запросить доступ к галерее для фото профиля, к уведомлениям для напоминаний об оплате и к биометрии для разблокировки этого телефона. Если вы привяжете внешний кошелёк, также действуют правила этой службы и её слоя подключения. Мы не продаём ваши данные, не читаем вашу адресную книгу для взыскания и не используем ваше местоположение для одобрения кредита.',
+      'Третьи стороны',
+      'Если вы привяжете внешний кошелёк, также действуют правила этой службы и её слоя подключения. Мы не продаём ваши данные, не читаем вашу адресную книгу для взыскания и не используем ваше местоположение для одобрения кредита.',
     ],
     [
       'Хранение, дети и ваши права',
-      'Локальные данные и журнал уведомлений хранятся только пока они нужны счёту. То, что записано в публичной сети, стереть нельзя. Сервис только для лиц 18 лет и старше. Мы сознательно не обслуживаем несовершеннолетних.',
+      'Локальные данные и журнал уведомлений хранятся только пока они нужны счёту. Записанное в публичной сети неизменно. Сервис предназначен только для лиц от 18 лет.',
     ],
     [
       'Изменения этой политики',
@@ -267,15 +267,15 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Резерв',
-      'Reserva позволяет заблокировать LUSD на 30 дней. Заблокированная сумма возвращается на ваш счёт по окончании срока. Если в резерве Reserva есть средства, за эти дни может быть добавлена расчётная доходность до 12 % годовых; такая доходность не гарантирована и может быть нулевой. Reserva не является банковским вкладом, ни срочным вкладом, ни инвестиционным продуктом. Блокировка доступна с уровня 10.',
+      'Reserva позволяет заморозить LUSD на 30 дней. Замороженная сумма возвращается на ваш счёт по окончании срока. Reserva не является банковским вкладом. Заморозка доступна с уровня 10.',
     ],
     [
       'Общий фонд и пожертвования',
       'LUSD, поступающий в общий фонд, остаётся там неизменно для финансирования кредитов. Взнос или пожертвование не является продуктом, который можно вывести. Пожертвование добровольно: оно идёт в фонд проекта для его роста и не входит в общий фонд. Внутри приложения нет покупок: стоимость движется в публичной сети.',
     ],
     [
-      'Риски и закон вашей страны',
-      'Стоимость LUSD и сетевые комиссии могут меняться. Переводы в сети неизменяемы. Если вы потеряете фразу восстановления, вы потеряете доступ к своему счёту. Quatrivium Finance предоставляет мост доступа; протокол работает в сети. Кредит, рефералы и Reserva могут регулироваться в стране, где вы проживаете. Вы отвечаете за использование приложения только там, где это разрешено. Эти тексты информативны; они не являются лицензией, не являются юридической консультацией и не гарантируют, что сервис разрешён во всех странах.',
+      'Закон вашей страны',
+      'Переводы в сети неизменяемы. Если вы потеряете фразу восстановления, вы потеряете доступ к своему счёту. Quatrivium Finance предоставляет мост доступа; протокол работает в сети. Кредит, рефералы и Reserva могут регулироваться в стране, где вы проживаете. Вы отвечаете за использование приложения только там, где это разрешено. Эти тексты информативны; они не являются лицензией, не являются юридической консультацией и не гарантируют, что сервис разрешён во всех странах.',
     ],
     [
       'Ограничения сервиса',
@@ -285,15 +285,15 @@ const docs: Record<Lang, ExtraDoc> = {
   ur: sections(
     [
       'اس فون اور عوامی نیٹ ورک پر ڈیٹا',
-      '24 الفاظ اس کھاتے کی کنجی ہیں۔ یہ آپ کے بنائے بیک اپ میں رہتے ہیں؛ نیٹ ورک پر نہیں لکھے جاتے۔ PIN، فنگر پرنٹ اور پاسورڈ صرف یہ فون کھولتے ہیں۔ پتے، قرض، شہرت، دعوتیں اور Reserva کے مقفل ریکارڈ عوامی نیٹ ورک پر رہتے ہیں۔ پروفائل تصویر اس فون پر رہ سکتی ہے؛ ہماری فائلوں کو نہیں بھیجی جاتی۔',
+      '24 الفاظ کا جملہ آپ کے اکاؤنٹ کی کنجی ہے۔ اسے صرف آپ جانتے ہیں؛ اسے محفوظ جگہ پر رکھیں۔ پتے عوامی نیٹ ورک پر رہتے ہیں، جہاں وہ نظر آتے ہیں۔ پروفائل تصویر کسی سرور پر نہیں بھیجی جاتی۔',
     ],
     [
-      'اجازتیں اور فریق ثالث',
-      'ایپ پروفائل تصویر کے لیے گیلری، ادائیگی کے انتباہ کے لیے اطلاعات اور یہ فون کھولنے کے لیے بایومیٹرک کی اجازت مانگ سکتی ہے۔ بیرونی والیٹ منسلک کریں تو اس سروس اور اس کی کنکشن پرت کی پالیسیاں بھی لاگو ہوتی ہیں۔ ہم آپ کا ڈیٹا نہیں بیچتے، وصولی کے لیے آپ کی ایڈریس بک نہیں پڑھتے اور قرض منظور کرنے کے لیے آپ کی لوکیشن استعمال نہیں کرتے۔',
+      'فریق ثالث',
+      'بیرونی والیٹ منسلک کریں تو اس سروس اور اس کی کنکشن پرت کی پالیسیاں بھی لاگو ہوتی ہیں۔ ہم آپ کا ڈیٹا نہیں بیچتے، وصولی کے لیے آپ کی ایڈریس بک نہیں پڑھتے اور قرض منظور کرنے کے لیے آپ کی لوکیشن استعمال نہیں کرتے۔',
     ],
     [
       'محفوظ رکھنا، بچے اور آپ کے حقوق',
-      'مقامی ڈیٹا اور اطلاعی ریکارڈ صرف اسی وقت رکھے جاتے ہیں جب کھاتے کو ان کی ضرورت ہو۔ عوامی نیٹ ورک پر لکھی گئی چیز مٹائی نہیں جا سکتی۔ سروس صرف 18 سال یا اس سے زیادہ عمر کے لیے ہے۔ ہم جان بوجھ کر نابالغوں کو سروس نہیں دیتے۔',
+      'مقامی ڈیٹا اور اطلاع کا رجسٹر صرف اس وقت تک رکھا جاتا ہے جب تک اکاؤنٹ کو اس کی ضرورت ہو۔ عوامی نیٹ ورک پر لکھی گئی بات ناقابلِ تبدیل ہے۔ یہ سروس صرف 18 سال یا اس سے زیادہ عمر کے لوگوں کے لیے ہے۔',
     ],
     [
       'اس پالیسی میں تبدیلیاں',
@@ -301,15 +301,15 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'ریزرو',
-      'Reserva 30 دن کے لیے LUSD مقفل کرنے دیتا ہے۔ مقفل رقم مدت ختم ہونے پر آپ کے کھاتے میں لوٹتی ہے۔ اگر Reserva کے مخصوص ذخیرے میں رقم ہو تو ان دنوں پر سالانہ 12 % تک کا تخمینی منافع بڑھایا جا سکتا ہے؛ وہ منافع ضمانت شدہ نہیں اور صفر بھی ہو سکتا ہے۔ Reserva نہ بینک جمع ہے، نہ مقررہ مدت، نہ سرمایہ کاری کی مصنوعات۔ درجہ 10 سے مقفل کیا جا سکتا ہے۔',
+      'Reserva کے ذریعے LUSD کو 30 دن کے لیے مقفل کیا جا سکتا ہے۔ مقفل رقم مدت کے اختتام پر آپ کے اکاؤنٹ میں لوٹ آتی ہے۔ Reserva بینک جمع نہیں ہے۔ سطح 10 سے مقفل کیا جا سکتا ہے۔',
     ],
     [
       'مشترکہ فنڈ اور عطیات',
       'مشترکہ فنڈ میں آنے والا LUSD قرضوں کی مالی معاونت کے لیے ناقابلِ تغیر طور پر وہیں رہتا ہے۔ حصہ ڈالنا یا عطیہ کرنا ایسی مصنوعات نہیں جو نکالی جا سکیں۔ عطیہ رضاکارانہ ہے: یہ منصوبے کے فنڈ میں اس کی ترقی کے لیے جاتا ہے اور مشترکہ فنڈ میں نہیں آتا۔ ایپ کے اندر کوئی خریداری نہیں: قدر عوامی نیٹ ورک پر حرکت کرتی ہے۔',
     ],
     [
-      'خطرات اور آپ کے ملک کا قانون',
-      'LUSD اور نیٹ ورک فیس کی قدر بدل سکتی ہے۔ نیٹ ورک پر منتقلیاں ناقابلِ تغیر ہیں۔ بیک اپ جملہ کھونے سے آپ اپنے کھاتے تک رسائی کھو دیتے ہیں۔ Quatrivium Finance رسائی کا پل فراہم کرتا ہے؛ پروٹوکول نیٹ ورک پر چلتا ہے۔ قرض، ریفرل اور Reserva اس ملک میں منظم ہو سکتے ہیں جہاں آپ رہتے ہیں۔ صرف جائز جگہ پر ایپ استعمال کرنے کی ذمہ داری آپ کی ہے۔ یہ متن معلوماتی ہیں؛ یہ لائسنس نہیں، قانونی مشورہ نہیں اور ضمانت نہیں کہ سروس ہر ملک میں مجاز ہے۔',
+      'آپ کے ملک کا قانون',
+      'نیٹ ورک پر منتقلیاں ناقابلِ تغیر ہیں۔ بیک اپ جملہ کھونے سے آپ اپنے کھاتے تک رسائی کھو دیتے ہیں۔ Quatrivium Finance رسائی کا پل فراہم کرتا ہے؛ پروٹوکول نیٹ ورک پر چلتا ہے۔ قرض، ریفرل اور Reserva اس ملک میں منظم ہو سکتے ہیں جہاں آپ رہتے ہیں۔ صرف جائز جگہ پر ایپ استعمال کرنے کی ذمہ داری آپ کی ہے۔ یہ متن معلوماتی ہیں؛ یہ لائسنس نہیں، قانونی مشورہ نہیں اور ضمانت نہیں کہ سروس ہر ملک میں مجاز ہے۔',
     ],
     [
       'سروس کی حدود',
@@ -319,15 +319,15 @@ const docs: Record<Lang, ExtraDoc> = {
   id: sections(
     [
       'Data di ponsel ini dan di jaringan publik',
-      'Frasa 24 kata adalah kunci akun Anda. Tersimpan di cadangan yang Anda buat; tidak ditulis di jaringan. PIN, sidik jari, dan kata sandi hanya membuka ponsel ini. Alamat, kredit, reputasi, undangan, dan kunci Reserva tetap di jaringan publik. Foto profil dapat tetap di ponsel ini; tidak dikirim ke arsip kami.',
+      'Frasa 24 kata adalah kunci akun Anda. Hanya Anda yang mengetahuinya; simpanlah di tempat yang aman. Alamat tetap di jaringan publik, tempat alamat itu terlihat. Foto profil tidak dikirim ke server mana pun.',
     ],
     [
-      'Izin dan pihak ketiga',
-      'Aplikasi dapat meminta akses ke galeri untuk foto profil, ke notifikasi untuk peringatan pembayaran, dan ke biometrik untuk membuka ponsel ini. Jika Anda menautkan dompet eksternal, kebijakan layanan itu dan lapisan koneksinya juga berlaku. Kami tidak menjual data Anda, tidak membaca kontak Anda untuk menagih, dan tidak menggunakan lokasi Anda untuk menyetujui kredit.',
+      'Pihak ketiga',
+      'Jika Anda menautkan dompet eksternal, kebijakan layanan itu dan lapisan koneksinya juga berlaku. Kami tidak menjual data Anda, tidak membaca kontak Anda untuk menagih, dan tidak menggunakan lokasi Anda untuk menyetujui kredit.',
     ],
     [
       'Penyimpanan, anak-anak, dan hak Anda',
-      'Data lokal dan catatan peringatan disimpan hanya selama akun membutuhkannya. Yang tertulis di jaringan publik tidak dapat dihapus. Layanan hanya untuk usia 18 tahun atau lebih. Kami tidak melayani anak di bawah umur secara sadar.',
+      'Data lokal dan catatan pemberitahuan disimpan hanya selama akun membutuhkannya. Yang tertulis di jaringan publik tidak dapat diubah. Layanan ini hanya untuk orang berusia 18 tahun ke atas.',
     ],
     [
       'Perubahan kebijakan ini',
@@ -335,15 +335,15 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Reserva',
-      'Reserva memungkinkan mengunci LUSD selama 30 hari. Jumlah terkunci kembali ke akun Anda pada akhir periode. Jika provisi Reserva memiliki dana, imbal hasil perkiraan hingga 12% per tahun dapat ditambahkan untuk hari-hari itu; imbal hasil tersebut tidak dijamin dan bisa nol. Reserva bukan simpanan bank, bukan jangka waktu tetap, dan bukan produk investasi. Penguncian tersedia mulai tingkat 10.',
+      'Reserva memungkinkan Anda mengunci LUSD selama 30 hari. Jumlah yang dikunci kembali ke akun Anda pada akhir periode. Reserva bukan simpanan bank. Penguncian tersedia mulai level 10.',
     ],
     [
       'Dana bersama dan donasi',
       'LUSD yang masuk ke dana bersama tetap di sana secara tidak berubah untuk membiayai kredit. Menyumbang atau berdonasi bukan produk yang dapat ditarik. Berdonasi bersifat sukarela: ditujukan ke dana proyek untuk pertumbuhannya dan tidak masuk ke dana bersama. Tidak ada pembelian di dalam aplikasi: nilai bergerak di jaringan publik.',
     ],
     [
-      'Risiko dan hukum di tempat Anda tinggal',
-      'Nilai LUSD dan biaya jaringan dapat berubah. Transfer di jaringan tidak dapat diubah. Jika Anda kehilangan frasa cadangan, Anda kehilangan akses ke akun Anda. Quatrivium Finance menyediakan jembatan akses; protokol berjalan di jaringan. Kredit, referral, dan Reserva dapat diatur di negara tempat Anda tinggal. Anda bertanggung jawab menggunakan aplikasi hanya di tempat yang diizinkan. Teks ini bersifat informatif; tidak merupakan lisensi, bukan nasihat hukum, dan tidak menjamin layanan diizinkan di semua negara.',
+      'Hukum negara Anda',
+      'Transfer di jaringan tidak dapat diubah. Jika Anda kehilangan frasa cadangan, Anda kehilangan akses ke akun Anda. Quatrivium Finance menyediakan jembatan akses; protokol berjalan di jaringan. Kredit, referral, dan Reserva dapat diatur di negara tempat Anda tinggal. Anda bertanggung jawab menggunakan aplikasi hanya di tempat yang diizinkan. Teks ini bersifat informatif; tidak merupakan lisensi, bukan nasihat hukum, dan tidak menjamin layanan diizinkan di semua negara.',
     ],
     [
       'Batas layanan',
@@ -353,15 +353,15 @@ const docs: Record<Lang, ExtraDoc> = {
   fr: sections(
     [
       'Données sur ce téléphone et sur le réseau public',
-      'La phrase de 24 mots est la clé de votre compte. Elle reste dans la sauvegarde que vous faites ; elle n’est pas écrite sur le réseau. PIN, empreinte et mot de passe déverrouillent uniquement ce téléphone. Les adresses, le crédit, la réputation, les invitations et les blocages de Reserva restent sur le réseau public. La photo de profil peut rester sur ce téléphone ; elle n’est pas envoyée dans nos fichiers.',
+      "La phrase de 24 mots est la clé de votre compte. Vous seul la connaissez ; il convient de la garder en lieu sûr. Les adresses restent sur le réseau public, où elles sont visibles. La photo de profil n'est envoyée à aucun serveur.",
     ],
     [
-      'Autorisations et tiers',
-      'L’application peut demander l’accès à la galerie pour la photo de profil, aux notifications pour les avis de paiement et à la biométrie pour déverrouiller ce téléphone. Si vous liez un portefeuille externe, les politiques de ce service et de sa couche de connexion s’appliquent aussi. Nous ne vendons pas vos données, ne lisons pas votre carnet d’adresses pour recouvrer une dette et n’utilisons pas votre position pour approuver un crédit.',
+      'Tiers',
+      'Si vous liez un portefeuille externe, les politiques de ce service et de sa couche de connexion s’appliquent aussi. Nous ne vendons pas vos données, ne lisons pas votre carnet d’adresses pour recouvrer une dette et n’utilisons pas votre position pour approuver un crédit.',
     ],
     [
       'Conservation, mineurs et vos droits',
-      'Les données locales et le registre des avis sont conservés uniquement pendant que le compte en a besoin. Ce qui est écrit sur le réseau public ne peut pas être effacé. Le service est réservé aux personnes de 18 ans ou plus. Nous ne servons pas sciemment des mineurs.',
+      'Les données locales et le registre des avis sont conservés uniquement tant que le compte en a besoin. Ce qui est écrit sur le réseau public est immuable. Le service est réservé aux personnes de 18 ans ou plus.',
     ],
     [
       'Modifications de cette politique',
@@ -369,15 +369,15 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Réserve',
-      'Reserva permet d’immobiliser des LUSD pendant 30 jours. Le montant bloqué revient sur votre compte à la fin de la période. Si la provision de Reserva dispose de fonds, un rendement estimé jusqu’à 12 % l’an peut être ajouté pour ces jours ; ce rendement n’est pas garanti et peut être nul. Reserva n’est pas un dépôt bancaire, ni un terme fixe, ni un produit d’investissement. L’immobilisation est possible à partir du niveau 10.',
+      "Reserva permet d'immobiliser des LUSD pendant 30 jours. Le montant bloqué revient sur votre compte à la fin de la période. Reserva n'est pas un dépôt bancaire. On peut immobiliser à partir du niveau 10.",
     ],
     [
       'Fonds commun et dons',
       'Les LUSD qui entrent dans le fonds commun y restent de manière immuable pour financer les crédits. Apporter ou donner ne constitue pas un produit que l’on peut retirer. Donner est volontaire : cela va au fonds du projet pour sa croissance et n’entre pas dans le fonds commun. Il n’y a pas d’achats dans l’application : la valeur circule sur le réseau public.',
     ],
     [
-      'Risques et loi de votre pays',
-      'La valeur des LUSD et des frais de réseau peut changer. Les transferts sur le réseau sont immuables. Si vous perdez la phrase de sauvegarde, vous perdez l’accès à votre compte. Quatrivium Finance fournit le pont d’accès ; le protocole s’exécute sur le réseau. Le crédit, les parrainages et Reserva peuvent être réglementés dans le pays où vous résidez. Vous êtes responsable d’utiliser l’application uniquement là où c’est permis. Ces textes sont informatifs ; ils ne constituent pas une licence, ne sont pas un avis juridique et ne garantissent pas que le service soit autorisé dans tous les pays.',
+      'La loi de votre pays',
+      'Les transferts sur le réseau sont immuables. Si vous perdez la phrase de sauvegarde, vous perdez l’accès à votre compte. Quatrivium Finance fournit le pont d’accès ; le protocole s’exécute sur le réseau. Le crédit, les parrainages et Reserva peuvent être réglementés dans le pays où vous résidez. Vous êtes responsable d’utiliser l’application uniquement là où c’est permis. Ces textes sont informatifs ; ils ne constituent pas une licence, ne sont pas un avis juridique et ne garantissent pas que le service soit autorisé dans tous les pays.',
     ],
     [
       'Limites du service',
@@ -387,15 +387,15 @@ const docs: Record<Lang, ExtraDoc> = {
   ja: sections(
     [
       'この端末と公開ネットワーク上のデータ',
-      '24語のフレーズは口座の鍵です。お客さまが作成するバックアップに残り、ネットワークには書かれません。PIN・指紋・パスワードはこの端末のロックだけを解除します。アドレス、与信、評判、招待、Reserva のロックは公開ネットワークに残ります。プロフィール画像はこの端末に残ることがあり、当方のファイルには送られません。',
+      '24 語のフレーズは口座の鍵です。知っているのはお客様だけです。安全な場所に保管してください。アドレスは公開ネットワークに残り、そこに表示されます。プロフィール写真はどのサーバーにも送られません。',
     ],
     [
-      '権限と第三者',
-      'アプリはプロフィール画像のためのギャラリー、支払い通知のための通知、この端末のロック解除のための生体認証へのアクセスを求めることがあります。外部ウォレットを連携すると、そのサービスの方針と接続層の方針も適用されます。当方はお客さまのデータを販売せず、回収のために連絡先を読み取らず、与信の承認に位置情報を使用しません。',
+      '第三者',
+      '外部ウォレットを連携すると、そのサービスの方針と接続層の方針も適用されます。当方はお客さまのデータを販売せず、回収のために連絡先を読み取らず、与信の承認に位置情報を使用しません。',
     ],
     [
       '保存、未成年者、お客様の権利',
-      'ローカルデータと通知の記録は、口座が必要とする間だけ保存されます。公開ネットワークに書かれたものは消せません。サービスは18歳以上のみが対象です。当方は未成年者と承知の上でサービスを提供しません。',
+      'ローカルデータと通知の記録は、口座が必要とする間だけ保存されます。公開ネットワークに書かれた内容は変更できません。本サービスは 18 歳以上の方のみご利用いただけます。',
     ],
     [
       'この方針の変更',
@@ -403,15 +403,15 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'リザーブ',
-      'Reserva は LUSD を30日間ロックできるものです。ロックした金額は期間終了時に口座へ戻ります。Reserva の積立に資金がある場合、その日数に年率最高12％の推定収益が加算されることがあります。その収益は保証されず、ゼロになることもあります。Reserva は銀行預金でも定期でも投資商品でもありません。等級10からロックできます。',
+      'Reserva では LUSD を 30 日間ロックできます。ロックした金額は期間の終了時にお客様の口座へ戻ります。Reserva は銀行預金ではありません。レベル 10 からロックできます。',
     ],
     [
       '共通ファンドと寄付',
       '共通基金に入る LUSD は、与信を賄うため不可変のままそこに留まります。拠出や寄付は引き出せる商品ではありません。寄付は任意で、プロジェクトの発展のための基金に充てられ、共通基金には入りません。アプリ内での購入はありません。価値は公開ネットワーク上で動きます。',
     ],
     [
-      'リスクとお住まいの国の法律',
-      'LUSD とネットワーク手数料の価値は変わる場合があります。ネットワーク上の送金は不可変です。バックアップのフレーズを失うと口座へのアクセスを失います。Quatrivium Finance はアクセスの橋を提供し、プロトコルはネットワーク上で実行されます。与信、紹介、Reserva はお客さまの居住国で規制されている場合があります。許可された場所でのみアプリを使う責任はお客さまにあります。これらの文書は情報であり、免許でも法的助言でもなく、すべての国でサービスが許可されていることを保証するものではありません。',
+      'お住まいの国の法律',
+      'ネットワーク上の送金は不可変です。バックアップのフレーズを失うと口座へのアクセスを失います。Quatrivium Finance はアクセスの橋を提供し、プロトコルはネットワーク上で実行されます。与信、紹介、Reserva はお客さまの居住国で規制されている場合があります。許可された場所でのみアプリを使う責任はお客さまにあります。これらの文書は情報であり、免許でも法的助言でもなく、すべての国でサービスが許可されていることを保証するものではありません。',
     ],
     [
       'サービスの限界',
@@ -421,15 +421,15 @@ const docs: Record<Lang, ExtraDoc> = {
   de: sections(
     [
       'Daten auf diesem Telefon und im öffentlichen Netzwerk',
-      'Die 24-Wörter-Phrase ist der Schlüssel Ihres Kontos. Sie bleibt in der Sicherung, die Sie anlegen; sie wird nicht ins Netz geschrieben. PIN, Fingerabdruck und Passwort entsperren nur dieses Telefon. Adressen, Kredit, Ruf, Einladungen und Reserva-Sperren bleiben im öffentlichen Netz. Das Profilbild kann auf diesem Telefon bleiben; es wird nicht in unsere Dateien gesendet.',
+      'Die 24-Wort-Phrase ist der Schlüssel zu Ihrem Konto. Nur Sie kennt sie; bewahren Sie sie an einem sicheren Ort auf. Adressen bleiben im öffentlichen Netzwerk, wo sie sichtbar sind. Das Profilbild wird an keinen Server gesendet.',
     ],
     [
-      'Berechtigungen und Dritte',
-      'Die App kann Zugriff auf die Galerie für das Profilbild, auf Benachrichtigungen für Zahlungshinweise und auf die Biometrie zum Entsperren dieses Telefons anfragen. Wenn Sie eine externe Wallet verknüpfen, gelten auch die Richtlinien dieses Dienstes und seiner Verbindungsschicht. Wir verkaufen Ihre Daten nicht, lesen Ihr Adressbuch nicht zum Eintreiben und verwenden Ihren Standort nicht zur Kreditgenehmigung.',
+      'Dritte',
+      'Wenn Sie eine externe Wallet verknüpfen, gelten auch die Richtlinien dieses Dienstes und seiner Verbindungsschicht. Wir verkaufen Ihre Daten nicht, lesen Ihr Adressbuch nicht zum Eintreiben und verwenden Ihren Standort nicht zur Kreditgenehmigung.',
     ],
     [
       'Aufbewahrung, Kinder und Ihre Rechte',
-      'Lokale Daten und das Benachrichtigungsregister werden nur gespeichert, solange das Konto sie benötigt. Was im öffentlichen Netz geschrieben ist, kann nicht gelöscht werden. Der Dienst ist nur für Personen ab 18 Jahren. Wir bedienen Minderjährige nicht wissentlich.',
+      'Lokale Daten und das Hinweisregister werden nur aufbewahrt, solange das Konto sie braucht. Was im öffentlichen Netzwerk steht, ist unveränderlich. Der Dienst ist nur für Personen ab 18 Jahren.',
     ],
     [
       'Änderungen dieser Richtlinie',
@@ -437,15 +437,15 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Reserva',
-      'Reserva bindet LUSD 30 Tage. Der gebundene Betrag kehrt am Ende des Zeitraums auf Ihr Konto zurück. Verfügt die Reserva-Rückstellung über Mittel, kann für diese Tage eine geschätzte Rendite von bis zu 12 % jährlich hinzugefügt werden; diese Rendite ist nicht garantiert und kann null sein. Reserva ist keine Bankeinlage, keine Festanlage und kein Anlageprodukt. Die Bindung ist ab Stufe 10 möglich.',
+      'Reserva bindet LUSD 30 Tage. Der gebundene Betrag kehrt am Ende des Zeitraums auf Ihr Konto zurück. Reserva ist keine Bankeinlage. Binden ist ab Stufe 10 möglich.',
     ],
     [
       'Gemeinschaftsfonds und Spenden',
       'LUSD, das in den gemeinsamen Fonds gelangt, bleibt dort unveränderlich zur Finanzierung der Kredite. Ein Beitrag oder eine Spende ist kein Produkt, das man abheben kann. Spenden ist freiwillig: Es geht an den Projektfonds für dessen Wachstum und gelangt nicht in den gemeinsamen Fonds. Innerhalb der App gibt es keine Käufe: Der Wert bewegt sich im öffentlichen Netz.',
     ],
     [
-      'Risiken und das Recht Ihres Landes',
-      'Der Wert von LUSD und die Netzgebühren können sich ändern. Überweisungen im Netz sind unveränderlich. Wenn Sie die Sicherungsphrase verlieren, verlieren Sie den Zugang zu Ihrem Konto. Quatrivium Finance bietet die Zugangsbrücke; das Protokoll läuft im Netz. Kredit, Empfehlungen und Reserva können in dem Land geregelt sein, in dem Sie wohnen. Sie sind dafür verantwortlich, die App nur dort zu nutzen, wo es erlaubt ist. Diese Texte sind informativ; sie sind keine Lizenz, keine Rechtsberatung und garantieren nicht, dass der Dienst in allen Ländern autorisiert ist.',
+      'Das Recht Ihres Landes',
+      'Überweisungen im Netz sind unveränderlich. Wenn Sie die Sicherungsphrase verlieren, verlieren Sie den Zugang zu Ihrem Konto. Quatrivium Finance bietet die Zugangsbrücke; das Protokoll läuft im Netz. Kredit, Empfehlungen und Reserva können in dem Land geregelt sein, in dem Sie wohnen. Sie sind dafür verantwortlich, die App nur dort zu nutzen, wo es erlaubt ist. Diese Texte sind informativ; sie sind keine Lizenz, keine Rechtsberatung und garantieren nicht, dass der Dienst in allen Ländern autorisiert ist.',
     ],
     [
       'Grenzen des Dienstes',
@@ -455,15 +455,15 @@ const docs: Record<Lang, ExtraDoc> = {
   ko: sections(
     [
       '이 휴대폰과 공개 네트워크의 데이터',
-      '24단어 문구는 계정의 열쇠입니다. 회원님이 만든 백업에 남으며 네트워크에 쓰이지 않습니다. PIN, 지문, 비밀번호는 이 휴대폰만 잠금 해제합니다. 주소, 신용, 평판, 초대, Reserva 잠금은 공개 네트워크에 남습니다. 프로필 사진은 이 휴대폰에 남을 수 있으며 저희 파일로 전송되지 않습니다.',
+      '24단어 문구는 계정의 열쇠입니다. 아는 사람은 본인뿐이니 안전한 곳에 보관하세요. 주소는 공개 네트워크에 남아 그곳에서 보입니다. 프로필 사진은 어떤 서버로도 전송되지 않습니다.',
     ],
     [
-      '권한과 제3자',
-      '앱은 프로필 사진을 위한 갤러리, 결제 알림을 위한 알림, 이 휴대폰 잠금 해제를 위한 생체 인증에 대한 접근을 요청할 수 있습니다. 외부 지갑을 연결하면 그 서비스와 연결 계층의 정책도 적용됩니다. 저희는 회원님의 데이터를 판매하지 않고, 추심을 위해 연락처를 읽지 않으며, 신용 승인에 위치를 사용하지 않습니다.',
+      '제3자',
+      '외부 지갑을 연결하면 그 서비스와 연결 계층의 정책도 적용됩니다. 저희는 회원님의 데이터를 판매하지 않고, 추심을 위해 연락처를 읽지 않으며, 신용 승인에 위치를 사용하지 않습니다.',
     ],
     [
       '보관, 아동 및 귀하의 권리',
-      '로컬 데이터와 알림 기록은 계정이 필요로 하는 동안에만 보관됩니다. 공개 네트워크에 쓰인 내용은 지울 수 없습니다. 서비스는 18세 이상만 이용할 수 있습니다. 저희는 알면서 미성년자에게 서비스를 제공하지 않습니다.',
+      '로컬 데이터와 알림 기록은 계정이 필요로 하는 동안만 보관됩니다. 공개 네트워크에 적힌 내용은 바꿀 수 없습니다. 이 서비스는 18세 이상만 이용할 수 있습니다.',
     ],
     [
       '이 정책의 변경',
@@ -471,15 +471,15 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       '리저브',
-      'Reserva는 LUSD를 30일 동안 잠글 수 있습니다. 잠긴 금액은 기간이 끝나면 계정으로 돌아옵니다. Reserva 적립금에 자금이 있으면 그 기간에 연 최대 12 %의 추정 수익이 더해질 수 있습니다. 그 수익은 보장되지 않으며 0일 수 있습니다. Reserva는 은행 예금도, 정기 예금도, 투자 상품도 아닙니다. 10등급부터 잠글 수 있습니다.',
+      'Reserva로 LUSD를 30일 동안 잠글 수 있습니다. 잠긴 금액은 기간이 끝나면 계정으로 돌아옵니다. Reserva는 은행 예금이 아닙니다. 레벨 10부터 잠글 수 있습니다.',
     ],
     [
       '공동 기금과 기부',
       '공동 기금에 들어온 LUSD는 신용을 조달하기 위해 불변으로 그곳에 남습니다. 납입이나 기부는 인출할 수 있는 상품이 아닙니다. 기부는 자발적이며 프로젝트 기금의 성장을 위해 쓰이고 공동 기금에는 들어가지 않습니다. 앱 안에는 구매가 없습니다. 가치는 공개 네트워크에서 이동합니다.',
     ],
     [
-      '위험과 거주 국가의 법',
-      'LUSD와 네트워크 수수료의 가치는 변할 수 있습니다. 네트워크의 이체는 불변입니다. 백업 문구를 잃으면 계정에 대한 접근을 잃습니다. Quatrivium Finance는 접근의 다리를 제공하며 프로토콜은 네트워크에서 실행됩니다. 신용, 추천, Reserva는 회원님이 거주하는 국가에서 규제될 수 있습니다. 허용된 곳에서만 앱을 사용할 책임은 회원님에게 있습니다. 이 문서는 정보이며 라이선스도 법적 조언도 아니고 모든 국가에서 서비스가 허가됨을 보장하지 않습니다.',
+      '거주 국가의 법',
+      '네트워크의 이체는 불변입니다. 백업 문구를 잃으면 계정에 대한 접근을 잃습니다. Quatrivium Finance는 접근의 다리를 제공하며 프로토콜은 네트워크에서 실행됩니다. 신용, 추천, Reserva는 회원님이 거주하는 국가에서 규제될 수 있습니다. 허용된 곳에서만 앱을 사용할 책임은 회원님에게 있습니다. 이 문서는 정보이며 라이선스도 법적 조언도 아니고 모든 국가에서 서비스가 허가됨을 보장하지 않습니다.',
     ],
     [
       '서비스의 한계',
@@ -489,15 +489,15 @@ const docs: Record<Lang, ExtraDoc> = {
   tr: sections(
     [
       'Bu telefondaki ve herkese açık ağdaki veriler',
-      '24 kelimelik ifade hesabınızın anahtarıdır. Yaptığınız yedekte kalır; ağa yazılmaz. PIN, parmak izi ve parola yalnızca bu telefonun kilidini açar. Adresler, kredi, itibar, davetler ve Reserva kilitleri herkese açık ağda kalır. Profil fotoğrafı bu telefonda kalabilir; dosyalarımıza gönderilmez.',
+      '24 kelimelik ifade hesabınızın anahtarıdır. Yalnızca siz bilirsiniz; güvenli bir yerde saklayın. Adresler genel ağda kalır ve orada görünür. Profil fotoğrafı hiçbir sunucuya gönderilmez.',
     ],
     [
-      'İzinler ve üçüncü taraflar',
-      'Uygulama profil fotoğrafı için galeriye, ödeme uyarıları için bildirimlere ve bu telefonun kilidini açmak için biyometriye erişim isteyebilir. Harici bir cüzdan bağlarsanız o hizmetin ve bağlantı katmanının politikaları da geçerlidir. Verilerinizi satmayız, tahsilat için kişilerinizi okumayız ve kredi onayı için konumunuzu kullanmayız.',
+      'Üçüncü taraflar',
+      'Harici bir cüzdan bağlarsanız o hizmetin ve bağlantı katmanının politikaları da geçerlidir. Verilerinizi satmayız, tahsilat için kişilerinizi okumayız ve kredi onayı için konumunuzu kullanmayız.',
     ],
     [
       'Saklama, çocuklar ve haklarınız',
-      'Yerel veriler ve bildirim kaydı yalnızca hesabın ihtiyaç duyduğu sürece saklanır. Herkese açık ağa yazılan silinemez. Hizmet yalnızca 18 yaş ve üzeri içindir. Reşit olmayanlara bilerek hizmet vermeyiz.',
+      'Yerel veriler ve bildirim kayıtları yalnızca hesap ihtiyaç duyduğu sürece saklanır. Genel ağda yazılan değiştirilemez. Hizmet yalnızca 18 yaş ve üstü içindir.',
     ],
     [
       'Bu politikanın değişiklikleri',
@@ -505,15 +505,15 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Rezerv',
-      'Reserva, LUSD’yi 30 gün süreyle kilitlemenizi sağlar. Kilitlenen tutar süre sonunda hesabınıza döner. Reserva karşılığında fon varsa o günler için yılda %12’ye kadar tahmini getiri eklenebilir; bu getiri garanti edilmez ve sıfır olabilir. Reserva banka mevduatı, vadeli hesap ya da yatırım ürünü değildir. 10. düzeyden itibaren kilitlenebilir.',
+      "Reserva, LUSD'yi 30 gün kilitlemenizi sağlar. Kilitlenen tutar dönem sonunda hesabınıza döner. Reserva bir banka mevduatı değildir. Kilitleme 10. seviyeden itibaren yapılabilir.",
     ],
     [
       'Ortak fon ve bağışlar',
       'Ortak fona giren LUSD kredileri finanse etmek için değişmez biçimde orada kalır. Katkı ya da bağış çekilebilir bir ürün değildir. Bağış isteğe bağlıdır: proje fonuna büyümesi için gider ve ortak fona girmez. Uygulama içinde satın alma yoktur: değer herkese açık ağda hareket eder.',
     ],
     [
-      'Riskler ve yaşadığınız ülkenin hukuku',
-      'LUSD’nin değeri ve ağ komisyonları değişebilir. Ağdaki transferler değişmezdir. Yedek ifadeyi kaybederseniz hesabınıza erişimi kaybedersiniz. Quatrivium Finance erişim köprüsünü sağlar; protokol ağda çalışır. Kredi, referanslar ve Reserva, ikamet ettiğiniz ülkede düzenlenmiş olabilir. Uygulamayı yalnızca izin verilen yerde kullanmak sizin sorumluluğunuzdadır. Bu metinler bilgilendiricidir; lisans değildir, hukuki danışmanlık değildir ve hizmetin tüm ülkelerde yetkili olduğunu garanti etmez.',
+      'Ülkenizin kanunu',
+      'Ağdaki transferler değişmezdir. Yedek ifadeyi kaybederseniz hesabınıza erişimi kaybedersiniz. Quatrivium Finance erişim köprüsünü sağlar; protokol ağda çalışır. Kredi, referanslar ve Reserva, ikamet ettiğiniz ülkede düzenlenmiş olabilir. Uygulamayı yalnızca izin verilen yerde kullanmak sizin sorumluluğunuzdadır. Bu metinler bilgilendiricidir; lisans değildir, hukuki danışmanlık değildir ve hizmetin tüm ülkelerde yetkili olduğunu garanti etmez.',
     ],
     [
       'Hizmetin sınırları',
@@ -523,15 +523,15 @@ const docs: Record<Lang, ExtraDoc> = {
   vi: sections(
     [
       'Dữ liệu trên điện thoại này và trên mạng công khai',
-      'Cụm 24 từ là chìa khóa của tài khoản quý vị. Nó nằm trong bản sao lưu quý vị tạo; không được ghi lên mạng. PIN, vân tay và mật khẩu chỉ mở khóa điện thoại này. Địa chỉ, tín dụng, uy tín, lời mời và các khóa Dự trữ nằm trên mạng công khai. Ảnh hồ sơ có thể ở lại điện thoại này; không được gửi vào hồ sơ của chúng tôi.',
+      'Cụm từ 24 từ là chìa khóa tài khoản của bạn. Chỉ bạn biết; nên giữ nó ở nơi an toàn. Địa chỉ nằm trên mạng công khai và hiển thị ở đó. Ảnh hồ sơ không được gửi đến máy chủ nào.',
     ],
     [
-      'Quyền truy cập và bên thứ ba',
-      'Ứng dụng có thể yêu cầu quyền vào thư viện ảnh cho ảnh hồ sơ, thông báo cho cảnh báo thanh toán và sinh trắc học để mở khóa điện thoại này. Nếu quý vị liên kết ví ngoài, chính sách của dịch vụ đó và lớp kết nối của nó cũng áp dụng. Chúng tôi không bán dữ liệu của quý vị, không đọc danh bạ để thu nợ và không dùng vị trí để duyệt tín dụng.',
+      'Bên thứ ba',
+      'Nếu quý vị liên kết ví ngoài, chính sách của dịch vụ đó và lớp kết nối của nó cũng áp dụng. Chúng tôi không bán dữ liệu của quý vị, không đọc danh bạ để thu nợ và không dùng vị trí để duyệt tín dụng.',
     ],
     [
       'Lưu giữ, trẻ em và quyền của bạn',
-      'Dữ liệu cục bộ và nhật ký thông báo chỉ được lưu khi tài khoản cần đến. Những gì đã ghi trên mạng công khai không thể xóa. Dịch vụ chỉ dành cho người từ 18 tuổi trở lên. Chúng tôi không cố ý phục vụ người chưa thành niên.',
+      'Dữ liệu cục bộ và sổ thông báo chỉ được lưu khi tài khoản còn cần. Những gì đã ghi trên mạng công khai là không thể thay đổi. Dịch vụ chỉ dành cho người từ 18 tuổi trở lên.',
     ],
     [
       'Thay đổi chính sách này',
@@ -539,15 +539,15 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Dự trữ',
-      'Dự trữ cho phép khóa LUSD trong 30 ngày. Số tiền đã khóa trở lại tài khoản của quý vị khi kết thúc kỳ hạn. Nếu quỹ dự phòng của Dự trữ có tiền, có thể cộng thêm lợi suất ước tính tối đa 12 %/năm cho những ngày đó; lợi suất đó không được bảo đảm và có thể bằng không. Dự trữ không phải tiền gửi ngân hàng, không phải kỳ hạn cố định và không phải sản phẩm đầu tư. Có thể khóa từ cấp 10.',
+      'Dự trữ cho phép khóa LUSD trong 30 ngày. Số tiền đã khóa trở lại tài khoản của bạn khi hết kỳ hạn. Dự trữ không phải tiền gửi ngân hàng. Có thể khóa từ cấp 10.',
     ],
     [
       'Quỹ chung và quyên góp',
       'LUSD đi vào quỹ chung ở lại đó một cách bất biến để tài trợ các khoản tín dụng. Góp hoặc quyên góp không phải là sản phẩm có thể rút. Quyên góp là tự nguyện: được dành cho quỹ dự án để phát triển và không vào quỹ chung. Không có mua hàng trong ứng dụng: giá trị di chuyển trên mạng công khai.',
     ],
     [
-      'Rủi ro và luật nơi bạn sống',
-      'Giá trị của LUSD và phí mạng có thể thay đổi. Các giao dịch chuyển trên mạng là bất biến. Nếu quý vị mất cụm từ sao lưu, quý vị mất quyền truy cập tài khoản. Quatrivium Finance cung cấp cầu nối truy cập; giao thức chạy trên mạng. Tín dụng, giới thiệu và Dự trữ có thể bị điều tiết tại quốc gia nơi quý vị cư trú. Quý vị chịu trách nhiệm sử dụng ứng dụng chỉ ở nơi được phép. Các văn bản này mang tính thông tin; chúng không phải là giấy phép, không phải tư vấn pháp lý và không bảo đảm dịch vụ được cấp phép ở mọi quốc gia.',
+      'Luật của nước bạn',
+      'Các giao dịch chuyển trên mạng là bất biến. Nếu quý vị mất cụm từ sao lưu, quý vị mất quyền truy cập tài khoản. Quatrivium Finance cung cấp cầu nối truy cập; giao thức chạy trên mạng. Tín dụng, giới thiệu và Dự trữ có thể bị điều tiết tại quốc gia nơi quý vị cư trú. Quý vị chịu trách nhiệm sử dụng ứng dụng chỉ ở nơi được phép. Các văn bản này mang tính thông tin; chúng không phải là giấy phép, không phải tư vấn pháp lý và không bảo đảm dịch vụ được cấp phép ở mọi quốc gia.',
     ],
     [
       'Giới hạn dịch vụ',
@@ -557,15 +557,15 @@ const docs: Record<Lang, ExtraDoc> = {
   it: sections(
     [
       'Dati su questo telefono e sulla rete pubblica',
-      'La frase di 24 parole è la chiave del conto. Rimane nel backup che fa; non viene scritta sulla rete. PIN, impronta e password sbloccano solo questo telefono. Indirizzi, credito, reputazione, inviti e blocchi di Riserva restano sulla rete pubblica. La foto del profilo può restare su questo telefono; non viene inviata ai nostri archivi.',
+      'La frase di 24 parole è la chiave del Suo conto. Solo Lei la conosce; conviene custodirla in un luogo sicuro. Gli indirizzi restano sulla rete pubblica, dove sono visibili. La foto del profilo non viene inviata a nessun server.',
     ],
     [
-      'Permessi e terzi',
-      'L’applicazione può chiedere accesso alla galleria per la foto del profilo, alle notifiche per gli avvisi di pagamento e alla biometria per sbloccare questo telefono. Se collega un portafoglio esterno, valgono anche le politiche di quel servizio e del relativo strato di connessione. Non vendiamo i suoi dati, non leggiamo la rubrica per riscuotere e non utilizziamo la sua posizione per approvare un credito.',
+      'Terze parti',
+      'Se collega un portafoglio esterno, valgono anche le politiche di quel servizio e del relativo strato di connessione. Non vendiamo i suoi dati, non leggiamo la rubrica per riscuotere e non utilizziamo la sua posizione per approvare un credito.',
     ],
     [
       'Conservazione, minori e i suoi diritti',
-      'I dati locali e il registro degli avvisi si conservano solo finché il conto ne ha bisogno. Quanto è scritto sulla rete pubblica non si cancella. Il servizio è solo per chi ha 18 anni o più. Non serviamo consapevolmente i minori.',
+      'I dati locali e il registro degli avvisi si conservano solo finché il conto ne ha bisogno. Ciò che è scritto sulla rete pubblica è immutabile. Il servizio è solo per maggiori di 18 anni.',
     ],
     [
       'Modifiche di questa informativa',
@@ -573,15 +573,15 @@ const docs: Record<Lang, ExtraDoc> = {
     ],
     [
       'Riserva',
-      'Riserva permette di bloccare LUSD per 30 giorni. L’importo bloccato torna sul conto al termine del periodo. Se la provvista di Riserva dispone di fondi, può aggiungersi un rendimento stimato fino al 12 % annuo su quei giorni; tale rendimento non è garantito e può essere zero. Riserva non è un deposito bancario, né un vincolo a termine, né un prodotto di investimento. Il blocco è disponibile dal livello 10.',
+      "Riserva permette di bloccare LUSD per 30 giorni. L'importo bloccato torna nel Suo conto alla fine del periodo. Riserva non è un deposito bancario. Si può bloccare dal livello 10.",
     ],
     [
       'Fondo comune e donazioni',
       'Gli LUSD che entrano nel fondo comune restano lì in modo immutabile per finanziare i crediti. Apportare o donare non costituisce un prodotto che possa essere ritirato. Donare è volontario: si destina al fondo del progetto per la sua crescita e non entra nel fondo comune. Non ci sono acquisti dentro l’applicazione: il valore si muove sulla rete pubblica.',
     ],
     [
-      'Rischi e la legge del suo Paese',
-      'LUSD e le commissioni di rete possono cambiare di valore. I trasferimenti sulla rete sono immutabili. Se perde la frase di backup, perde l’accesso al conto. Quatrivium Finance offre il ponte di accesso; il protocollo gira sulla rete. Il credito, i referral e Riserva possono essere regolati nel Paese in cui risiede. È responsabile di usare l’applicazione solo dove è consentito. Questi testi sono informativi; non costituiscono una licenza, non sono consulenza legale e non garantiscono che il servizio sia autorizzato in tutti i Paesi.',
+      'La legge del Suo paese',
+      'I trasferimenti sulla rete sono immutabili. Se perde la frase di backup, perde l’accesso al conto. Quatrivium Finance offre il ponte di accesso; il protocollo gira sulla rete. Il credito, i referral e Riserva possono essere regolati nel Paese in cui risiede. È responsabile di usare l’applicazione solo dove è consentito. Questi testi sono informativi; non costituiscono una licenza, non sono consulenza legale e non garantiscono che il servizio sia autorizzato in tutti i Paesi.',
     ],
     [
       'Limiti del servizio',

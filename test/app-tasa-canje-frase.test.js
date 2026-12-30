@@ -48,7 +48,7 @@ describe('Tope de tasa, condiciones de canje y frase en desorden', function () {
     expect(home).to.include('cobradorListo={Boolean(userInfo.cobradorListo)}');
     const es = JSON.parse(read('i18n', 'locales', 'es.json'));
     expect(es.canjeCondAlta).to.match(/alta pagada/i);
-    expect(es.canjeCondNivel1).to.match(/nivel 1 pagado/i);
+    expect(es.canjeCondNivel1).to.match(/registro en la red/i);
   });
 
   it('la frase se pide en desorden y sirve para 12 y 24 palabras', function () {

@@ -550,6 +550,7 @@ export const QuatriviumCreditService = {
     const empty = {
       dias: 0,
       diasMax: 0,
+      ultimoDia: 0,
       famaDias: 0,
       hitoCobrado: 0,
       siguienteHito: 0,
@@ -568,6 +569,7 @@ export const QuatriviumCreditService = {
       return {
         dias: Number(row.dias ?? row[0] ?? 0) || 0,
         diasMax: Number(row.diasMax ?? row[1] ?? 0) || 0,
+        ultimoDia: Number(row.ultimoDia ?? row[2] ?? 0) || 0,
         famaDias: Number(row.famaDias ?? row[3] ?? 0) || 0,
         hitoCobrado: Number(row.hitoCobrado ?? row[4] ?? 0) || 0,
         siguienteHito: Number(row.siguienteHito ?? row[5] ?? 0) || 0,

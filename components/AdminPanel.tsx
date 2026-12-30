@@ -143,7 +143,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               {t('adminReservaHealth', {
                 bote: formatUnits(salud.reservaBote, 18),
                 locked: formatUnits(salud.reservaLocked, 18),
-                apy: (salud.reservaApyBps / 100).toFixed(2),
+                apy: (salud.reservaApyBps / 100).toFixed(2).replace('.', ','),
               })}
             </AppText>
           ) : null}
@@ -241,7 +241,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           </AppText>
         </TouchableOpacity>
       ) : null}
-      {adminRoster.length >= 3 ? (
+      {adminRoster.length === 2 ? (
         <AppText style={[styles.note, { color: colors.textMuted }]}>{t('adminTwoOfThree')}</AppText>
       ) : null}
       {openProposal ? (

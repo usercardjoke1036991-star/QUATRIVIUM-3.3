@@ -957,10 +957,12 @@ function HomeScreenWithHooks() {
         >
           {walletAddress ? <LinkedWalletCard internalWallet={walletAddress} compact /> : null}
           <RachaSection
+            visible={room === 'racha'}
             racha={
               userInfo.racha || {
                 dias: 0,
                 diasMax: 0,
+                ultimoDia: 0,
                 famaDias: 0,
                 hitoCobrado: 0,
                 siguienteHito: 0,

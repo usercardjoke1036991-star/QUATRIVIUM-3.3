@@ -222,7 +222,7 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
     if (!board || board.place <= 0) return t('fameNoPlace');
     return t('fameStandingLine', {
       place: board.place,
-      mult: board.multiplier.toFixed(2),
+      mult: board.multiplier.toFixed(2).replace('.', ','),
       points: board.points,
     });
   };

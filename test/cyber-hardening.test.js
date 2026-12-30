@@ -2102,7 +2102,8 @@ describe('account entry — password, email and session', () => {
       fs.readFileSync(path.join(__dirname, '..', 'i18n', 'locales', 'es.json'), 'utf8')
     );
     expect(es.adminTwoOfThree).to.include('2 firmas');
-    expect(es.adminTwoOfThree).to.match(/pierde|hackean/);
+    expect(es.adminTwoOfThree).to.match(/emergencia/);
+    expect(es.adminTwoOfThree).to.include('billetera perdida');
     expect(es.creditAccessLead.length).to.be.below(120);
     expect(es.linkWalletNeedFunds).to.match(/[Vv]incule una billetera/);
     expect(es.externalPaysLead).to.match(/billetera de su cuenta Quatrivium/);
@@ -2308,8 +2309,8 @@ describe('account entry — password, email and session', () => {
       fs.readFileSync(path.join(__dirname, '..', 'i18n', 'locales', 'es.json'), 'utf8')
     );
     expect(es.reservaCommissionLead).to.match(/generacional/);
-    expect(es.reservaBoostComision).to.include('10%');
-    expect(es.reservaBoostComision).to.include('20%');
+    expect(es.reservaBoostComision).to.include('10 %');
+    expect(es.reservaBoostComision).to.include('20 %');
     expect(es.reservaMonto).to.include('1 LUSD');
     expect(es.hubReservaLeadLocked).to.equal('Operativa a partir del nivel 10.');
     expect(es.hubReservaLeadLocked.toLowerCase()).to.not.include('visible');
@@ -2349,7 +2350,7 @@ describe('account entry — password, email and session', () => {
     expect(card).to.include('MAX_LEVEL_BONUS_EVERY');
     expect(card).to.include("t('payChoiceLead')");
     expect(es.referralCommissionSchedule).to.include('primer pago de primer nivel');
-    expect(es.referralRepDirectOnly).to.include('invitó de forma directa');
+    expect(es.referralRepLead).to.include('invita de forma directa');
     expect(es.jobCycle5.toLowerCase()).to.include('pague');
     expect(es.jobCycle5.toLowerCase()).to.not.include('solicita y cancela');
     const referrals = fs.readFileSync(
@@ -2453,16 +2454,14 @@ describe('account entry — password, email and session', () => {
     expect(es.referralRepLead).to.not.include('1 LUSD');
     expect(es.referralRepLead).to.match(/primer nivel 1/i);
     expect(es.referralRepLead).to.not.include('generación 2');
-    expect(es.rachaLead).to.include('invitado directo');
-    expect(es.rachaLead).to.not.include('registrarse, pedir');
+    expect(es.sectionRachaLead).to.include('invitado directo');
+    expect(es.sectionRachaLead).to.not.include('registrarse, pedir');
     expect(es.guideRachaBody).to.not.include('registrarse, solicitar');
-    expect(es.canjeLead).to.include('fama de red');
-    expect(es.canjeLead).to.include('no es canjeable');
-    expect(es.referralRepDirectOnly).to.include('primer nivel 1');
-    expect(es.referralRepDirectOnly).to.not.include('no acredita');
+    expect(es.referralRepLead).to.include('primer nivel 1');
+    expect(es.referralRepLead).to.not.include('no acredita');
     expect(es.guideNetworkEarn).to.not.include('Canje');
     expect(es.guideCanjeBody).to.include('fama de red');
-    expect(es.guideCanjeBody).to.include('no se canjea');
+    expect(es.guideCanjeBody).to.include('no es canjeable');
     expect(es.canjeViaCaja).to.include('no canjeable');
     expect(es.liquidarLead).to.include('5 %');
     expect(es.liquidarDone).to.include('comisión del seguro');
@@ -2471,8 +2470,8 @@ describe('account entry — password, email and session', () => {
     expect(en.referralRepScoreShort).to.include('{network}');
     const panel = read('components', 'AdminPanel.tsx');
     const frStreak = JSON.parse(read('i18n', 'locales', 'fr.json'));
-    expect(frStreak.rachaLead).to.include('invité');
-    expect(frStreak.rachaLead).to.not.include('pas encore');
+    expect(frStreak.sectionRachaLead).to.include('invité');
+    expect(frStreak.sectionRachaLead).to.not.include('pas encore');
     const balances = read('hooks', 'useWeb3Balances.ts');
     expect(balances).to.include('if (outstanding === null) return { poolBalance }');
     expect(balances).to.not.include('outstanding = 0n');

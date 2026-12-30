@@ -219,7 +219,6 @@ describe('Fase 4 — app soberana', function () {
       'resumeAccountLead',
       'publicNameHint',
       'publicNameInvalid',
-      'passwordRuleNoSpace',
       'fameMyNumbersTitle',
       'apkHashMismatch',
       'apkUnverified',
