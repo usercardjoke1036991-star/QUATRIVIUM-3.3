@@ -383,9 +383,6 @@ export const ReferralSection: React.FC<ReferralSectionProps> = ({
         <AppText style={[styles.sectionLead, { color: colors.textMuted }]}>
           {t('referralRepLead', { points: String(REFERRAL_REPUTATION_POINTS) })}
         </AppText>
-        <AppText style={[styles.hint, { color: colors.textMuted }]}>
-          {t('referralRepDirectOnly')}
-        </AppText>
         <AppText style={[styles.score, { color: colors.primary }]}>
           {t('referralRepScore', { score: String(reputation) })}
         </AppText>
@@ -408,7 +405,7 @@ export const ReferralSection: React.FC<ReferralSectionProps> = ({
               {t('referralEarnColPct')}
             </AppText>
             <AppText style={[styles.earnHeadCell, { color: colors.textMuted, flex: 1.4 }]}>
-              {t('referralEarnColPay')}
+              {t('referralEarnColSample')}
             </AppText>
           </View>
           {COMMISSION_BANDS.map((band) => {

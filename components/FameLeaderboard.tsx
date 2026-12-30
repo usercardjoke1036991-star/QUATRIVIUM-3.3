@@ -359,6 +359,11 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
           <AppText style={[styles.myTitle, { color: colors.text }]}>
             {t('fameMyNumbersTitle')}
           </AppText>
+          {mine?.delinquent ? (
+            <AppText style={[styles.moraNote, { color: colors.danger }]}>
+              {t('famePrizeMora')}
+            </AppText>
+          ) : null}
           {FAME_BOARD_KINDS.map((item) => myRowFor(item, false))}
         </View>
         {isLoading && !players.length ? <ActivityIndicator color={colors.primary} /> : null}
@@ -378,6 +383,11 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
         <AppText style={[styles.myTitle, { color: colors.text }]}>
           {t('fameMyNumbersTitle')}
         </AppText>
+        {mine?.delinquent ? (
+          <AppText style={[styles.moraNote, { color: colors.danger }]}>
+            {t('famePrizeMora')}
+          </AppText>
+        ) : null}
         {FAME_BOARD_KINDS.map((item) => myRowFor(item, true))}
       </View>
 
@@ -494,6 +504,14 @@ export const FameLeaderboard: React.FC<FameLeaderboardProps> = ({
                     {name}
                     {mineRow ? ` · ${t('fameYou')}` : ''}
                   </AppText>
+                  {player.delinquent ? (
+                    <View style={[styles.moraBadge, { borderColor: colors.danger }]}>
+                      <AppIcon name="warning" size={11} color={colors.danger} />
+                      <AppText style={[styles.moraBadgeText, { color: colors.danger }]}>
+                        {t('delinquent')}
+                      </AppText>
+                    </View>
+                  ) : null}
                   {name !== code ? (
                     <AppText
                       style={[styles.rowCode, { color: colors.textMuted }]}
@@ -673,6 +691,26 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '800',
     marginBottom: 2,
+  },
+  moraNote: {
+    fontSize: 12,
+    fontWeight: '700',
+    marginBottom: 2,
+  },
+  moraBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: 4,
+    borderWidth: 1,
+    borderRadius: 8,
+    paddingHorizontal: 6,
+    paddingVertical: 1,
+    marginTop: 3,
+  },
+  moraBadgeText: {
+    fontSize: 10,
+    fontWeight: '700',
   },
   myRow: {
     borderWidth: 1,

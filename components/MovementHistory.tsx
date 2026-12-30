@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { formatUnits } from 'ethers';
 import { useI18n } from '../i18n/LanguageContext';
 import { useTheme } from '../theme/ThemeContext';
 import type { TranslationKey } from '../i18n/translations';
@@ -11,12 +10,7 @@ import {
   type Movement,
   type MovementKind,
 } from '../services/movementHistory';
-import {
-  isLoanMovement,
-  isSupportMovement,
-  isTransferMovement,
-  type MoraSpell,
-} from '../utils/moraHistory';
+import { isLoanMovement, isTransferMovement, type MoraSpell } from '../utils/moraHistory';
 import { formatAddress } from '../utils/formatters';
 import { AppSubsection } from './AppSection';
 import { AppText } from './AppText';
@@ -34,10 +28,6 @@ const KIND_KEY: Record<MovementKind, TranslationKey> = {
 function formatWhen(timestamp: number): string {
   if (!timestamp) return '—';
   return new Date(timestamp).toLocaleString();
-}
-
-function poolLabel(wei: bigint): string {
-  return `${Number(formatUnits(wei, 18)).toFixed(4)} LUSD`;
 }
 
 const MovementCard: React.FC<{ item: Movement }> = ({ item }) => {
@@ -94,9 +84,6 @@ const MoraCard: React.FC<{ item: MoraSpell }> = ({ item }) => {
       <AppText style={[styles.meta, { color: colors.textMuted }]}>
         {item.benefitsBlocked ? t('historyMoraBlocked') : t('historyMoraOpen')}
       </AppText>
-      <AppText style={[styles.meta, { color: colors.textMuted }]}>
-        {t('historyMoraPool', { amount: poolLabel(item.poolWei) })}
-      </AppText>
     </View>
   );
 };
@@ -148,8 +135,16 @@ export const MovementHistory: React.FC<{
     () => items.filter((item) => isLoanMovement(item.kind) && movementBelongsToWorld(item)),
     [items]
   );
-  const support = useMemo(
-    () => items.filter((item) => isSupportMovement(item.kind) && movementBelongsToWorld(item)),
+  const bonuses = useMemo(
+    () => items.filter((item) => item.kind === 'bonus' && movementBelongsToWorld(item)),
+    [items]
+  );
+  const donations = useMemo(
+    () => items.filter((item) => item.kind === 'donation' && movementBelongsToWorld(item)),
+    [items]
+  );
+  const access = useMemo(
+    () => items.filter((item) => item.kind === 'access' && movementBelongsToWorld(item)),
     [items]
   );
 
@@ -159,29 +154,9 @@ export const MovementHistory: React.FC<{
       {error ? (
         <AppText style={[styles.warn, { color: colors.danger }]}>{t('referralLoadError')}</AppText>
       ) : null}
-      {partial ? (
+      {partial && (items.length > 0 || mora.length > 0) ? (
         <AppText style={[styles.warn, { color: colors.warnText }]}>{t('historyPartial')}</AppText>
       ) : null}
-      <AppSubsection title={t('historyTransfers')} defaultOpen icon="wallet">
-        {!loading && !transfers.length ? (
-          <AppText style={[styles.empty, { color: colors.textMuted }]}>
-            {t('historyTransferEmpty')}
-          </AppText>
-        ) : null}
-        {transfers.map((item) => (
-          <MovementCard key={item.id} item={item} />
-        ))}
-      </AppSubsection>
-      <AppSubsection title={t('historySupport')} defaultOpen icon="star">
-        {!loading && !support.length ? (
-          <AppText style={[styles.empty, { color: colors.textMuted }]}>
-            {t('historySupportEmpty')}
-          </AppText>
-        ) : null}
-        {support.map((item) => (
-          <MovementCard key={item.id} item={item} />
-        ))}
-      </AppSubsection>
       <AppSubsection title={t('historyLoans')} defaultOpen icon="bank">
         {!loading && !loans.length ? (
           <AppText style={[styles.empty, { color: colors.textMuted }]}>
@@ -201,6 +176,46 @@ export const MovementHistory: React.FC<{
             <MoraCard key={item.id} item={item} />
           ))}
         </AppSubsection>
+      </AppSubsection>
+      <AppSubsection title={t('historyTransfers')} defaultOpen icon="wallet">
+        {!loading && !transfers.length ? (
+          <AppText style={[styles.empty, { color: colors.textMuted }]}>
+            {t('historyTransferEmpty')}
+          </AppText>
+        ) : null}
+        {transfers.map((item) => (
+          <MovementCard key={item.id} item={item} />
+        ))}
+      </AppSubsection>
+      <AppSubsection title={t('historyBonuses')} defaultOpen icon="star">
+        {!loading && !bonuses.length ? (
+          <AppText style={[styles.empty, { color: colors.textMuted }]}>
+            {t('historyBonusEmpty')}
+          </AppText>
+        ) : null}
+        {bonuses.map((item) => (
+          <MovementCard key={item.id} item={item} />
+        ))}
+      </AppSubsection>
+      <AppSubsection title={t('historySupport')} defaultOpen icon="deposit">
+        {!loading && !donations.length ? (
+          <AppText style={[styles.empty, { color: colors.textMuted }]}>
+            {t('historySupportEmpty')}
+          </AppText>
+        ) : null}
+        {donations.map((item) => (
+          <MovementCard key={item.id} item={item} />
+        ))}
+      </AppSubsection>
+      <AppSubsection title={t('historyAccess')} defaultOpen icon="id">
+        {!loading && !access.length ? (
+          <AppText style={[styles.empty, { color: colors.textMuted }]}>
+            {t('historyAccessEmpty')}
+          </AppText>
+        ) : null}
+        {access.map((item) => (
+          <MovementCard key={item.id} item={item} />
+        ))}
       </AppSubsection>
     </View>
   );
