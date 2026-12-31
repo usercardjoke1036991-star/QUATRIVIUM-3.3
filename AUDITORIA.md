@@ -75,7 +75,7 @@ Se instalaron y corrieron las herramientas de auditoría. Nada de esto añade de
 | Herramienta | Resultado | Lectura |
 | --- | --- | --- |
 | **Semgrep 1.190.0** (`p/typescript`, `p/javascript`, `p/github-actions`, `p/secrets`; 123 reglas) | 305 archivos, **0 hallazgos** | Sin reglas propias todavía; entra en el CI (`--error`). |
-| **Slither 0.11.6** | **63 resultados, 0 altos** | Los mismos avisos informativos ya documentados. |
+| **Slither 0.11.6** | **62 resultados, 0 altos** | Marcaba un alto falso positivo (`uninitialized-state` en `_boards` del Ranking, escrito por asiento a través de una referencia de storage). Silenciado con `// slither-disable-next-line` y justificación. Ese alto era la causa de que el job de Slither del CI fallara. |
 | **Solhint 6.2.5** con `.solhint.json` | **0 errores** | Con `solhint:recommended` a pelo salían 1.347 avisos de estilo y NatSpec; se filtraron de forma justificada (incluido `avoid-tx-origin`, que es la decisión EIP-7702). |
 | **OSV-Scanner 2.8.1** | 72 avisos (34 altos) en 1.228 paquetes → **0** con `osv-scanner.toml` | Todos de dependencias de Expo 54 / Metro 0.83: `image-size`, `tar`, `node-forge`, `js-yaml`, `domutils`. El fix exige Expo 55, que rompe el stack. Política explícita con caducidad 30-09-2027. |
 | **Trivy** (`vuln,secret`) | 30 vulnerabilidades (8 altas), **0 secretos** | Mismo conjunto que `npm audit`. |

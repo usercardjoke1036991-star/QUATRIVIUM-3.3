@@ -64,6 +64,8 @@ contract QuatriviumRanking is ReentrancyGuard {
     address public immutable credit;
     address public immutable fame;
 
+    // Written per seat through a storage reference in _place/_reindex; Slither cannot see that write.
+    // slither-disable-next-line uninitialized-state
     mapping(uint8 => address[400]) private _boards;
     /// @notice Filled seats per board: seats 1..length are occupied.
     uint256[4] private _length;

@@ -181,7 +181,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Semgrep
-        run: pip install --only-binary=:all: "semgrep==1.190.0"
+        run: 'pip install --only-binary=:all: "semgrep==1.190.0"'
 
       - name: Scan
         run: >-
