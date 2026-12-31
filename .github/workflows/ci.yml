@@ -234,20 +234,26 @@ jobs:
       - name: Install
         run: npm ci --ignore-scripts
 
+      # Se instala fuera del proyecto: npm --no-save dentro del repo choca con sus overrides.
       - name: Install Snyk CLI
-        run: npm i --no-save --no-package-lock --ignore-scripts snyk@1.1310.0
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/snyk-cli
+          cd /tmp/snyk-cli
+          npm i --no-save --no-package-lock --ignore-scripts snyk@1.1310.0
+          echo "SNYK_BIN=/tmp/snyk-cli/node_modules/.bin/snyk" >> "$GITHUB_ENV"
 
       - name: Snyk Open Source
         env:
           SNYK_TOKEN: ${{ secrets.QUATRIVIUMSNYK }}
         if: env.SNYK_TOKEN != ''
-        run: ./node_modules/.bin/snyk test --severity-threshold=high --policy-path=.snyk
+        run: "$SNYK_BIN test --severity-threshold=high --policy-path=.snyk"
 
       - name: Snyk Code
         env:
           SNYK_TOKEN: ${{ secrets.QUATRIVIUMSNYK }}
         if: env.SNYK_TOKEN != ''
-        run: ./node_modules/.bin/snyk code test --severity-threshold=high
+        run: "$SNYK_BIN code test --severity-threshold=high"
 
   sonarcloud:
     name: SonarCloud
@@ -270,11 +276,16 @@ jobs:
       # 1) en SonarCloud, Administration > Analysis Method, desactivar Automatic Analysis;
       # 2) crear la variable del repositorio SONAR_CI_SCAN=1 en GitHub.
       - name: Install Sonar scanner
-        run: npm i --no-save --no-package-lock --ignore-scripts @sonar/scan@5.1.0
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/sonar-cli
+          cd /tmp/sonar-cli
+          npm i --no-save --no-package-lock --ignore-scripts @sonar/scan@5.1.0
+          echo "SONAR_BIN=/tmp/sonar-cli/node_modules/.bin/sonar-scanner-npm" >> "$GITHUB_ENV"
 
       - name: SonarCloud scan
         env:
           SONAR_TOKEN: ${{ secrets.QUATRIVIUMSONARQUBECLOUD }}
           SONAR_CI_SCAN: ${{ vars.SONAR_CI_SCAN }}
         if: env.SONAR_TOKEN != '' && env.SONAR_CI_SCAN == '1'
-        run: ./node_modules/.bin/sonar-scanner-npm
+        run: "$SONAR_BIN"
