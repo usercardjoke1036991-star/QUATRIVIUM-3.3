@@ -115,6 +115,7 @@ async function main() {
     signer: deployer,
     founder: safe.proxy,
     admins: [safe.proxy, keys.owner2.address, keys.owner3.address],
+    cobradores: [safe.proxy, keys.owner1.address, keys.owner2.address],
     sequencerFeed: await feed.getAddress(),
     token: await token.getAddress(),
     confirmFounder: 'no',

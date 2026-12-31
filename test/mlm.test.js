@@ -259,7 +259,7 @@ describe('QuatriviumCredit - Unilevel MLM', function () {
     await assertNavInvariant(token, contract, tokenAddr, contractAddr);
   });
 
-  it('lets founders reassign who receives the 15% founder cut', async () => {
+  it('keeps the 15% inside the cobro list after a founder rotation', async () => {
     const { token, contract, owner, user, extra, tokenAddr, contractAddr } = await deployProtocol();
     const extraAddr = extra.address;
     await seedPool(token, contract, owner, '500');
@@ -268,26 +268,29 @@ describe('QuatriviumCredit - Unilevel MLM', function () {
     expect(await contract.fundador()).to.equal(owner.address);
     await qualifyCollector(token, contract, owner);
     await contract.connect(owner).proponerFundador(extraAddr);
+    await contract.connect(user).proponerFundador(extraAddr);
     await ethers.provider.send('evm_increaseTime', [72 * 60 * 60]);
     await ethers.provider.send('evm_mine');
     await contract.connect(owner).aplicarFundador();
     expect(await contract.fundador()).to.equal(extraAddr);
 
+    // El 15 % lo paga el turno de QuatriviumCobro (aquí, owner), no la fundadora nueva.
     const extraBefore = await token.balanceOf(extraAddr);
     const ownerBefore = await token.balanceOf(owner.address);
     const debt = await borrowAndPay(contract, token, user, tokenAddr);
     const founderCut = corteFundador(debt.interes);
     const gen1 = (debt.interes * GEN_BP[0]) / 10000n;
 
-    expectAmt((await token.balanceOf(extraAddr)) - extraBefore, founderCut);
-    expectAmt((await token.balanceOf(owner.address)) - ownerBefore, gen1);
+    expectAmt((await token.balanceOf(extraAddr)) - extraBefore, 0n);
+    expectAmt((await token.balanceOf(owner.address)) - ownerBefore, founderCut + gen1);
     await assertNavInvariant(token, contract, tokenAddr, contractAddr);
   });
 
   it('rejects setFundador for a wallet that is not an admin', async () => {
-    const { contract, user } = await deployProtocol();
+    const { contract, signers } = await deployProtocol();
+    const stranger = signers[3];
     await expect(
-      contract.connect(user).proponerFundador(user.address)
+      contract.connect(stranger).proponerFundador(stranger.address)
     ).to.be.revertedWithoutReason();
   });
 

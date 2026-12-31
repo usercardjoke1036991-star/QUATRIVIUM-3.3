@@ -21,11 +21,17 @@ describe('Despliegue soberano local', function () {
       '0x0000000000000000000000000000000000000002',
       '0x0000000000000000000000000000000000000003',
     ];
+    const cobradores = [
+      founder,
+      '0x0000000000000000000000000000000000000005',
+      '0x0000000000000000000000000000000000000006',
+    ];
     expect(() =>
       assertDeployConfig({
         chainId: 42161,
         founder,
         admins,
+        cobradores,
         sequencerFeed: '0xFdB631F5EE196F0ed6FAa767959853A9F217697D',
         confirmFounder: 'no',
         token: '0x93b346b6BC2548dA6A1E7d98E9a421B42541425b',
@@ -36,6 +42,7 @@ describe('Despliegue soberano local', function () {
         chainId: 42161,
         founder,
         admins,
+        cobradores,
         sequencerFeed: ZERO,
         confirmFounder: 'yes',
         token: '0x93b346b6BC2548dA6A1E7d98E9a421B42541425b',
@@ -47,14 +54,46 @@ describe('Despliegue soberano local', function () {
         chainId: 42161,
         founder,
         admins,
+        cobradores,
         sequencerFeed: other,
         confirmFounder: 'yes',
       })
     ).to.throw(/feed oficial/);
+    expect(() =>
+      assertDeployConfig({
+        chainId: 42161,
+        founder,
+        admins,
+        cobradores: cobradores.slice(0, 2),
+        sequencerFeed: SEQUENCER_ARBITRUM_ONE.toLowerCase(),
+        confirmFounder: 'yes',
+      })
+    ).to.throw(/3 billeteras cobradoras/);
+    expect(() =>
+      assertDeployConfig({
+        chainId: 42161,
+        founder,
+        admins,
+        cobradores: [founder, founder, founder],
+        sequencerFeed: SEQUENCER_ARBITRUM_ONE.toLowerCase(),
+        confirmFounder: 'yes',
+      })
+    ).to.throw(/distintas/);
+    expect(() =>
+      assertDeployConfig({
+        chainId: 42161,
+        founder,
+        admins,
+        cobradores: [cobradores[1], cobradores[0], cobradores[2]],
+        sequencerFeed: SEQUENCER_ARBITRUM_ONE.toLowerCase(),
+        confirmFounder: 'yes',
+      })
+    ).to.throw(/fundadora/);
     assertDeployConfig({
       chainId: 42161,
       founder,
       admins,
+      cobradores,
       sequencerFeed: SEQUENCER_ARBITRUM_ONE.toLowerCase(),
       confirmFounder: 'yes',
     });
@@ -73,6 +112,7 @@ describe('Despliegue soberano local', function () {
     const deployer = signers[0];
     const founder = signers[4];
     const admins = [founder.address, signers[1].address, signers[2].address];
+    const cobradores = [founder.address, signers[3].address, signers[5].address];
     const Token = await ethers.getContractFactory('ERC20Mock');
     const token = await Token.deploy();
     const Feed = await ethers.getContractFactory('MockV3Aggregator');
@@ -84,6 +124,7 @@ describe('Despliegue soberano local', function () {
       signer: deployer,
       founder: founder.address,
       admins,
+      cobradores,
       sequencerFeed: await feed.getAddress(),
       token: await token.getAddress(),
       confirmFounder: 'no',
@@ -98,6 +139,13 @@ describe('Despliegue soberano local', function () {
     expect(await out.alta.credit()).to.equal(await out.credit.getAddress());
     expect(await out.apk.fundador()).to.equal(founder.address);
     expect(await out.credit.ownerList(2)).to.equal(signers[2].address);
+    expect(await out.credit.cobro()).to.equal(await out.cobro.getAddress());
+    expect(await out.cobro.cobradores(0)).to.equal(founder.address);
+    expect(await out.cobro.cobradores(1)).to.equal(signers[3].address);
+    expect(await out.cobro.cobradores(2)).to.equal(signers[5].address);
+    expect(await out.cobro.pagador(await out.credit.getAddress())).to.equal(true);
+    expect(await out.cobro.pagador(await out.alta.getAddress())).to.equal(true);
+    expect(await out.cobro.pagador(await out.reserva.getAddress())).to.equal(true);
   });
 
   function sequencerProvider({ code = '0x6001600055', round = `0x${'ab'.repeat(160)}` } = {}) {
@@ -124,59 +172,21 @@ describe('Despliegue soberano local', function () {
     await expect(assertOfficialSequencerCode(sequencerProvider())).to.not.be.rejected;
   });
 
-  function founderProvider({
-    code = '0x6001600055',
-    threshold = null,
-    owners = null,
-    throwSafe = false,
-  } = {}) {
-    const coder = ethers.AbiCoder.defaultAbiCoder();
+  function codeProvider(code) {
     return {
       async getCode() {
         return code;
       },
-      async call({ data }) {
-        if (throwSafe) throw new Error('revert');
-        if (threshold == null) throw new Error('no safe');
-        if (data.startsWith(ethers.id('getThreshold()').slice(0, 10))) {
-          return coder.encode(['uint256'], [threshold]);
-        }
-        return coder.encode(['address[]'], [owners]);
-      },
     };
   }
 
-  it('en 42161 el fundador es un Safe de umbral 2 y exactamente 3 firmantes', async function () {
+  it('en 42161 el fundador es una billetera normal, sin código', async function () {
     const eoa = '0x5023bf46dB7458B9bb9152a7ffE64f195CD1a047';
-    const safe = '0x1111111111111111111111111111111111111111';
-    const owners = [
-      '0x0000000000000000000000000000000000000002',
-      '0x0000000000000000000000000000000000000003',
-      '0x0000000000000000000000000000000000000004',
-    ];
-    const cuatro = owners.concat('0x0000000000000000000000000000000000000005');
-    await expect(assertFounderWallet(founderProvider({ code: '0x' }), eoa)).to.be.rejectedWith(
-      /contrato/
+    const contrato = '0x1111111111111111111111111111111111111111';
+    await expect(assertFounderWallet(codeProvider('0x'), eoa)).to.not.be.rejected;
+    await expect(assertFounderWallet(codeProvider('0x6001600055'), contrato)).to.be.rejectedWith(
+      /sin código/
     );
-    await expect(
-      assertFounderWallet(founderProvider({ throwSafe: true }), safe)
-    ).to.be.rejectedWith(/Safe/);
-    await expect(
-      assertFounderWallet(founderProvider({ threshold: null }), safe)
-    ).to.be.rejectedWith(/Safe/);
-    await expect(
-      assertFounderWallet(founderProvider({ threshold: 1, owners }), safe)
-    ).to.be.rejectedWith(/Safe/);
-    await expect(
-      assertFounderWallet(founderProvider({ threshold: 3, owners }), safe)
-    ).to.be.rejectedWith(/umbral 2/);
-    await expect(
-      assertFounderWallet(founderProvider({ threshold: 2, owners: owners.slice(0, 2) }), safe)
-    ).to.be.rejectedWith(/Safe/);
-    await expect(
-      assertFounderWallet(founderProvider({ threshold: 2, owners: cuatro }), safe)
-    ).to.be.rejectedWith(/exactamente 3/);
-    await expect(assertFounderWallet(founderProvider({ threshold: 2, owners }), safe)).to.not.be
-      .rejected;
+    await expect(assertFounderWallet(null, eoa)).to.be.rejectedWith(/proveedor/);
   });
 });

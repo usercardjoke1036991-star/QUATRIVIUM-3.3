@@ -15,6 +15,7 @@ contract CreditViewMock {
     address public owner;
     IERC20 public payToken;
     address public fundador;
+    address public cobro;
 
     function setDeuda(address usuario, uint256 monto, uint256 vencimiento) external {
         montoActivoOf[usuario] = monto;
@@ -49,6 +50,10 @@ contract CreditViewMock {
 
     function setFundador(address f) external {
         fundador = f;
+    }
+
+    function setCobro(address c) external {
+        cobro = c;
     }
 
     function redGenealogica(address usuario) external view returns (address padre, bool bonoActivacionCobrado) {

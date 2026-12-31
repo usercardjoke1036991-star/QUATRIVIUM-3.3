@@ -10,8 +10,9 @@ contract QuatriviumCreditHarness is QuatriviumCredit {
         address[] memory admins_,
         address famaHermano_,
         address sequencerFeed_,
-        address ranking_
-    ) QuatriviumCredit(usdt, admins_, famaHermano_, sequencerFeed_, ranking_) {}
+        address ranking_,
+        address cobro_
+    ) QuatriviumCredit(usdt, admins_, famaHermano_, sequencerFeed_, ranking_, cobro_) {}
 
     function forceNivel(address usuario, uint256 nivel) external {
         progresoUsuarios[usuario].nivelActual = nivel;
@@ -21,16 +22,13 @@ contract QuatriviumCreditHarness is QuatriviumCredit {
         hitoCobrado[usuario] = hito;
     }
 
-    function forceSolicitudes(address usuario, uint256 n) external {
-        progresoUsuarios[usuario].solicitudesCompletadas = n;
-    }
-
-    function forceLoanClock(address usuario, uint256 monto, uint256 vencimiento) external {
-        usuarios[usuario].montoActivo = monto;
-        usuarios[usuario].vencimiento = vencimiento;
-    }
-
-    function forcePagoATiempo(address deudor) external {
+    /// @dev Deja el préstamo al día y sube el nivel como en un pago a tiempo real.
+    function forcePagoATiempo(address deudor, uint256 solicitudes, uint256 monto, uint256 vencimiento)
+        external
+    {
+        progresoUsuarios[deudor].solicitudesCompletadas = solicitudes;
+        usuarios[deudor].montoActivo = monto;
+        usuarios[deudor].vencimiento = vencimiento;
         _subirNivelSiATiempo(deudor, true);
     }
 }

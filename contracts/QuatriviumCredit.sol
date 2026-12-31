@@ -9,6 +9,10 @@ import {LoanTierSeed} from "./libraries/LoanTierSeed.sol";
 import {Usuario} from "./libraries/Usuario.sol";
 import {QuatriviumFamaLib} from "./libraries/QuatriviumFamaLib.sol";
 
+interface ICobroCredit {
+    function siguiente(uint8 via) external returns (address);
+}
+
 /**
  * @title Quatrivium Finance (Sovereign / LUSD)
  * @notice Microcredito sin colateral en Arbitrum One con LUSD a la par, sin oráculo de precio.
@@ -19,7 +23,9 @@ import {QuatriviumFamaLib} from "./libraries/QuatriviumFamaLib.sol";
  * Nivel 1 = 1e18. Alta: 15 LUSD (con código 10 invitador, 2 fondo, 1 fundador, 1 bienvenida,
  * 1 Reserva; sin código 12 fundador, 2 fondo, 1 Reserva). El invitador cobra al registrar.
  * El fundador cobra el 15 % del interés
- * en la misma transacción. Solo él propone el relevo de su billetera, con 72 h.
+ * en la misma transacción. El cobro de la fundadora (alta, interés, donaciones y Reserva) se reparte
+ * en 3 billeteras por turno fijo por vía (QuatriviumCobro). El relevo de la fundadora lo votan
+ * 2 de 3 admins con 72 h, igual que el resto.
  * Donar o aportar da fama visible y no canjeable. La fama canjeable sale de intereses pagados.
  * Las comisiones recorren hasta 40 generaciones.
  *
@@ -81,6 +87,9 @@ contract QuatriviumCredit is ReentrancyGuard {
     address public fundador;
     address public fundadorPendiente;
     uint256 public fundadorEta;
+    /// @notice Voto de relevo de la fundadora: 2 de 3 admins y 72 h, como el resto.
+    uint256 private fundadorVotoId;
+    uint256 private fundadorVotos;
     uint256 public pausaPrestamosHasta;
     /// @notice Hasta esta marca no se puede votar otra pausa: 7 días de pausa y 7 de descanso.
     uint256 public pausaReposoHasta;
@@ -192,6 +201,8 @@ contract QuatriviumCredit is ReentrancyGuard {
     address public immutable famaHermano;
     /// @notice Contrato de la clasificación: puede sacar de la hucha de premios y nada más.
     address public immutable ranking;
+    /// @notice Reparto del cobro de la fundadora en 3 billeteras por turno fijo por vía.
+    address public immutable cobro;
     /// @notice 25 % de lo que entra al fondo se guarda en la hucha de premios.
     uint256 public constant HUCHA_RANKING_BP = 2500;
 
@@ -266,12 +277,14 @@ contract QuatriviumCredit is ReentrancyGuard {
         address[] memory _initialAdmins,
         address _famaHermano,
         address _sequencerFeed,
-        address _ranking
+        address _ranking,
+        address _cobro
     ) {
         if (block.chainid == 42161 && _sequencerFeed == address(0)) revert SequencerFeedRequerido();
         require(_usdtAddress != address(0), "zero token");
         require(_famaHermano != address(0) && _famaHermano != address(this), "fama");
         require(_ranking != address(this) && _ranking != _famaHermano, "ranking");
+        require(_cobro != address(0), "cobro");
         require(_initialAdmins.length == MAX_ADMINS, "bad admins");
 
         stableTokens[_usdtAddress] = IERC20(_usdtAddress);
@@ -320,7 +333,13 @@ contract QuatriviumCredit is ReentrancyGuard {
         allowedAdminSelector[this.pausarPrestamosNuevos.selector] = true;
         famaHermano = _famaHermano;
         ranking = _ranking;
+        cobro = _cobro;
         sequencerFeed = AggregatorV3Interface(_sequencerFeed);
+    }
+
+    /// @notice Cobra por turno en QuatriviumCobro: 0 altas, 1 interés, 2 donaciones, 3 Reserva.
+    function _cobrador(uint8 via) internal returns (address) {
+        return ICobroCredit(cobro).siguiente(via);
     }
 
     function _requiredConfirms() internal pure returns (uint256) {
@@ -399,24 +418,29 @@ contract QuatriviumCredit is ReentrancyGuard {
         emit PrestamosPausados(pausaPrestamosHasta);
     }
 
-    function proponerFundador(address next) external {
-        require(msg.sender == fundador, "solo fundador");
+    /// @notice Propone el relevo de la fundadora. Si repite el candidato ya propuesto, cuenta como voto.
+    function proponerFundador(address next) external onlyAdmin {
         require(next != address(0) && next != fundador, "fundador");
-        fundadorPendiente = next;
-        fundadorEta = block.timestamp + TIMELOCK_DELAY;
-        emit FundadorPropuesto(next, fundadorEta);
+        if (next != fundadorPendiente) {
+            fundadorPendiente = next;
+            fundadorEta = block.timestamp + TIMELOCK_DELAY;
+            fundadorVotoId = type(uint256).max - (++fundadorVotos);
+            emit FundadorPropuesto(next, fundadorEta);
+        }
+        confirmed[fundadorVotoId][msg.sender] = true;
     }
 
-    function cancelarFundador() external {
-        require(msg.sender == fundador, "solo fundador");
+    function cancelarFundador() external onlyAdmin {
+        require(fundadorPendiente != address(0), "sin propuesta");
         fundadorPendiente = address(0);
         fundadorEta = 0;
         emit FundadorCancelado();
     }
 
-    function aplicarFundador() external {
-        require(msg.sender == fundador, "solo fundador");
+    /// @notice Aplica el relevo: 2 de 3 admins y 72 h desde la propuesta.
+    function aplicarFundador() external onlyAdmin {
         require(fundadorPendiente != address(0) && block.timestamp >= fundadorEta, "timelock");
+        require(_votosVigentes(fundadorVotoId) >= _requiredConfirms(), "votos");
         address previous = fundador;
         fundador = fundadorPendiente;
         fundadorPendiente = address(0);
@@ -720,7 +744,7 @@ contract QuatriviumCredit is ReentrancyGuard {
             stableTokens[token],
             token,
             deudor,
-            fundador,
+            _cobrador(1),
             interesParte,
             nivelPrestamo,
             prestamosCerrados[deudor],
@@ -1073,7 +1097,7 @@ contract QuatriviumCredit is ReentrancyGuard {
         if (pts != 0) {
             reputacion[msg.sender] += pts;
         }
-        stableTokens[token].safeTransferFrom(msg.sender, fundador, amount);
+        stableTokens[token].safeTransferFrom(msg.sender, _cobrador(2), amount);
         if (pts != 0) {
             _tocarFama(msg.sender, pts);
         }

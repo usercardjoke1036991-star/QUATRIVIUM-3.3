@@ -45,6 +45,11 @@ async function main() {
     .split(',')
     .map((item) => item.trim())
     .filter(Boolean);
+  const cobradores = (process.env.COBRADORES || '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+  const adminList = admins.length ? admins : [founder, process.env.ADMIN_2, process.env.ADMIN_3];
   const feed =
     chainId === 42161
       ? process.env.SEQUENCER_FEED || SEQUENCER_ARBITRUM_ONE
@@ -53,7 +58,8 @@ async function main() {
     chainId,
     signer: deployer,
     founder,
-    admins: admins.length ? admins : [founder, process.env.ADMIN_2, process.env.ADMIN_3],
+    admins: adminList,
+    cobradores: cobradores.length ? cobradores : adminList,
     sequencerFeed: feed,
     token: process.env.LUSD_ADDRESS,
     confirmFounder: process.env.CONFIRM_FOUNDER_WALLET,

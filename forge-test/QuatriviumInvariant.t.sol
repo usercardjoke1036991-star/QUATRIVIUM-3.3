@@ -5,6 +5,7 @@ import {Test} from "forge-std/Test.sol";
 import {console2} from "forge-std/console2.sol";
 import {QuatriviumCreditHarness} from "../contracts/test/QuatriviumCreditHarness.sol";
 import {QuatriviumFamaCaja} from "../contracts/QuatriviumFamaCaja.sol";
+import {QuatriviumCobro} from "../contracts/QuatriviumCobro.sol";
 import {QuatriviumReserva} from "../contracts/QuatriviumReserva.sol";
 import {QuatriviumAlta} from "../contracts/QuatriviumAlta.sol";
 import {ERC20Mock} from "../contracts/mocks/ERC20Mock.sol";
@@ -202,18 +203,24 @@ contract QuatriviumInvariantTest is Test {
         admins[1] = makeAddr("admin-b");
         admins[2] = makeAddr("admin-c");
         uint64 nonce = vm.getNonce(owner);
-        address predictedCredit = vm.computeCreateAddress(owner, nonce + 1);
-        address predictedReserva = vm.computeCreateAddress(owner, nonce + 2);
-        address predictedAlta = vm.computeCreateAddress(owner, nonce + 3);
+        address predictedCredit = vm.computeCreateAddress(owner, nonce + 2);
+        address predictedReserva = vm.computeCreateAddress(owner, nonce + 3);
+        address predictedAlta = vm.computeCreateAddress(owner, nonce + 4);
 
         vm.startPrank(owner, owner);
         QuatriviumFamaCaja fama = new QuatriviumFamaCaja(address(token), predictedCredit, predictedAlta, predictedReserva);
+        QuatriviumCobro cobro = new QuatriviumCobro(
+            predictedCredit,
+            [owner, owner, owner],
+            [predictedCredit, predictedAlta, predictedReserva]
+        );
         credit = new QuatriviumCreditHarness(
             address(token),
             admins,
             address(fama),
             address(0),
-            address(0)
+            address(0),
+            address(cobro)
         );
         require(address(credit) == predictedCredit, "credit pred");
         reserva = new QuatriviumReserva(address(token), owner, address(credit), address(fama), predictedAlta, admins);

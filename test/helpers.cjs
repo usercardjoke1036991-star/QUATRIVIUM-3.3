@@ -8,7 +8,8 @@ async function deployFamaAndCredit(
   feeBp,
   admins,
   confirms,
-  sequencerOpt
+  sequencerOpt,
+  cobradoresOpt
 ) {
   let sequencerAddress = sequencerOpt;
   let sequencer = null;
@@ -23,19 +24,28 @@ async function deployFamaAndCredit(
   }
   const nonce = await ethers.provider.getTransactionCount(owner.address);
   const famaAddr = ethers.getCreateAddress({ from: owner.address, nonce });
-  const creditAddr = ethers.getCreateAddress({ from: owner.address, nonce: nonce + 1 });
-  const reservaAddr = ethers.getCreateAddress({ from: owner.address, nonce: nonce + 2 });
-  const altaAddr = ethers.getCreateAddress({ from: owner.address, nonce: nonce + 3 });
-  const rankingAddr = ethers.getCreateAddress({ from: owner.address, nonce: nonce + 4 });
+  const cobroAddr = ethers.getCreateAddress({ from: owner.address, nonce: nonce + 1 });
+  const creditAddr = ethers.getCreateAddress({ from: owner.address, nonce: nonce + 2 });
+  const reservaAddr = ethers.getCreateAddress({ from: owner.address, nonce: nonce + 3 });
+  const altaAddr = ethers.getCreateAddress({ from: owner.address, nonce: nonce + 4 });
+  const rankingAddr = ethers.getCreateAddress({ from: owner.address, nonce: nonce + 5 });
+  const cobradores = cobradoresOpt || [owner.address, owner.address, owner.address];
   const Fama = await ethers.getContractFactory('QuatriviumFamaCaja');
   const fama = await Fama.deploy(tokenAddr, creditAddr, altaAddr, reservaAddr);
   await fama.waitForDeployment();
+  const Cobro = await ethers.getContractFactory('QuatriviumCobro');
+  const cobro = await Cobro.deploy(creditAddr, cobradores, [creditAddr, altaAddr, reservaAddr]);
+  await cobro.waitForDeployment();
+  if ((await cobro.getAddress()).toLowerCase() !== cobroAddr.toLowerCase()) {
+    throw new Error('predicted Cobro address mismatch');
+  }
   const contract = await factory.deploy(
     tokenAddr,
     admins,
     await fama.getAddress(),
     sequencerAddress,
-    rankingAddr
+    rankingAddr,
+    cobroAddr
   );
   void feeBp;
   void confirms;
@@ -62,7 +72,7 @@ async function deployFamaAndCredit(
   if ((await ranking.getAddress()).toLowerCase() !== rankingAddr.toLowerCase()) {
     throw new Error('predicted Ranking address mismatch');
   }
-  return { contract, fama, reserva, alta, ranking, sequencer };
+  return { contract, fama, cobro, reserva, alta, ranking, sequencer };
 }
 
 async function deployProtocol(opts = {}) {
@@ -90,13 +100,15 @@ async function deployProtocol(opts = {}) {
   }
   const confirms = 2;
 
-  const { contract, fama, reserva, alta, ranking, sequencer } = await deployFamaAndCredit(
+  const { contract, fama, cobro, reserva, alta, ranking, sequencer } = await deployFamaAndCredit(
     QuatriviumCredit,
     tokenAddr,
     owner,
     feeBp,
     admins,
-    confirms
+    confirms,
+    undefined,
+    opts.cobradores
   );
 
   const contractAddr = await contract.getAddress();
@@ -105,6 +117,7 @@ async function deployProtocol(opts = {}) {
     feed,
     contract,
     fama,
+    cobro,
     reserva,
     alta,
     ranking,

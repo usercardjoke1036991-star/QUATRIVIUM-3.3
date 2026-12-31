@@ -5,6 +5,7 @@ import {Test} from "forge-std/Test.sol";
 import {console2} from "forge-std/console2.sol";
 import {QuatriviumCredit} from "../contracts/QuatriviumCredit.sol";
 import {QuatriviumFamaCaja} from "../contracts/QuatriviumFamaCaja.sol";
+import {QuatriviumCobro} from "../contracts/QuatriviumCobro.sol";
 import {QuatriviumFamaLib} from "../contracts/libraries/QuatriviumFamaLib.sol";
 import {QuatriviumReserva} from "../contracts/QuatriviumReserva.sol";
 import {QuatriviumAlta} from "../contracts/QuatriviumAlta.sol";
@@ -39,17 +40,23 @@ contract QuatriviumAuditForgeTest is Test {
         admins[1] = makeAddr("admin-b");
         admins[2] = makeAddr("admin-c");
         uint64 nonce = vm.getNonce(owner);
-        address predictedCredit = vm.computeCreateAddress(owner, nonce + 1);
-        address predictedReserva = vm.computeCreateAddress(owner, nonce + 2);
-        address predictedAlta = vm.computeCreateAddress(owner, nonce + 3);
+        address predictedCredit = vm.computeCreateAddress(owner, nonce + 2);
+        address predictedReserva = vm.computeCreateAddress(owner, nonce + 3);
+        address predictedAlta = vm.computeCreateAddress(owner, nonce + 4);
         vm.startPrank(owner);
         fama = new QuatriviumFamaCaja(address(token), predictedCredit, predictedAlta, predictedReserva);
+        QuatriviumCobro cobro = new QuatriviumCobro(
+            predictedCredit,
+            [owner, owner, owner],
+            [predictedCredit, predictedAlta, predictedReserva]
+        );
         credit = new QuatriviumCredit(
             address(token),
             admins,
             address(fama),
             address(0),
-            address(0)
+            address(0),
+            address(cobro)
         );
         new QuatriviumReserva(address(token), owner, predictedCredit, address(fama), predictedAlta, admins);
         alta = new QuatriviumAlta(address(token), predictedCredit, predictedReserva, address(fama));

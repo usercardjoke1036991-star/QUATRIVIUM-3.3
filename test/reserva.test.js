@@ -18,6 +18,13 @@ async function deployReserva() {
     extra.address,
     [founder.address, owner.address, user.address]
   );
+  const Cobro = await ethers.getContractFactory('QuatriviumCobro');
+  const cobro = await Cobro.deploy(
+    await credit.getAddress(),
+    [founder.address, founder.address, founder.address],
+    [await credit.getAddress(), await reserva.getAddress(), extra.address]
+  );
+  await credit.setCobro(await cobro.getAddress());
   await token.mint(user.address, ethers.parseUnits('1000', 18));
   await token.mint(founder.address, ethers.parseUnits('1000', 18));
   await token.connect(user).approve(await reserva.getAddress(), ethers.MaxUint256);

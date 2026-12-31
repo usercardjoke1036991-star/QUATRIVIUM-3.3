@@ -9,10 +9,11 @@ async function warp(seconds) {
 
 describe('Fundador nuevo y votos de admins removidos', function () {
   it('tras el relevo, el alta sin invitación cuelga del fundador nuevo', async () => {
-    const { contract, owner, signers } = await deployProtocol();
+    const { contract, owner, user, signers } = await deployProtocol();
     const next = signers[3];
     const entrante = signers[4];
     await contract.connect(owner).proponerFundador(next.address);
+    await contract.connect(user).proponerFundador(next.address);
     await warp(72 * 60 * 60 + 1);
     await contract.connect(owner).aplicarFundador();
     expect(await contract.fundador()).to.equal(next.address);

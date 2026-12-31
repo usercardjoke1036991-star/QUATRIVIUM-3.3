@@ -7,6 +7,7 @@ import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol
 
 interface ICreditAlta {
     function fundador() external view returns (address);
+    function cobro() external view returns (address);
     function pagarVerificacion(address token_, uint256 amount) external;
     function humanosVerificados(address) external view returns (bool);
     function redGenealogica(address usuario)
@@ -17,6 +18,10 @@ interface ICreditAlta {
 
 interface IReservaAlta {
     function onAlta(uint256 monto) external;
+}
+
+interface ICobroAlta {
+    function siguiente(uint8 via) external returns (address);
 }
 
 interface IFamaRachaAlta {
@@ -99,12 +104,15 @@ contract QuatriviumAlta is ReentrancyGuard {
 
         token.safeTransferFrom(msg.sender, address(this), TOTAL_ALTA);
         registroHecho[msg.sender] = true;
+        // El 1 o 12 LUSD de la fundadora lo cobra el turno de altas en QuatriviumCobro (via 0).
+        address cobrador = ICobroAlta(credit.cobro()).siguiente(0);
+        if (cobrador == address(0)) revert DestinoCero();
         if (conCodigo) {
             token.safeTransfer(invitador, AL_INVITADOR);
             token.safeTransfer(msg.sender, BIENVENIDA);
-            token.safeTransfer(fundador, AL_FUNDADOR_CON_CODIGO);
+            token.safeTransfer(cobrador, AL_FUNDADOR_CON_CODIGO);
         } else {
-            token.safeTransfer(fundador, AL_FUNDADOR_SIN_CODIGO);
+            token.safeTransfer(cobrador, AL_FUNDADOR_SIN_CODIGO);
         }
         token.safeTransfer(reserva, AL_RESERVA);
         IReservaAlta(reserva).onAlta(AL_RESERVA);

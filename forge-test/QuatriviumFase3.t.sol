@@ -5,6 +5,7 @@ import {Test} from "forge-std/Test.sol";
 import {console2} from "forge-std/console2.sol";
 import {QuatriviumCredit} from "../contracts/QuatriviumCredit.sol";
 import {QuatriviumFamaCaja} from "../contracts/QuatriviumFamaCaja.sol";
+import {QuatriviumCobro} from "../contracts/QuatriviumCobro.sol";
 import {QuatriviumReserva} from "../contracts/QuatriviumReserva.sol";
 import {QuatriviumAlta} from "../contracts/QuatriviumAlta.sol";
 import {QuatriviumApk} from "../contracts/QuatriviumApk.sol";
@@ -19,7 +20,7 @@ contract QuatriviumFase3Test is Test {
         admins[1] = address(0xB0B);
         admins[2] = address(0xB0C);
         vm.expectRevert(QuatriviumCredit.SequencerFeedRequerido.selector);
-        new QuatriviumCredit(address(1), admins, address(2), address(0), address(0));
+        new QuatriviumCredit(address(1), admins, address(2), address(0), address(0), address(0));
     }
 
     function test_sepolia_allows_zero_sequencer() public {
@@ -165,16 +166,22 @@ contract QuatriviumFase3Test is Test {
         admins[1] = address(0xB0B);
         admins[2] = address(0xB0C);
         uint64 nonce = vm.getNonce(address(this));
-        address predictedCredit = vm.computeCreateAddress(address(this), nonce + 1);
-        address predictedReserva = vm.computeCreateAddress(address(this), nonce + 2);
-        address predictedAlta = vm.computeCreateAddress(address(this), nonce + 3);
+        address predictedCredit = vm.computeCreateAddress(address(this), nonce + 2);
+        address predictedReserva = vm.computeCreateAddress(address(this), nonce + 3);
+        address predictedAlta = vm.computeCreateAddress(address(this), nonce + 4);
         fama = new QuatriviumFamaCaja(address(token), predictedCredit, predictedAlta, predictedReserva);
+        QuatriviumCobro cobro = new QuatriviumCobro(
+            predictedCredit,
+            [address(this), address(this), address(this)],
+            [predictedCredit, predictedAlta, predictedReserva]
+        );
         credit = new QuatriviumCredit(
             address(token),
             admins,
             address(fama),
             feed,
-            address(0)
+            address(0),
+            address(cobro)
         );
         reserva = new QuatriviumReserva(
             address(token),

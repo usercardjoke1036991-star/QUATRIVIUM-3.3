@@ -5,6 +5,7 @@ import {Test} from "forge-std/Test.sol";
 import {QuatriviumReserva} from "../contracts/QuatriviumReserva.sol";
 import {ERC20Mock} from "../contracts/mocks/ERC20Mock.sol";
 import {CreditViewMock} from "../contracts/mocks/CreditViewMock.sol";
+import {QuatriviumCobro} from "../contracts/QuatriviumCobro.sol";
 
 contract ReservaHandler is Test {
     QuatriviumReserva public reserva;
@@ -78,6 +79,9 @@ contract QuatriviumReservaForgeTest is Test {
         radmins[2] = address(0xB0C);
         credit.setFundador(founder);
         reserva = new QuatriviumReserva(address(token), founder, address(credit), address(credit), address(1), radmins);
+        address[3] memory cob = [founder, founder, founder];
+        address[3] memory pag = [address(credit), address(reserva), address(1)];
+        credit.setCobro(address(new QuatriviumCobro(address(credit), cob, pag)));
         handler = new ReservaHandler(reserva, token, founder, credit);
         targetContract(address(handler));
     }
@@ -102,6 +106,9 @@ contract QuatriviumReservaForgeTest is Test {
         localAdmins[2] = address(1);
         credit.setFundador(founder);
         QuatriviumReserva local = new QuatriviumReserva(address(token), founder, address(credit), address(credit), address(1), localAdmins);
+        address[3] memory cob = [founder, founder, founder];
+        address[3] memory pag = [address(credit), address(local), address(1)];
+        credit.setCobro(address(new QuatriviumCobro(address(credit), cob, pag)));
         credit.setNivel(locker, 10);
         credit.setPayToken(address(token));
         token.mint(address(credit), 50 ether);

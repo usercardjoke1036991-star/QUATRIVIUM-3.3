@@ -224,9 +224,7 @@ describe('QuatriviumCredit - bono de hito cada 100 niveles', function () {
 
     const [monto] = await contract.niveles(1000);
     const now = (await ethers.provider.getBlock('latest')).timestamp;
-    await contract.forceSolicitudes(user.address, 4);
-    await contract.forceLoanClock(user.address, monto, now + 3600);
-    await contract.forcePagoATiempo(user.address);
+    await contract.forcePagoATiempo(user.address, 4, monto, now + 3600);
     expect(await contract.hitoCobrado(user.address)).to.equal(900n);
     const progress = await contract.obtenerProgresoUsuario(user.address);
     expect(progress[1]).to.equal(5n);

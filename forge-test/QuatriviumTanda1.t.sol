@@ -6,6 +6,7 @@ import {console2} from "forge-std/console2.sol";
 import {QuatriviumCreditHarness} from "../contracts/test/QuatriviumCreditHarness.sol";
 import {QuatriviumCredit} from "../contracts/QuatriviumCredit.sol";
 import {QuatriviumFamaCaja} from "../contracts/QuatriviumFamaCaja.sol";
+import {QuatriviumCobro} from "../contracts/QuatriviumCobro.sol";
 import {QuatriviumReserva} from "../contracts/QuatriviumReserva.sol";
 import {QuatriviumAlta} from "../contracts/QuatriviumAlta.sol";
 import {QuatriviumApk} from "../contracts/QuatriviumApk.sol";
@@ -40,12 +41,24 @@ abstract contract Tanda1Base is Test {
         admins[1] = adminB;
         admins[2] = adminC;
         uint64 nonce = vm.getNonce(owner);
-        address pCredit = vm.computeCreateAddress(owner, nonce + 1);
-        address pReserva = vm.computeCreateAddress(owner, nonce + 2);
-        address pAlta = vm.computeCreateAddress(owner, nonce + 3);
+        address pCredit = vm.computeCreateAddress(owner, nonce + 2);
+        address pReserva = vm.computeCreateAddress(owner, nonce + 3);
+        address pAlta = vm.computeCreateAddress(owner, nonce + 4);
         vm.startPrank(owner, owner);
         fama = new QuatriviumFamaCaja(tok, pCredit, pAlta, pReserva);
-        credit = new QuatriviumCreditHarness(tok, admins, address(fama), withFeed ? address(feed) : address(0), address(0));
+        QuatriviumCobro cobro = new QuatriviumCobro(
+            pCredit,
+            [owner, owner, owner],
+            [pCredit, pAlta, pReserva]
+        );
+        credit = new QuatriviumCreditHarness(
+            tok,
+            admins,
+            address(fama),
+            withFeed ? address(feed) : address(0),
+            address(0),
+            address(cobro)
+        );
         reserva = new QuatriviumReserva(tok, owner, address(credit), address(fama), pAlta, admins);
         alta = new QuatriviumAlta(tok, address(credit), address(reserva), address(fama));
         vm.stopPrank();
@@ -113,12 +126,18 @@ contract QuatriviumTanda1Test is Tanda1Base {
         _seed(100_000 ether);
     }
 
-    /// QA-C-02: tras rotar el fundador en Credit, la Reserva paga el corte a la llave nueva.
+    /// QA-C-02: el relevo de la fundadora pide 2 de 3 admins y 72 h, y no cambia quién cobra:
+    /// el corte de Reserva lo paga el turno de QuatriviumCobro (aquí, owner).
     function test_reserva_corte_sigue_rotacion_fundador() public {
         address nuevo = makeAddr("fundador-nuevo");
         vm.prank(owner);
         credit.proponerFundador(nuevo);
         vm.warp(vm.getBlockTimestamp() + 72 hours);
+        vm.prank(owner);
+        vm.expectRevert();
+        credit.aplicarFundador();
+        vm.prank(adminB);
+        credit.proponerFundador(nuevo);
         vm.prank(owner);
         credit.aplicarFundador();
         assertEq(credit.fundador(), nuevo);
@@ -136,8 +155,8 @@ contract QuatriviumTanda1Test is Tanda1Base {
         uint256 nuevoAntes = token.balanceOf(nuevo);
         vm.prank(ana, ana);
         reserva.desbloquear();
-        assertEq(token.balanceOf(owner) - viejoAntes, 0, "llave vieja no cobra");
-        assertEq(token.balanceOf(nuevo) - nuevoAntes, 710136986301369862, "llave nueva cobra el corte");
+        assertEq(token.balanceOf(owner) - viejoAntes, 710136986301369862, "cobra el turno de Reserva");
+        assertEq(token.balanceOf(nuevo) - nuevoAntes, 0, "el fundador nuevo no entra al cobro solo");
         assertEq(reserva.fundador(), nuevo, "Reserva.fundador sigue a Credit");
     }
 

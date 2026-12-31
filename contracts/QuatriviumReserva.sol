@@ -9,6 +9,10 @@ interface IFamaPoolPay {
     function pagarDesdePool(address to, uint256 amount) external;
 }
 
+interface ICobroReserva {
+    function siguiente(uint8 via) external returns (address);
+}
+
 interface IQuatriviumCreditView {
     function redGenealogica(address usuario) external view returns (address padre, bool bonoActivacionCobrado);
     function esMoroso(address usuario) external view returns (bool);
@@ -29,6 +33,7 @@ interface IQuatriviumCreditView {
         returns (uint256 nivelActual, uint256 solicitudesCompletadas, uint256 ultimoPrestamoTimestamp);
     function admins(address) external view returns (bool);
     function fundador() external view returns (address);
+    function cobro() external view returns (address);
 }
 
 /**
@@ -156,6 +161,12 @@ contract QuatriviumReserva is ReentrancyGuard {
         return IQuatriviumCreditView(credit).fundador();
     }
 
+    /// @notice Corte de la fundadora: lo cobra el turno de Reserva en QuatriviumCobro (via 3).
+    function _cobradorReserva() internal returns (address destino) {
+        destino = ICobroReserva(IQuatriviumCreditView(credit).cobro()).siguiente(3);
+        if (destino == address(0)) revert DestinoCero();
+    }
+
     function tramo(uint256 principal) public pure returns (uint256) {
         if (principal >= TRAMO_ALTO) return 3;
         if (principal >= TRAMO_MEDIO) return 2;
@@ -271,7 +282,7 @@ contract QuatriviumReserva is ReentrancyGuard {
         boostPagado[beneficiario] += extra;
         uint256 userPay = extra - founderCut;
         if (userPay > 0) IFamaPoolPay(famaCaja).pagarDesdePool(beneficiario, userPay);
-        if (founderCut > 0) IFamaPoolPay(famaCaja).pagarDesdePool(fundador(), founderCut);
+        if (founderCut > 0) IFamaPoolPay(famaCaja).pagarDesdePool(_cobradorReserva(), founderCut);
         emit BoostComision(beneficiario, montoBase, extra, founderCut);
     }
 
@@ -401,7 +412,7 @@ contract QuatriviumReserva is ReentrancyGuard {
             token.safeTransfer(msg.sender, principal);
         }
         if (userPay > 0) token.safeTransfer(msg.sender, userPay);
-        if (founderCut > 0) token.safeTransfer(fundador(), founderCut);
+        if (founderCut > 0) token.safeTransfer(_cobradorReserva(), founderCut);
     }
 
     function _pagarRendimiento(Posicion memory p) internal returns (uint256 userPay, uint256 founderCut) {

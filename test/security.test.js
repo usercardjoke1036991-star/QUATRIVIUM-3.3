@@ -98,17 +98,21 @@ describe('Quatrivium Finance - uncollateralized credit and admin locks', functio
     await expect(contract.connect(user).solicitarPrestamo(tokenAddr, 0)).to.not.be.reverted;
   });
 
-  it('lets only the current founder rotate the founder wallet after 72h', async () => {
-    const { contract, owner, user, extra } = await deployProtocol();
+  it('rotates the founder wallet with 2 of 3 admins and 72h', async () => {
+    const { contract, owner, user, extra, signers } = await deployProtocol();
+    const stranger = signers[3];
     await expect(
-      contract.connect(user).proponerFundador(extra.address)
+      contract.connect(stranger).proponerFundador(extra.address)
     ).to.be.revertedWithoutReason();
     await contract.connect(owner).proponerFundador(extra.address);
-    await contract.connect(owner).cancelarFundador();
+    await contract.connect(user).cancelarFundador();
     await expect(contract.connect(owner).aplicarFundador()).to.be.revertedWithoutReason();
     await contract.connect(owner).proponerFundador(extra.address);
+    // Con un solo voto no basta ni pasadas las 72 h.
     await ethers.provider.send('evm_increaseTime', [72 * 60 * 60]);
     await ethers.provider.send('evm_mine');
+    await expect(contract.connect(owner).aplicarFundador()).to.be.revertedWithoutReason();
+    await contract.connect(user).proponerFundador(extra.address);
     await contract.connect(owner).aplicarFundador();
     expect(await contract.fundador()).to.equal(extra.address);
   });
