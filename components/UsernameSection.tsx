@@ -44,8 +44,7 @@ export const UsernameSection: React.FC<UsernameSectionProps> = ({
     } catch (caught) {
       const reason = String((caught as Error)?.message || '');
       if (reason === 'invite' || reason === 'invalid' || reason === 'self') return;
-      if (reason.includes('username')) setError(t('usernameInvalid'));
-      else setError(t('usernameInvalid'));
+      setError(t('usernameInvalid'));
     } finally {
       setBusy(false);
     }

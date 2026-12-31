@@ -162,8 +162,11 @@ jobs:
         with:
           node-version: 22
 
+      - name: Install Solhint
+        run: npm i --no-save --no-package-lock --ignore-scripts solhint@6.2.5
+
       - name: Solhint
-        run: npx --yes solhint@6.2.5 'contracts/**/*.sol'
+        run: ./node_modules/.bin/solhint 'contracts/**/*.sol'
 
   semgrep:
     name: Semgrep
@@ -204,8 +207,8 @@ jobs:
         run: |
           set -euo pipefail
           cd /tmp
-          curl -sSLo osv-scanner_linux_amd64 https://github.com/google/osv-scanner/releases/download/v2.8.1/osv-scanner_linux_amd64
-          curl -sSLo osv-scanner_SHA256SUMS https://github.com/google/osv-scanner/releases/download/v2.8.1/osv-scanner_SHA256SUMS
+          curl --proto '=https' --proto-redir '=https' --tlsv1.2 -sSLo osv-scanner_linux_amd64 https://github.com/google/osv-scanner/releases/download/v2.8.1/osv-scanner_linux_amd64
+          curl --proto '=https' --proto-redir '=https' --tlsv1.2 -sSLo osv-scanner_SHA256SUMS https://github.com/google/osv-scanner/releases/download/v2.8.1/osv-scanner_SHA256SUMS
           grep 'osv-scanner_linux_amd64' osv-scanner_SHA256SUMS | sha256sum -c -
           sudo install -m 0755 osv-scanner_linux_amd64 /usr/local/bin/osv-scanner
 
@@ -231,17 +234,20 @@ jobs:
       - name: Install
         run: npm ci --ignore-scripts
 
+      - name: Install Snyk CLI
+        run: npm i --no-save --no-package-lock --ignore-scripts snyk@1.1310.0
+
       - name: Snyk Open Source
         env:
           SNYK_TOKEN: ${{ secrets.QUATRIVIUMSNYK }}
         if: env.SNYK_TOKEN != ''
-        run: npx --yes snyk@1.1310.0 test --severity-threshold=high --policy-path=.snyk
+        run: ./node_modules/.bin/snyk test --severity-threshold=high --policy-path=.snyk
 
       - name: Snyk Code
         env:
           SNYK_TOKEN: ${{ secrets.QUATRIVIUMSNYK }}
         if: env.SNYK_TOKEN != ''
-        run: npx --yes snyk@1.1310.0 code test --severity-threshold=high
+        run: ./node_modules/.bin/snyk code test --severity-threshold=high
 
   sonarcloud:
     name: SonarCloud
@@ -260,11 +266,15 @@ jobs:
           node-version: 22
 
       # SonarCloud tiene el Análisis Automático activado y rechaza un escaneo desde CI a la vez.
-      # Mientras siga así, este paso no rompe el CI. Para usar este escáner: en SonarCloud,
-      # Administration > Analysis Method > desactivar Automatic Analysis y quitar continue-on-error.
+      # Mientras siga así, este paso se salta. Para que use sonar-project.properties:
+      # 1) en SonarCloud, Administration > Analysis Method, desactivar Automatic Analysis;
+      # 2) crear la variable del repositorio SONAR_CI_SCAN=1 en GitHub.
+      - name: Install Sonar scanner
+        run: npm i --no-save --no-package-lock --ignore-scripts @sonar/scan@5.1.0
+
       - name: SonarCloud scan
         env:
           SONAR_TOKEN: ${{ secrets.QUATRIVIUMSONARQUBECLOUD }}
-        if: env.SONAR_TOKEN != ''
-        continue-on-error: true
-        run: npx --yes @sonar/scan@5.1.0
+          SONAR_CI_SCAN: ${{ vars.SONAR_CI_SCAN }}
+        if: env.SONAR_TOKEN != '' && env.SONAR_CI_SCAN == '1'
+        run: ./node_modules/.bin/sonar-scanner-npm

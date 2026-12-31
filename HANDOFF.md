@@ -54,7 +54,7 @@ La escalera de 1000 niveles, las tasas, el reparto del alta de 15 LUSD y los por
 | `forge-test/` | Tests Foundry. `lib/forge-std` está versionado. |
 | `scripts/deploy-arbitrum-sovereign.cjs`, `scripts/deploySovereign.cjs`, `scripts/linkCredit.cjs` | Despliegue cuando Jose lo autorice. |
 | `scripts/check-i18n.mjs`, `scripts/check-external-services.mjs`, `scripts/check-production.mjs` | Los usa `typecheck` y CI. |
-| `.github/workflows/ci.yml` | Hardhat, TypeScript, Foundry, Slither, Solhint, Semgrep, OSV, Snyk y SonarCloud. Snyk y SonarCloud usan los secretos `QUATRIVIUMSNYK` y `QUATRIVIUMSONARQUBECLOUD`. |
+| `.github/workflows/ci.yml` | Hardhat, TypeScript, Foundry, Slither, Solhint, Semgrep, OSV, Snyk y SonarCloud. Snyk y SonarCloud usan los secretos `QUATRIVIUMSNYK` y `QUATRIVIUMSONARQUBECLOUD`. El escáner de SonarCloud solo corre con la variable del repositorio `SONAR_CI_SCAN=1` (cuando se desactive su Análisis Automático). |
 | `.solhint.json`, `osv-scanner.toml`, `sonar-project.properties` | Política de las herramientas nuevas. |
 | `.github/workflows/ci.yml` | En `main` y en pull requests: Hardhat, typecheck, lint, format, escáner y `production:check:ci`. Node 22. No compila APK. |
 | `web/` | Página estática de invitación y de descarga. Sin hosts de terceros. Los tests la leen. |

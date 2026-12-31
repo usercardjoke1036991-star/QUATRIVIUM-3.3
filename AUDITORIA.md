@@ -94,6 +94,16 @@ En el primer run real quedaron en verde Hardhat, Foundry, TypeScript, Slither, S
 | Herramienta | Resultado del run | Lectura |
 | --- | --- | --- |
 | **Snyk** (CI, `QUATRIVIUMSNYK`) | 51 avisos altos, 49 IDs de Snyk no cubiertos | Son los mismos paquetes de Expo 54 (`tar`, `node-forge`, `undici`, `image-size`, `js-yaml`, `minimatch`, `css-select`, `domutils`, `open`, `plist`). La política `.snyk` tenía IDs viejos; se añadieron los 49 con caducidad 30-09-2027 y se quitaron 3 ignores de scripts ya borrados. |
-| **SonarCloud** (CI, `QUATRIVIUMSONARQUBECLOUD`) | Token y proyecto correctos (`BOUND`), rechaza el escaneo desde CI | El proyecto tiene activado el Análisis Automático y SonarCloud no admite las dos cosas a la vez. El paso queda con `continue-on-error` y se quita cuando en SonarCloud se desactive Automatic Analysis (Administration > Analysis Method). Mientras tanto, el análisis automático de SonarCloud es el que publica. |
+| **SonarCloud** (CI, `QUATRIVIUMSONARQUBECLOUD`) | Token y proyecto correctos (`BOUND`), rechaza el escaneo desde CI | El proyecto tiene activado el Análisis Automático y SonarCloud no admite las dos cosas a la vez. El paso queda condicionado a la variable del repositorio `SONAR_CI_SCAN=1`, que se crea cuando se desactive Automatic Analysis (Administration > Analysis Method). Mientras tanto, el análisis automático de SonarCloud es el que publica. |
 
 **Arreglo de esta pasada**: `.gitignore` ignora ya los reportes de auditoría (`mobsf-report.json` incluido), con lo que `npm run security:check` vuelve a pasar (antes fallaba).
+
+## Revisión de SonarCloud y Snyk (31 de diciembre de 2026, noche)
+
+Se revisaron las capturas de SonarCloud (41 issues, Quality Gate en rojo) y de Snyk (29 abiertas: 0 altas, 26 medias, 3 bajas; 53 ignoradas; 0 con arreglo). Arreglos aplicados:
+
+- **Borrado `i18n/gap-translations.json`**: volcado de traducciones de 306 KB sin uso (0 referencias en código). Era el origen de 24 avisos de SonarCloud («"password" detected…») y de 57k líneas infladas. El test de `cyber-hardening` ahora comprueba que el archivo no vuelva.
+- **`components/UsernameSection.tsx`**: dos ramas iguales en el `catch`; queda una sola línea.
+- **`.github/workflows/ci.yml`**: los `curl` del OSV exigen HTTPS también en redirecciones (`--proto '=https' --proto-redir '=https' --tlsv1.2`); `npx --yes` sustituido por instalación local con `npm i --no-save --no-package-lock --ignore-scripts` (Solhint, Snyk, `@sonar/scan`) y el binario de `node_modules/.bin`; el escáner de SonarCloud se salta hasta que exista `vars.SONAR_CI_SCAN=1`.
+- **Resto de SonarCloud**: `lib/forge-std` (3 avisos) es librería vendorizada y queda fuera con `sonar-project.properties`; `test/cobro.test.js` y los tests sin aserción son falsos positivos (`expectAmt` y comparaciones BigInt); `test/app-tasa-canje-frase.test.js:36` es el `expect(section, key)` intencional.
+- **Snyk**: las 29 abiertas son de Expo SDK 54 (`tar@7.5.22`, `glob@14.0.9`, `undici`, `node-forge`…), sin arreglo compatible hasta Expo 55; siguen cubiertas por `.snyk`.

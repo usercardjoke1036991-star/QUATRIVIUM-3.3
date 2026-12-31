@@ -318,9 +318,8 @@ describe('cyber hardening — PIN and secret box', function () {
     const fs = require('fs');
     const path = require('path');
     const root = path.join(__dirname, '..');
-    const gap = fs.readFileSync(path.join(root, 'i18n', 'gap-translations.json'), 'utf8');
-    expect(gap).to.not.include('passwordRuleMin');
-    expect(gap).to.not.include('lockPasswordLocked');
+    // El volcado de traducciones sin uso se borro; que no vuelva.
+    expect(fs.existsSync(path.join(root, 'i18n', 'gap-translations.json'))).to.equal(false);
     const snykRunner = fs.readFileSync(path.join(root, 'scripts', 'run-snyk.mjs'), 'utf8');
     expect(snykRunner).to.include('SNYK_TOKEN');
     expect(snykRunner).not.to.match(/snyk_uat\./);
