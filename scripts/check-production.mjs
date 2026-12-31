@@ -38,7 +38,7 @@ function runRepoCi() {
     : '';
   const mainnet = quotedAddress(deployedSrc, 'DEPLOYED_MAINNET');
   const liveMain = mainnet('contract');
-  const liveUsdt = mainnet('usdt');
+  const liveLusd = mainnet('lusd');
   const lower = (value) => String(value || '').toLowerCase();
   const banned = [LIVE_TESTNET, STALE_TESTNET, LEGACY_TESTNET, STALE_MAINNET]
     .map(lower)
@@ -67,9 +67,9 @@ function runRepoCi() {
       'eas.json production tiene contrato mainnet distinto de 0x000… antes del despliegue en Arbitrum One'
     );
   }
-  const usdt = String(prod.EXPO_PUBLIC_LUSD_ADDRESS || '');
-  if (!usdt || lower(usdt) !== lower(liveUsdt)) {
-    failures.push('el LUSD de production no coincide con DEPLOYED_MAINNET.usdt');
+  const lusd = String(prod.EXPO_PUBLIC_LUSD_ADDRESS || '');
+  if (!lusd || lower(lusd) !== lower(liveLusd)) {
+    failures.push('el LUSD de production no coincide con DEPLOYED_MAINNET.lusd');
   }
   const altaSrc = existsSync(resolve(root, 'constants/altaConfig.ts'))
     ? readFileSync(resolve(root, 'constants/altaConfig.ts'), 'utf8')

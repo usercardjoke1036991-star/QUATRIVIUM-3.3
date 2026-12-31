@@ -52,7 +52,7 @@ describe('Tope de tasa, condiciones de canje y frase en desorden', function () {
   });
 
   it('la frase se pide en desorden y sirve para 12 y 24 palabras', function () {
-    require('ts-node/register');
+    require('./loadTsApp.cjs');
     const { buildPhraseQuiz, isPhraseQuizSolved, splitPhrase } = require('../utils/phraseQuiz.ts');
     const doce =
       'abandon ability able about above absent absorb abstract absurd abuse access accident';

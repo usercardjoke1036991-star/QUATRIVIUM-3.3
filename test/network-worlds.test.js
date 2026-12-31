@@ -99,7 +99,7 @@ describe('Aplicación solo en Arbitrum One', function () {
     expect(rpc.NETWORK_CONFIG.chainId).to.equal(addresses.DEPLOYED_MAINNET.chainId);
     expect(String(rpc.RPC_URLS.primary || '')).to.not.match(/sepolia|testnet/i);
     expect(String(rpc.RPC_URLS.fallback1 || '')).to.not.match(/sepolia|testnet/i);
-    expect(contracts.getUsdtAddress().toLowerCase()).to.equal(
+    expect(contracts.getLusdAddress().toLowerCase()).to.equal(
       arbitrum.ARBITRUM_MAINNET.lusd.toLowerCase()
     );
   });
@@ -113,7 +113,7 @@ describe('Aplicación solo en Arbitrum One', function () {
     expect(rpc.subscribeRuntimeMode).to.equal(undefined);
     expect(addresses.DEPLOYED_TESTNET).to.equal(undefined);
     expect(arbitrum.ARBITRUM_SEPOLIA).to.equal(undefined);
-    expect(contracts.getUsdtAddress().toLowerCase()).to.not.match(/^0x0+$/);
+    expect(contracts.getLusdAddress().toLowerCase()).to.not.match(/^0x0+$/);
   });
 
   it('configura ETH nativo y umbral mínimo L2 (0.0001 ETH) en Arbitrum', function () {

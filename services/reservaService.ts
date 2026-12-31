@@ -1,5 +1,5 @@
 import { Contract, formatUnits, parseUnits, type Signer } from 'ethers';
-import { ERC20_ABI, getContractAddress, getUsdtAddress } from '../constants/contractConfig';
+import { ERC20_ABI, getContractAddress, getLusdAddress } from '../constants/contractConfig';
 import { assertTrustedRpc, getProviderWithFallback } from '../constants/rpcConfig';
 import { getReservaAddress, isReservaConfigured, RESERVA_ABI } from '../constants/reservaConfig';
 import {
@@ -42,7 +42,7 @@ async function assertNivelReserva(wallet: string): Promise<void> {
     const provider = await assertTrustedRpc(getProviderWithFallback());
     const credit = new Contract(creditAddr, CREDIT_LEVEL_ABI, provider);
     const progress = await credit.progressOf(wallet);
-    const nivel = Number(progress.nivelActual ?? progress[0] ?? 0);
+    const nivel = Number(progress.currentLevel ?? progress[0] ?? 0);
     if (nivel < RESERVA_MIN_LEVEL) throw new Error('reservaNeedLevel');
   } catch (error) {
     if (String((error as Error).message || '').includes('reservaNeedLevel')) throw error;
@@ -114,7 +114,7 @@ export async function loadReservaPreview(
 
 async function withToken(signer: Signer, amount: bigint) {
   const reservaAddr = getReservaAddress();
-  const tokenAddr = getUsdtAddress();
+  const tokenAddr = getLusdAddress();
   const expectedCredit = getContractAddress().toLowerCase();
   const provider = signer.provider;
   if (!provider) throw new Error('reserva-not-ready');

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 import {Tanda1Base} from "./QuatriviumTanda1.t.sol";
-/// QA-T2-01: si queda polvo (1 wei), el principal pendiente redondea a 0. Sin nada que absorber
-/// no hay castigo, y `liquidate` no se puede repetir sobre el mismo préstamo.
+/// QA-T2-01: if dust is left (1 wei), the pending principal rounds down to 0. With nothing to absorb
+/// there is no write-off, and `liquidate` cannot be repeated on the same loan.
 contract QuatriviumPolvoTest is Tanda1Base {
     address internal liq = address(0xBEEF);
     function setUp() public {

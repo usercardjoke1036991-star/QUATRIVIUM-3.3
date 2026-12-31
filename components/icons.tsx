@@ -354,15 +354,6 @@ export const TokenLogo: React.FC<TokenLogoProps> = ({ symbol, size = 20 }) => {
       </Svg>
     );
   }
-  if (symbol === 'USDT') {
-    return (
-      <Svg width={size} height={size} viewBox="0 0 24 24">
-        <Circle cx="12" cy="12" r="11" fill="#26A17B" />
-        <Path d="M8 8h8M12 8v9" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
-        <Path d="M8.3 12.6h7.4" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
-      </Svg>
-    );
-  }
   if (symbol === 'ETH') {
     return (
       <Svg width={size} height={size} viewBox="0 0 24 24">

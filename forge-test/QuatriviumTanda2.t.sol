@@ -3,9 +3,9 @@ pragma solidity ^0.8.24;
 
 import {Tanda1Base} from "./QuatriviumTanda1.t.sol";
 
-/// Tanda 2: el impago no se borra. La deuda queda hasta que el deudor la paga (cuando sea,
-/// en cuotas o completa); las 48 h cuentan desde el pago que cierra; a los 30 días del
-/// vencimiento sus beneficios se congelan; `liquidate` solo castiga en la contabilidad.
+/// Batch 2: a default is not erased. The debt stays until the borrower pays it (whenever,
+/// in installments or in full); the 24 h count from the payment that closes; 30 days after
+/// due date the benefits freeze; `liquidate` only writes off in the accounting.
 contract QuatriviumTanda2Test is Tanda1Base {
     address internal complice = address(0xC0FFEE);
 
@@ -33,7 +33,7 @@ contract QuatriviumTanda2Test is Tanda1Base {
         return credit.totalLiquidity(tok) + credit.insuranceFund(tok);
     }
 
-    /// QA-C-01: el PoC de 3 impagos en nivel 10 (+300 LUSD al deudor, -315 al pool) ya no rinde.
+    /// QA-C-01: the 3-default PoC at level 10 (+300 LUSD to the borrower, -315 to the pool) no longer pays.
     function test_impago_no_se_borra_con_liquidate() public {
         address ana = _user("ana", address(0));
         credit.forceLevel(ana, 10);
@@ -67,7 +67,7 @@ contract QuatriviumTanda2Test is Tanda1Base {
         assertEq(level, 10, "conserva el level");
     }
 
-    /// La auto-liquidación desde otra billetera ya no cobra nada.
+    /// Self-liquidation from another wallet now collects nothing.
     function test_autoliquidacion_sin_ganancia() public {
         address ana = _user("ana", address(0));
         address otra = makeAddr("ana-2");
@@ -79,7 +79,7 @@ contract QuatriviumTanda2Test is Tanda1Base {
         assertEq(token.balanceOf(otra) - antes, 5 ether, "prize de la segunda billetera");
     }
 
-    /// Las 24 h cuentan desde el pago que cierra, no desde el pedido.
+    /// The 24 h count from the payment that closes, not from the request.
     function test_cooldown_desde_el_pago() public {
         address bea = _user("bea", address(0));
         _borrow(bea, 1);
@@ -92,7 +92,7 @@ contract QuatriviumTanda2Test is Tanda1Base {
         assertTrue(_pide(bea, 1), "a las 24 h pide");
     }
 
-    /// A los 30 días del vencimiento los beneficios se congelan, aunque nadie lo marque.
+    /// 30 days after due date the benefits freeze, even if nobody flags it.
     function test_congelado_a_30_dias_sin_marcar() public {
         address parent = _user("parent", address(0));
         _borrow(parent, 1);
@@ -104,7 +104,7 @@ contract QuatriviumTanda2Test is Tanda1Base {
         assertFalse(credit.isDistributionFrozen(parent), "paid se descongela");
     }
 
-    /// La quita fija llega al pasar los 30 días, una sola vez, aunque se marque moroso despues.
+    /// The fixed penalty lands after 30 days, once only, even if it is flagged later.
     function test_castigo_de_moroso_marcado_descuenta_reputacion() public {
         address eva = _user("eva", address(0));
         _borrow(eva, 1);
@@ -121,7 +121,7 @@ contract QuatriviumTanda2Test is Tanda1Base {
         assertEq(credit.penaltiesApplied(eva), credit.defaultPenalty(), "no se repite");
     }
 
-    /// La primera liquidación, ya pasados los 30 días y sin marca previa, aplica la quita una sola vez.
+    /// The first liquidation, after 30 days and with no prior flag, applies the penalty once only.
     function test_liquidacion_pasado_dia_30_sin_marca_previa() public {
         address eva = _user("eva31", address(0));
         _borrow(eva, 1);
@@ -144,7 +144,7 @@ contract QuatriviumTanda2Test is Tanda1Base {
         assertEq(rep, 100);
     }
 
-    /// El día 45, sin marca previa, el pago cobra 200 y 15 días × 10 × nivel.
+    /// On day 45, with no prior flag, the payment charges 200 plus 15 days x 10 x level.
     function test_pago_dia_45_sin_marca_cobra_fija_y_diaria() public {
         address eva = _user("eva45", address(0));
         credit.forceLevel(eva, 4);
@@ -162,7 +162,7 @@ contract QuatriviumTanda2Test is Tanda1Base {
         assertFalse(credit.delinquent(eva), "pagar cierra la mora");
     }
 
-    /// Marcar el día 45 y pagar después deja la misma quita, sin contarla dos veces.
+    /// Flagging on day 45 and paying later leaves the same penalty, never counted twice.
     function test_marcar_dia_45_y_pagar_no_duplica_la_quita() public {
         address eva = _user("eva45b", address(0));
         credit.forceLevel(eva, 4);
@@ -180,7 +180,7 @@ contract QuatriviumTanda2Test is Tanda1Base {
         assertFalse(credit.delinquent(eva));
     }
 
-    /// Pagar la deuda entera antes del día 30 no aplica la quita fija.
+    /// Paying the whole debt before day 30 does not apply the fixed penalty.
     function test_pago_antes_de_30_dias_no_quita_reputacion() public {
         address eva = _user("eva30", address(0));
         _borrow(eva, 1);
@@ -199,7 +199,7 @@ contract QuatriviumTanda2Test is Tanda1Base {
         assertEq(credit.penaltiesApplied(eva), 0);
     }
 
-    /// El castigado sigue moroso: no entra en la Reserva.
+    /// A written-off borrower stays delinquent: cannot enter the Reserve.
     function test_castigado_no_entra_en_reserva() public {
         address ana = _user("ana", address(0));
         credit.forceLevel(ana, 10);
@@ -212,7 +212,7 @@ contract QuatriviumTanda2Test is Tanda1Base {
         assertFalse(ok, "delinquentNow reputationPunished no bloquea en Reserva");
     }
 
-    /// Castigo tras un pago parcial y recuperación en dos pagos: outstanding y NAV exactos.
+    /// Write-off after a partial payment and recovery in two payments: exact outstanding and NAV.
     function test_castigo_tras_parcial_y_recuperacion_exacta() public {
         address a = _user("a", address(0));
         address b = _user("b", a);
@@ -245,7 +245,7 @@ contract QuatriviumTanda2Test is Tanda1Base {
         _assertNav();
     }
 
-    /// Fuzz: pagos parciales, castigo y recuperación. Deriva 0 y NAV exacto.
+    /// Fuzz: partial payments, write-off and recovery. Zero drift and exact NAV.
     function testFuzz_castigo_y_recuperacion(uint256 level, uint256 s1, uint256 s2) public {
         level = bound(level, 8, 40);
         address w = _user("w", address(0));

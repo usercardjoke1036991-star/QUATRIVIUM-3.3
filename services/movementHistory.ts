@@ -4,7 +4,7 @@ import {
   CONTRACT_ABI,
   ERC20_ABI,
   getContractAddress,
-  getUsdtAddress,
+  getLusdAddress,
 } from '../constants/contractConfig';
 import { getKnownStartBlock } from '../constants/deployedAddresses';
 import {
@@ -338,7 +338,7 @@ export async function loadMovementHistory(walletAddress: string): Promise<Moveme
     const provider = await assertTrustedRpc(getProviderWithFallback());
     const contractAddress = getContractAddress();
     const contract = new Contract(contractAddress, CONTRACT_ABI, provider);
-    const tokenAddress = getUsdtAddress();
+    const tokenAddress = getLusdAddress();
     const token = new Contract(tokenAddress, TRANSFER_ABI, provider);
     const { fromBlock, toBlock, partial } = await resolveStartBlock(provider, contractAddress);
     const deadline = Date.now() + SCAN_BUDGET_MS;

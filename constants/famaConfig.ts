@@ -15,12 +15,12 @@ export const FAMA_ABI = [
   'function redeemedNetworkFame(address) view returns (uint256)',
   'function availableNetworkFame(address) view returns (uint256)',
   'function profileFame(address) view returns (uint256)',
-  'function redeemNetworkFame(uint256 fama)',
-  'function creditOnboardingStreak(address hijo)',
+  'function redeemNetworkFame(uint256 points)',
+  'function creditOnboardingStreak(address child)',
   'function onboardingStreakCounted(address) view returns (bool)',
   'function claimStreakReward()',
   'function streakDays(address) view returns (uint32)',
-  'function getStreak(address) view returns (uint32 days, uint32 maxDays, uint32 lastDay, uint32 dayFame, uint32 milestoneClaimed, uint256 nextMilestone, uint256 bonoPendiente, bool graciaVigente)',
+  'function getStreak(address) view returns (uint32 dayCount, uint32 maxDayCount, uint32 lastDay, uint32 dayFame, uint32 milestoneClaimed, uint256 nextMilestone, uint256 pendingBonus, bool graceActive)',
 ];
 
 function envAddr(name: string): string {

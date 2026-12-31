@@ -13,7 +13,7 @@ import {QuatriviumReleases} from "../contracts/QuatriviumReleases.sol";
 import {ERC20Mock} from "../contracts/mocks/ERC20Mock.sol";
 import {MockV3Aggregator} from "../contracts/mocks/MockV3Aggregator.sol";
 
-/// Despliegue completo igual que deploy-arbitrum-sovereign (Fama -> Credit -> Reserva -> Alta).
+/// Full deployment mirroring deploy-arbitrum-sovereign (Fame -> Credit -> Reserve -> Onboarding).
 abstract contract Tanda1Base is Test {
     ERC20Mock internal token;
     MockV3Aggregator internal feed;
@@ -126,8 +126,8 @@ contract QuatriviumTanda1Test is Tanda1Base {
         _seed(100_000 ether);
     }
 
-    /// QA-C-02: el relevo de la fundadora pide 2 de 3 admins y 72 h, y no cambia quién cobra:
-    /// el corte de Reserva lo paga el turno de QuatriviumCobro (aquí, owner).
+    /// QA-C-02: the founder handover asks 2 of 3 admins and 72 h, and does not change who collects:
+    /// the Reserve cut is paid by the QuatriviumCollections turn (here, owner).
     function test_reserva_corte_sigue_rotacion_fundador() public {
         address nuevo = makeAddr("founder-nuevo");
         vm.prank(owner);
@@ -160,8 +160,8 @@ contract QuatriviumTanda1Test is Tanda1Base {
         assertEq(reserve.founder(), nuevo, "Reserva.founder sigue a Credit");
     }
 
-    /// QA-C-03: nivel 8 (82,8 LUSD, 3 cuotas) pagado en 3 partes fijas. Con el testigo b
-    /// (1 LUSD abierto), outstandingLoans tiene que volver a 1e18 exacto y el NAV cuadrar al wei.
+    /// QA-C-03: level 8 (82.8 LUSD, 3 installments) paid in 3 fixed parts. With witness b
+    /// (1 LUSD open), outstandingLoans must go back to exactly 1e18 and NAV must match to the wei.
     function test_redondeo_3_cuotas_sin_polvo() public {
         address a = _user("a", address(0));
         address b = _user("b", a);
@@ -186,7 +186,7 @@ contract QuatriviumTanda1Test is Tanda1Base {
         _assertNav();
     }
 
-    /// QA-S-01: reemplazar un admin por un Safe = removeAdmin(viejo) y luego addAdmin(safe).
+    /// QA-S-01: replacing an admin with a Safe = removeAdmin(old) and then addAdmin(safe).
     function test_reemplazo_admin_por_safe() public {
         address safe = makeAddr("safe");
         uint256 id = _votar(abi.encodeWithSignature("addAdmin(address)", safe), adminB);

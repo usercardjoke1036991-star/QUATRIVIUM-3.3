@@ -1,6 +1,6 @@
 const { expect } = require('chai');
 const { AbiCoder } = require('ethers');
-require('ts-node/register');
+require('./loadTsApp.cjs');
 const { apkRegistryStatus } = require('../utils/sovereignSurface.ts');
 const { readPublishedCert } = require('../services/apkRegistry.ts');
 

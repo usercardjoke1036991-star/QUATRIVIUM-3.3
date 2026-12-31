@@ -9,7 +9,7 @@ import {QuatriviumCollections} from "../contracts/QuatriviumCollections.sol";
 import {QuatriviumReserve} from "../contracts/QuatriviumReserve.sol";
 import {QuatriviumOnboarding} from "../contracts/QuatriviumOnboarding.sol";
 import {ERC20Mock} from "../contracts/mocks/ERC20Mock.sol";
-/// @dev Mezcla depósito, crédito, donar, Alta y Reserva. No se despliega.
+/// @dev Mixes deposit, credit, donate, onboarding and Reserve. Never deployed.
 contract QuatriviumMoneyHandler is Test {
     QuatriviumCreditHarness public credit;
     QuatriviumReserve public reserve;
@@ -73,7 +73,7 @@ contract QuatriviumMoneyHandler is Test {
         token.mint(address(onboarding), 1 ether);
         vm.prank(address(onboarding));
         token.approve(address(credit), 1 ether);
-        // cargoDe es el slot 1 tras retirar los dos mappings del padrino.
+        // chargedTo is slot 1 after the two sponsor mappings are removed.
         vm.store(address(onboarding), bytes32(uint256(1)), bytes32(uint256(uint160(actor))));
         vm.prank(address(onboarding), actor);
         credit.payVerification(address(token), 1 ether);
@@ -248,7 +248,7 @@ contract QuatriviumInvariantTest is Test {
         targetContract(address(handler));
     }
 
-    /// @notice Caja + prestado == liquidez + comisiones. El USDT del núcleo no se inventa ni desaparece.
+    /// @notice Cash + lent == liquidity + fees. The LUSD of the core is neither created nor destroyed.
     function invariant_creditNav() public view {
         uint256 cash = token.balanceOf(address(credit));
         uint256 outstanding = credit.outstandingLoans(address(token));
@@ -257,7 +257,7 @@ contract QuatriviumInvariantTest is Test {
         assertEq(cash + outstanding, liquidity + fund, "NAV Credit");
     }
 
-    /// @notice Reserva es otra caja: saldo == bote + lo bloqueado. No es el pool de préstamos.
+    /// @notice Reserve is another pot: balance == pot + locked. It is not the lending pool.
     function invariant_reservaCaja() public view {
         assertEq(
             token.balanceOf(address(reserve)),
@@ -273,8 +273,8 @@ contract QuatriviumInvariantTest is Test {
 
     bool private loggedCounts;
 
-    /// Cada corrida tiene profundidad de sobra para tocar las diez acciones.
-    /// Un try/catch ya no puede dejar el contador en cero.
+    /// Each run has depth to spare to hit all ten actions.
+    /// A try/catch can no longer leave the counter at zero.
     function afterInvariant() public {
         assertGe(handler.okDeposit(), 1, "deposit");
         assertGe(handler.okDonate(), 1, "donate");

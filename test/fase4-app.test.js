@@ -1,7 +1,7 @@
 const { expect } = require('chai');
 const fs = require('fs');
 const path = require('path');
-require('ts-node/register');
+require('./loadTsApp.cjs');
 const { ARBITRUM_MAINNET } = require('../constants/arbitrum.ts');
 const { DEPLOYED_MAINNET } = require('../constants/deployedAddresses.ts');
 const {
@@ -41,11 +41,11 @@ describe('Fase 4 — app soberana', function () {
 
   it('deja las direcciones de contrato vacías y fija LUSD de Arbitrum One', function () {
     expect(DEPLOYED_MAINNET.chainId).to.equal(42161);
-    expect(DEPLOYED_MAINNET.usdt.toLowerCase()).to.equal(
+    expect(DEPLOYED_MAINNET.lusd.toLowerCase()).to.equal(
       '0x93b346b6bc2548da6a1e7d98e9a421b42541425b'
     );
-    expect(ARBITRUM_MAINNET.lusd.toLowerCase()).to.equal(DEPLOYED_MAINNET.usdt.toLowerCase());
-    for (const field of ['contract', 'reserva', 'fama', 'alta']) {
+    expect(ARBITRUM_MAINNET.lusd.toLowerCase()).to.equal(DEPLOYED_MAINNET.lusd.toLowerCase());
+    for (const field of ['contract', 'reserva', 'fama', 'alta', 'ranking', 'apk', 'collections']) {
       expect(DEPLOYED_MAINNET[field], field).to.equal('');
     }
     expect(read('constants/arbitrum.ts')).to.not.include('AggregatorV3');

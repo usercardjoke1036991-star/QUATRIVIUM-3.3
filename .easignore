@@ -63,10 +63,7 @@ lib/*
 *.apk
 *.keystore
 keystore.properties
-mobsf-report.json
-mobsf-report-extract.txt
 .scannerwork/
-.sonar/
 .snyk-report.json
 
 # Debug screenshots
@@ -104,10 +101,6 @@ foundry.toml
 remappings.txt
 .gitmodules
 slither.config.json
-sonar-project.properties
-.sonarcloud.properties
-tsconfig.sonar.json
-docker-compose.sonar.yml
 trivy.yaml
 .trivyignore
 .snyk

@@ -4,15 +4,15 @@ export type SupportKind = 'none' | 'ally' | 'patron' | 'circle';
 export const SUPPORT_PATRON_USD = 50;
 export const SUPPORT_CIRCLE_USD = 200;
 
-/** Contrato: 100 fama de caja por cada USDT donado o aportado al pool. */
+/** Contrato: 100 fama de caja por cada LUSD donado o aportado al pool. */
 export const FAME_PER_LUSD_DONATE = FAMA_PER_LUSD;
 export const FAME_PER_LUSD_POOL = FAMA_PER_LUSD;
 
-export function fameFromUsd(usd: number, pointsPerUsdt: number): number {
-  if (!Number.isFinite(usd) || usd <= 0 || !Number.isFinite(pointsPerUsdt) || pointsPerUsdt <= 0) {
+export function fameFromUsd(usd: number, pointsPerLusd: number): number {
+  if (!Number.isFinite(usd) || usd <= 0 || !Number.isFinite(pointsPerLusd) || pointsPerLusd <= 0) {
     return 0;
   }
-  return Math.floor(usd * pointsPerUsdt);
+  return Math.floor(usd * pointsPerLusd);
 }
 
 export function fameFromDonateUsd(usd: number): number {

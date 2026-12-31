@@ -9,13 +9,13 @@ export const RANKING_ABI = [
   'function isEligible(address user) view returns (bool)',
   'function currentPeriod() view returns (uint256)',
   'function pot() view returns (uint256)',
-  'function lockedPot(uint256 periodo) view returns (uint256)',
-  'function lockedPoints(uint256 periodo) view returns (uint256)',
-  'function prizeOf(address user, uint256 periodo) view returns (uint256)',
-  'function claimed(uint256 periodo, address user) view returns (bool)',
-  'function claim(uint256 periodo)',
-  'function claimFor(address user, uint256 periodo)',
-  'function closePeriod(uint256 periodo)',
+  'function lockedPot(uint256 period) view returns (uint256)',
+  'function lockedPoints(uint256 period) view returns (uint256)',
+  'function prizeOf(address user, uint256 period) view returns (uint256)',
+  'function claimed(uint256 period, address user) view returns (bool)',
+  'function claim(uint256 period)',
+  'function claimFor(address user, uint256 period)',
+  'function closePeriod(uint256 period)',
 ];
 
 function envAddr(name: string): string {

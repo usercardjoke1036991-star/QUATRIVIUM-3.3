@@ -1,6 +1,5 @@
 /**
- * Arranca Slither aunque npm sea el de Windows y el binario viva en WSL/pipx.
- * En Windows llama a scripts/run-slither-wsl.sh con bash -lic (como la terminal Ubuntu).
+ * Arranca Slither con los artefactos de Hardhat del repositorio.
  * Uso: npm run security:slither
  */
 import { spawnSync } from 'node:child_process';
@@ -8,7 +7,7 @@ import { existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { delimiter, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawnEnv, spawnPath, binWsl } from './spawnEnv.mjs';
+import { spawnEnv, spawnPath } from './spawnEnv.mjs';
 
 const root = resolve(fileURLToPath(new URL('.', import.meta.url)), '..');
 const extra = process.argv.slice(2);
@@ -22,7 +21,6 @@ const slitherArgs = [
   '--hardhat-ignore-compile',
   ...extra,
 ];
-const wslScript = resolve(root, 'scripts', 'run-slither-wsl.sh');
 const hardhatCli = resolve(root, 'node_modules', 'hardhat', 'internal', 'cli', 'cli.js');
 
 function envWithPipx() {
@@ -32,13 +30,6 @@ function envWithPipx() {
   env.PATH = `${pipxBin}${delimiter}${localBin}${delimiter}${spawnPath()}`;
   env.HARDHAT_CONFIG = resolve(root, 'hardhat.config.cjs');
   return env;
-}
-
-function windowsToWsl(winPath) {
-  const normalized = resolve(winPath).replace(/\\/g, '/');
-  const match = normalized.match(/^([A-Za-z]):\/(.*)$/);
-  if (!match) return null;
-  return `/mnt/${match[1].toLowerCase()}/${match[2]}`;
 }
 
 function probe(command, args, env = envWithPipx()) {
@@ -67,10 +58,6 @@ function run(command, args, env = envWithPipx()) {
   });
   if (result.error?.code === 'ENOENT') return null;
   return result.status ?? 1;
-}
-
-function bashQuote(value) {
-  return `'${String(value).replace(/'/g, `'\\''`)}'`;
 }
 
 /** Artefactos frescos con el Hardhat de este repositorio. */
@@ -106,31 +93,7 @@ for (const [command, versionArgs] of localTries) {
   process.exit(status);
 }
 
-if (process.platform === 'win32') {
-  const script = windowsToWsl(wslScript);
-  if (script && probe('wsl', ['-e', 'bash', '-lc', 'true'], process.env)) {
-    const extraArgs = extra.map(bashQuote).join(' ');
-    const inner = `bash ${bashQuote(script)} ${extraArgs}`.trim();
-    const status = spawnSync(binWsl(), ['-e', 'bash', '-lic', inner], {
-      cwd: root,
-      stdio: 'inherit',
-      windowsHide: true,
-      env: spawnEnv(),
-    });
-    if (!status.error || status.error.code !== 'ENOENT') {
-      process.exit(status.status ?? 1);
-    }
-  }
-}
-
-console.error(`Slither no está en el PATH de este npm (${process.platform}).
-En la terminal de Ubuntu/WSL:
-
-  export PATH="$HOME/.local/bin:$PATH"
-  slither . --config-file slither.config.json
-
-Si pipx no está instalado:
-
-  pipx install slither-analyzer
-  pipx ensurepath`);
+console.error(
+  'No se encontró slither. Instálalo con: pipx install slither-analyzer (o pip install slither-analyzer).'
+);
 process.exit(1);

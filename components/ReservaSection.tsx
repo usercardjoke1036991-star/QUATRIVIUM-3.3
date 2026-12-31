@@ -33,7 +33,7 @@ import {
   quoteNetworkFee,
   reservaConfirmAmount,
 } from '../utils/fundsConfirmGate';
-import { ERC20_ABI, getUsdtAddress } from '../constants/contractConfig';
+import { ERC20_ABI, getLusdAddress } from '../constants/contractConfig';
 import { getProviderWithFallback } from '../constants/rpcConfig';
 import { getReservaAddress, RESERVA_ABI } from '../constants/reservaConfig';
 import { AppSubsection } from './AppSection';
@@ -177,7 +177,7 @@ export function ReservaSection({
     if (kind === 'lock' && walletAddress) {
       twoSignatures = await approveFollows(
         async () => {
-          const token = new Contract(getUsdtAddress(), ERC20_ABI, getProviderWithFallback());
+          const token = new Contract(getLusdAddress(), ERC20_ABI, getProviderWithFallback());
           return BigInt(await token.allowance(walletAddress, getReservaAddress()));
         },
         parseUnits(amount, 18)

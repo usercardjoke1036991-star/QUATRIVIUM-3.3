@@ -52,4 +52,26 @@ function loadTs(absPath) {
   return loaded.exports;
 }
 
+function compileWithDev(module, filename) {
+  globalThis.__DEV__ = true;
+  const source = fs.readFileSync(filename, 'utf8');
+  const js = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      esModuleInterop: true,
+      target: ts.ScriptTarget.ES2022,
+      jsx: ts.JsxEmit.React,
+    },
+    fileName: filename,
+  }).outputText;
+  const body = js.startsWith('"use strict"')
+    ? `"use strict";\nvar __DEV__ = globalThis.__DEV__;\n${js.slice('"use strict";'.length)}`
+    : `var __DEV__ = globalThis.__DEV__;\n${js}`;
+  module._compile(body, filename);
+}
+
+// Hook de .ts y .tsx que no depende de ts-node ni del orden de los tests.
+require.extensions['.ts'] = compileWithDev;
+require.extensions['.tsx'] = compileWithDev;
+
 module.exports = { loadTs };

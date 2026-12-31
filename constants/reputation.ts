@@ -1,7 +1,7 @@
 import { DIRECT_COMMISSION_BPS, formatCommissionUSD, generationCommissionBps } from './commissions';
 import { FAMA_PER_REFERRAL_L1 } from './fama';
 
-/** Escala de fama de red. El directo (gen 1) no cobra fama: cobra 1 USDT. */
+/** Escala de fama de red. El directo (gen 1) no cobra fama: cobra 1 LUSD. */
 export const REFERRAL_REPUTATION_POINTS = FAMA_PER_REFERRAL_L1;
 export const REFERRAL_NETWORK_POINTS = 0;
 export const REFERRAL_BONUS_THRESHOLD = 250;

@@ -3,8 +3,8 @@ import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-nat
 import {
   CANJE_LUSD_BUTTONS,
   FAMA_CANJE_POR_LUSD,
-  famaNeededForUsdt,
-  maxCanjeUsdt,
+  famaNeededForLusd,
+  maxCanjeLusd,
 } from '../constants/fama';
 import { useI18n } from '../i18n/LanguageContext';
 import { useTheme } from '../theme/ThemeContext';
@@ -50,9 +50,9 @@ export function FameCanjeSection({
   const [amount, setAmount] = useState('1');
   const parsed = parsePositiveDecimal(amount);
   const usdtWanted = parsed ? Math.floor(Number(parsed)) : 0;
-  const famaNeed = famaNeededForUsdt(usdtWanted);
+  const famaNeed = famaNeededForLusd(usdtWanted);
   const available = famaRedDisponible;
-  const maxUsdt = maxCanjeUsdt(available);
+  const maxUsdt = maxCanjeLusd(available);
   const conditions = [
     { key: 'alta', label: t('canjeCondAlta'), ok: altaPagada },
     { key: 'nivel1', label: t('canjeCondNivel1'), ok: cobradorListo },
@@ -102,7 +102,7 @@ export function FameCanjeSection({
 
       <View style={styles.row}>
         {CANJE_LUSD_BUTTONS.map((usd) => {
-          const need = famaNeededForUsdt(usd);
+          const need = famaNeededForLusd(usd);
           const enabled = canRedeem && conditionsOk && !isPaying && need <= available;
           return (
             <TouchableOpacity

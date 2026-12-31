@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-native';
 import {
   FAMA_POR_DIA_RACHA,
-  RACHA_BONO_USDT,
+  RACHA_BONO_LUSD,
   RACHA_GRACIA_DIAS,
   RACHA_HITOS,
 } from '../constants/racha';
@@ -89,7 +89,7 @@ export function RachaSection({
       </AppText>
 
       {RACHA_HITOS.map((hito, index) => {
-        const amount = RACHA_BONO_USDT[index];
+        const amount = RACHA_BONO_LUSD[index];
         const claimed = racha.hitoCobrado >= hito;
         const isNext = racha.siguienteHito === hito;
         const ready = Boolean(canUse && isNext && racha.dias >= hito && racha.bonoPendienteUsd > 0);

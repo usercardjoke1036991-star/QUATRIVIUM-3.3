@@ -3,12 +3,12 @@
 export const FAMA_POR_DIA_RACHA = 100;
 export const RACHA_GRACIA_DIAS = 1;
 export const RACHA_HITOS = [7, 30, 100, 365] as const;
-export const RACHA_BONO_USDT = [5, 25, 100, 500] as const;
+export const RACHA_BONO_LUSD = [5, 25, 100, 500] as const;
 
 export function rachaBonusUsd(days: number): number {
   const index = RACHA_HITOS.indexOf(days as (typeof RACHA_HITOS)[number]);
   if (index < 0) return 0;
-  return RACHA_BONO_USDT[index];
+  return RACHA_BONO_LUSD[index];
 }
 
 export function nextRachaHito(claimed: number): number {

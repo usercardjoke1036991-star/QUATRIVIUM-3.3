@@ -11,7 +11,7 @@ import {QuatriviumOnboarding} from "../contracts/QuatriviumOnboarding.sol";
 import {QuatriviumReleases} from "../contracts/QuatriviumReleases.sol";
 import {ERC20Mock} from "../contracts/mocks/ERC20Mock.sol";
 
-/// @notice Fase 3: feed obligatorio en Arbitrum One y simulación de 100 préstamos.
+/// @notice Phase 3: mandatory feed on Arbitrum One and simulation of 100 loans.
 contract QuatriviumFase3Test is Test {
     function test_arbitrum_one_rejects_zero_sequencer() public {
         vm.chainId(42161);
@@ -58,10 +58,10 @@ contract QuatriviumFase3Test is Test {
         assertEq(a1, h2);
     }
 
-    /// @dev 100 préstamos L1. El resultado "antes" es la caja del sistema (pool + fondo),
-    ///      que es lo que el pool habría retenido si el 5 % no se apartara.
-    ///      "Después" es solo la liquidez prestable. La referencia citada de -21.75
-    ///      era la pérdida cuando el principal impago no volvía.
+    /// @dev 100 L1 loans. The "before" figure is the system cash (pool + fund),
+    ///      which is what the pool would have kept if the 5 % were not set aside.
+    ///      "After" is lendable liquidity only. The quoted -21.75 reference
+    ///      was the loss when the unpaid principal did not come back.
     function test_simulacion_5_por_ciento() public {
         _simular(5, 100);
     }
@@ -129,8 +129,8 @@ contract QuatriviumFase3Test is Test {
         int256 sistema = int256(liq1 + fondo1) - int256(liq0 + fondo0);
         uint256 corte = (interest * 1500) / 10000;
         uint256 bueno = interest - corte;
-        // Cada alta aporta 2 LUSD al sistema y el impago castiga 1 LUSD de principal.
-        // El liquidador cobra el 5 % de lo que cubre el seguro: 0,05 LUSD por impago.
+        // Each onboarding adds 2 LUSD to the system and the default writes off 1 LUSD of principal.
+        // The liquidator collects 5 % of what the fund covers: 0.05 LUSD per default.
         uint256 prize = token.balanceOf(liquidator) - malos * 3 ether;
         assertEq(prize, (malos * 1 ether * 500) / 10000, "prize liquidator");
         int256 esperado = int256(buenos * (2 ether + bueno) + malos * 1 ether) - int256(prize);

@@ -3,7 +3,9 @@
 export const DEPLOYED_MAINNET = {
   chainId: 42161,
   contract: '',
-  usdt: '0x93b346b6BC2548dA6A1E7d98E9a421B42541425b',
+  lusd: '0x93b346b6BC2548dA6A1E7d98E9a421B42541425b',
+  /** Contrato de cobro: reparto por turno entre tres billeteras. */
+  collections: '',
   reserva: '',
   fama: '',
   alta: '',

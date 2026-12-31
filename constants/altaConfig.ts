@@ -3,12 +3,12 @@ import { ZERO_ADDRESS } from './arbitrum';
 import { DEPLOYED_MAINNET } from './deployedAddresses';
 
 export const ALTA_ABI = [
-  'function payRegistration(address invitador)',
+  'function payRegistration(address sponsor)',
   'function registered(address) view returns (bool)',
   'function credit() view returns (address)',
   'function reserve() view returns (address)',
   'event RegistrationPaid(address indexed user)',
-  'event SponsorPaid(address indexed invitador, address indexed user, uint256 amount, address indexed token)',
+  'event SponsorPaid(address indexed sponsor, address indexed user, uint256 amount, address indexed token)',
   'event WelcomePaid(address indexed user, uint256 amount, address indexed token)',
 ];
 

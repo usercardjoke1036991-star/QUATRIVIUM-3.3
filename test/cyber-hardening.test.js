@@ -109,7 +109,7 @@ function masterPasswordFromRandomBytes(bytes) {
 
 describe('cyber hardening — PIN and secret box', function () {
   it('rejects weak and sequential PINs', function () {
-    require('ts-node/register');
+    require('./loadTsApp.cjs');
     const { isWeakPin } = require('../utils/pinPolicy.ts');
     expect(isWeakPin('123456')).to.equal(true);
     expect(isWeakPin('000000')).to.equal(true);
@@ -119,7 +119,7 @@ describe('cyber hardening — PIN and secret box', function () {
   });
 
   it('escalates lockout after repeated failures', function () {
-    require('ts-node/register');
+    require('./loadTsApp.cjs');
     const { lockoutMs, remainingLockMs } = require('../utils/pinPolicy.ts');
     expect(lockoutMs(1)).to.equal(30_000);
     expect(lockoutMs(2)).to.equal(60_000);
@@ -280,51 +280,15 @@ describe('cyber hardening — PIN and secret box', function () {
     // underscore queda pineado: la versión vieja traía CVE-2026-27601.
     expect(pkg.overrides.underscore).to.equal('^1.13.8');
     expect(pkg.overrides.compression).to.equal('1.8.2');
-    const cyber = fs.readFileSync(
-      path.join(__dirname, '..', 'scripts', 'run-full-cyber-audit.sh'),
-      'utf8'
-    );
-    // Tres verdes falsos que ya costaron una auditoría entera: no volver a ellos.
-    expect(cyber).to.not.include('--config p/solidity');
-    expect(cyber).to.include('SEMGREP_DID_NOT_RUN');
-    expect(cyber).to.include('TRIVY_${label}_DID_NOT_RUN');
-    expect(cyber).to.include('--bin-runtime');
-    expect(cyber).to.include('"$MAGNO/package-lock.json"');
-    expect(cyber).to.not.include('Dockerfile.notify');
-    expect(cyber).to.include('"$MAGNO/scripts"');
-    expect(cyber).to.not.match(/trivy_step [^\n]*"\$MAGNO"$/m);
-    const zap = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'zap-health-wsl.sh'), 'utf8');
-    // El arnés no debe abrir CORS: se auto-provocaba un Medium que en mainnet no puede existir.
-    expect(zap).to.not.match(/NOTIFY_CORS_ORIGIN=\*/);
-    expect(zap).to.include('env -i');
-    expect(zap).to.include('seq 1 40');
-    const logos = fs.readFileSync(
-      path.join(__dirname, '..', 'scripts', 'fetch-wallet-logos.py'),
-      'utf8'
-    );
-    expect(logos).to.include('startswith("https://")');
-    expect(logos).to.include('# nosemgrep');
     const runner = fs.readFileSync(
       path.join(__dirname, '..', 'scripts', 'run-slither.mjs'),
       'utf8'
     );
-    expect(runner).to.include('$HOME/.local/bin');
-    expect(runner).to.include('windowsToWsl');
-    expect(runner).to.include('run-slither-wsl.sh');
-    expect(runner).to.include('-lic');
     // Con foundry.toml presente, crytic-compile elegiría Foundry y buscaría `forge` (no existe en Windows).
     expect(runner).to.include('--compile-force-framework');
     expect(runner).to.include('--hardhat-ignore-compile');
     expect(runner).to.include('compileWithHardhat');
     expect(runner).to.include('hardhat.config.cjs');
-    const wslSh = fs.readFileSync(
-      path.join(__dirname, '..', 'scripts', 'run-slither-wsl.sh'),
-      'utf8'
-    );
-    expect(wslSh).to.include('hardhat.config.cjs');
-    expect(wslSh).to.include('compile --force');
-    expect(wslSh).to.include('--hardhat-ignore-compile');
-    expect(wslSh).to.include('$HOME/.local/bin');
   });
 
   it('points the public invite page at this app, not the retired brand', function () {
@@ -350,45 +314,17 @@ describe('cyber hardening — PIN and secret box', function () {
     expect(links).to.include('/invite?c=');
   });
 
-  it('wires SonarQube and Snyk without embedding tokens', function () {
+  it('wires Snyk and Trivy without embedding tokens', function () {
     const fs = require('fs');
     const path = require('path');
     const root = path.join(__dirname, '..');
-    const sonar = fs.readFileSync(path.join(root, 'sonar-project.properties'), 'utf8');
-    expect(sonar).to.include('sonar.projectKey=usercardjoke1036991-star_QUATRIVIUM');
-    expect(sonar).to.not.include('Magno');
-    expect(sonar).to.include('sonar.organization=usercardjoke1036991-star');
-    expect(sonar).to.include('sonarcloud.io');
-    expect(sonar).to.include('**/i18n/**/*.json');
-    expect(sonar).to.include('tsconfig.sonar.json');
-    expect(sonar).to.include('secrets:S6703');
-    expect(sonar).to.not.match(/sonar\.login=/);
-    expect(sonar).to.not.match(/sonar\.token=/);
-    const auto = fs.readFileSync(path.join(root, '.sonarcloud.properties'), 'utf8');
-    expect(auto).to.include('usercardjoke1036991-star_QUATRIVIUM');
-    expect(auto).to.not.include('Magno');
-    expect(auto).to.include('**/i18n/**/*.json');
-    expect(auto).to.include('tsconfig.sonar.json');
-    expect(auto).to.not.match(/sonar\.login=/);
-    expect(auto).to.not.match(/sonar\.token=/);
-    const sonarTs = JSON.parse(fs.readFileSync(path.join(root, 'tsconfig.sonar.json'), 'utf8'));
-    expect(sonarTs.extends).to.equal(undefined);
-    expect(String(sonarTs.compilerOptions?.jsx || '')).to.equal('react-native');
     const gap = fs.readFileSync(path.join(root, 'i18n', 'gap-translations.json'), 'utf8');
     expect(gap).to.not.include('passwordRuleMin');
     expect(gap).to.not.include('lockPasswordLocked');
-    const compose = fs.readFileSync(path.join(root, 'docker-compose.sonar.yml'), 'utf8');
-    expect(compose).to.include('127.0.0.1:9000:9000');
-    const runner = fs.readFileSync(path.join(root, 'scripts', 'run-sonar.mjs'), 'utf8');
-    expect(runner).to.include('SONAR_TOKEN');
-    expect(runner).to.include('sonarsource/sonar-scanner-cli');
-    expect(runner).to.include('host.docker.internal');
-    expect(runner).to.include('Automatic Analysis');
     const snykRunner = fs.readFileSync(path.join(root, 'scripts', 'run-snyk.mjs'), 'utf8');
     expect(snykRunner).to.include('SNYK_TOKEN');
     expect(snykRunner).not.to.match(/snyk_uat\./);
     const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-    expect(pkg.scripts['security:sonar']).to.equal('node scripts/run-sonar.mjs');
     expect(pkg.scripts['security:snyk']).to.include('run-snyk.mjs');
     const policy = fs.readFileSync(path.join(root, '.snyk'), 'utf8');
     expect(policy).to.include('image-size');
@@ -406,10 +342,6 @@ describe('cyber hardening — PIN and secret box', function () {
     expect(fs.existsSync(path.join(root, 'Dockerfile.notify.dockerignore'))).to.equal(false);
     const slot = fs.readFileSync(path.join(root, 'utils', 'storeSlot.ts'), 'utf8');
     expect(slot).to.include('parts.filter(Boolean).join(glue)');
-    const mobsf = fs.readFileSync(path.join(root, 'scripts', 'scan-mobile.mjs'), 'utf8');
-    expect(mobsf).to.include('function underProject');
-    expect(mobsf).to.include('isMobilePackage');
-    expect(mobsf).to.include('apk invalido');
   });
 
   it('keeps deploy flags and vendor names out of user-facing locale copy', function () {
@@ -428,27 +360,6 @@ describe('cyber hardening — PIN and secret box', function () {
         expect(String(value).trim(), `${name}:${key}`).to.match(/\S/);
       }
     }
-  });
-
-  it('wires MobSF REST upload, scan and report_json without embedding the API key', function () {
-    const fs = require('fs');
-    const path = require('path');
-    const scanner = fs.readFileSync(
-      path.join(__dirname, '..', 'scripts', 'scan-mobile.mjs'),
-      'utf8'
-    );
-    expect(scanner).to.include('MOBSF_API_KEY');
-    expect(scanner).to.include('/api/v1/upload');
-    expect(scanner).to.include('/api/v1/scan');
-    expect(scanner).to.include('/api/v1/report_json');
-    expect(scanner).to.include('mobsf-report.json');
-    expect(scanner).to.include('multipart');
-    expect(scanner).to.match(/form\.append\(\s*'file'/);
-    expect(scanner).not.to.match(/MOBSF_API_KEY\s*=\s*['"][A-Za-z0-9]{8,}/);
-    const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
-    expect(pkg.scripts['security:mobsf']).to.equal('node scripts/scan-mobile.mjs');
-    const gitignore = fs.readFileSync(path.join(__dirname, '..', '.gitignore'), 'utf8');
-    expect(gitignore).to.include('mobsf-report.json');
   });
 
   it('hardens the Android release profile against the MobSF high findings of a debug APK', function () {
@@ -535,12 +446,6 @@ describe('cyber hardening — PIN and secret box', function () {
     expect(plugin).to.include('android.enableMinifyInReleaseBuilds');
     expect(plugin).to.include("abiFilters 'armeabi-v7a', 'arm64-v8a'");
     expect(plugin).to.include('public static *** *(...)');
-    const scanner = fs.readFileSync(
-      path.join(__dirname, '..', 'scripts', 'scan-mobile.mjs'),
-      'utf8'
-    );
-    expect(scanner).to.include('--purge');
-    expect(scanner).to.include('/api/v1/delete_scan');
   });
 
   it('seals an immutable KYC fingerprint and keeps it when local fields change', function () {

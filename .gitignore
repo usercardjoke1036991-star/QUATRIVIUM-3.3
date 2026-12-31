@@ -63,10 +63,7 @@ lib/*
 *.apk
 *.keystore
 keystore.properties
-mobsf-report.json
-mobsf-report-extract.txt
 .scannerwork/
-.sonar/
 .snyk-report.json
 
 # Debug screenshots

@@ -1,5 +1,5 @@
 const { expect } = require('chai');
-require('ts-node/register');
+require('./loadTsApp.cjs');
 const {
   addressEdges,
   adminConfirmPlan,

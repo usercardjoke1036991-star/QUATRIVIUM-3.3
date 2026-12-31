@@ -8,7 +8,7 @@ import {QuatriviumCollections} from "../contracts/QuatriviumCollections.sol";
 import {QuatriviumReserve} from "../contracts/QuatriviumReserve.sol";
 import {QuatriviumOnboarding} from "../contracts/QuatriviumOnboarding.sol";
 import {ERC20Mock} from "../contracts/mocks/ERC20Mock.sol";
-/// @notice Tres casos que el Handler grande no cubre: padrino sin Alta, cuotas y sello vs grande.
+/// @notice Three cases the big Handler does not cover: sponsor without onboarding, installments and seal vs big run.
 contract QuatriviumBlindajesTest is Test {
     QuatriviumCreditHarness internal credit;
     QuatriviumFame internal fame;

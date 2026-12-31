@@ -3,7 +3,7 @@ import { getContractAddress } from './rpcConfig';
 
 export { getContractAddress };
 
-export function getUsdtAddress(): string {
+export function getLusdAddress(): string {
   return ARBITRUM_MAINNET.lusd;
 }
 
@@ -17,14 +17,14 @@ export const ERC20_ABI = [
 ];
 
 export const CONTRACT_ABI = [
-  'function depositLiquidity(address token, uint256 _monto)',
+  'function depositLiquidity(address token, uint256 amount)',
   'function withdrawLiquidity(address token, uint256 amount)',
   'function requestLoan(address token, uint256 level)',
-  'function requestLoanWithCap(address token, uint256 level, uint256 tasaMaximaBP)',
+  'function requestLoanWithCap(address token, uint256 level, uint256 maxRateBps)',
   'error RateExceeded()',
   'function isCommissionReady(address who) view returns (bool)',
-  'function repayLoan(address token, uint256 _montoConInteres)',
-  'function registerWithSponsor(address _padre)',
+  'function repayLoan(address token, uint256 amount)',
+  'function registerWithSponsor(address sponsor)',
   'function proposeAdminAction(bytes data) returns (uint256 id)',
   'function confirmAdminAction(uint256 id)',
   'function executeAdminAction(uint256 id)',
@@ -38,9 +38,6 @@ export const CONTRACT_ABI = [
   'function proposeFounder(address next)',
   'function cancelFounder()',
   'function applyFounder()',
-  'function setInterestModelParams(uint256 _tasaBaseBP, uint256 _puntoOptimoUtilBP, uint256 _pendiente1BP, uint256 _pendiente2BP)',
-  'function setReputationParams(uint256 _puntosPago, uint256 _penalizacion, uint256 _thresholdGov)',
-  'function setSecurityParams(uint256 _maxOriginationsPerWindow, uint256 _maxUtilizationBps)',
   'function maxOriginationsPerWindow() view returns (uint256)',
   'function maxUtilizationBps() view returns (uint256)',
   'function FIRST_SEAL() view returns (uint256)',
@@ -61,8 +58,8 @@ export const CONTRACT_ABI = [
   'function closedLoans(address) view returns (uint256)',
   'function isDistributionFrozen(address user) view returns (bool)',
   'function accounts(address) view returns (uint256 currentLevel, uint256 activePrincipal, uint256 dueAt, bool inDefault, address activeToken, uint256 appliedRateBps)',
-  'function loanHistory(address user) view returns (uint256 puntosReputacion, bool moroso, uint256 pagadosATiempo, uint256 morosos, uint256 totalPenalizaciones)',
-  'function referralReputation(address user) view returns (uint256 puntos, uint256 bonosCobrados, uint256 threshold, uint256 bono, uint256 puntosPorReferido)',
+  'function loanHistory(address user) view returns (uint256 reputationPoints, bool delinquentNow, uint256 onTimeCount, uint256 lateCount, uint256 totalPenalties)',
+  'function referralReputation(address user) view returns (uint256 points, uint256 bonusesClaimed, uint256 threshold, uint256 bono, uint256 pointsPerReferral)',
   'function POINTS_PER_REFERRAL() view returns (uint256)',
   'function REFERRAL_BONUS_THRESHOLD() view returns (uint256)',
   'function REFERRAL_BONUS() view returns (uint256)',
@@ -74,10 +71,9 @@ export const CONTRACT_ABI = [
   'function payVerification(address token, uint256 amount)',
   'function fameContract() view returns (address)',
   'function payRedemption(address token, address to, uint256 amount)',
-  'function outstandingDebt(address user) view returns (uint256 principal, uint256 interes, uint256 total, address token)',
+  'function outstandingDebt(address user) view returns (uint256 principal, uint256 interest, uint256 total, address token)',
   'function repaymentPlans(address) view returns (uint128 paid, uint64 installmentDueAt, uint8 totalInstallments, uint8 paidInstallments, bool onTime)',
   'function lpValue(address user, address token) view returns (uint256)',
-  'function owner() view returns (address)',
   'function admins(address) view returns (bool)',
   'function loanTier(uint256 id) view returns (uint256, uint256, uint256)',
   'function supportedToken(address) view returns (bool)',
@@ -88,14 +84,17 @@ export const CONTRACT_ABI = [
   'function liquidate(address borrower, address tokenAddress)',
   'event ReferralRegistered(address indexed user, address indexed parent)',
   'event ReferralBonusPaid(address indexed user, uint256 threshold, uint256 amount, address indexed token)',
-  'event MilestoneBonusPaid(address indexed user, uint256 hito, uint256 amount, address indexed token)',
+  'event MilestoneBonusPaid(address indexed user, uint256 milestone, uint256 amount, address indexed token)',
   'event DonationReceived(address indexed user, uint256 amount, address indexed token)',
-  'event ReferralPoints(address indexed user, uint256 puntos)',
+  'event ReferralPoints(address indexed user, uint256 points)',
   'event GenerationalCommission(address indexed beneficiary, address indexed borrower, uint8 generation, uint256 amount, address indexed token)',
   'event LoanOriginated(address indexed user, uint256 amount, uint256 dueAt, address indexed token)',
-  'event LoanRepaid(address indexed user, uint256 montoPrincipal, uint256 fee, address indexed token)',
+  'event LoanRepaid(address indexed user, uint256 principalAmount, uint256 fee, address indexed token)',
   'event MorosityUpdated(address indexed user, bool delinquent)',
-  'event InterestDistributed(address indexed borrower, address indexed token, uint256 interes, uint256 comisionesRed, uint256 retenidoPool, bool bonoActivacion)',
+  'event InterestDistributed(address indexed borrower, address indexed token, uint256 interest, uint256 commissionsOut, uint256 retainedPool, bool activationBonus)',
+  'event InterestRetained(address indexed token, uint256 amount)',
+  'function collections() view returns (address)',
+  'function prizePool(address) view returns (uint256)',
   'function penaltiesApplied(address) view returns (uint256)',
   'function cancelAdminAction(uint256 id)',
   'event AdminActionProposed(uint256 indexed id, address indexed proposer, bytes4 selector, uint256 eta)',

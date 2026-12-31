@@ -12,8 +12,6 @@ export const ARBITRUM_MAINNET = {
   chainName: 'arbitrumOne',
   /** LUSD en Arbitrum One (18 decimales). Moneda única del protocolo. */
   lusd: '0x93b346b6BC2548dA6A1E7d98E9a421B42541425b',
-  /** Alias de compatibilidad: el token único del protocolo es LUSD. */
-  usdt: '0x93b346b6BC2548dA6A1E7d98E9a421B42541425b',
   rpc: [
     'https://arb1.arbitrum.io/rpc',
     'https://arbitrum-one-rpc.publicnode.com',
