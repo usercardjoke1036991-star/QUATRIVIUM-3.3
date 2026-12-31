@@ -89,4 +89,11 @@ Se instalaron y corrieron las herramientas de auditoría. Nada de esto añade de
 
 **CI ampliado**: `Semgrep`, `Solhint`, `OSV`, `Snyk` y `SonarCloud` en `.github/workflows/ci.yml`. Snyk y SonarCloud usan los secretos `QUATRIVIUMSNYK` y `QUATRIVIUMSONARQUBECLOUD` y se saltan solos si faltan. `sonar-project.properties` usa la clave `usercardjoke1036991-star_QUATRIVIUM-3.3` y la organización `usercardjoke1036991-star`; si en SonarCloud son otras, se cambian esas dos líneas.
 
+En el primer run real quedaron en verde Hardhat, Foundry, TypeScript, Slither, Semgrep, Solhint y OSV. Snyk y SonarCloud fallaron por motivo explicado y enmendado:
+
+| Herramienta | Resultado del run | Lectura |
+| --- | --- | --- |
+| **Snyk** (CI, `QUATRIVIUMSNYK`) | 51 avisos altos, 49 IDs de Snyk no cubiertos | Son los mismos paquetes de Expo 54 (`tar`, `node-forge`, `undici`, `image-size`, `js-yaml`, `minimatch`, `css-select`, `domutils`, `open`, `plist`). La política `.snyk` tenía IDs viejos; se añadieron los 49 con caducidad 30-09-2027 y se quitaron 3 ignores de scripts ya borrados. |
+| **SonarCloud** (CI, `QUATRIVIUMSONARQUBECLOUD`) | Token y proyecto correctos (`BOUND`), rechaza el escaneo desde CI | El proyecto tiene activado el Análisis Automático y SonarCloud no admite las dos cosas a la vez. El paso queda con `continue-on-error` y se quita cuando en SonarCloud se desactive Automatic Analysis (Administration > Analysis Method). Mientras tanto, el análisis automático de SonarCloud es el que publica. |
+
 **Arreglo de esta pasada**: `.gitignore` ignora ya los reportes de auditoría (`mobsf-report.json` incluido), con lo que `npm run security:check` vuelve a pasar (antes fallaba).

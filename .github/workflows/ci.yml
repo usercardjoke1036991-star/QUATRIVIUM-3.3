@@ -259,8 +259,12 @@ jobs:
         with:
           node-version: 22
 
+      # SonarCloud tiene el Análisis Automático activado y rechaza un escaneo desde CI a la vez.
+      # Mientras siga así, este paso no rompe el CI. Para usar este escáner: en SonarCloud,
+      # Administration > Analysis Method > desactivar Automatic Analysis y quitar continue-on-error.
       - name: SonarCloud scan
         env:
           SONAR_TOKEN: ${{ secrets.QUATRIVIUMSONARQUBECLOUD }}
         if: env.SONAR_TOKEN != ''
+        continue-on-error: true
         run: npx --yes @sonar/scan@5.1.0

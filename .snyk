@@ -3,6 +3,202 @@
 # La UI de Snyk agrupa el ReDoS transitivo bajo expo/react-native/snarkjs; el CLI con esta política da 0.
 version: v1.25.0
 ignore:
+  SNYK-JS-CSSSELECT-24785834:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-DOMUTILS-23745867:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-DOMUTILS-23745872:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-IMAGESIZE-24636134:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-IMAGESIZE-24636136:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-JSYAML-25034858:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-MINIMATCH-24922292:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-NODEFORGE-24872701:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-NODEFORGE-24872703:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-NODEFORGE-24872705:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-NODEFORGE-24872707:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-NODEFORGE-24872715:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-NODEFORGE-24872718:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-NODEFORGE-24872734:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-NODEFORGE-24872743:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-NODEFORGE-24872749:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-OPEN-22112123:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-PLIST-23844845:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314539:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314540:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314541:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314544:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314548:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314552:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314556:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314559:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314562:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314568:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314571:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314575:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314577:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314581:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314582:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314585:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314589:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314592:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314595:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314599:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314602:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314605:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314608:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314611:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314614:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-23314617:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-24922301:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-TAR-24922313:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-UNDICI-23775807:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-UNDICI-23775829:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
+  SNYK-JS-UNDICI-23775839:
+    - '*':
+        reason: Expo 54 / Metro 0.83; el fix exige Expo 55 (decision 2026-09-18)
+        expires: 2027-09-30T00:00:00.000Z
   SNYK-JS-IMAGESIZE-9510753:
     - '*':
         reason: image-size 1.2.1 no tiene fix 1.x; 2.x rompe Metro 0.83
@@ -39,15 +235,3 @@ ignore:
     - '*':
         reason: uuid 7 via expo-constants 18 / Expo 54; el fix pide Expo 55
         expires: 2027-09-29T00:00:00.000Z
-  javascript/PT:
-    - 'scripts/scan-mobile.mjs':
-        reason: CLI local de MobSF; solo lee .apk/.aab/.ipa dentro del repo
-        expires: 2027-10-02T00:00:00.000Z
-  javascript/UseOfHardcodedPassword:
-    - 'scripts/patch-i18n-leftovers*.mjs':
-        reason: claves i18n de UI, no credenciales
-        expires: 2027-10-01T00:00:00.000Z
-  javascript/HardcodedNonCryptoSecret:
-    - 'scripts/patch-i18n-leftovers*.mjs':
-        reason: claves i18n de UI, no secretos
-        expires: 2027-10-01T00:00:00.000Z
