@@ -66,6 +66,15 @@ keystore.properties
 .scannerwork/
 .snyk-report.json
 
+# Reportes de auditoría (no son del producto)
+mobsf-report.json
+slither-report.json
+aderyn-report.*
+semgrep-report.*
+trivy-report.*
+sbom*.json
+*.sarif
+
 # Debug screenshots
 store-assets/debug-screen*.png
 

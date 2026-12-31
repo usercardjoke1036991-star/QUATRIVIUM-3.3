@@ -1,0 +1,31 @@
+{
+  "extends": "solhint:recommended",
+  "rules": {
+    "avoid-call-value": "error",
+    "avoid-sha3": "error",
+    "avoid-suicide": "error",
+    "avoid-throw": "error",
+    "no-unused-vars": "error",
+    "reentrancy": "error",
+    "state-visibility": "error",
+    "use-natspec": "off",
+    "gas-custom-errors": "off",
+    "gas-strict-inequalities": "off",
+    "gas-indexed-events": "off",
+    "gas-increment-by-one": "off",
+    "gas-small-strings": "off",
+    "gas-struct-packing": "off",
+    "immutable-vars-naming": "off",
+    "reason-string": "off",
+    "func-visibility": "off",
+    "function-max-lines": "off",
+    "max-states-count": "off",
+    "var-name-mixedcase": "off",
+    "const-name-snakecase": "off",
+    "no-empty-blocks": "off",
+    "interface-starts-with-i": "off",
+    "no-inline-assembly": "off",
+    "avoid-low-level-calls": "off",
+    "avoid-tx-origin": "off"
+  }
+}

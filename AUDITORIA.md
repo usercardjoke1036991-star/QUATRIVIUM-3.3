@@ -67,3 +67,26 @@ Auditoría completa y arreglos, con todo en verde: Hardhat 535, Foundry 94, `tsc
 - **Config**: `.env.example`, `eas.json` y scripts sin `FEE_COLLECTOR` ni `REQUIRED_CONFIRMATIONS`; `EXPO_PUBLIC_RANKING_ADDRESS_MAINNET` en `eas.json`.
 - **Contratos**: Ranking exige mes cerrado y cierre paginado; `addFame` seguro; `wipe` fuera; comentarios de donaciones y liquidación corregidos.
 - **Verificación de la app**: leídos y revisados `services/appLock.ts` (bloques críticos), `components/AppLockGate.tsx`, `hooks/useWeb3Balances.ts`, `useHomeHandlers.ts`, `useWeb3Transactions.ts` y los hooks, servicios y utilidades de seguridad, vínculo y sesión. No se encontraron fallos nuevos en `appLock` ni en `AppLockGate`.
+
+## Pasada con analizadores (31 de diciembre de 2026, noche)
+
+Se instalaron y corrieron las herramientas de auditoría. Nada de esto añade dependencias a la app.
+
+| Herramienta | Resultado | Lectura |
+| --- | --- | --- |
+| **Semgrep 1.190.0** (`p/typescript`, `p/javascript`, `p/github-actions`, `p/secrets`; 123 reglas) | 305 archivos, **0 hallazgos** | Sin reglas propias todavía; entra en el CI (`--error`). |
+| **Slither 0.11.6** | **63 resultados, 0 altos** | Los mismos avisos informativos ya documentados. |
+| **Solhint 6.2.5** con `.solhint.json` | **0 errores** | Con `solhint:recommended` a pelo salían 1.347 avisos de estilo y NatSpec; se filtraron de forma justificada (incluido `avoid-tx-origin`, que es la decisión EIP-7702). |
+| **OSV-Scanner 2.8.1** | 72 avisos (34 altos) en 1.228 paquetes → **0** con `osv-scanner.toml` | Todos de dependencias de Expo 54 / Metro 0.83: `image-size`, `tar`, `node-forge`, `js-yaml`, `domutils`. El fix exige Expo 55, que rompe el stack. Política explícita con caducidad 30-09-2027. |
+| **Trivy** (`vuln,secret`) | 30 vulnerabilidades (8 altas), **0 secretos** | Mismo conjunto que `npm audit`. |
+| **npm audit** | 30 avisos (1 bajo, 23 moderados, 6 altos) | Ya medido. |
+| **Gitleaks** | 45 commits, **0 fugas** | Historial completo. |
+| **TruffleHog** | **0** en el árbol versionado | El único aviso fue una URL de ejemplo dentro de `node_modules/ethers` (no versionado). |
+| **Aderyn** | **Retirado por Cyfrin** | El instalador oficial responde «Aderyn has been retired» y no publica binarios. Se sustituyó por Solhint. |
+| **Halmos 0.3.3 + z3** | No ejecuta los tests actuales | Fallan en `setUp()` porque usan `deployCode(string)`, cheatcode no soportado. Hace falta escribir propiedades simbólicas propias. |
+| **Echidna 2.4.0** | Sin contratos de propiedades | No hay `echidna_*` en el repo; el fuzzing de hoy es Forge (256 ejecuciones, invariantes 204.800). |
+| **MobSF, apktool 3.1.0, jadx 1.5.7, frida-tools 14.13.2, objection 1.12.5, adb, apksigner, zipalign** | **Instalados, sin APK** | Se corren cuando exista el APK. Con Hermes, MobSF/jadx no verán el TypeScript: solo nativo y cadenas. |
+
+**CI ampliado**: `Semgrep`, `Solhint`, `OSV`, `Snyk` y `SonarCloud` en `.github/workflows/ci.yml`. Snyk y SonarCloud usan los secretos `QUATRIVIUMSNYK` y `QUATRIVIUMSONARQUBECLOUD` y se saltan solos si faltan. `sonar-project.properties` usa la clave `usercardjoke1036991-star_QUATRIVIUM-3.3` y la organización `usercardjoke1036991-star`; si en SonarCloud son otras, se cambian esas dos líneas.
+
+**Arreglo de esta pasada**: `.gitignore` ignora ya los reportes de auditoría (`mobsf-report.json` incluido), con lo que `npm run security:check` vuelve a pasar (antes fallaba).

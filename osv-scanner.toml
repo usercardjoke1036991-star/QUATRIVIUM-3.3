@@ -1,0 +1,343 @@
+# Política de OSV-Scanner para Quatrivium.
+# Expo 54 / Metro 0.83: subir a Expo 55 rompe el stack; estos avisos están aceptados (igual que .snyk y .trivyignore).
+# Se revisa en cada actualización de Expo / Metro.
+
+[[IgnoredVulns]]
+id = "GHSA-25mm-r35j-6hgm"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-2c5r-wgj8-9fr5"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-2h56-6pjq-xv8m"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-2xp8-p559-r942"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-2xrw-5p2q-h55j"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-343g-5v7x-x325"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-3g3m-2fjr-6pw4"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-3wwj-8j6r-q339"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-42h4-gpjh-8xhf"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-4f24-j528-49r3"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-4pf9-5fpx-xmr6"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-4x64-245j-54h4"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-54mv-5qqw-jjmg"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-5mp5-f8vr-fwgg"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-5p2g-fcmc-qvqq"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-5pwf-qwq7-cwxj"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-5qxq-cgm8-6j7r"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-5vw7-xqq4-x9hg"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-67qx-9g9r-35qr"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-6jp5-wpxx-g65c"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-6wwr-g865-f46r"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-72fp-85cc-g945"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-73rr-hh4g-fpgx"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-7c32-79xj-j3jp"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-7v6x-962f-pq9p"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-8282-h5g3-523j"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-844h-fxvq-x544"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-8vcw-c7rf-mfwq"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-9239-v992-p74f"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-98v3-7xjr-fg83"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-9hmx-4f52-v64x"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-9pfw-68pj-348w"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-9qhm-wq3j-j774"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-cr65-7wx4-q5vw"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-f3vc-4w2g-4762"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-ffhw-4r4q-5cwv"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-fv35-hr65-fh5c"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-gf9w-p28v-g2cc"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-gvrf-jx37-rjv5"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-hjrx-998g-jwmr"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-hqgx-p3r3-2cfg"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-j9p8-jr9h-jf4f"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-jmj2-9c5q-vw73"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-mhqm-9wj8-w7r4"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-mpg7-vg3p-wc3m"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-p4w4-63wp-74wq"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-p96f-8xj2-g85p"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-p9q2-3w37-w9wr"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-ph3c-p786-j4rp"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-ph72-6qx5-m2gq"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-pvqx-4ghw-x6gp"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-q375-c72j-q2hj"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-q5xr-2c22-5qfr"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-qm2x-gh7j-rqqf"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-qv2w-fc3h-pm27"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-qx47-vpjg-465w"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-rgjp-p5j7-w36x"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-v27q-xm59-5w47"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-w3rx-r6r6-pgpr"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-w4g8-mp59-hhc3"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-w5hq-g745-h8pq"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-w9q8-q27m-pgqx"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-wh4r-fjr5-fj52"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-wpwg-r92p-fjjh"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
+
+[[IgnoredVulns]]
+id = "GHSA-xm6h-2993-3ch9"
+ignoreUntil = 2027-09-30
+reason = "Dependencia de desarrollo de Expo 54 / Metro 0.83; el fix exige Expo 55 (decisión 2026-09-18)."
