@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-import {QuatriviumFamaLib} from "../libraries/QuatriviumFamaLib.sol";
+import {QuatriviumFameLib} from "../libraries/QuatriviumFameLib.sol";
 
-/// @notice El aviso no vive como función externa de la librería de producción.
+/// @notice The notice is not exposed as an external function of the production library.
 contract QuatriviumAvisoHarness {
     function aviso(
-        address reserva,
-        address beneficiario,
-        uint256 monto,
-        address deudor,
-        uint8 generacion,
+        address reserve,
+        address beneficiary,
+        uint256 amount,
+        address borrower,
+        uint8 generation,
         uint256 remaining
     ) external {
-        QuatriviumFamaLib._avisarReserva(reserva, beneficiario, monto, deudor, generacion, remaining);
+        QuatriviumFameLib._notifyReserve(reserve, beneficiary, amount, borrower, generation, remaining);
     }
 }

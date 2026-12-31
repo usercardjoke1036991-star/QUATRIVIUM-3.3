@@ -3,30 +3,30 @@ pragma solidity ^0.8.24;
 
 import {Test} from "forge-std/Test.sol";
 import {QuatriviumCreditHarness} from "../contracts/test/QuatriviumCreditHarness.sol";
-import {QuatriviumFamaCaja} from "../contracts/QuatriviumFamaCaja.sol";
-import {QuatriviumCobro} from "../contracts/QuatriviumCobro.sol";
-import {QuatriviumReserva} from "../contracts/QuatriviumReserva.sol";
-import {QuatriviumAlta} from "../contracts/QuatriviumAlta.sol";
+import {QuatriviumFame} from "../contracts/QuatriviumFame.sol";
+import {QuatriviumCollections} from "../contracts/QuatriviumCollections.sol";
+import {QuatriviumReserve} from "../contracts/QuatriviumReserve.sol";
+import {QuatriviumOnboarding} from "../contracts/QuatriviumOnboarding.sol";
 import {ERC20Mock} from "../contracts/mocks/ERC20Mock.sol";
 /// @notice Tres casos que el Handler grande no cubre: padrino sin Alta, cuotas y sello vs grande.
 contract QuatriviumBlindajesTest is Test {
     QuatriviumCreditHarness internal credit;
-    QuatriviumFamaCaja internal fama;
-    QuatriviumReserva internal reserva;
-    QuatriviumAlta internal alta;
+    QuatriviumFame internal fame;
+    QuatriviumReserve internal reserve;
+    QuatriviumOnboarding internal onboarding;
     ERC20Mock internal token;
     address internal owner;
     uint256 internal ownerPk;
-    address internal padre;
-    address internal hijo;
+    address internal parent;
+    address internal child;
     address internal ballena;
 
     function setUp() public {
         vm.warp(1_704_000_000);
         ownerPk = 0xA11CE;
         owner = vm.addr(ownerPk);
-        padre = makeAddr("padre");
-        hijo = makeAddr("hijo");
+        parent = makeAddr("parent");
+        child = makeAddr("child");
         ballena = makeAddr("ballena");
         token = new ERC20Mock();
         address[] memory admins = new address[](3);
@@ -38,8 +38,8 @@ contract QuatriviumBlindajesTest is Test {
         address predictedReserva = vm.computeCreateAddress(owner, nonce + 3);
         address predictedAlta = vm.computeCreateAddress(owner, nonce + 4);
         vm.startPrank(owner, owner);
-        fama = new QuatriviumFamaCaja(address(token), predictedCredit, predictedAlta, predictedReserva);
-        QuatriviumCobro cobro = new QuatriviumCobro(
+        fame = new QuatriviumFame(address(token), predictedCredit, predictedAlta, predictedReserva);
+        QuatriviumCollections collections = new QuatriviumCollections(
             predictedCredit,
             [owner, owner, owner],
             [predictedCredit, predictedAlta, predictedReserva]
@@ -47,69 +47,69 @@ contract QuatriviumBlindajesTest is Test {
         credit = new QuatriviumCreditHarness(
             address(token),
             admins,
-            address(fama),
+            address(fame),
             address(0),
             address(0),
-            address(cobro)
+            address(collections)
         );
-        reserva = new QuatriviumReserva(address(token), owner, address(credit), address(fama), predictedAlta, admins);
-        alta = new QuatriviumAlta(address(token), address(credit), address(reserva), address(fama));
+        reserve = new QuatriviumReserve(address(token), owner, address(credit), address(fame), predictedAlta, admins);
+        onboarding = new QuatriviumOnboarding(address(token), address(credit), address(reserve), address(fame));
         token.mint(owner, 50_000 ether);
         token.approve(address(credit), type(uint256).max);
-        credit.depositarLiquidez(address(token), 20_000 ether);
+        credit.depositLiquidity(address(token), 20_000 ether);
         vm.stopPrank();
     }
 
     function test_con_alta_el_sello_no_entra_por_verificar() public {
-        _onboard(hijo, address(0));
-        vm.prank(hijo, hijo);
+        _onboard(child, address(0));
+        vm.prank(child, child);
         vm.expectRevert(bytes(""));
-        credit.pagarVerificacion(address(token), 1 ether);
+        credit.payVerification(address(token), 1 ether);
     }
 
     function test_sin_registro_el_prestamo_revierte() public {
-        _onboard(padre, address(0));
-        _onboard(hijo, padre);
-        vm.prank(hijo, hijo);
+        _onboard(parent, address(0));
+        _onboard(child, parent);
+        vm.prank(child, child);
         vm.expectRevert(bytes(""));
-        credit.solicitarPrestamo(address(token), 1);
+        credit.requestLoan(address(token), 1);
     }
 
     function test_cuotas_mantienen_nav() public {
-        _onboard(hijo, address(0));
-        credit.forceNivel(hijo, 15);
-        _pagarAlta(hijo, address(0));
-        vm.prank(hijo, hijo);
-        credit.solicitarPrestamo(address(token), 15);
-        (uint256 principal, uint256 interes, uint256 total,) = credit.obtenerDeuda(hijo);
+        _onboard(child, address(0));
+        credit.forceLevel(child, 15);
+        _pagarAlta(child, address(0));
+        vm.prank(child, child);
+        credit.requestLoan(address(token), 15);
+        (uint256 principal, uint256 interest, uint256 total,) = credit.outstandingDebt(child);
         assertGt(total, principal);
-        (, , uint8 totales,,) = credit.planPago(hijo);
-        uint256 primera = totales > 1 ? total / uint256(totales) : total;
-        vm.prank(hijo, hijo);
-        credit.pagarPrestamo(address(token), primera);
+        (, , uint8 totalInstallments,,) = credit.repaymentPlans(child);
+        uint256 primera = totalInstallments > 1 ? total / uint256(totalInstallments) : total;
+        vm.prank(child, child);
+        credit.repayLoan(address(token), primera);
         _assertNav();
-        vm.prank(hijo, hijo);
-        credit.pagarPrestamo(address(token), primera);
+        vm.prank(child, child);
+        credit.repayLoan(address(token), primera);
         _assertNav();
-        (,, uint256 resto,) = credit.obtenerDeuda(hijo);
+        (,, uint256 resto,) = credit.outstandingDebt(child);
         if (resto > 0) {
-            vm.prank(hijo, hijo);
-            credit.pagarPrestamo(address(token), resto);
+            vm.prank(child, child);
+            credit.repayLoan(address(token), resto);
         }
         _assertNav();
-        assertGt(interes, 0);
+        assertGt(interest, 0);
     }
 
     function test_sello_y_grande_no_pasan_el_80() public {
-        _onboard(hijo, address(0));
+        _onboard(child, address(0));
         _onboard(ballena, address(0));
-        credit.forceNivel(ballena, 10);
-        _pagarAlta(hijo, address(0));
+        credit.forceLevel(ballena, 10);
+        _pagarAlta(child, address(0));
         _pagarAlta(ballena, address(0));
         vm.prank(ballena, ballena);
-        credit.solicitarPrestamo(address(token), 10);
-        vm.prank(hijo, hijo);
-        credit.solicitarPrestamo(address(token), 1);
+        credit.requestLoan(address(token), 10);
+        vm.prank(child, child);
+        credit.requestLoan(address(token), 1);
         uint256 liq = credit.totalLiquidity(address(token));
         uint256 out = credit.outstandingLoans(address(token));
         assertLe(out * 10000, liq * 8000, "uso > 80%");
@@ -118,14 +118,14 @@ contract QuatriviumBlindajesTest is Test {
 
     function _pagarAlta(address who, address padreRef) internal {
         vm.prank(who, who);
-        token.approve(address(alta), type(uint256).max);
+        token.approve(address(onboarding), type(uint256).max);
         vm.prank(who, who);
-        alta.pagarRegistro(padreRef);
+        onboarding.payRegistration(padreRef);
     }
 
     function _onboard(address who, address padreRef) internal {
         vm.prank(who, who);
-        credit.registrarHumanoConPadre(padreRef);
+        credit.registerWithSponsor(padreRef);
         token.mint(who, 5_000 ether);
         vm.prank(who);
         token.approve(address(credit), type(uint256).max);
@@ -134,7 +134,7 @@ contract QuatriviumBlindajesTest is Test {
     function _assertNav() internal view {
         assertEq(
             token.balanceOf(address(credit)) + credit.outstandingLoans(address(token)),
-            credit.totalLiquidity(address(token)) + credit.fondoSeguro(address(token)),
+            credit.totalLiquidity(address(token)) + credit.insuranceFund(address(token)),
             "NAV"
         );
     }

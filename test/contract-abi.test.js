@@ -3,7 +3,7 @@ const path = require('path');
 const { expect } = require('chai');
 const { Interface } = require('ethers');
 
-const ADMIN_SELECTORS = ['addAdmin', 'removeAdmin', 'pausarPrestamosNuevos', 'proponerFundador'];
+const ADMIN_SELECTORS = ['addAdmin', 'removeAdmin', 'pauseNewLoans', 'proposeFounder'];
 
 function clientInterface() {
   const src = fs.readFileSync(path.join(__dirname, '..', 'constants', 'contractConfig.ts'), 'utf8');
@@ -21,23 +21,23 @@ describe('CONTRACT_ABI', function () {
     expect(() => iface.getFunction('proposeAdminAction')).to.not.throw();
     expect(
       iface.parseTransaction({
-        data: iface.encodeFunctionData('proponerFundador', [
+        data: iface.encodeFunctionData('proposeFounder', [
           '0x0000000000000000000000000000000000000001',
         ]),
       }).name
-    ).to.equal('proponerFundador');
+    ).to.equal('proposeFounder');
   });
 
   it('encodes every sovereign money and onboarding path the app calls', function () {
     const iface = clientInterface();
     for (const name of [
-      'solicitarPrestamo',
-      'pagarPrestamo',
-      'donar',
-      'pagarVerificacion',
-      'depositarLiquidez',
-      'retirarLiquidez',
-      'registrarHumanoConPadre',
+      'requestLoan',
+      'repayLoan',
+      'donate',
+      'payVerification',
+      'depositLiquidity',
+      'withdrawLiquidity',
+      'registerWithSponsor',
     ]) {
       expect(() => iface.getFunction(name), name).to.not.throw();
     }

@@ -6,14 +6,14 @@ describe('Tope de tasa al pedir un préstamo', function () {
     const { token, contract, owner, user, tokenAddr } = await deployProtocol();
     await seedPool(token, contract, owner, '500');
     await registerAndFund(token, contract, user);
-    const tasa = await contract.obtenerTasaInteresActual(tokenAddr);
-    const piso = (await contract.niveles(1))[2];
+    const tasa = await contract.currentInterestRate(tokenAddr);
+    const piso = (await contract.loanTier(1))[2];
     const aplicada = tasa > piso ? tasa : piso;
     await expect(
-      contract.connect(user).solicitarPrestamoConTope(tokenAddr, 0, aplicada - 1n)
-    ).to.be.revertedWithCustomError(contract, 'TasaSubio');
-    expect((await contract.usuarios(user.address)).montoActivo).to.equal(0n);
-    await contract.connect(user).solicitarPrestamoConTope(tokenAddr, 0, aplicada);
-    expect((await contract.usuarios(user.address)).tasaAplicadaBP).to.equal(aplicada);
+      contract.connect(user).requestLoanWithCap(tokenAddr, 0, aplicada - 1n)
+    ).to.be.revertedWithCustomError(contract, 'RateExceeded');
+    expect((await contract.accounts(user.address)).activePrincipal).to.equal(0n);
+    await contract.connect(user).requestLoanWithCap(tokenAddr, 0, aplicada);
+    expect((await contract.accounts(user.address)).appliedRateBps).to.equal(aplicada);
   });
 });

@@ -756,7 +756,7 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
                 const rows = await Promise.all(
                   batch.map(async (base) => {
                     try {
-                      const row = await creditContract.niveles(base.id);
+                      const row = await creditContract.loanTier(base.id);
                       const monto = BigInt(row[0] ?? 0);
                       if (monto === 0n) return base;
                       return overlayOnChainTier(base, monto, BigInt(row[1]), BigInt(row[2]));
@@ -851,7 +851,7 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
           }
 
           try {
-            const history = await creditContract.obtenerHistorialUsuario(walletAddress);
+            const history = await creditContract.loanHistory(walletAddress);
             setUserInfo((prev) => {
               const loan = prev.activeLoan;
               const nowSec = Math.floor(Date.now() / 1000);
@@ -876,7 +876,7 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
           }
 
           try {
-            const red = await creditContract.obtenerRedReputacion(walletAddress);
+            const red = await creditContract.referralReputation(walletAddress);
             setUserInfo((prev) => ({
               ...prev,
               networkPoints: Number(red.puntos ?? red[0] ?? 0),
@@ -968,7 +968,7 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
           try {
             let fundador: string | null = null;
             try {
-              fundador = String(await creditContract.fundador());
+              fundador = String(await creditContract.founder());
             } catch {
               fundador = null;
             }
@@ -986,7 +986,7 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
             let royaltiesCongeladas: boolean | null = null;
             try {
               royaltiesCongeladas = Boolean(
-                await creditContract.dispersionCongelada(walletAddress)
+                await creditContract.isDistributionFrozen(walletAddress)
               );
             } catch {
               royaltiesCongeladas = null;

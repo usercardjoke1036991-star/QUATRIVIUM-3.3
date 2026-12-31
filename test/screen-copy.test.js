@@ -82,14 +82,14 @@ describe('copy de pantallas clave', function () {
     const { token, contract, owner, tokenAddr } = await deployProtocol();
     await seedPool(token, contract, owner, '50');
     await expect(
-      contract.connect(owner).retirarLiquidez(tokenAddr, ethers.parseUnits('1', 18))
+      contract.connect(owner).withdrawLiquidity(tokenAddr, ethers.parseUnits('1', 18))
     ).to.be.revertedWithoutReason();
     const pool = read('components/PoolSupportSection.tsx');
     const home = read('app/index.tsx');
     expect(pool).to.include("t('poolPublicLead')");
     expect(pool).to.not.include("t('poolLockedNote')");
     expect(pool).to.include('onDepositPool');
-    expect(pool).to.not.include('retirarLiquidez');
+    expect(pool).to.not.include('withdrawLiquidity');
     expect(pool).to.not.include('onWithdraw');
     expect(pool).to.not.include("t('amountWithdraw')");
     expect(home).to.include('onDepositPool={');
@@ -124,15 +124,16 @@ describe('copy de pantallas clave', function () {
   it('Reserva no se presenta como un retiro del fondo de préstamos', async function () {
     const { deployProtocol } = require('./helpers.cjs');
     const deployed = await deployProtocol();
-    expect(typeof deployed.reserva.desbloquear).to.equal('function');
-    await expect(
-      deployed.reserva.connect(deployed.owner).desbloquear()
-    ).to.be.revertedWithCustomError(deployed.reserva, 'NadaQueMover');
+    expect(typeof deployed.reserva.unlock).to.equal('function');
+    await expect(deployed.reserva.connect(deployed.owner).unlock()).to.be.revertedWithCustomError(
+      deployed.reserva,
+      'NothingToMove'
+    );
     expect(deployed.reserva.interface.hasFunction('retirarBote')).to.equal(false);
-    expect(deployed.reserva.interface.hasFunction('retirarLiquidez')).to.equal(false);
+    expect(deployed.reserva.interface.hasFunction('withdrawLiquidity')).to.equal(false);
     const reserva = read('components/ReservaSection.tsx');
     expect(reserva).to.include("t('reservaLead')");
-    expect(reserva).to.not.include('retirarLiquidez');
+    expect(reserva).to.not.include('withdrawLiquidity');
     expect(reserva).to.not.include("t('poolPublicLead')");
     expect(reserva).to.not.include("t('amountWithdraw')");
     const es = locale('es');

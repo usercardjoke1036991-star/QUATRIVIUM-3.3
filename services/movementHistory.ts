@@ -344,10 +344,10 @@ export async function loadMovementHistory(walletAddress: string): Promise<Moveme
     const deadline = Date.now() + SCAN_BUDGET_MS;
     const world = currentWorld();
 
-    const loanFilter = eventFilter(contract, 'PrestamoEmitido', self);
-    const payFilter = eventFilter(contract, 'PrestamoPagado', self);
-    const donateFilter = eventFilter(contract, 'Donacion', self);
-    const bonusFilter = eventFilter(contract, 'BonoHitoPagado', self);
+    const loanFilter = eventFilter(contract, 'LoanOriginated', self);
+    const payFilter = eventFilter(contract, 'LoanRepaid', self);
+    const donateFilter = eventFilter(contract, 'DonationReceived', self);
+    const bonusFilter = eventFilter(contract, 'MilestoneBonusPaid', self);
     const outFilter = eventFilter(token, 'Transfer', self, null);
     const inFilter = eventFilter(token, 'Transfer', null, self);
 
@@ -378,7 +378,7 @@ export async function loadMovementHistory(walletAddress: string): Promise<Moveme
     for (const event of loanPack.events) {
       const args = eventArgs(event);
       const tokenAddr = String(argValue(args, 'token', 3) || tokenAddress);
-      const amount = formatToken(asBigInt(argValue(args, 'monto', 1)), tokenAddr);
+      const amount = formatToken(asBigInt(argValue(args, 'amount', 1)), tokenAddr);
       const hash = event.transactionHash;
       chain.push({
         id: hash,
@@ -391,14 +391,14 @@ export async function loadMovementHistory(walletAddress: string): Promise<Moveme
         world,
         timestamp: (stamps.get(event.blockNumber) || 0) * 1000,
         txHash: hash,
-        dueAt: Number(argValue(args, 'vencimiento', 2) || 0) * 1000,
+        dueAt: Number(argValue(args, 'dueAt', 2) || 0) * 1000,
       });
     }
 
     for (const event of payPack.events) {
       const args = eventArgs(event);
       const tokenAddr = String(argValue(args, 'token', 3) || tokenAddress);
-      const principal = asBigInt(argValue(args, 'montoPrincipal', 1));
+      const principal = asBigInt(argValue(args, 'principalAmount', 1));
       const fee = asBigInt(argValue(args, 'fee', 2));
       const amount = formatToken(principal + fee, tokenAddr);
       const hash = event.transactionHash;
@@ -422,7 +422,7 @@ export async function loadMovementHistory(walletAddress: string): Promise<Moveme
     donateEvents.forEach((event, index) => {
       const args = eventArgs(event);
       const tokenAddr = String(argValue(args, 'token', 2) || tokenAddress);
-      const amountWei = asBigInt(argValue(args, 'monto', 1));
+      const amountWei = asBigInt(argValue(args, 'amount', 1));
       const amount = formatToken(amountWei, tokenAddr);
       const usd = Number.parseFloat(amount.label) || 0;
       const hash = event.transactionHash;
@@ -444,7 +444,7 @@ export async function loadMovementHistory(walletAddress: string): Promise<Moveme
     for (const event of bonusPack.events) {
       const args = eventArgs(event);
       const tokenAddr = String(argValue(args, 'token', 3) || tokenAddress);
-      const amount = formatToken(asBigInt(argValue(args, 'monto', 2)), tokenAddr);
+      const amount = formatToken(asBigInt(argValue(args, 'amount', 2)), tokenAddr);
       const hash = event.transactionHash;
       chain.push({
         id: hash,
@@ -547,7 +547,7 @@ export async function loadMoraHistory(
     const { fromBlock, toBlock, partial } = await resolveStartBlock(provider, contractAddress);
     const deadline = Date.now() + SCAN_BUDGET_MS;
     const moraFilter = eventFilter(contract, 'MorosityUpdated', self);
-    const childFilter = eventFilter(contract, 'AfiliadoRegistrado', null, self);
+    const childFilter = eventFilter(contract, 'ReferralRegistered', null, self);
     const [moraPack, childPack] = await Promise.all([
       queryFilterChunked(contract, moraFilter, fromBlock, toBlock, deadline),
       queryFilterChunked(contract, childFilter, fromBlock, toBlock, deadline),
@@ -557,7 +557,7 @@ export async function loadMoraHistory(
     const directs = [
       ...new Set(
         childLogs.map((event) =>
-          normalizeAddress(String(argValue(eventArgs(event), 'usuario', 0) || ''))
+          normalizeAddress(String(argValue(eventArgs(event), 'user', 0) || ''))
         )
       ),
     ].filter(Boolean);
@@ -567,7 +567,7 @@ export async function loadMoraHistory(
         .map((direct) =>
           queryFilterChunked(
             contract,
-            eventFilter(contract, 'InteresDistribuido', direct),
+            eventFilter(contract, 'InterestDistributed', direct),
             fromBlock,
             toBlock,
             deadline
@@ -585,12 +585,12 @@ export async function loadMoraHistory(
     );
     const toggles = moraLogs.map((event) => ({
       at: (stamps.get(event.blockNumber) || 0) * 1000,
-      on: Boolean(argValue(eventArgs(event), 'esMoroso', 1)),
+      on: Boolean(argValue(eventArgs(event), 'delinquent', 1)),
     }));
     let spells = buildMoraSpells(toggles, Date.now(), level);
     for (const event of interestLogs) {
       const paidAt = (stamps.get(event.blockNumber) || 0) * 1000;
-      const interest = asBigInt(argValue(eventArgs(event), 'interes', 2));
+      const interest = asBigInt(argValue(eventArgs(event), 'interest', 2));
       spells = addPoolToSpells(spells, paidAt, interest);
     }
     return {

@@ -12,14 +12,12 @@ describe('QuatriviumCredit - Sovereign KYC-free borrowing', function () {
     expect(contract.interface.hasFunction('kycDeclarado')).to.equal(false);
     expect(contract.interface.hasFunction('kycExigido')).to.equal(false);
     expect(contract.interface.hasFunction('setKycExigido')).to.equal(false);
-    await expect(contract.connect(user).solicitarPrestamo(tokenAddr, 0)).to.not.be.reverted;
+    await expect(contract.connect(user).requestLoan(tokenAddr, 0)).to.not.be.reverted;
   });
 
   it('requires registration before borrowing', async () => {
     const { token, contract, owner, user, tokenAddr } = await deployProtocol();
     await seedPool(token, contract, owner, '500');
-    await expect(
-      contract.connect(user).solicitarPrestamo(tokenAddr, 0)
-    ).to.be.revertedWithoutReason();
+    await expect(contract.connect(user).requestLoan(tokenAddr, 0)).to.be.revertedWithoutReason();
   });
 });

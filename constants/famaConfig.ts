@@ -3,31 +3,31 @@ import { ZERO_ADDRESS } from './arbitrum';
 import { DEPLOYED_MAINNET } from './deployedAddresses';
 
 export const FAMA_ABI = [
-  'function FAMA_POR_REFERIDO_L1() view returns (uint256)',
-  'function famaPorGeneracion(uint8 gen) view returns (uint256)',
-  'function FAMA_CANJE_POR_USDT() view returns (uint256)',
-  'function FAMA_POR_DIA_RACHA() view returns (uint256)',
+  'function FAME_PER_L1_REFERRAL() view returns (uint256)',
+  'function fameForGeneration(uint8 gen) view returns (uint256)',
+  'function FAME_PER_LUSD_REDEEM() view returns (uint256)',
+  'function FAME_PER_STREAK_DAY() view returns (uint256)',
   'function credit() view returns (address)',
   'function token() view returns (address)',
-  'function famaVisible(address) view returns (uint256)',
-  'function famaRed(address) view returns (uint256)',
-  'function famaRacha(address) view returns (uint256)',
-  'function famaRedCanjeada(address) view returns (uint256)',
-  'function famaRedDisponible(address) view returns (uint256)',
-  'function famaPerfil(address) view returns (uint256)',
-  'function canjearFamaRed(uint256 fama)',
-  'function acreditarRachaAlta(address hijo)',
-  'function rachaAltaContada(address) view returns (bool)',
-  'function cobrarBonoRacha()',
-  'function diasRacha(address) view returns (uint32)',
-  'function obtenerRacha(address) view returns (uint32 dias, uint32 diasMax, uint32 ultimoDia, uint32 famaDias, uint32 hitoCobrado, uint256 siguienteHito, uint256 bonoPendiente, bool graciaVigente)',
+  'function visibleFame(address) view returns (uint256)',
+  'function networkFame(address) view returns (uint256)',
+  'function streakFame(address) view returns (uint256)',
+  'function redeemedNetworkFame(address) view returns (uint256)',
+  'function availableNetworkFame(address) view returns (uint256)',
+  'function profileFame(address) view returns (uint256)',
+  'function redeemNetworkFame(uint256 fama)',
+  'function creditOnboardingStreak(address hijo)',
+  'function onboardingStreakCounted(address) view returns (bool)',
+  'function claimStreakReward()',
+  'function streakDays(address) view returns (uint32)',
+  'function getStreak(address) view returns (uint32 days, uint32 maxDays, uint32 lastDay, uint32 dayFame, uint32 milestoneClaimed, uint256 nextMilestone, uint256 bonoPendiente, bool graciaVigente)',
 ];
 
 function envAddr(name: string): string {
   return String(process.env[name] || '').trim();
 }
 
-/** Dirección conocida (env / deploy). El canje real se habilita con credit.famaHermano(). */
+/** Dirección conocida (env / deploy). El canje real se habilita con credit.fameContract(). */
 export function getKnownFamaAddress(): string {
   return envAddr('EXPO_PUBLIC_FAMA_ADDRESS_MAINNET') || String(DEPLOYED_MAINNET.fama || '');
 }

@@ -449,7 +449,7 @@ async function resolveTimestamps(
 async function readLevel(contract: Contract, address: string, deadline: number): Promise<number> {
   if (deadline > 0 && Date.now() > deadline) return 1;
   try {
-    const progress = await withTimeout(contract.obtenerProgresoUsuario(address), CHUNK_TIMEOUT_MS);
+    const progress = await withTimeout(contract.progressOf(address), CHUNK_TIMEOUT_MS);
     return Math.min(100, Math.max(1, Number(progress.nivelActual ?? progress[0] ?? 1) || 1));
   } catch {
     return 1;
@@ -538,7 +538,7 @@ export async function loadReferralChildren(parentAddress: string): Promise<Refer
   }
   const pack = await queryFilterChunked(
     contract,
-    eventFilter(contract, 'AfiliadoRegistrado', null, parent),
+    eventFilter(contract, 'ReferralRegistered', null, parent),
     fromBlock,
     toBlock,
     Date.now() + SCAN_BUDGET_MS
@@ -547,7 +547,7 @@ export async function loadReferralChildren(parentAddress: string): Promise<Refer
   const people: ReferralChild[] = [];
   for (const event of pack.events) {
     const args = eventArgs(event);
-    const usuario = normalizeAddress(asText(argValue(args, 'usuario', 0)));
+    const usuario = normalizeAddress(asText(argValue(args, 'user', 0)));
     const key = usuario.toLowerCase();
     if (!usuario || key === parent.toLowerCase() || seen.has(key)) continue;
     seen.add(key);
@@ -620,12 +620,12 @@ export async function loadReferralNetwork(walletAddress: string): Promise<Referr
   }
   clearReferralBranchCache();
 
-  const signupFilter = eventFilter(contract, 'AfiliadoRegistrado', null, self);
-  const commissionFilter = eventFilter(contract, 'ComisionGeneracional', self);
+  const signupFilter = eventFilter(contract, 'ReferralRegistered', null, self);
+  const commissionFilter = eventFilter(contract, 'GenerationalCommission', self);
   const altaContract = isAltaConfigured()
     ? new Contract(getAltaAddress(), ALTA_ABI, provider)
     : null;
-  const inviterFilter = altaContract ? eventFilter(altaContract, 'InvitadorPagado', self) : null;
+  const inviterFilter = altaContract ? eventFilter(altaContract, 'SponsorPaid', self) : null;
 
   const perBlock = await secondsPerBlock(provider, toBlock);
   const floor = Math.max(0, getKnownStartBlock(contractAddress));
@@ -670,10 +670,8 @@ export async function loadReferralNetwork(walletAddress: string): Promise<Referr
     toBlock,
     Date.now() + SCAN_BUDGET_MS
   );
-  const signups = peoplePack.events.filter((event) => eventName(event) === 'AfiliadoRegistrado');
-  const inviterEvents = inviterPack.events.filter(
-    (event) => eventName(event) === 'InvitadorPagado'
-  );
+  const signups = peoplePack.events.filter((event) => eventName(event) === 'ReferralRegistered');
+  const inviterEvents = inviterPack.events.filter((event) => eventName(event) === 'SponsorPaid');
   const commissions = commissionPack.events;
 
   const directSet = new Set<string>();
@@ -718,7 +716,7 @@ export async function loadReferralNetwork(walletAddress: string): Promise<Referr
 
   for (const event of signups) {
     const args = eventArgs(event);
-    ensureDirect(asText(argValue(args, 'usuario', 0)), event.blockNumber || 0);
+    ensureDirect(asText(argValue(args, 'user', 0)), event.blockNumber || 0);
   }
 
   const failed = peoplePack.failed + inviterPack.failed + commissionPack.failed;
@@ -749,7 +747,7 @@ export async function loadReferralNetwork(walletAddress: string): Promise<Referr
 
   for (const event of signups) {
     const args = eventArgs(event);
-    const usuario = normalizeAddress(asText(argValue(args, 'usuario', 0)));
+    const usuario = normalizeAddress(asText(argValue(args, 'user', 0)));
     if (!usuario) continue;
     drafts.push({
       id: `${event.transactionHash}-signup`,
@@ -763,8 +761,8 @@ export async function loadReferralNetwork(walletAddress: string): Promise<Referr
 
   for (const event of inviterEvents) {
     const args = eventArgs(event);
-    const referido = normalizeAddress(asText(argValue(args, 'usuario', 1)));
-    const amount = asBigInt(argValue(args, 'monto', 2));
+    const referido = normalizeAddress(asText(argValue(args, 'user', 1)));
+    const amount = asBigInt(argValue(args, 'amount', 2));
     const token = asText(argValue(args, 'token', 3));
     if (referido) addEarned(referido, amount, 'bonus', event.blockNumber || 0, true);
     drafts.push({
@@ -781,9 +779,9 @@ export async function loadReferralNetwork(walletAddress: string): Promise<Referr
   const walkDeadline = Date.now() + CHUNK_TIMEOUT_MS;
   for (const event of commissions) {
     const args = eventArgs(event);
-    const deudor = normalizeAddress(asText(argValue(args, 'deudor', 1)));
-    const generation = Number(argValue(args, 'generacion', 2) ?? 0);
-    const amount = asBigInt(argValue(args, 'monto', 3));
+    const deudor = normalizeAddress(asText(argValue(args, 'borrower', 1)));
+    const generation = Number(argValue(args, 'generation', 2) ?? 0);
+    const amount = asBigInt(argValue(args, 'amount', 3));
     const token = asText(argValue(args, 'token', 4));
     if (deudor) {
       const owner = directSet.has(deudor.toLowerCase())

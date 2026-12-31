@@ -461,7 +461,7 @@ const PACK = {
     guideCredit: 'Credito',
     guideNetwork: 'Rete',
     guideRacha: 'Serie',
-    guideCanje: 'Cambio',
+    guideCanje: 'PayeeChange',
     guideBonuses: 'Bonus di livello',
     guideReserva: 'Riserva',
     guideRanks: 'Classifiche',

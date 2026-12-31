@@ -32,7 +32,7 @@ export type ReservaPreview = {
 };
 
 const CREDIT_LEVEL_ABI = [
-  'function obtenerProgresoUsuario(address usuario) view returns (uint256 nivelActual, uint256 solicitudesCompletadas, uint256 ultimoPrestamoTimestamp)',
+  'function progressOf(address user) view returns (uint256 currentLevel, uint256 completedRequests, uint256 lastLoanAt)',
 ];
 
 async function assertNivelReserva(wallet: string): Promise<void> {
@@ -41,7 +41,7 @@ async function assertNivelReserva(wallet: string): Promise<void> {
   try {
     const provider = await assertTrustedRpc(getProviderWithFallback());
     const credit = new Contract(creditAddr, CREDIT_LEVEL_ABI, provider);
-    const progress = await credit.obtenerProgresoUsuario(wallet);
+    const progress = await credit.progressOf(wallet);
     const nivel = Number(progress.nivelActual ?? progress[0] ?? 0);
     if (nivel < RESERVA_MIN_LEVEL) throw new Error('reservaNeedLevel');
   } catch (error) {
@@ -80,10 +80,10 @@ export async function loadReservaPreview(
   const provider = await assertTrustedRpc(getProviderWithFallback());
   const reserva = new Contract(getReservaAddress(), RESERVA_ABI, provider);
   const [pos, bote, unlockAt, salud] = await Promise.all([
-    reserva.posiciones(wallet),
-    reserva.bote(),
-    reserva.desbloqueoDe(wallet),
-    reserva.saludReserva().catch(() => null),
+    reserva.positions(wallet),
+    reserva.pot(),
+    reserva.unlockAt(wallet),
+    reserva.reserveHealth().catch(() => null),
   ]);
   const principal = BigInt(pos.principal || 0n);
   const desde = Number(pos.desde || 0n);
@@ -147,14 +147,14 @@ export async function bloquearReserva(
   await assertNivelReserva(await signer.getAddress());
   if (!isReservaConfigured()) throw new Error('reserva-not-ready');
   const reserva = await withToken(signer, amount);
-  const tx = await reserva.bloquear(amount);
+  const tx = await reserva.lock(amount);
   await waitMined(tx);
 }
 
 export async function desbloquearReserva(signer: Signer): Promise<void> {
   if (!isReservaConfigured()) throw new Error('reserva-not-ready');
   const reserva = new Contract(getReservaAddress(), RESERVA_ABI, signer);
-  const tx = await reserva.desbloquear();
+  const tx = await reserva.unlock();
   await waitMined(tx);
 }
 
@@ -162,7 +162,7 @@ export async function renovarReserva(signer: Signer, _enRed: boolean): Promise<v
   await assertNivelReserva(await signer.getAddress());
   if (!isReservaConfigured()) throw new Error('reserva-not-ready');
   const reserva = new Contract(getReservaAddress(), RESERVA_ABI, signer);
-  const tx = await reserva.renovar();
+  const tx = await reserva.renew();
   await waitMined(tx);
 }
 
@@ -171,7 +171,7 @@ export async function aportarReservaBote(signer: Signer, amountUsd: string): Pro
   if (amount <= 0n) throw new Error('reservaMonto');
   if (!isReservaConfigured()) throw new Error('reserva-not-ready');
   const reserva = await withToken(signer, amount);
-  const tx = await reserva.aportarBote(amount);
+  const tx = await reserva.fundPot(amount);
   await waitMined(tx);
 }
 
@@ -215,7 +215,7 @@ export function reservaErrorKey(error: unknown): ReservaErrorKey {
   if (raw.includes('reservaMisma') || raw.includes('MismaLlave')) return 'reservaRetiroSame';
   if (raw.includes('CreditoPausado') || raw.includes('EnforcedPause') || raw.includes('Pausable'))
     return 'securityPausedBanner';
-  if (raw.includes('SoloEOA')) return 'error';
+  if (raw.includes('NotEOA')) return 'error';
   if (raw.includes('insufficient') || raw.includes('ERC20InsufficientBalance'))
     return 'reservaMonto';
   if (raw.includes('reserva-not-ready')) return 'reservaNoContract';

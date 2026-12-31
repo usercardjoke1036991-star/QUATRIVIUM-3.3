@@ -8,8 +8,8 @@ describe('QuatriviumCredit - Sovereign wallet-only onboarding (no attester / pho
     await seedPool(token, contract, owner, '500');
     await registerAndFund(token, contract, user, '50');
 
-    await expect(contract.connect(user).solicitarPrestamo(tokenAddr, 0)).to.not.be.reverted;
-    expect((await contract.usuarios(user.address)).montoActivo).to.equal(
+    await expect(contract.connect(user).requestLoan(tokenAddr, 0)).to.not.be.reverted;
+    expect((await contract.accounts(user.address)).activePrincipal).to.equal(
       ethers.parseUnits('1', 18)
     );
   });
@@ -36,16 +36,14 @@ describe('QuatriviumCredit - Sovereign wallet-only onboarding (no attester / pho
     const { token, contract, owner, user, tokenAddr, alta } = await deployProtocol();
     await seedPool(token, contract, owner, '500');
 
-    await contract.connect(user).registrarHumanoConPadre(ethers.ZeroAddress);
-    await expect(
-      contract.connect(user).solicitarPrestamo(tokenAddr, 0)
-    ).to.be.revertedWithoutReason();
+    await contract.connect(user).registerWithSponsor(ethers.ZeroAddress);
+    await expect(contract.connect(user).requestLoan(tokenAddr, 0)).to.be.revertedWithoutReason();
 
     await token.mint(user.address, ethers.parseUnits('15', 18));
     await token.connect(user).approve(await alta.getAddress(), ethers.MaxUint256);
-    await alta.connect(user).pagarRegistro(ethers.ZeroAddress);
+    await alta.connect(user).payRegistration(ethers.ZeroAddress);
 
-    await expect(contract.connect(user).solicitarPrestamo(tokenAddr, 0)).to.not.be.reverted;
+    await expect(contract.connect(user).requestLoan(tokenAddr, 0)).to.not.be.reverted;
   });
 
   it('lets the founder borrow directly without phone or device attestation', async () => {
@@ -53,10 +51,10 @@ describe('QuatriviumCredit - Sovereign wallet-only onboarding (no attester / pho
     await seedPool(token, contract, owner, '500');
     await token.mint(owner.address, ethers.parseUnits('15', 18));
     await token.connect(owner).approve(await alta.getAddress(), ethers.MaxUint256);
-    await alta.connect(owner).pagarRegistro(ethers.ZeroAddress);
-    await expect(contract.connect(owner).solicitarPrestamo(tokenAddr, 0)).to.not.be.reverted;
+    await alta.connect(owner).payRegistration(ethers.ZeroAddress);
+    await expect(contract.connect(owner).requestLoan(tokenAddr, 0)).to.not.be.reverted;
 
     await registerAndFund(token, contract, extra);
-    await expect(contract.connect(extra).solicitarPrestamo(tokenAddr, 0)).to.not.be.reverted;
+    await expect(contract.connect(extra).requestLoan(tokenAddr, 0)).to.not.be.reverted;
   });
 });

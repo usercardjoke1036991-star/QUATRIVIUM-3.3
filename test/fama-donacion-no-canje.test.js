@@ -7,19 +7,19 @@ describe('Fama de donación y de depósito no sale del pool', function () {
     const { token, contract, fama, owner, user, tokenAddr } = await deployProtocol();
     await seedPool(token, contract, owner, '5000');
     await registerAndFund(token, contract, user, '20');
-    await contract.connect(user).solicitarPrestamo(tokenAddr, 0);
+    await contract.connect(user).requestLoan(tokenAddr, 0);
     await contract
       .connect(user)
-      .pagarPrestamo(tokenAddr, (await contract.obtenerDeuda(user.address)).total);
+      .repayLoan(tokenAddr, (await contract.outstandingDebt(user.address)).total);
 
     const gift = ethers.parseUnits('1000', 18);
     await token.mint(user.address, gift);
     await token.connect(user).approve(await contract.getAddress(), gift);
     const poolBefore = await contract.totalLiquidity(tokenAddr);
     const cajaBefore = await token.balanceOf(await contract.getAddress());
-    await contract.connect(user).donar(tokenAddr, gift);
-    expect(await fama.famaVisible(user.address)).to.equal(100000n);
-    expect(await fama.famaRed(user.address)).to.equal(0n);
+    await contract.connect(user).donate(tokenAddr, gift);
+    expect(await fama.visibleFame(user.address)).to.equal(100000n);
+    expect(await fama.networkFame(user.address)).to.equal(0n);
     expect(await token.balanceOf(owner.address)).to.be.gte(gift);
     expect(fama.interface.hasFunction('canjearFama')).to.equal(false);
     expect(fama.interface.hasFunction('famaDisponible')).to.equal(false);
@@ -31,17 +31,17 @@ describe('Fama de donación y de depósito no sale del pool', function () {
     const { token, contract, fama, owner, user, tokenAddr } = await deployProtocol();
     await seedPool(token, contract, owner, '50');
     await registerAndFund(token, contract, user, '20');
-    await contract.connect(user).solicitarPrestamo(tokenAddr, 0);
+    await contract.connect(user).requestLoan(tokenAddr, 0);
     await contract
       .connect(user)
-      .pagarPrestamo(tokenAddr, (await contract.obtenerDeuda(user.address)).total);
+      .repayLoan(tokenAddr, (await contract.outstandingDebt(user.address)).total);
     const amount = ethers.parseUnits('10', 18);
     await token.mint(user.address, amount);
     await token.connect(user).approve(await contract.getAddress(), amount);
     const poolBefore = await contract.totalLiquidity(tokenAddr);
-    await contract.connect(user).depositarLiquidez(tokenAddr, amount);
-    expect(await fama.famaVisible(user.address)).to.equal(1000n);
-    expect(await fama.famaRed(user.address)).to.equal(0n);
+    await contract.connect(user).depositLiquidity(tokenAddr, amount);
+    expect(await fama.visibleFame(user.address)).to.equal(1000n);
+    expect(await fama.networkFame(user.address)).to.equal(0n);
     expect(await contract.totalLiquidity(tokenAddr)).to.be.gt(poolBefore);
   });
 
@@ -57,21 +57,21 @@ describe('Fama de donación y de depósito no sale del pool', function () {
     } = await deployProtocol();
     const abuelo = signers[3];
     await seedPool(token, contract, owner, '500');
-    await contract.connect(abuelo).registrarHumanoConPadre(ethers.ZeroAddress);
-    await contract.connect(padre).registrarHumanoConPadre(abuelo.address);
+    await contract.connect(abuelo).registerWithSponsor(ethers.ZeroAddress);
+    await contract.connect(padre).registerWithSponsor(abuelo.address);
     await qualifyCollector(token, contract, abuelo);
     await qualifyCollector(token, contract, padre);
     for (let i = 0; i < 10; i++) {
       const hijo = signers[4 + i];
       await registerAndFund(token, contract, hijo, '20', padre.address);
-      await contract.connect(hijo).solicitarPrestamo(tokenAddr, 0);
-      const debt = await contract.obtenerDeuda(hijo.address);
-      await contract.connect(hijo).pagarPrestamo(tokenAddr, debt.total);
+      await contract.connect(hijo).requestLoan(tokenAddr, 0);
+      const debt = await contract.outstandingDebt(hijo.address);
+      await contract.connect(hijo).repayLoan(tokenAddr, debt.total);
     }
-    expect(await fama.famaRed(abuelo.address)).to.be.gte(500n);
+    expect(await fama.networkFame(abuelo.address)).to.be.gte(500n);
     const liqBefore = await contract.totalLiquidity(tokenAddr);
     const balBefore = await token.balanceOf(abuelo.address);
-    await fama.connect(abuelo).canjearFamaRed(500n);
+    await fama.connect(abuelo).redeemNetworkFame(500n);
     expect(await token.balanceOf(abuelo.address)).to.equal(balBefore + ethers.parseUnits('1', 18));
     expect(await contract.totalLiquidity(tokenAddr)).to.equal(
       liqBefore - ethers.parseUnits('1', 18)
@@ -84,18 +84,18 @@ describe('Fama de donación y de depósito no sale del pool', function () {
     await qualifyCollector(token, contract, padre);
     const hijo = signers[3];
     await registerAndFund(token, contract, hijo, '20', padre.address);
-    await contract.connect(hijo).solicitarPrestamo(tokenAddr, 0);
+    await contract.connect(hijo).requestLoan(tokenAddr, 0);
     await contract
       .connect(hijo)
-      .pagarPrestamo(tokenAddr, (await contract.obtenerDeuda(hijo.address)).total);
+      .repayLoan(tokenAddr, (await contract.outstandingDebt(hijo.address)).total);
     await ethers.provider.send('evm_increaseTime', [48 * 60 * 60]);
     await ethers.provider.send('evm_mine');
-    await contract.connect(hijo).solicitarPrestamo(tokenAddr, 0);
-    const debt = await contract.obtenerDeuda(hijo.address);
-    const tx = await contract.connect(hijo).pagarPrestamo(tokenAddr, debt.total);
+    await contract.connect(hijo).requestLoan(tokenAddr, 0);
+    const debt = await contract.outstandingDebt(hijo.address);
+    const tx = await contract.connect(hijo).repayLoan(tokenAddr, debt.total);
     const receipt = await tx.wait();
-    const topic = ethers.id('ReservaBoostFallido(address,address,uint256)');
+    const topic = ethers.id('ReserveBoostFailed(address,address,uint256)');
     expect(receipt.logs.some((log) => log.topics[0] === topic)).to.equal(true);
-    expect((await contract.usuarios(hijo.address)).montoActivo).to.equal(0n);
+    expect((await contract.accounts(hijo.address)).activePrincipal).to.equal(0n);
   });
 });

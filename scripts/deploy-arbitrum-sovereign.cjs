@@ -59,7 +59,7 @@ async function main() {
     signer: deployer,
     founder,
     admins: adminList,
-    cobradores: cobradores.length ? cobradores : adminList,
+    payees: cobradores.length ? cobradores : adminList,
     sequencerFeed: feed,
     token: process.env.LUSD_ADDRESS,
     confirmFounder: process.env.CONFIRM_FOUNDER_WALLET,

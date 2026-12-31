@@ -8,7 +8,7 @@ describe('QuatriviumCredit - Sovereign Pool & Zero Kill Switches', function () {
     await seedPool(token, contract, owner, '1000');
 
     await expect(
-      contract.connect(owner).retirarLiquidez(tokenAddr, ethers.parseUnits('600', 18))
+      contract.connect(owner).withdrawLiquidity(tokenAddr, ethers.parseUnits('600', 18))
     ).to.be.revertedWithoutReason();
 
     expect(contract.interface.hasFunction('pausarContrato')).to.equal(false);

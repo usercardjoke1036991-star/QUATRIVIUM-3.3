@@ -20,15 +20,15 @@ describe('EIP-7702 entrada y salida', function () {
     const { token, contract, alta, owner, user, tokenAddr } = await deployProtocol();
     await seedPool(token, contract, owner, '500');
     await registerAndFund(token, contract, user, '54');
-    await contract.connect(user).solicitarPrestamo(tokenAddr, 0);
-    const debt = await contract.obtenerDeuda(user.address);
+    await contract.connect(user).requestLoan(tokenAddr, 0);
+    const debt = await contract.outstandingDebt(user.address);
     delegated = user.address;
     await delegate(user.address);
     await expect(
-      alta.connect(user).pagarRegistro(ethers.ZeroAddress)
+      alta.connect(user).payRegistration(ethers.ZeroAddress)
     ).to.be.revertedWithCustomError(alta, 'SoloEOA');
-    await contract.connect(user).pagarPrestamo(tokenAddr, debt.total);
-    const despues = await contract.usuarios(user.address);
-    expect(despues.montoActivo).to.equal(0n);
+    await contract.connect(user).repayLoan(tokenAddr, debt.total);
+    const despues = await contract.accounts(user.address);
+    expect(despues.activePrincipal).to.equal(0n);
   });
 });

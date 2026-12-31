@@ -8,7 +8,7 @@ async function warp(seconds) {
 }
 
 async function proponerPausa(contract, proposer, confirmer, { wait = true, confirm = true } = {}) {
-  const data = contract.interface.encodeFunctionData('pausarPrestamosNuevos', []);
+  const data = contract.interface.encodeFunctionData('pauseNewLoans', []);
   const tx = await contract.connect(proposer).proposeAdminAction(data);
   await tx.wait();
   const id = await contract.proposalCount();
@@ -20,7 +20,7 @@ async function proponerPausa(contract, proposer, confirmer, { wait = true, confi
 describe('Pausa de préstamos con quórum', function () {
   it('un admin solo no puede pausar ni saltarse las 72 h', async () => {
     const { contract, owner, user } = await deployProtocol();
-    await expect(contract.connect(owner).pausarPrestamosNuevos()).to.be.revertedWithoutReason();
+    await expect(contract.connect(owner).pauseNewLoans()).to.be.revertedWithoutReason();
     const id = await proponerPausa(contract, owner, user, { wait: false });
     await expect(contract.connect(owner).executeAdminAction(id)).to.be.revertedWithoutReason();
     await expect(contract.connect(owner).confirmAdminAction(id)).to.be.revertedWithoutReason();
@@ -30,48 +30,46 @@ describe('Pausa de préstamos con quórum', function () {
     const { token, contract, owner, user, extra, tokenAddr, reserva } = await deployProtocol();
     await seedPool(token, contract, owner, '50');
     await registerAndFund(token, contract, user);
-    await contract.connect(user).solicitarPrestamo(tokenAddr, 0);
+    await contract.connect(user).requestLoan(tokenAddr, 0);
 
     const id = await proponerPausa(contract, owner, extra);
     await contract.connect(owner).executeAdminAction(id);
-    const hasta = await contract.pausaPrestamosHasta();
-    const reposo = await contract.pausaReposoHasta();
+    const hasta = await contract.loansPausedUntil();
+    const reposo = await contract.pauseCooldownUntil();
     const reposoSegundos = 7n * 24n * 60n * 60n;
     expect(BigInt(reposo) - BigInt(hasta)).to.equal(reposoSegundos);
 
-    const debt = await contract.obtenerDeuda(user.address);
-    await expect(contract.connect(user).pagarPrestamo(tokenAddr, debt.total)).to.not.be.reverted;
+    const debt = await contract.outstandingDebt(user.address);
+    await expect(contract.connect(user).repayLoan(tokenAddr, debt.total)).to.not.be.reverted;
     await token.mint(owner.address, ethers.parseUnits('2', 18));
     await token.connect(owner).approve(await reserva.getAddress(), ethers.MaxUint256);
-    await expect(reserva.connect(owner).aportarBote(ethers.parseUnits('1', 18))).to.not.be.reverted;
+    await expect(reserva.connect(owner).fundPot(ethers.parseUnits('1', 18))).to.not.be.reverted;
 
     await warp(48 * 60 * 60);
-    await expect(
-      contract.connect(user).solicitarPrestamo(tokenAddr, 0)
-    ).to.be.revertedWithoutReason();
+    await expect(contract.connect(user).requestLoan(tokenAddr, 0)).to.be.revertedWithoutReason();
 
     await warp(7 * 24 * 60 * 60);
-    await expect(contract.connect(user).solicitarPrestamo(tokenAddr, 0)).to.not.be.reverted;
+    await expect(contract.connect(user).requestLoan(tokenAddr, 0)).to.not.be.reverted;
     await expect(
       proponerPausa(contract, owner, extra, { wait: false })
-    ).to.be.revertedWithCustomError(contract, 'PausaEnReposo');
+    ).to.be.revertedWithCustomError(contract, 'PauseCooldown');
 
     await warp(7 * 24 * 60 * 60);
     const otra = await proponerPausa(contract, owner, extra);
     await contract.connect(owner).executeAdminAction(otra);
-    expect(await contract.pausaPrestamosHasta()).to.be.greaterThan(hasta);
+    expect(await contract.loansPausedUntil()).to.be.greaterThan(hasta);
   });
 
   it('la pausa no impide liquidar', async () => {
     const { token, contract, owner, user, extra, tokenAddr, contractAddr } = await deployProtocol();
     await seedPool(token, contract, owner, '50');
     await registerAndFund(token, contract, user);
-    await contract.connect(user).solicitarPrestamo(tokenAddr, 1);
-    const info = await contract.usuarios(user.address);
+    await contract.connect(user).requestLoan(tokenAddr, 1);
+    const info = await contract.accounts(user.address);
     const id = await proponerPausa(contract, owner, extra);
     await contract.connect(owner).executeAdminAction(id);
     await ethers.provider.send('evm_setNextBlockTimestamp', [
-      Number(info.vencimiento) + 30 * 24 * 60 * 60 + 10,
+      Number(info.dueAt) + 30 * 24 * 60 * 60 + 10,
     ]);
     await ethers.provider.send('evm_mine');
     await token.mint(extra.address, ethers.parseUnits('10', 18));

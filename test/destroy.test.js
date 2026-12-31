@@ -14,7 +14,7 @@ describe('QuatriviumCredit - no destroy account and sovereign wallet access', fu
     expect(contract.interface.hasFunction('banWallet')).to.equal(false);
 
     await registerAndFund(token, contract, extra);
-    await expect(contract.connect(extra).solicitarPrestamo(tokenAddr, 0)).to.not.be.reverted;
+    await expect(contract.connect(extra).requestLoan(tokenAddr, 0)).to.not.be.reverted;
     expect(await token.balanceOf(user.address)).to.be.gt(0n);
     expect(tokenAddr).to.be.a('string');
   });

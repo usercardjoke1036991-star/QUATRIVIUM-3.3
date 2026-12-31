@@ -7,18 +7,18 @@ const read = (...parts) => fs.readFileSync(path.join(__dirname, '..', ...parts),
 describe('Tope de tasa, condiciones de canje y frase en desorden', function () {
   it('la app pide el préstamo con la tasa que mostró en pantalla', function () {
     const service = read('services', 'quatriviumCreditService.ts');
-    expect(service).to.include('solicitarPrestamoConTope');
+    expect(service).to.include('requestLoanWithCap');
     expect(service).to.include('tasaMaximaBP');
     const config = read('constants', 'contractConfig.ts');
-    expect(config).to.include('function solicitarPrestamoConTope(');
-    expect(config).to.include('error TasaSubio()');
+    expect(config).to.include('function requestLoanWithCap(');
+    expect(config).to.include('error RateExceeded()');
     const txs = read('hooks', 'useWeb3Transactions.ts');
     expect(txs).to.include('tasaMaximaBP');
     const home = read('hooks', 'useHomeHandlers.ts');
     expect(home).to.include('Math.max(tier.interestBps, userInfo.curveRateBps || 0)');
-    expect(home).to.include("method: 'solicitarPrestamoConTope'");
+    expect(home).to.include("method: 'requestLoanWithCap'");
     const errors = read('utils', 'txErrors.ts');
-    expect(errors).to.include("['TasaSubio', 'errRateChanged']");
+    expect(errors).to.include("['RateExceeded', 'errRateChanged']");
     const es = JSON.parse(read('i18n', 'locales', 'es.json'));
     expect(es.errRateChanged).to.match(/tasa de inter/i);
   });
@@ -39,7 +39,7 @@ describe('Tope de tasa, condiciones de canje y frase en desorden', function () {
     expect(section).to.not.include('canjeNoLevelLock');
     expect(section).to.include('conditionsOk');
     const config = read('constants', 'contractConfig.ts');
-    expect(config).to.include('function cobradorListo(');
+    expect(config).to.include('function isCommissionReady(');
     const service = read('services', 'quatriviumCreditService.ts');
     expect(service).to.include('cobradorListo: async');
     const balances = read('hooks', 'useWeb3Balances.ts');

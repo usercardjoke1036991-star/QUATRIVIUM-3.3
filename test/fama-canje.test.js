@@ -13,10 +13,10 @@ const {
 describe('QuatriviumFamaCaja - fama de red y canje', function () {
   it('exposes the agreed fame and redeem rates and has no caja lane', async () => {
     const { contract, fama } = await deployProtocol();
-    expect(await contract.BONO_ACTIVACION()).to.equal(ethers.parseUnits('1', 18));
-    expect(await fama.FAMA_POR_REFERIDO_L1()).to.equal(100n);
-    expect(await fama.FAMA_CANJE_POR_USDT()).to.equal(500n);
-    expect(await contract.famaHermano()).to.equal(await fama.getAddress());
+    expect(await contract.ACTIVATION_BONUS()).to.equal(ethers.parseUnits('1', 18));
+    expect(await fama.FAME_PER_L1_REFERRAL()).to.equal(100n);
+    expect(await fama.FAME_PER_LUSD_REDEEM()).to.equal(500n);
+    expect(await contract.fameContract()).to.equal(await fama.getAddress());
     for (const dead of ['acreditar', 'canjearFama', 'famaDisponible']) {
       expect(fama.interface.hasFunction(dead), dead).to.equal(false);
     }
@@ -25,13 +25,13 @@ describe('QuatriviumFamaCaja - fama de red y canje', function () {
   it('does not walk fame up the line on signup', async () => {
     const { contract, fama, owner, extra: a, signers } = await deployProtocol();
     const b = signers[3];
-    await contract.connect(a).registrarHumanoConPadre(ethers.ZeroAddress);
-    await contract.connect(b).registrarHumanoConPadre(a.address);
-    expect(await contract.reputacion(a.address)).to.equal(100n);
-    expect(await contract.reputacion(b.address)).to.equal(100n);
-    expect(await contract.reputacion(owner.address)).to.equal(100n);
-    expect(await fama.famaRed(a.address)).to.equal(0n);
-    expect(await fama.famaRed(b.address)).to.equal(0n);
+    await contract.connect(a).registerWithSponsor(ethers.ZeroAddress);
+    await contract.connect(b).registerWithSponsor(a.address);
+    expect(await contract.reputation(a.address)).to.equal(100n);
+    expect(await contract.reputation(b.address)).to.equal(100n);
+    expect(await contract.reputation(owner.address)).to.equal(100n);
+    expect(await fama.networkFame(a.address)).to.equal(0n);
+    expect(await fama.networkFame(b.address)).to.equal(0n);
   });
 
   it('splits network fame by generation on the first paid L1', async () => {
@@ -48,22 +48,22 @@ describe('QuatriviumFamaCaja - fama de red y canje', function () {
     const hijo = signers[3];
     const abuelo = signers[4];
     await seedPool(token, contract, owner, '500');
-    await contract.connect(abuelo).registrarHumanoConPadre(ethers.ZeroAddress);
-    await contract.connect(padre).registrarHumanoConPadre(abuelo.address);
+    await contract.connect(abuelo).registerWithSponsor(ethers.ZeroAddress);
+    await contract.connect(padre).registerWithSponsor(abuelo.address);
     await qualifyCollector(token, contract, abuelo);
     await qualifyCollector(token, contract, padre);
     await registerAndFund(token, contract, hijo, '20', padre.address);
 
-    expect(await fama.famaRed(padre.address)).to.equal(0n);
-    await contract.connect(hijo).solicitarPrestamo(tokenAddr, 0);
-    const debt = await contract.obtenerDeuda(hijo.address);
-    const founderFame0 = await fama.famaRed(owner.address);
-    await contract.connect(hijo).pagarPrestamo(tokenAddr, debt.total);
+    expect(await fama.networkFame(padre.address)).to.equal(0n);
+    await contract.connect(hijo).requestLoan(tokenAddr, 0);
+    const debt = await contract.outstandingDebt(hijo.address);
+    const founderFame0 = await fama.networkFame(owner.address);
+    await contract.connect(hijo).repayLoan(tokenAddr, debt.total);
 
-    expect(await fama.famaRed(padre.address)).to.equal(0n);
-    expectAmt(await fama.famaRed(abuelo.address), 53n);
-    expectAmt((await fama.famaRed(owner.address)) - founderFame0, 40n);
-    expect(await contract.reputacion(padre.address)).to.equal(300n);
+    expect(await fama.networkFame(padre.address)).to.equal(0n);
+    expectAmt(await fama.networkFame(abuelo.address), 53n);
+    expectAmt((await fama.networkFame(owner.address)) - founderFame0, 40n);
+    expect(await contract.reputation(padre.address)).to.equal(300n);
     await assertNavInvariant(token, contract, tokenAddr, contractAddr);
   });
 
@@ -71,25 +71,25 @@ describe('QuatriviumFamaCaja - fama de red y canje', function () {
     const { token, contract, fama, owner, user, tokenAddr } = await deployProtocol();
     await seedPool(token, contract, owner, '500');
     await registerAndFund(token, contract, user, '20');
-    await contract.connect(user).donar(tokenAddr, ethers.parseUnits('5', 18));
-    expect(await fama.famaVisible(user.address)).to.equal(500n);
-    await expect(fama.connect(user).canjearFamaRed(500n)).to.be.revertedWithCustomError(
+    await contract.connect(user).donate(tokenAddr, ethers.parseUnits('5', 18));
+    expect(await fama.visibleFame(user.address)).to.equal(500n);
+    await expect(fama.connect(user).redeemNetworkFame(500n)).to.be.revertedWithCustomError(
       fama,
-      'NoHumano'
+      'NotVerified'
     );
 
-    await contract.connect(user).solicitarPrestamo(tokenAddr, 0);
+    await contract.connect(user).requestLoan(tokenAddr, 0);
     await contract
       .connect(user)
-      .pagarPrestamo(tokenAddr, (await contract.obtenerDeuda(user.address)).total);
+      .repayLoan(tokenAddr, (await contract.outstandingDebt(user.address)).total);
     const liqBefore = await contract.totalLiquidity(tokenAddr);
-    await expect(fama.connect(user).canjearFamaRed(100n)).to.be.revertedWithCustomError(
+    await expect(fama.connect(user).redeemNetworkFame(100n)).to.be.revertedWithCustomError(
       fama,
-      'FamaInvalida'
+      'InvalidFame'
     );
-    await expect(fama.connect(user).canjearFamaRed(500n)).to.be.revertedWithCustomError(
+    await expect(fama.connect(user).redeemNetworkFame(500n)).to.be.revertedWithCustomError(
       fama,
-      'SinFama'
+      'NoFame'
     );
     expect(await contract.totalLiquidity(tokenAddr)).to.equal(liqBefore);
   });
@@ -99,14 +99,14 @@ describe('QuatriviumFamaCaja - fama de red y canje', function () {
     await token.mint(owner.address, ethers.parseUnits('5', 18));
     await token.connect(owner).approve(contractAddr, ethers.MaxUint256);
     await expect(
-      contract.connect(owner).donar(tokenAddr, ethers.parseUnits('5', 18))
+      contract.connect(owner).donate(tokenAddr, ethers.parseUnits('5', 18))
     ).to.be.revertedWithoutReason();
   });
 
   it('rejects pagarCanje from anyone but the fame sibling', async () => {
     const { contract, user, tokenAddr } = await deployProtocol();
     await expect(
-      contract.connect(user).pagarCanje(tokenAddr, user.address, ethers.parseUnits('1', 18))
+      contract.connect(user).payRedemption(tokenAddr, user.address, ethers.parseUnits('1', 18))
     ).to.be.revertedWithoutReason();
   });
 
@@ -114,28 +114,28 @@ describe('QuatriviumFamaCaja - fama de red y canje', function () {
     const { token, contract, fama, owner, extra, user, tokenAddr } = await deployProtocol();
     await seedPool(token, contract, owner, '500');
     await registerAndFund(token, contract, user, '20');
-    await contract.connect(user).solicitarPrestamo(tokenAddr, 0);
+    await contract.connect(user).requestLoan(tokenAddr, 0);
     await contract
       .connect(user)
-      .pagarPrestamo(tokenAddr, (await contract.obtenerDeuda(user.address)).total);
+      .repayLoan(tokenAddr, (await contract.outstandingDebt(user.address)).total);
     await ethers.provider.send('evm_increaseTime', [48 * 60 * 60]);
     await ethers.provider.send('evm_mine');
-    await contract.connect(user).donar(tokenAddr, ethers.parseUnits('5', 18));
-    await contract.connect(user).solicitarPrestamo(tokenAddr, 0);
-    const info = await contract.usuarios(user.address);
-    await ethers.provider.send('evm_setNextBlockTimestamp', [Number(info.vencimiento) + 10]);
+    await contract.connect(user).donate(tokenAddr, ethers.parseUnits('5', 18));
+    await contract.connect(user).requestLoan(tokenAddr, 0);
+    const info = await contract.accounts(user.address);
+    await ethers.provider.send('evm_setNextBlockTimestamp', [Number(info.dueAt) + 10]);
     await ethers.provider.send('evm_mine');
-    await expect(fama.connect(user).canjearFamaRed(500n)).to.be.revertedWithCustomError(
+    await expect(fama.connect(user).redeemNetworkFame(500n)).to.be.revertedWithCustomError(
       fama,
-      'NoHumano'
+      'NotVerified'
     );
 
     await drainToken(token, user, extra);
-    await contract.marcarMorosoSiVencido(user.address);
-    expect(await contract.esMoroso(user.address)).to.equal(true);
-    await expect(fama.connect(user).canjearFamaRed(500n)).to.be.revertedWithCustomError(
+    await contract.flagDefaultIfOverdue(user.address);
+    expect(await contract.delinquent(user.address)).to.equal(true);
+    await expect(fama.connect(user).redeemNetworkFame(500n)).to.be.revertedWithCustomError(
       fama,
-      'NoHumano'
+      'NotVerified'
     );
   });
 
@@ -152,19 +152,19 @@ describe('QuatriviumFamaCaja - fama de red y canje', function () {
     const abuelo = signers[3];
     const hijo = signers[4];
     await seedPool(token, contract, owner, '500');
-    await contract.connect(abuelo).registrarHumanoConPadre(ethers.ZeroAddress);
-    await contract.connect(padre).registrarHumanoConPadre(abuelo.address);
+    await contract.connect(abuelo).registerWithSponsor(ethers.ZeroAddress);
+    await contract.connect(padre).registerWithSponsor(abuelo.address);
     await qualifyCollector(token, contract, abuelo);
     await qualifyCollector(token, contract, padre);
     await registerAndFund(token, contract, hijo, '20', padre.address);
-    await contract.connect(hijo).solicitarPrestamo(tokenAddr, 0);
+    await contract.connect(hijo).requestLoan(tokenAddr, 0);
     await contract
       .connect(hijo)
-      .pagarPrestamo(tokenAddr, (await contract.obtenerDeuda(hijo.address)).total);
-    expectAmt(await fama.famaRed(abuelo.address), 53n);
+      .repayLoan(tokenAddr, (await contract.outstandingDebt(hijo.address)).total);
+    expectAmt(await fama.networkFame(abuelo.address), 53n);
     // Con poca caja libre (el piso del 20 %) el canje no sale del fondo.
     await drainToken(token, owner, hijo);
-    await expect(fama.connect(abuelo).canjearFamaRed(50n)).to.be.reverted;
+    await expect(fama.connect(abuelo).redeemNetworkFame(50n)).to.be.reverted;
   });
 
   it('credits 100 fame per donated USDT from the first', async () => {
@@ -174,10 +174,10 @@ describe('QuatriviumFamaCaja - fama de red y canje', function () {
     const gift = ethers.parseUnits('2', 18);
     await token.mint(user.address, gift);
     await token.connect(user).approve(contractAddr, gift);
-    await contract.connect(user).donar(tokenAddr, gift);
-    expect(await contract.donado(user.address)).to.equal(gift);
-    expect(await fama.famaVisible(user.address)).to.equal(200n);
-    expect(await fama.famaRed(user.address)).to.equal(0n);
+    await contract.connect(user).donate(tokenAddr, gift);
+    expect(await contract.donated(user.address)).to.equal(gift);
+    expect(await fama.visibleFame(user.address)).to.equal(200n);
+    expect(await fama.networkFame(user.address)).to.equal(0n);
   });
 
   it('credits 100 fame on the first full USDT even after dust', async () => {
@@ -186,13 +186,13 @@ describe('QuatriviumFamaCaja - fama de red y canje', function () {
     await registerAndFund(token, contract, user, '20');
     await token.mint(user.address, ethers.parseUnits('3', 18));
     await token.connect(user).approve(contractAddr, ethers.MaxUint256);
-    await contract.connect(user).donar(tokenAddr, 1n);
-    expect(await fama.famaVisible(user.address)).to.equal(0n);
-    await contract.connect(user).donar(tokenAddr, ethers.parseUnits('1', 18));
-    expect(await fama.famaVisible(user.address)).to.equal(100n);
-    await contract.connect(user).donar(tokenAddr, ethers.parseUnits('2', 18));
-    expect(await fama.famaVisible(user.address)).to.equal(300n);
-    expect(await fama.famaRed(user.address)).to.equal(0n);
+    await contract.connect(user).donate(tokenAddr, 1n);
+    expect(await fama.visibleFame(user.address)).to.equal(0n);
+    await contract.connect(user).donate(tokenAddr, ethers.parseUnits('1', 18));
+    expect(await fama.visibleFame(user.address)).to.equal(100n);
+    await contract.connect(user).donate(tokenAddr, ethers.parseUnits('2', 18));
+    expect(await fama.visibleFame(user.address)).to.equal(300n);
+    expect(await fama.networkFame(user.address)).to.equal(0n);
   });
 
   it('sends verification fees to the pool without fame', async () => {
@@ -204,10 +204,10 @@ describe('QuatriviumFamaCaja - fama de red y canje', function () {
     await token.connect(user).approve(contractAddr, fee);
     const liqBefore = await contract.totalLiquidity(tokenAddr);
     await expect(
-      contract.connect(user).pagarVerificacion(tokenAddr, fee)
+      contract.connect(user).payVerification(tokenAddr, fee)
     ).to.be.revertedWithoutReason();
     expect(await contract.totalLiquidity(tokenAddr)).to.equal(liqBefore);
-    expect(await fama.famaVisible(user.address)).to.equal(0n);
-    expect(await contract.donado(user.address)).to.equal(0n);
+    expect(await fama.visibleFame(user.address)).to.equal(0n);
+    expect(await contract.donated(user.address)).to.equal(0n);
   });
 });

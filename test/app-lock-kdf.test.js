@@ -2701,7 +2701,7 @@ describe('app lock PBKDF2', function () {
     }
     const elapsed = Date.now() - started;
     expect(code).to.equal('keychain-timeout');
-    expect(elapsed >= 4000 && elapsed < 4800, 'plazo').to.equal(true);
+    expect(elapsed >= 4000 && elapsed < 4800, 'term').to.equal(true);
     expect(held.current).to.equal(false);
     await new Promise((resolve) => setTimeout(resolve, 800));
     readDelayMs = 0;
@@ -2848,7 +2848,7 @@ describe('app lock PBKDF2', function () {
     secureReadThrow = '';
     expect(rejected, 'rechazo').to.equal(false);
     expect(gate, 'candado').to.equal('lockStoreUnknown');
-    expect(confirm, 'confirmar').to.equal('lockStoreUnknown');
+    expect(confirm, 'confirm').to.equal('lockStoreUnknown');
     expect(settings, 'ajustes').to.equal('lockStoreUnknown');
     expect(accountBytes(), 'bytes').to.deep.equal(before);
   });
@@ -2923,9 +2923,9 @@ describe('app lock PBKDF2', function () {
       username: 'ana',
       invite: '',
     });
-    expect(await names.loadClaimedUsername(), 'usuario').to.equal('ana');
+    expect(await names.loadClaimedUsername(), 'user').to.equal('ana');
     const saved = await sponsors.loadLockedSponsor(imported.address);
-    expect(Boolean(saved), 'padrino').to.equal(true);
+    expect(Boolean(saved), 'sponsor').to.equal(true);
   });
 
   it('does not wipe the old password when the prior read fails and the write lands late', async function () {
@@ -3111,7 +3111,7 @@ describe('app lock PBKDF2', function () {
     });
     const saved = await sponsors.loadLockedSponsor(imported.address);
     expect(saved && saved.chosen, 'fija').to.equal(true);
-    expect(Boolean(saved && saved.padre), 'padre').to.equal(true);
+    expect(Boolean(saved && saved.padre), 'parent').to.equal(true);
   });
 
   async function startLateUndoable(password) {
@@ -3421,7 +3421,7 @@ describe('app lock PBKDF2', function () {
     writeHang = false;
     expect(first, 'primero').to.equal('password-persist');
     expect(second, 'segundo').to.equal('password-persist');
-    expect(elapsed < 3000, 'plazo').to.equal(true);
+    expect(elapsed < 3000, 'term').to.equal(true);
     expect(faults > 0, 'fallo').to.equal(true);
     await lock.setPassword('ClaveC-9zz');
     lock.lockNow();

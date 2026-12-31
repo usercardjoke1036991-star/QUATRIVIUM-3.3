@@ -199,28 +199,28 @@ export async function loadFameLeaderboard(viewerAddress = ''): Promise<FameLeade
   const [signups, issued, paid, bonuses] = await Promise.all([
     queryFilterChunked(
       contract,
-      eventFilter(contract, 'AfiliadoRegistrado'),
+      eventFilter(contract, 'ReferralRegistered'),
       range.fromBlock,
       range.toBlock,
       deadline
     ),
     queryFilterChunked(
       contract,
-      eventFilter(contract, 'PrestamoEmitido'),
+      eventFilter(contract, 'LoanOriginated'),
       range.fromBlock,
       range.toBlock,
       deadline
     ),
     queryFilterChunked(
       contract,
-      eventFilter(contract, 'PrestamoPagado'),
+      eventFilter(contract, 'LoanRepaid'),
       range.fromBlock,
       range.toBlock,
       deadline
     ),
     queryFilterChunked(
       contract,
-      eventFilter(contract, 'BonoHitoPagado'),
+      eventFilter(contract, 'MilestoneBonusPaid'),
       range.fromBlock,
       range.toBlock,
       deadline
@@ -243,8 +243,8 @@ export async function loadFameLeaderboard(viewerAddress = ''): Promise<FameLeade
       return {
         blockNumber: event.blockNumber,
         index: event.index,
-        usuario: asText(argValue(args, 'usuario', 0)),
-        padre: asText(argValue(args, 'padre', 1)),
+        usuario: asText(argValue(args, 'user', 0)),
+        padre: asText(argValue(args, 'parent', 1)),
       };
     })
   );
@@ -253,7 +253,7 @@ export async function loadFameLeaderboard(viewerAddress = ''): Promise<FameLeade
 
   const requested = new Map<string, number>();
   for (const event of issued.events) {
-    const usuario = normalizeAddress(asText(argValue(eventArgs(event), 'usuario', 0)));
+    const usuario = normalizeAddress(asText(argValue(eventArgs(event), 'user', 0)));
     if (!usuario) continue;
     remember(usuario);
     requested.set(usuario.toLowerCase(), (requested.get(usuario.toLowerCase()) || 0) + 1);
@@ -263,14 +263,14 @@ export async function loadFameLeaderboard(viewerAddress = ''): Promise<FameLeade
   const paidWei = new Map<string, bigint>();
   for (const event of paid.events) {
     const args = eventArgs(event);
-    const usuario = normalizeAddress(asText(argValue(args, 'usuario', 0)));
+    const usuario = normalizeAddress(asText(argValue(args, 'user', 0)));
     if (!usuario) continue;
     remember(usuario);
     const keyAddr = usuario.toLowerCase();
     paidCount.set(keyAddr, (paidCount.get(keyAddr) || 0) + 1);
     paidWei.set(
       keyAddr,
-      (paidWei.get(keyAddr) || 0n) + asBigInt(argValue(args, 'montoPrincipal', 1))
+      (paidWei.get(keyAddr) || 0n) + asBigInt(argValue(args, 'principalAmount', 1))
     );
   }
 
@@ -278,12 +278,12 @@ export async function loadFameLeaderboard(viewerAddress = ''): Promise<FameLeade
   const bonusWei = new Map<string, bigint>();
   for (const event of bonuses.events) {
     const args = eventArgs(event);
-    const usuario = normalizeAddress(asText(argValue(args, 'usuario', 0)));
+    const usuario = normalizeAddress(asText(argValue(args, 'user', 0)));
     if (!usuario) continue;
     remember(usuario);
     const keyAddr = usuario.toLowerCase();
     bonusCount.set(keyAddr, (bonusCount.get(keyAddr) || 0) + 1);
-    bonusWei.set(keyAddr, (bonusWei.get(keyAddr) || 0n) + asBigInt(argValue(args, 'monto', 2)));
+    bonusWei.set(keyAddr, (bonusWei.get(keyAddr) || 0n) + asBigInt(argValue(args, 'amount', 2)));
   }
 
   if (viewer) remember(viewer);
@@ -295,7 +295,7 @@ export async function loadFameLeaderboard(viewerAddress = ''): Promise<FameLeade
   const mora = new Map<string, boolean>();
   let rachaCaja: Contract | null = null;
   try {
-    const hermano = String(await withTimeout(contract.famaHermano(), CHUNK_TIMEOUT_MS));
+    const hermano = String(await withTimeout(contract.fameContract(), CHUNK_TIMEOUT_MS));
     if (hermano && hermano !== ZERO) {
       const caja = new Contract(hermano, FAMA_ABI, provider);
       await withTimeout(caja.FAMA_POR_DIA_RACHA(), CHUNK_TIMEOUT_MS);
@@ -316,12 +316,12 @@ export async function loadFameLeaderboard(viewerAddress = ''): Promise<FameLeade
       batch.map(async (address) => {
         try {
           const [history, closedLoans, progress, delinquent, streakDays] = await Promise.all([
-            withTimeout(contract.obtenerHistorialUsuario(address), CHUNK_TIMEOUT_MS),
+            withTimeout(contract.loanHistory(address), CHUNK_TIMEOUT_MS),
             withTimeout(contract.prestamosCerrados(address), CHUNK_TIMEOUT_MS),
-            withTimeout(contract.obtenerProgresoUsuario(address), CHUNK_TIMEOUT_MS),
+            withTimeout(contract.progressOf(address), CHUNK_TIMEOUT_MS),
             withTimeout(contract.esMoroso(address), CHUNK_TIMEOUT_MS).catch(() => false),
             rachaCaja
-              ? withTimeout(rachaCaja.diasRacha(address), CHUNK_TIMEOUT_MS).catch(() => 0)
+              ? withTimeout(rachaCaja.streakDays(address), CHUNK_TIMEOUT_MS).catch(() => 0)
               : Promise.resolve(0),
           ]);
           return {

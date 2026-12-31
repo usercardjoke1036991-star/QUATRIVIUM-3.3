@@ -22,7 +22,7 @@ describe('QuatriviumCredit - security hardening', function () {
     await seedPool(token, contract, owner, '500');
     await registerAndFund(token, contract, user, '50');
 
-    await expect(contract.connect(user).solicitarPrestamo(tokenAddr, 0)).to.not.be.reverted;
+    await expect(contract.connect(user).requestLoan(tokenAddr, 0)).to.not.be.reverted;
   });
 
   it('does not liquidate for a skipped installment before the final due date', async () => {
@@ -37,16 +37,16 @@ describe('QuatriviumCredit - security hardening', function () {
     } = await deployProtocol({ harness: true });
     await seedPool(token, contract, owner, '5000');
     await registerAndFund(token, contract, user, '80');
-    await contract.forceNivel(user.address, 7);
-    await contract.connect(user).solicitarPrestamo(tokenAddr, 0);
+    await contract.forceLevel(user.address, 7);
+    await contract.connect(user).requestLoan(tokenAddr, 0);
 
-    const plan = await contract.planPago(user.address);
-    expect(plan.totales).to.equal(2);
-    await ethers.provider.send('evm_setNextBlockTimestamp', [Number(plan.venceCuota) + 10]);
+    const plan = await contract.repaymentPlans(user.address);
+    expect(plan.totalInstallments).to.equal(2);
+    await ethers.provider.send('evm_setNextBlockTimestamp', [Number(plan.installmentDueAt) + 10]);
     await ethers.provider.send('evm_mine');
 
-    const userInfo = await contract.usuarios(user.address);
-    expect(Number(userInfo.vencimiento)).to.be.greaterThan(Number(plan.venceCuota));
+    const userInfo = await contract.accounts(user.address);
+    expect(Number(userInfo.dueAt)).to.be.greaterThan(Number(plan.installmentDueAt));
 
     await token.mint(liquidator.address, ethers.parseUnits('100', 18));
     await token.connect(liquidator).approve(contractAddr, ethers.MaxUint256);
@@ -55,15 +55,15 @@ describe('QuatriviumCredit - security hardening', function () {
     ).to.be.revertedWithoutReason();
 
     await ethers.provider.send('evm_setNextBlockTimestamp', [
-      Number(userInfo.vencimiento) + 30 * 24 * 60 * 60 + 10,
+      Number(userInfo.dueAt) + 30 * 24 * 60 * 60 + 10,
     ]);
     await ethers.provider.send('evm_mine');
     await expect(contract.connect(liquidator).liquidate(user.address, tokenAddr)).to.not.be
       .reverted;
-    expect((await contract.usuarios(user.address)).montoActivo).to.equal(
+    expect((await contract.accounts(user.address)).activePrincipal).to.equal(
       ethers.parseUnits('50', 18)
     );
-    expect(await contract.castigado(user.address)).to.equal(ethers.parseUnits('50', 18));
+    expect(await contract.reputationPunished(user.address)).to.equal(ethers.parseUnits('50', 18));
   });
 
   it('accepts deposits when an external feed would have reported a broken peg', async () => {
@@ -72,7 +72,7 @@ describe('QuatriviumCredit - security hardening', function () {
     await feed.updateAnswer(97_000_000);
     await token.mint(owner.address, ethers.parseUnits('10', 18));
     await token.connect(owner).approve(contractAddr, ethers.MaxUint256);
-    await expect(contract.connect(owner).depositarLiquidez(tokenAddr, ethers.parseUnits('10', 18)))
+    await expect(contract.connect(owner).depositLiquidity(tokenAddr, ethers.parseUnits('10', 18)))
       .to.not.be.reverted;
   });
 });

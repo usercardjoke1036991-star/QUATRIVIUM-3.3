@@ -29,10 +29,10 @@ describe('Reglas de dinero', function () {
     await seedPool(token, contract, owner, '8000');
     await token.mint(owner.address, ethers.parseUnits('20000', 18));
     await token.connect(owner).approve(contractAddr, ethers.MaxUint256);
-    await contract.connect(owner).depositarLiquidez(tokenAddr, ethers.parseUnits('12000', 18));
+    await contract.connect(owner).depositLiquidity(tokenAddr, ethers.parseUnits('12000', 18));
     await registerAndFund(token, contract, user);
-    await contract.forceNivel(user.address, 100);
-    await contract.connect(user).cobrarBonoHito(tokenAddr);
+    await contract.forceLevel(user.address, 100);
+    await contract.connect(user).claimMilestoneBonus(tokenAddr);
     const liq = await contract.totalLiquidity(tokenAddr);
     const out = await contract.outstandingLoans(tokenAddr);
     const caja = liq > out ? liq - out : 0n;
@@ -44,9 +44,7 @@ describe('Reglas de dinero', function () {
     const { token, contract, owner, user, tokenAddr } = await deployHarness();
     await seedPool(token, contract, owner, '100');
     await registerAndFund(token, contract, user, '80');
-    await contract.forceNivel(user.address, 10);
-    await expect(
-      contract.connect(user).solicitarPrestamo(tokenAddr, 10)
-    ).to.be.revertedWithoutReason();
+    await contract.forceLevel(user.address, 10);
+    await expect(contract.connect(user).requestLoan(tokenAddr, 10)).to.be.revertedWithoutReason();
   });
 });

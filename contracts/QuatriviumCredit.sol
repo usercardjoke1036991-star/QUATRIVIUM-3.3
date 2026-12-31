@@ -6,76 +6,76 @@ import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {AggregatorV3Interface} from "./interfaces/AggregatorV3Interface.sol";
 import {LoanTierSeed} from "./libraries/LoanTierSeed.sol";
-import {Usuario} from "./libraries/Usuario.sol";
-import {QuatriviumFamaLib} from "./libraries/QuatriviumFamaLib.sol";
+import {ReferralNode} from "./libraries/ReferralNode.sol";
+import {QuatriviumFameLib} from "./libraries/QuatriviumFameLib.sol";
 
-interface ICobroCredit {
-    function siguiente(uint8 via) external returns (address);
+interface ICollectionsCredit {
+    function nextPayee(uint8 via) external returns (address);
 }
 
 /**
  * @title Quatrivium Finance (Sovereign / LUSD)
- * @notice Microcredito sin colateral en Arbitrum One con LUSD a la par, sin oráculo de precio.
- *         Tres admins votan 2 de 3 con 72 h. Solo pueden pausar préstamos nuevos.
- *         La pausa se levanta a los 7 días y luego hay 7 de descanso.
+ * @notice Collateral-free microcredit on Arbitrum One, settled in LUSD at par without a price oracle.
+ *         Three admins vote 2 of 3 with a 72 h timelock. They can only pause new loans.
+ *         A pause lifts after 7 days, followed by a 7-day cooldown.
  *
- * Escala: 1000 niveles, 1 LUSD a 1 000 000 LUSD. 1-100 en LoanTierSeed; 101-1000 en _tier.
- * Nivel 1 = 1e18. Alta: 15 LUSD (con código 10 invitador, 2 fondo, 1 fundador, 1 bienvenida,
- * 1 Reserva; sin código 12 fundador, 2 fondo, 1 Reserva). El invitador cobra al registrar.
- * El fundador cobra el 15 % del interés
- * en la misma transacción. El cobro de la fundadora (alta, interés, donaciones y Reserva) se reparte
- * en 3 billeteras por turno fijo por vía (QuatriviumCobro). El relevo de la fundadora lo votan
- * 2 de 3 admins con 72 h, igual que el resto.
- * Donar o aportar da fama visible y no canjeable. La fama canjeable sale de intereses pagados.
- * Las comisiones recorren hasta 40 generaciones.
+ * Scale: 1000 levels, 1 LUSD to 1,000,000 LUSD. Levels 1-100 in LoanTierSeed; 101-1000 in _levelTier.
+ * Level 1 = 1e18. Onboarding: 15 LUSD (with code 10 sponsor, 2 pool, 1 founder, 1 welcome,
+ * 1 Reserve; without code 12 founder, 2 pool, 1 Reserve). The sponsor is paid at registration.
+ * The founder receives 15% of the interest
+ * in the same transaction. Founder collections (onboarding, interest, donations and Reserve) are split
+ * across 3 wallets by fixed per-channel rotation (QuatriviumCollections). Founder rotation is voted by
+ * 2 of 3 admins with 72 h, like every other admin action.
+ * Donating or providing liquidity grants visible, non-redeemable fame. Redeemable fame comes from interest paid.
+ * Commissions travel up to 40 generations.
  *
- * EIP-170: ESTE archivo no puede pasar de 24576 bytes (limite de Ethereum, no nuestro).
- * El protocolo no se recorta: cada pieza nueva vive en un hermano o libreria
- * (QuatriviumLeveling, QuatriviumFamaLib, etc.), cada uno con su propio tope.
+ * EIP-170: this file must not exceed 24,576 bytes (an Ethereum limit, not ours).
+ * The protocol is not trimmed: each new piece lives in a sibling contract or library
+ * (QuatriviumLeveling, QuatriviumFameLib, etc.), each with its own limit.
  *
- * Redes y Constantes Canónicas:
+ * Canonical networks and constants:
  * - Arbitrum One (chainId: 42161):
  *   LUSD (18 dec): 0x93b346b6BC2548dA6A1E7d98E9a421B42541425b
- * - Ethereum Mainnet (chainId: 1, referencia):
+ * - Ethereum Mainnet (chainId: 1, reference):
  *   LUSD (18 dec): 0x5f98805A4E8be255a32880FDeC7F6728C6568bA0
  */
 contract QuatriviumCredit is ReentrancyGuard {
     using SafeERC20 for IERC20;
 
     uint256 public constant TIMELOCK_DELAY = 72 hours;
-    uint256 public constant PAUSA_PRESTAMOS = 7 days;
-    uint256 public constant COOLDOWN_PRESTAMO = 24 hours;
-    /// @notice Premio al liquidador: 5 % de lo que cubra el fondo de seguro.
-    uint256 public constant PREMIO_LIQUIDACION_BP = 500;
-    uint256 public constant SEQUENCER_GRACIA = 1 hours;
-    uint256 internal constant GRACIA_MORA = 30 days;
-    uint256 internal constant FAMA_POR_DIA_MORA = 10;
+    uint256 public constant LOAN_PAUSE_PERIOD = 7 days;
+    uint256 public constant LOAN_COOLDOWN = 24 hours;
+    /// @notice Liquidator reward: 5% of the amount covered by the insurance fund.
+    uint256 public constant LIQUIDATION_REWARD_BPS = 500;
+    uint256 public constant SEQUENCER_GRACE = 1 hours;
+    uint256 internal constant DEFAULT_GRACE = 30 days;
+    uint256 internal constant FAME_LOST_PER_DEFAULT_DAY = 10;
     uint256 public constant ORIGINATION_WINDOW = 1 days;
     uint256 public constant MAX_ADMINS = 3;
-    uint256 internal constant MAX_NIVEL_TOTAL = 1000;
-    /// @notice Solicitudes por nivel: 5 del nivel 1 al 500 y 3 del 501 al 1000.
-    uint256 public constant SOLICITUDES_NIVEL = 5;
-    uint256 public constant SOLICITUDES_NIVEL_ALTO = 3;
-    uint256 public constant NIVEL_CAMBIO_SOLICITUDES = 500;
-    /// @notice En el nivel 1000 el bono se repite cada 5 pagos a tiempo.
-    uint256 public constant MAX_NIVEL_REPETIR = 5;
-    /// @notice El hito 1000 se vuelve a poder cobrar cuando hitoCobrado baja a 900.
-    uint256 internal constant HITO_MAX_PASO = 100;
+    uint256 internal constant MAX_LEVEL_TOTAL = 1000;
+    /// @notice Requests per level: 5 from level 1 to 500 and 3 from 501 to 1000.
+    uint256 public constant REQUESTS_PER_LEVEL = 5;
+    uint256 public constant REQUESTS_PER_LEVEL_HIGH = 3;
+    uint256 public constant REQUEST_LEVEL_THRESHOLD = 500;
+    /// @notice At level 1000 the bonus can be claimed again every 5 on-time repayments.
+    uint256 public constant MAX_LEVEL_REPEAT_EVERY = 5;
+    /// @notice The 1000 milestone becomes claimable again once milestoneClaimed drops to 900.
+    uint256 internal constant MILESTONE_RESET_STEP = 100;
 
-    /// @notice 1 LUSD del sello de primera (reservaPrimera) que respalda el primer L1.
-    uint256 public constant BONO_ACTIVACION = 1e18;
-    uint8 internal constant MAX_LINEA = 40;
-    uint256 internal constant REPUTACION_INICIAL = 100;
-    uint256 public constant PUNTOS_POR_REFERIDO = 50;
-    uint256 public constant UMBRAL_BONO_RED = 250;
-    uint256 public constant BONO_RED_USDT = 5e17;
-    uint256 internal constant BONO_RED_PISO_CAJA_BP = 2000;
-    /// @notice Hitos 100–1000: 400 / 4k / 7k / 8.5k / 9k / 11.5k / 13.5k / 16k / 18k / 20k.
-    /// @dev 15% fundador + 15/8/6/4/2% las primeras 5 generaciones. El resto va al pool;
-    ///      generaciones 6+ toman de ese resto (0,8% y luego 0,4%) sin bajar del piso del pool.
-    uint256 internal constant POOL_RECURRENTE_BP = 5000;
+    /// @notice 1 LUSD first seal (firstSeal) backing the first level-1 loan.
+    uint256 public constant ACTIVATION_BONUS = 1e18;
+    uint8 internal constant MAX_GENERATIONS = 40;
+    uint256 internal constant INITIAL_REPUTATION = 100;
+    uint256 public constant POINTS_PER_REFERRAL = 50;
+    uint256 public constant REFERRAL_BONUS_THRESHOLD = 250;
+    uint256 public constant REFERRAL_BONUS = 5e17;
+    uint256 internal constant REFERRAL_BONUS_CASH_FLOOR_BPS = 2000;
+    /// @notice Milestones 100-1000: 400 / 4k / 7k / 8.5k / 9k / 11.5k / 13.5k / 16k / 18k / 20k.
+    /// @dev 15% founder + 15/8/6/4/2% for the first 5 generations. The rest goes to the pool;
+    ///      generations 6+ draw from that remainder (0.8%, then 0.4%) without breaching the pool floor.
+    uint256 internal constant RECURRING_POOL_BPS = 5000;
     uint256 internal constant POOL_FLOOR_BP = 4000;
-    uint256 internal constant FUNDADOR_BP = 1500;
+    uint256 internal constant FOUNDER_BPS = 1500;
     uint256 internal constant GEN1_BP = 1500;
     uint256 internal constant GEN2_BP = 800;
     uint256 internal constant GEN3_BP = 600;
@@ -84,22 +84,22 @@ contract QuatriviumCredit is ReentrancyGuard {
 
     mapping(address => IERC20) public stableTokens;
     mapping(address => bool) public supportedToken;
-    address public fundador;
-    address public fundadorPendiente;
-    uint256 public fundadorEta;
-    /// @notice Voto de relevo de la fundadora: 2 de 3 admins y 72 h, como el resto.
-    uint256 private fundadorVotoId;
-    uint256 private fundadorVotos;
-    uint256 public pausaPrestamosHasta;
-    /// @notice Hasta esta marca no se puede votar otra pausa: 7 días de pausa y 7 de descanso.
-    uint256 public pausaReposoHasta;
-    /// @notice Feed de uptime del sequencer. En Arbitrum One (42161) no puede ser cero.
-    /// @dev Ese feed solo publica cuando el sequencer cambia de estado. Una ronda vieja con
-    ///      answer 0 significa que sigue arriba, no que el dato esté muerto.
+    address public founder;
+    address public pendingFounder;
+    uint256 public founderEta;
+    /// @notice Founder rotation vote: 2 of 3 admins and 72 h, like every other admin action.
+    uint256 private founderVoteId;
+    uint256 private founderVoteCount;
+    uint256 public loansPausedUntil;
+    /// @notice No further pause may be proposed before this timestamp: 7 days paused plus 7 days cooldown.
+    uint256 public pauseCooldownUntil;
+    /// @notice Sequencer uptime feed. It cannot be the zero address on Arbitrum One (42161).
+    /// @dev The feed only publishes on state changes. A stale round with
+    ///      answer 0 means the sequencer is still up, not that the data is dead.
     AggregatorV3Interface public immutable sequencerFeed;
 
     mapping(address => bool) public admins;
-    address[] public ownerList;
+    address[] public adminList;
     uint256 public constant requiredConfirmations = 2;
     mapping(bytes4 => bool) public allowedAdminSelector;
 
@@ -116,120 +116,120 @@ contract QuatriviumCredit is ReentrancyGuard {
     mapping(uint256 => mapping(address => bool)) public confirmed;
 
     mapping(address => uint256) public totalLiquidity;
-    /// @notice 5 % de lo que entra al pool. Solo cubre el premio de un impago. Nadie lo retira.
-    mapping(address => uint256) public fondoSeguro;
-    /// @notice Hucha de premios de la clasificación. No es capital prestable ni se toca.
-    mapping(address => uint256) public huchaPremios;
-    uint256 public totalImpagoCubierto;
+    /// @notice 5% of pool inflows. It only covers the default reward. It cannot be withdrawn.
+    mapping(address => uint256) public insuranceFund;
+    /// @notice Ranking prize pool. It is neither lendable capital nor withdrawable.
+    mapping(address => uint256) public prizePool;
+    uint256 public coveredDefaultTotal;
     mapping(address => uint256) public outstandingLoans;
     mapping(address => mapping(address => uint256)) public lpShares;
     mapping(address => uint256) public totalShares;
-    /// @notice Conservado en ABI. Ya no raciona crédito; el pool (80 %) manda.
+    /// @notice Kept in the ABI. No longer caps credit; the pool (80%) governs.
     uint256 public maxOriginationsPerWindow = 10000;
     uint256 public maxUtilizationBps = 8000;
-    uint256 public constant SELLO_PRIMERA = 7 days;
-    mapping(address => uint256) public verificadoAlPool;
-    mapping(address => uint256) public reservaPrimera;
-    mapping(address => uint256) public reservaPrimeraExpira;
-    mapping(address => address) public reservaPrimeraToken;
-    mapping(address => uint256) public totalReservadoPrimera;
-    struct Level { uint256 montoPrestamo; uint256 plazo; uint256 tasaInteresBP; }
-    mapping(uint256 => Level) private _niveles;
+    uint256 public constant FIRST_SEAL = 7 days;
+    mapping(address => uint256) public verificationToPool;
+    mapping(address => uint256) public firstSeal;
+    mapping(address => uint256) public firstSealExpiry;
+    mapping(address => address) public firstSealToken;
+    mapping(address => uint256) public totalFirstSealReserved;
+    struct Level { uint256 loanAmount; uint256 term; uint256 interestRateBps; }
+    mapping(uint256 => Level) private _tiers;
 
-    struct PosicionCredito {
-        uint256 nivelActual;
-        uint256 montoActivo;
-        uint256 vencimiento;
-        bool enMora;
-        address monedaActivo;
-        uint256 tasaAplicadaBP;
+    struct Account {
+        uint256 currentLevel;
+        uint256 activePrincipal;
+        uint256 dueAt;
+        bool inDefault;
+        address activeToken;
+        uint256 appliedRateBps;
     }
-    mapping(address => PosicionCredito) public usuarios;
+    mapping(address => Account) public accounts;
 
-    /// @notice Nodo Unilevel. Registro orgánico cuelga del `fundador`.
-    mapping(address => Usuario) public redGenealogica;
-    mapping(address => uint256) public prestamosCerrados;
-    /// @notice True cuando el usuario pagó (no liquidó) un préstamo de nivel 1.
-    mapping(address => bool) public l1Pagado;
+    /// @notice Unilevel node. Organic registrations attach to the founder.
+    mapping(address => ReferralNode) public referralNodes;
+    mapping(address => uint256) public closedLoans;
+    /// @notice True once the user has repaid (not liquidated) a level-1 loan.
+    mapping(address => bool) public l1Paid;
 
-    struct PlanPago {
-        uint128 pagado;
-        uint64 venceCuota;
-        uint8 totales;
-        uint8 pagadas;
-        bool enPlazo;
+    struct RepaymentPlan {
+        uint128 paid;
+        uint64 installmentDueAt;
+        uint8 totalInstallments;
+        uint8 paidInstallments;
+        bool onTime;
     }
-    mapping(address => PlanPago) public planPago;
+    mapping(address => RepaymentPlan) public repaymentPlans;
 
-    mapping(address => bool) public humanosVerificados;
-    mapping(address => bool) public esMoroso;
-    mapping(address => uint256) internal moraDesde;
-    mapping(address => uint256) internal moraDiasCobrados;
-    mapping(address => uint256) public reputacion;
-    mapping(address => uint256) public prestamosPagadosATiempo;
-    mapping(address => uint256) public prestamosMorosos;
-    mapping(address => uint256) public penalizacionesAcumuladas;
-    /// @notice Principal que `liquidate` ya castigó y que el deudor todavía debe. Sus pagos lo devuelven al pool.
-    mapping(address => uint256) public castigado;
-    /// @notice La quita fija de reputación de esta mora ya se aplicó. Se borra al cerrar el préstamo.
-    mapping(address => bool) internal castigoReputacionHecho;
+    mapping(address => bool) public verifiedHumans;
+    mapping(address => bool) public delinquent;
+    mapping(address => uint256) internal defaultSince;
+    mapping(address => uint256) internal defaultDaysCounted;
+    mapping(address => uint256) public reputation;
+    mapping(address => uint256) public onTimeRepayments;
+    mapping(address => uint256) public lateRepayments;
+    mapping(address => uint256) public penaltiesApplied;
+    /// @notice Principal already written down by liquidate that the borrower still owes. Later repayments return it to the pool.
+    mapping(address => uint256) public reputationPunished;
+    /// @notice The fixed reputation penalty for this default was already applied. Cleared when the loan closes.
+    mapping(address => bool) internal reputationPunishmentDone;
 
-    struct ProgresoNivel {
-        uint256 nivelActual;
-        uint256 solicitudesCompletadas;
-        uint256 ultimoPrestamoTimestamp;
+    struct LevelProgress {
+        uint256 currentLevel;
+        uint256 completedRequests;
+        uint256 lastLoanAt;
     }
-    mapping(address => ProgresoNivel) public progresoUsuarios;
-    /// @notice Último hito de 100 cobrado (0, 100, 200… 1000).
-    mapping(address => uint256) public hitoCobrado;
-    /// @notice LUSD donado al fundador (no entra al pool).
-    mapping(address => uint256) public donado;
-    /// @notice Invitados directos que pagaron el alta con el código de esta cuenta.
-    mapping(address => uint32) public referidosDirectos;
-    /// @notice Principal ya pagado de todos sus préstamos. Es la métrica de la tabla Préstamos.
-    mapping(address => uint256) public pagadoTotal;
+    mapping(address => LevelProgress) public progress;
+    /// @notice Last 100-step milestone claimed (0, 100, 200... 1000).
+    mapping(address => uint256) public milestoneClaimed;
+    /// @notice LUSD donated to the founder (not part of the pool).
+    mapping(address => uint256) public donated;
+    /// @notice Direct invitees that paid onboarding with this account code.
+    mapping(address => uint32) public directReferrals;
+    /// @notice Principal repaid across all loans. This is the Loans board metric.
+    mapping(address => uint256) public totalRepaid;
 
-    uint256 public tasaBaseBP;
-    uint256 public puntoOptimoUtilBP;
-    uint256 public pendiente1BP;
-    uint256 public pendiente2BP;
-    uint256 public puntosPorPagoATiempo;
-    uint256 public penalizacionPorMora;
-    uint256 public reputacionThresholdGovernance;
+    uint256 public baseRateBps;
+    uint256 public optimalUtilBps;
+    uint256 public slope1Bps;
+    uint256 public slope2Bps;
+    uint256 public pointsPerOnTimePayment;
+    uint256 public defaultPenalty;
+    uint256 public governanceReputationThreshold;
 
-    /// @notice Hermano de fama/canje. Se crea en el constructor (no cabe en este bytecode).
-    address public immutable famaHermano;
-    /// @notice Contrato de la clasificación: puede sacar de la hucha de premios y nada más.
+    /// @notice Fame/redemption contract. Set in the constructor (does not fit in this bytecode).
+    address public immutable fameContract;
+    /// @notice Ranking contract: it can only draw from the prize pool.
     address public immutable ranking;
-    /// @notice Reparto del cobro de la fundadora en 3 billeteras por turno fijo por vía.
-    address public immutable cobro;
-    /// @notice 25 % de lo que entra al fondo se guarda en la hucha de premios.
-    uint256 public constant HUCHA_RANKING_BP = 2500;
+    /// @notice Founder collections split across 3 wallets with a fixed per-channel rotation.
+    address public immutable collections;
+    /// @notice 25% of pool inflows go to the ranking prize pool.
+    uint256 public constant PRIZE_POOL_BPS = 2500;
 
-    event HumanoVerificado(address indexed usuario);
-    event AfiliadoRegistrado(address indexed usuario, address indexed padre);
-    event ComisionGeneracional(address indexed beneficiario, address indexed deudor, uint8 generacion, uint256 monto, address indexed token);
-    event InteresRetenidoPool(address indexed token, uint256 monto);
-    event InteresDistribuido(
-        address indexed deudor,
+    event HumanVerified(address indexed user);
+    event ReferralRegistered(address indexed user, address indexed parent);
+    event GenerationalCommission(address indexed beneficiary, address indexed borrower, uint8 generation, uint256 amount, address indexed token);
+    event InterestRetained(address indexed token, uint256 amount);
+    event InterestDistributed(
+        address indexed borrower,
         address indexed token,
-        uint256 interes,
+        uint256 interest,
         uint256 comisionesRed,
-        uint256 retenidoPool,
-        bool bonoActivacion
+        uint256 retainedPool,
+        bool activationBonus
     );
-    event LiquidezAportada(address indexed proveedor, uint256 monto, address indexed token);
-    event PrestamoEmitido(address indexed usuario, uint256 monto, uint256 vencimiento, address indexed token);
-    event PrestamoPagado(address indexed usuario, uint256 montoPrincipal, uint256 fee, address indexed token);
+    event LiquidityAdded(address indexed provider, uint256 amount, address indexed token);
+    event LoanOriginated(address indexed user, uint256 amount, uint256 dueAt, address indexed token);
+    event LoanRepaid(address indexed user, uint256 principalAmount, uint256 fee, address indexed token);
     event LiquidationExecuted(address indexed liquidator, address indexed user, address indexed token, uint256 paidAmount, uint256 reward);
-    event LoanLiquidated(address indexed deudor, address indexed liquidador, address indexed token, uint256 monto);
-    event NivelActualizado(address indexed usuario, uint256 nuevoNivel);
-    event MorosityUpdated(address indexed usuario, bool esMoroso);
-    event ReputationUpdated(address indexed usuario, uint256 nuevaReputacion);
-    event PuntosRed(address indexed usuario, uint256 puntos);
-    event BonoRedPagado(address indexed usuario, uint256 umbral, uint256 monto, address indexed token);
-    event BonoHitoPagado(address indexed usuario, uint256 hito, uint256 monto, address indexed token);
-    event Donacion(address indexed usuario, uint256 monto, address indexed token);
+    event LoanLiquidated(address indexed borrower, address indexed liquidator, address indexed token, uint256 amount);
+    event LevelUpdated(address indexed user, uint256 newLevel);
+    event MorosityUpdated(address indexed user, bool delinquent);
+    event ReputationUpdated(address indexed user, uint256 newReputation);
+    event ReferralPoints(address indexed user, uint256 points);
+    event ReferralBonusPaid(address indexed user, uint256 threshold, uint256 amount, address indexed token);
+    event MilestoneBonusPaid(address indexed user, uint256 milestone, uint256 amount, address indexed token);
+    event DonationReceived(address indexed user, uint256 amount, address indexed token);
     event AdminActionProposed(uint256 indexed id, address indexed proposer, bytes4 selector, uint256 eta);
     event AdminActionConfirmed(uint256 indexed id, address indexed admin, uint256 confirms);
     event AdminActionCancelled(uint256 indexed id, address indexed admin);
@@ -237,19 +237,19 @@ contract QuatriviumCredit is ReentrancyGuard {
     event AdminAdded(address indexed admin);
     event AdminRemoved(address indexed admin);
     event OwnerTransferred(address indexed previousOwner, address indexed newOwner);
-    event FundadorUpdated(address indexed previous, address indexed next);
-    event FundadorPropuesto(address indexed next, uint256 eta);
-    event FundadorCancelado();
+    event FounderUpdated(address indexed previous, address indexed next);
+    event FounderProposed(address indexed next, uint256 eta);
+    event FounderCancelled();
 
-    error SequencerFeedRequerido();
-    error SequencerNoListo();
-    error GraciaLiquidacion();
-    error PerdidaPool();
-    error VotosInsuficientes();
-    error TasaSubio();
-    error NoEsEOA();
-    error PausaEnReposo();
-    event PrestamosPausados(uint256 hasta);
+    error SequencerFeedRequired();
+    error SequencerUnavailable();
+    error LiquidationGrace();
+    error PoolLoss();
+    error InsufficientVotes();
+    error RateExceeded();
+    error NotEOA();
+    error PauseCooldown();
+    event NewLoansPaused(uint256 until);
     event SecurityParamsUpdated(uint256 maxOriginations, uint256 maxUtilizationBps);
 
     modifier onlyAdmin() {
@@ -267,89 +267,89 @@ contract QuatriviumCredit is ReentrancyGuard {
         _;
     }
 
-    /// @dev Entrada: el que llama es el origen y no tiene código. Una delegación EIP-7702 no entra.
-    function _soloEOA() internal view {
-        if (msg.sender != tx.origin || msg.sender.code.length != 0) revert NoEsEOA();
+    /// @dev Entry points: the caller must be the transaction origin without code. EIP-7702 delegations are rejected.
+    function _onlyEOA() internal view {
+        if (msg.sender != tx.origin || msg.sender.code.length != 0) revert NotEOA();
     }
 
     constructor(
         address _usdtAddress,
         address[] memory _initialAdmins,
-        address _famaHermano,
+        address _fameContract,
         address _sequencerFeed,
         address _ranking,
-        address _cobro
+        address _collections
     ) {
-        if (block.chainid == 42161 && _sequencerFeed == address(0)) revert SequencerFeedRequerido();
+        if (block.chainid == 42161 && _sequencerFeed == address(0)) revert SequencerFeedRequired();
         require(_usdtAddress != address(0), "zero token");
-        require(_famaHermano != address(0) && _famaHermano != address(this), "fama");
-        require(_ranking != address(this) && _ranking != _famaHermano, "ranking");
-        require(_cobro != address(0), "cobro");
+        require(_fameContract != address(0) && _fameContract != address(this), "fame");
+        require(_ranking != address(this) && _ranking != _fameContract, "ranking");
+        require(_collections != address(0), "collections");
         require(_initialAdmins.length == MAX_ADMINS, "bad admins");
 
         stableTokens[_usdtAddress] = IERC20(_usdtAddress);
         supportedToken[_usdtAddress] = true;
 
-        fundador = _initialAdmins[0];
-        humanosVerificados[fundador] = true;
-        redGenealogica[fundador] = Usuario({ padre: address(0), bonoActivacionCobrado: true });
-        progresoUsuarios[fundador].nivelActual = 1;
-        reputacion[fundador] = REPUTACION_INICIAL;
-        emit HumanoVerificado(fundador);
-        emit AfiliadoRegistrado(fundador, address(0));
+        founder = _initialAdmins[0];
+        verifiedHumans[founder] = true;
+        referralNodes[founder] = ReferralNode({ parent: address(0), activationBonusClaimed: true });
+        progress[founder].currentLevel = 1;
+        reputation[founder] = INITIAL_REPUTATION;
+        emit HumanVerified(founder);
+        emit ReferralRegistered(founder, address(0));
 
         for (uint256 i = 0; i < _initialAdmins.length; i++) {
             address admin = _initialAdmins[i];
             require(admin != address(0), "zero admin");
             require(!admins[admin], "dup admin");
             admins[admin] = true;
-            ownerList.push(admin);
+            adminList.push(admin);
         }
 
-        (uint16[100] memory usd, uint16[100] memory bps, uint8[100] memory dias) = LoanTierSeed.tables();
-        for (uint256 i = 0; i < LoanTierSeed.MAX_NIVEL; i++) {
-            _niveles[i + 1] = Level({
-                montoPrestamo: uint256(usd[i]) * 1e18,
-                plazo: uint256(dias[i]) * 1 days,
-                tasaInteresBP: uint256(bps[i])
+        (uint16[100] memory usd, uint16[100] memory bps, uint8[100] memory termDays) = LoanTierSeed.tables();
+        for (uint256 i = 0; i < LoanTierSeed.MAX_LEVEL; i++) {
+            _tiers[i + 1] = Level({
+                loanAmount: uint256(usd[i]) * 1e18,
+                term: uint256(termDays[i]) * 1 days,
+                interestRateBps: uint256(bps[i])
             });
         }
-        _assertAntiSybilNivel1(_niveles[1].montoPrestamo, _niveles[1].tasaInteresBP);
+        _assertAntiSybilLevelOne(_tiers[1].loanAmount, _tiers[1].interestRateBps);
         require(
-            POOL_RECURRENTE_BP + FUNDADOR_BP + GEN1_BP + GEN2_BP + GEN3_BP + GEN4_BP + GEN5_BP == 10000,
+            RECURRING_POOL_BPS + FOUNDER_BPS + GEN1_BP + GEN2_BP + GEN3_BP + GEN4_BP + GEN5_BP == 10000,
             "bad recurrent split"
         );
 
-        tasaBaseBP = 100;
-        puntoOptimoUtilBP = 8000;
-        pendiente1BP = 400;
-        pendiente2BP = 2000;
-        puntosPorPagoATiempo = 100;
-        penalizacionPorMora = 200;
-        reputacionThresholdGovernance = 1000;
+        baseRateBps = 100;
+        optimalUtilBps = 8000;
+        slope1Bps = 400;
+        slope2Bps = 2000;
+        pointsPerOnTimePayment = 100;
+        defaultPenalty = 200;
+        governanceReputationThreshold = 1000;
 
         allowedAdminSelector[this.addAdmin.selector] = true;
         allowedAdminSelector[this.removeAdmin.selector] = true;
-        allowedAdminSelector[this.pausarPrestamosNuevos.selector] = true;
-        famaHermano = _famaHermano;
+        allowedAdminSelector[this.pauseNewLoans.selector] = true;
+        fameContract = _fameContract;
         ranking = _ranking;
-        cobro = _cobro;
+        collections = _collections;
         sequencerFeed = AggregatorV3Interface(_sequencerFeed);
     }
 
-    /// @notice Cobra por turno en QuatriviumCobro: 0 altas, 1 interés, 2 donaciones, 3 Reserva.
-    function _cobrador(uint8 via) internal returns (address) {
-        return ICobroCredit(cobro).siguiente(via);
+    /// @notice Pays by rotation in QuatriviumCollections: 0 onboarding, 1 interest, 2 donations, 3 Reserve.
+    function _payee(uint8 via) internal returns (address) {
+        return ICollectionsCredit(collections).nextPayee(via);
     }
 
-    function _requiredConfirms() internal pure returns (uint256) {
+    function _requiredConfirmations() internal pure returns (uint256) {
         return 2;
     }
 
-    function _votosVigentes(uint256 id) internal view returns (uint256 n) {
-        uint256 len = ownerList.length;
+    function _currentVotes(uint256 id) internal view returns (uint256 n) {
+        uint256 len = adminList.length;
         for (uint256 i; i < len; ++i) {
-            if (confirmed[id][ownerList[i]]) n += 1;
+            if (confirmed[id][adminList[i]]) n += 1;
         }
     }
 
@@ -357,8 +357,8 @@ contract QuatriviumCredit is ReentrancyGuard {
         require(data.length >= 4, "bad data");
         bytes4 sel = bytes4(data);
         require(allowedAdminSelector[sel], "selector not allowed");
-        if (sel == this.pausarPrestamosNuevos.selector && block.timestamp < pausaReposoHasta) {
-            revert PausaEnReposo();
+        if (sel == this.pauseNewLoans.selector && block.timestamp < pauseCooldownUntil) {
+            revert PauseCooldown();
         }
         id = ++proposalCount;
         proposals[id] = AdminProposal({
@@ -394,7 +394,7 @@ contract QuatriviumCredit is ReentrancyGuard {
         AdminProposal storage p = proposals[id];
         require(p.eta != 0 && !p.executed && !p.cancelled, "closed");
         require(block.timestamp >= p.eta, "timelock");
-        if (_votosVigentes(id) < _requiredConfirms()) revert VotosInsuficientes();
+        if (_currentVotes(id) < _requiredConfirmations()) revert InsufficientVotes();
         bytes4 sel = bytes4(p.data);
         require(allowedAdminSelector[sel], "selector not allowed");
         p.executed = true;
@@ -403,273 +403,273 @@ contract QuatriviumCredit is ReentrancyGuard {
         emit AdminActionExecuted(id, sel);
     }
 
-    function _assertAntiSybilNivel1(uint256 montoPrestamo, uint256 tasaInteresBP) internal pure {
-        uint256 interes = (montoPrestamo * tasaInteresBP) / 10000;
-        uint256 extracto = (BONO_RED_USDT * PUNTOS_POR_REFERIDO) / UMBRAL_BONO_RED;
-        require(interes > extracto, "L1 interest must exceed referral extract");
+    function _assertAntiSybilLevelOne(uint256 loanAmount, uint256 interestRateBps) internal pure {
+        uint256 interest = (loanAmount * interestRateBps) / 10000;
+        uint256 extracto = (REFERRAL_BONUS * POINTS_PER_REFERRAL) / REFERRAL_BONUS_THRESHOLD;
+        require(interest > extracto, "L1 interest must exceed referral extract");
     }
 
-    /// @notice Pausa solo préstamos nuevos. Solo el propio contrato, tras el voto 2 de 3 y 72 h.
-    ///         Se levanta sola a los 7 días. Otra votación espera otros 7 días de descanso.
-    function pausarPrestamosNuevos() external onlySelf {
-        if (block.timestamp < pausaReposoHasta) revert PausaEnReposo();
-        pausaPrestamosHasta = block.timestamp + PAUSA_PRESTAMOS;
-        pausaReposoHasta = pausaPrestamosHasta + PAUSA_PRESTAMOS;
-        emit PrestamosPausados(pausaPrestamosHasta);
+    /// @notice Pauses new loans only. Callable by the contract itself after a 2-of-3 vote and 72 h.
+    ///         It lifts by itself after 7 days. Another vote waits a further 7-day cooldown.
+    function pauseNewLoans() external onlySelf {
+        if (block.timestamp < pauseCooldownUntil) revert PauseCooldown();
+        loansPausedUntil = block.timestamp + LOAN_PAUSE_PERIOD;
+        pauseCooldownUntil = loansPausedUntil + LOAN_PAUSE_PERIOD;
+        emit NewLoansPaused(loansPausedUntil);
     }
 
-    /// @notice Propone el relevo de la fundadora. Si repite el candidato ya propuesto, cuenta como voto.
-    function proponerFundador(address next) external onlyAdmin {
-        require(next != address(0) && next != fundador, "fundador");
-        if (next != fundadorPendiente) {
-            fundadorPendiente = next;
-            fundadorEta = block.timestamp + TIMELOCK_DELAY;
-            fundadorVotoId = type(uint256).max - (++fundadorVotos);
-            emit FundadorPropuesto(next, fundadorEta);
+    /// @notice Proposes a founder rotation. Repeating the pending candidate counts as a vote.
+    function proposeFounder(address next) external onlyAdmin {
+        require(next != address(0) && next != founder, "founder");
+        if (next != pendingFounder) {
+            pendingFounder = next;
+            founderEta = block.timestamp + TIMELOCK_DELAY;
+            founderVoteId = type(uint256).max - (++founderVoteCount);
+            emit FounderProposed(next, founderEta);
         }
-        confirmed[fundadorVotoId][msg.sender] = true;
+        confirmed[founderVoteId][msg.sender] = true;
     }
 
-    function cancelarFundador() external onlyAdmin {
-        require(fundadorPendiente != address(0), "sin propuesta");
-        fundadorPendiente = address(0);
-        fundadorEta = 0;
-        emit FundadorCancelado();
+    function cancelFounder() external onlyAdmin {
+        require(pendingFounder != address(0), "no pending proposal");
+        pendingFounder = address(0);
+        founderEta = 0;
+        emit FounderCancelled();
     }
 
-    /// @notice Aplica el relevo: 2 de 3 admins y 72 h desde la propuesta.
-    function aplicarFundador() external onlyAdmin {
-        require(fundadorPendiente != address(0) && block.timestamp >= fundadorEta, "timelock");
-        require(_votosVigentes(fundadorVotoId) >= _requiredConfirms(), "votos");
-        address previous = fundador;
-        fundador = fundadorPendiente;
-        fundadorPendiente = address(0);
-        fundadorEta = 0;
-        if (!humanosVerificados[fundador]) {
-            humanosVerificados[fundador] = true;
-            redGenealogica[fundador] = Usuario({ padre: address(0), bonoActivacionCobrado: true });
-            // slither-disable-next-line incorrect-equality // cero significa que el fundador aun no tiene nivel
-            if (progresoUsuarios[fundador].nivelActual == 0) {
-                progresoUsuarios[fundador].nivelActual = 1;
+    /// @notice Applies the rotation: 2 of 3 admins and 72 h after the proposal.
+    function applyFounder() external onlyAdmin {
+        require(pendingFounder != address(0) && block.timestamp >= founderEta, "timelock");
+        require(_currentVotes(founderVoteId) >= _requiredConfirmations(), "not enough votes");
+        address previous = founder;
+        founder = pendingFounder;
+        pendingFounder = address(0);
+        founderEta = 0;
+        if (!verifiedHumans[founder]) {
+            verifiedHumans[founder] = true;
+            referralNodes[founder] = ReferralNode({ parent: address(0), activationBonusClaimed: true });
+            // A zero value means the founder has no level recorded yet.
+            if (progress[founder].currentLevel == 0) {
+                progress[founder].currentLevel = 1;
             }
-            // slither-disable-next-line incorrect-equality // cero significa que la reputacion inicial aun no se anoto
-            if (reputacion[fundador] == 0) reputacion[fundador] = REPUTACION_INICIAL;
-            emit HumanoVerificado(fundador);
-            emit AfiliadoRegistrado(fundador, address(0));
+            // A zero value means the initial reputation was not recorded yet.
+            if (reputation[founder] == 0) reputation[founder] = INITIAL_REPUTATION;
+            emit HumanVerified(founder);
+            emit ReferralRegistered(founder, address(0));
         }
-        emit FundadorUpdated(previous, fundador);
+        emit FounderUpdated(previous, founder);
     }
 
     function addAdmin(address newAdmin) external onlySelf {
         require(newAdmin != address(0), "zero admin");
         require(!admins[newAdmin], "already admin");
-        require(ownerList.length < MAX_ADMINS, "max owners reached");
+        require(adminList.length < MAX_ADMINS, "max owners reached");
         admins[newAdmin] = true;
-        ownerList.push(newAdmin);
+        adminList.push(newAdmin);
         emit AdminAdded(newAdmin);
     }
 
     function removeAdmin(address admin) external onlySelf {
         require(admins[admin], "not admin");
-        require(ownerList.length > 2, "vacante");
+        require(adminList.length > 2, "vacancy");
         admins[admin] = false;
-        for (uint256 i = 0; i < ownerList.length; i++) {
-            if (ownerList[i] == admin) {
-                ownerList[i] = ownerList[ownerList.length - 1];
-                ownerList.pop();
+        for (uint256 i = 0; i < adminList.length; i++) {
+            if (adminList[i] == admin) {
+                adminList[i] = adminList[adminList.length - 1];
+                adminList.pop();
                 break;
             }
         }
         emit AdminRemoved(admin);
     }
 
-    function registrarHumanoConPadre(address _padre) external {
-        _soloEOA();
-        require(!humanosVerificados[msg.sender], "already registered");
-        require(msg.sender != fundador, "already registered");
+    function registerWithSponsor(address _parent) external {
+        _onlyEOA();
+        require(!verifiedHumans[msg.sender], "already registered");
+        require(msg.sender != founder, "already registered");
 
-        address padre = _padre == address(0) ? fundador : _padre;
-        require(padre != msg.sender, "self referral");
-        require(humanosVerificados[padre], "padre not registered");
-        require(padre != address(this), "invalid padre");
+        address parent = _parent == address(0) ? founder : _parent;
+        require(parent != msg.sender, "self referral");
+        require(verifiedHumans[parent], "parent not registered");
+        require(parent != address(this), "invalid parent");
 
-        if (progresoUsuarios[msg.sender].nivelActual == 0) {
-            progresoUsuarios[msg.sender].nivelActual = 1;
+        if (progress[msg.sender].currentLevel == 0) {
+            progress[msg.sender].currentLevel = 1;
         }
-        if (reputacion[msg.sender] == 0) {
-            reputacion[msg.sender] = REPUTACION_INICIAL;
+        if (reputation[msg.sender] == 0) {
+            reputation[msg.sender] = INITIAL_REPUTATION;
         }
 
-        redGenealogica[msg.sender] = Usuario({ padre: padre, bonoActivacionCobrado: false });
-        humanosVerificados[msg.sender] = true;
-        referidosDirectos[padre] += 1;
-        emit HumanoVerificado(msg.sender);
-        emit AfiliadoRegistrado(msg.sender, padre);
+        referralNodes[msg.sender] = ReferralNode({ parent: parent, activationBonusClaimed: false });
+        verifiedHumans[msg.sender] = true;
+        directReferrals[parent] += 1;
+        emit HumanVerified(msg.sender);
+        emit ReferralRegistered(msg.sender, parent);
     }
 
-    function depositarLiquidez(address token, uint256 _monto) external nonReentrant onlySupportedToken(token) {
-        _soloEOA();
-        require(_monto >= 1e18, "monto>0");
+    function depositLiquidity(address token, uint256 _amount) external nonReentrant onlySupportedToken(token) {
+        _onlyEOA();
+        require(_amount >= 1e18, "amount>0");
 
-        (uint256 alPool, uint256 seguro) = QuatriviumFamaLib.partirSeguro(_monto);
+        (uint256 toPool, uint256 insurance) = QuatriviumFameLib.splitInsurance(_amount);
         uint256 shares;
         if (totalShares[token] == 0 || totalLiquidity[token] == 0) {
-            shares = alPool;
+            shares = toPool;
         } else {
-            shares = (alPool * totalShares[token]) / totalLiquidity[token];
+            shares = (toPool * totalShares[token]) / totalLiquidity[token];
         }
         if (shares > 0) {
             lpShares[msg.sender][token] += shares;
             totalShares[token] += shares;
         }
-        totalLiquidity[token] += alPool;
-        fondoSeguro[token] += seguro;
-        uint256 pts = (_monto * 100) / 1e18;
-        reputacion[msg.sender] += pts;
-        stableTokens[token].safeTransferFrom(msg.sender, address(this), _monto);
-        _tocarFama(msg.sender, pts);
-        emit LiquidezAportada(msg.sender, _monto, token);
-        emit ReputationUpdated(msg.sender, reputacion[msg.sender]);
+        totalLiquidity[token] += toPool;
+        insuranceFund[token] += insurance;
+        uint256 pts = (_amount * 100) / 1e18;
+        reputation[msg.sender] += pts;
+        stableTokens[token].safeTransferFrom(msg.sender, address(this), _amount);
+        _addFame(msg.sender, pts);
+        emit LiquidityAdded(msg.sender, _amount, token);
+        emit ReputationUpdated(msg.sender, reputation[msg.sender]);
     }
 
-    function solicitarPrestamo(address token, uint256 nivel) external {
-        _soloEOA();
-        _pedir(token, nivel, type(uint256).max);
+    function requestLoan(address token, uint256 level) external {
+        _onlyEOA();
+        _borrow(token, level, type(uint256).max);
     }
 
-    /// @notice Revierte si la tasa del momento supera la que el usuario aceptó.
-    function solicitarPrestamoConTope(address token, uint256 nivel, uint256 tasaMaximaBP) external {
-        _soloEOA();
-        _pedir(token, nivel, tasaMaximaBP);
+    /// @notice Reverts if the current rate exceeds the rate accepted by the user.
+    function requestLoanWithCap(address token, uint256 level, uint256 maxRateBps) external {
+        _onlyEOA();
+        _borrow(token, level, maxRateBps);
     }
 
-    function _pedir(address token, uint256 nivel, uint256 tasaMaximaBP) internal nonReentrant onlySupportedToken(token) {
-        require(block.timestamp >= pausaPrestamosHasta, "prestamos pausados");
-        QuatriviumFamaLib.requireAltaPagada(famaHermano, msg.sender);
-        require(humanosVerificados[msg.sender], "not verified");
-        require(!_inhabilitado(msg.sender), "usuario moroso");
-        require(usuarios[msg.sender].montoActivo == 0, "loan already active");
+    function _borrow(address token, uint256 level, uint256 maxRateBps) internal nonReentrant onlySupportedToken(token) {
+        require(block.timestamp >= loansPausedUntil, "loans paused");
+        QuatriviumFameLib.requireOnboardingPaid(fameContract, msg.sender);
+        require(verifiedHumans[msg.sender], "not verified");
+        require(!_isBlocked(msg.sender), "user delinquentNow");
+        require(accounts[msg.sender].activePrincipal == 0, "loan already active");
 
-        ProgresoNivel storage progreso = progresoUsuarios[msg.sender];
-        if (progreso.nivelActual == 0) {
-            progreso.nivelActual = 1;
+        LevelProgress storage progressNow = progress[msg.sender];
+        if (progressNow.currentLevel == 0) {
+            progressNow.currentLevel = 1;
         }
-        uint256 desbloqueado = progreso.nivelActual;
-        uint256 pedido = nivel == 0 ? desbloqueado : nivel;
-        require(pedido >= 1 && pedido <= desbloqueado && pedido <= MAX_NIVEL_TOTAL, "nivel locked");
+        uint256 desbloqueado = progressNow.currentLevel;
+        uint256 requested = level == 0 ? desbloqueado : level;
+        require(requested >= 1 && requested <= desbloqueado && requested <= MAX_LEVEL_TOTAL, "level locked");
         require(
-            block.timestamp >= progreso.ultimoPrestamoTimestamp + COOLDOWN_PRESTAMO,
+            block.timestamp >= progressNow.lastLoanAt + LOAN_COOLDOWN,
             "cooldown 24h"
         );
 
-        Level memory L = _tier(pedido);
-        require(L.montoPrestamo > 0, "tier not set");
-        QuatriviumFamaLib.liberarSelloSiExpiro(
-            reservaPrimera,
-            reservaPrimeraExpira,
-            reservaPrimeraToken,
-            totalReservadoPrimera,
+        Level memory L = _levelTier(requested);
+        require(L.loanAmount > 0, "tier not set");
+        QuatriviumFameLib.releaseSealIfExpired(
+            firstSeal,
+            firstSealExpiry,
+            firstSealToken,
+            totalFirstSealReserved,
             token,
             msg.sender
         );
-        bool sello = QuatriviumFamaLib.usaSelloPrimera(
-            reservaPrimera[msg.sender],
-            reservaPrimeraExpira[msg.sender],
+        bool seal = QuatriviumFameLib.usesFirstSeal(
+            firstSeal[msg.sender],
+            firstSealExpiry[msg.sender],
             block.timestamp,
-            L.montoPrestamo,
-            pedido,
-            progreso.ultimoPrestamoTimestamp == 0
-        ) && reservaPrimeraToken[msg.sender] == token;
-        if (sello) {
-            QuatriviumFamaLib.consumirSello(
-                reservaPrimera,
-                reservaPrimeraExpira,
-                reservaPrimeraToken,
-                totalReservadoPrimera,
+            L.loanAmount,
+            requested,
+            progressNow.lastLoanAt == 0
+        ) && firstSealToken[msg.sender] == token;
+        if (seal) {
+            QuatriviumFameLib.consumeSeal(
+                firstSeal,
+                firstSealExpiry,
+                firstSealToken,
+                totalFirstSealReserved,
                 token,
                 msg.sender
             );
         } else {
-            uint256 reservado = totalReservadoPrimera[token];
-            uint256 base = QuatriviumFamaLib.liqGeneral(totalLiquidity[token], reservado);
-            uint256 cajaVista = base > outstandingLoans[token] ? base - outstandingLoans[token] : 0;
-            QuatriviumFamaLib.requireAcceso(
+            uint256 reservedAmount = totalFirstSealReserved[token];
+            uint256 base = QuatriviumFameLib.generalLiquidity(totalLiquidity[token], reservedAmount);
+            uint256 cashView = base > outstandingLoans[token] ? base - outstandingLoans[token] : 0;
+            QuatriviumFameLib.requireAccess(
                 totalLiquidity[token],
-                reservado,
+                reservedAmount,
                 outstandingLoans[token],
-                L.montoPrestamo,
+                L.loanAmount,
                 maxUtilizationBps,
-                QuatriviumFamaLib.esCarrilChico(cajaVista, L.montoPrestamo)
+                QuatriviumFameLib.isSmallTier(cashView, L.loanAmount)
             );
         }
-        require(stableTokens[token].balanceOf(address(this)) >= L.montoPrestamo, "insufficient liquidity");
+        require(stableTokens[token].balanceOf(address(this)) >= L.loanAmount, "insufficient liquidity");
 
-        progreso.ultimoPrestamoTimestamp = block.timestamp;
-        usuarios[msg.sender].nivelActual = pedido;
-        usuarios[msg.sender].montoActivo = L.montoPrestamo;
-        usuarios[msg.sender].vencimiento = block.timestamp + L.plazo;
-        usuarios[msg.sender].enMora = false;
-        usuarios[msg.sender].monedaActivo = token;
-        uint256 tasaCurva = obtenerTasaInteresActual(token);
-        uint256 tasaPiso = L.tasaInteresBP;
-        usuarios[msg.sender].tasaAplicadaBP = tasaCurva > tasaPiso ? tasaCurva : tasaPiso;
-        if (usuarios[msg.sender].tasaAplicadaBP > tasaMaximaBP) revert TasaSubio();
+        progressNow.lastLoanAt = block.timestamp;
+        accounts[msg.sender].currentLevel = requested;
+        accounts[msg.sender].activePrincipal = L.loanAmount;
+        accounts[msg.sender].dueAt = block.timestamp + L.term;
+        accounts[msg.sender].inDefault = false;
+        accounts[msg.sender].activeToken = token;
+        uint256 rateCurve = currentInterestRate(token);
+        uint256 floorRate = L.interestRateBps;
+        accounts[msg.sender].appliedRateBps = rateCurve > floorRate ? rateCurve : floorRate;
+        if (accounts[msg.sender].appliedRateBps > maxRateBps) revert RateExceeded();
 
-        outstandingLoans[token] += L.montoPrestamo;
-        uint256 m = L.montoPrestamo;
+        outstandingLoans[token] += L.loanAmount;
+        uint256 m = L.loanAmount;
         uint8 n = m >= 100000e18 ? 12 : m >= 25000e18 ? 6 : m >= 60e18 ? 3 : m >= 50e18 ? 2 : 1;
-        planPago[msg.sender] = PlanPago({
-            pagado: 0,
-            venceCuota: uint64(n <= 1 ? block.timestamp + L.plazo : block.timestamp + (L.plazo / n)),
-            totales: n,
-            pagadas: 0,
-            enPlazo: true
+        repaymentPlans[msg.sender] = RepaymentPlan({
+            paid: 0,
+            installmentDueAt: uint64(n <= 1 ? block.timestamp + L.term : block.timestamp + (L.term / n)),
+            totalInstallments: n,
+            paidInstallments: 0,
+            onTime: true
         });
-        stableTokens[token].safeTransfer(msg.sender, L.montoPrestamo);
-        emit PrestamoEmitido(msg.sender, L.montoPrestamo, usuarios[msg.sender].vencimiento, token);
+        stableTokens[token].safeTransfer(msg.sender, L.loanAmount);
+        emit LoanOriginated(msg.sender, L.loanAmount, accounts[msg.sender].dueAt, token);
     }
 
-    function _tier(uint256 id) internal view returns (Level memory L) {
-        if (id <= LoanTierSeed.MAX_NIVEL) return _niveles[id];
-        if (id > MAX_NIVEL_TOTAL) return L;
-        uint256 t = id - LoanTierSeed.MAX_NIVEL;
-        L.montoPrestamo = (10000 + 1100 * t) * 1e18;
-        L.plazo = (90 + t / 10) * 1 days;
-        L.tasaInteresBP = 800 - (t > 394 ? 394 : t);
+    function _levelTier(uint256 id) internal view returns (Level memory L) {
+        if (id <= LoanTierSeed.MAX_LEVEL) return _tiers[id];
+        if (id > MAX_LEVEL_TOTAL) return L;
+        uint256 t = id - LoanTierSeed.MAX_LEVEL;
+        L.loanAmount = (10000 + 1100 * t) * 1e18;
+        L.term = (90 + t / 10) * 1 days;
+        L.interestRateBps = 800 - (t > 394 ? 394 : t);
     }
 
-    function _montoCuota(
+    function _installmentAmount(
         uint256 totalDue,
-        uint256 pagado,
-        uint8 totales,
-        uint8 pagadas
+        uint256 paid,
+        uint8 totalInstallments,
+        uint8 paidInstallments
     ) internal pure returns (uint256) {
-        if (totalDue <= pagado) return 0;
-        uint256 restante = totalDue - pagado;
-        uint8 left = totales > pagadas ? totales - pagadas : 1;
-        if (left <= 1) return restante;
-        return restante / left;
+        if (totalDue <= paid) return 0;
+        uint256 remainingAmount = totalDue - paid;
+        uint8 left = totalInstallments > paidInstallments ? totalInstallments - paidInstallments : 1;
+        if (left <= 1) return remainingAmount;
+        return remainingAmount / left;
     }
 
 
-    function _deudaActual(address usuario) internal view returns (uint256 principal, uint256 interes, uint256 total, address token) {
-        principal = usuarios[usuario].montoActivo;
-        token = usuarios[usuario].monedaActivo;
-        uint256 tasaBP = usuarios[usuario].tasaAplicadaBP;
-        if (tasaBP == 0 && principal > 0) {
-            uint256 nivel = usuarios[usuario].nivelActual;
-            if (nivel == 0) nivel = 1;
-            tasaBP = _tier(nivel).tasaInteresBP;
+    function _currentDebt(address user) internal view returns (uint256 principal, uint256 interest, uint256 total, address token) {
+        principal = accounts[user].activePrincipal;
+        token = accounts[user].activeToken;
+        uint256 rateBps = accounts[user].appliedRateBps;
+        if (rateBps == 0 && principal > 0) {
+            uint256 level = accounts[user].currentLevel;
+            if (level == 0) level = 1;
+            rateBps = _levelTier(level).interestRateBps;
         }
-        interes = (principal * tasaBP) / 10000;
-        total = principal + interes;
+        interest = (principal * rateBps) / 10000;
+        total = principal + interest;
     }
 
-    function obtenerDeuda(address usuario) external view returns (uint256 principal, uint256 interes, uint256 total, address token) {
-        return _deudaActual(usuario);
+    function outstandingDebt(address user) external view returns (uint256 principal, uint256 interest, uint256 total, address token) {
+        return _currentDebt(user);
     }
 
-    function _reducirOutstanding(address token, uint256 amount) internal {
+    function _reduceOutstanding(address token, uint256 amount) internal {
         if (outstandingLoans[token] <= amount) {
             outstandingLoans[token] = 0;
         } else {
@@ -677,273 +677,273 @@ contract QuatriviumCredit is ReentrancyGuard {
         }
     }
 
-    function _subirNivelSiATiempo(address deudor, bool enPlazo) internal {
+    function _advanceLevelIfOnTime(address borrower, bool onTime) internal {
         if (
-            !enPlazo
-            || usuarios[deudor].vencimiento == 0
-            || block.timestamp > usuarios[deudor].vencimiento
+            !onTime
+            || accounts[borrower].dueAt == 0
+            || block.timestamp > accounts[borrower].dueAt
         ) {
             return;
         }
-        reputacion[deudor] += puntosPorPagoATiempo;
-        prestamosPagadosATiempo[deudor] += 1;
-        emit ReputationUpdated(deudor, reputacion[deudor]);
-        ProgresoNivel storage progresoPago = progresoUsuarios[deudor];
-        uint256 unlocked = progresoPago.nivelActual == 0 ? 1 : progresoPago.nivelActual;
-        if (usuarios[deudor].montoActivo != _tier(unlocked).montoPrestamo) {
+        reputation[borrower] += pointsPerOnTimePayment;
+        onTimeRepayments[borrower] += 1;
+        emit ReputationUpdated(borrower, reputation[borrower]);
+        LevelProgress storage paymentProgress = progress[borrower];
+        uint256 unlocked = paymentProgress.currentLevel == 0 ? 1 : paymentProgress.currentLevel;
+        if (accounts[borrower].activePrincipal != _levelTier(unlocked).loanAmount) {
             return;
         }
-        progresoPago.solicitudesCompletadas++;
-        if (unlocked >= MAX_NIVEL_TOTAL) {
+        paymentProgress.completedRequests++;
+        if (unlocked >= MAX_LEVEL_TOTAL) {
             if (
-                progresoPago.solicitudesCompletadas % MAX_NIVEL_REPETIR == 0
-                    && hitoCobrado[deudor] >= MAX_NIVEL_TOTAL
+                paymentProgress.completedRequests % MAX_LEVEL_REPEAT_EVERY == 0
+                    && milestoneClaimed[borrower] >= MAX_LEVEL_TOTAL
             ) {
-                hitoCobrado[deudor] = MAX_NIVEL_TOTAL - HITO_MAX_PASO;
+                milestoneClaimed[borrower] = MAX_LEVEL_TOTAL - MILESTONE_RESET_STEP;
             }
             return;
         }
-        uint256 solicitudesRequeridas =
-            unlocked <= NIVEL_CAMBIO_SOLICITUDES ? SOLICITUDES_NIVEL : SOLICITUDES_NIVEL_ALTO;
-        if (progresoPago.solicitudesCompletadas >= solicitudesRequeridas) {
-            progresoPago.solicitudesCompletadas = 0;
-            progresoPago.nivelActual++;
-            emit NivelActualizado(deudor, progresoPago.nivelActual);
+        uint256 requiredRequests =
+            unlocked <= REQUEST_LEVEL_THRESHOLD ? REQUESTS_PER_LEVEL : REQUESTS_PER_LEVEL_HIGH;
+        if (paymentProgress.completedRequests >= requiredRequests) {
+            paymentProgress.completedRequests = 0;
+            paymentProgress.currentLevel++;
+            emit LevelUpdated(borrower, paymentProgress.currentLevel);
         }
     }
 
-    function _limpiarPrestamo(address deudor) internal {
-        uint256 nivel = usuarios[deudor].nivelActual;
-        if (nivel == 1) l1Pagado[deudor] = true;
-        usuarios[deudor].montoActivo = 0;
-        usuarios[deudor].vencimiento = 0;
-        usuarios[deudor].enMora = false;
-        usuarios[deudor].monedaActivo = address(0);
-        usuarios[deudor].tasaAplicadaBP = 0;
-        delete planPago[deudor];
-        delete moraDesde[deudor];
-        castigoReputacionHecho[deudor] = false;
-        progresoUsuarios[deudor].ultimoPrestamoTimestamp = block.timestamp;
-        prestamosCerrados[deudor] += 1;
-        if (esMoroso[deudor]) {
-            esMoroso[deudor] = false;
-            emit MorosityUpdated(deudor, false);
+    function _clearLoan(address borrower) internal {
+        uint256 level = accounts[borrower].currentLevel;
+        if (level == 1) l1Paid[borrower] = true;
+        accounts[borrower].activePrincipal = 0;
+        accounts[borrower].dueAt = 0;
+        accounts[borrower].inDefault = false;
+        accounts[borrower].activeToken = address(0);
+        accounts[borrower].appliedRateBps = 0;
+        delete repaymentPlans[borrower];
+        delete defaultSince[borrower];
+        reputationPunishmentDone[borrower] = false;
+        progress[borrower].lastLoanAt = block.timestamp;
+        closedLoans[borrower] += 1;
+        if (delinquent[borrower]) {
+            delinquent[borrower] = false;
+            emit MorosityUpdated(borrower, false);
         }
     }
 
-    function _repartirPago(address deudor, address token, uint256 interesParte) internal returns (uint256 comisionesRed) {
-        uint256 nivelPrestamo = usuarios[deudor].nivelActual;
-        if (nivelPrestamo == 0) nivelPrestamo = 1;
-        uint256 retenidoPool;
-        bool usoBonoA;
-        (comisionesRed, retenidoPool, usoBonoA) = QuatriviumFamaLib.dispersarInteres(
-            redGenealogica,
-            reputacion,
+    function _distributePayment(address borrower, address token, uint256 interestPart) internal returns (uint256 comisionesRed) {
+        uint256 loanLevel = accounts[borrower].currentLevel;
+        if (loanLevel == 0) loanLevel = 1;
+        uint256 retainedPool;
+        bool usedBonusA;
+        (comisionesRed, retainedPool, usedBonusA) = QuatriviumFameLib.distributeInterest(
+            referralNodes,
+            reputation,
             totalLiquidity,
             outstandingLoans,
             stableTokens[token],
             token,
-            deudor,
-            _cobrador(1),
-            interesParte,
-            nivelPrestamo,
-            prestamosCerrados[deudor],
-            famaHermano
+            borrower,
+            _payee(1),
+            interestPart,
+            loanLevel,
+            closedLoans[borrower],
+            fameContract
         );
-        QuatriviumFamaLib.apartarSeguro(totalLiquidity, fondoSeguro, token, retenidoPool);
-        _huchaRanking(token, retenidoPool);
-        emit InteresDistribuido(deudor, token, interesParte, comisionesRed, retenidoPool, usoBonoA);
+        QuatriviumFameLib.reserveInsurance(totalLiquidity, insuranceFund, token, retainedPool);
+        _fundPrizePool(token, retainedPool);
+        emit InterestDistributed(borrower, token, interestPart, comisionesRed, retainedPool, usedBonusA);
     }
 
-    /// @notice 25 % de lo que entra al fondo se aparta en la hucha de premios del ranking.
-    /// @dev Sale de la liquidez contable, así que no se puede prestar ni retirar.
-    function _huchaRanking(address token, uint256 entradoPool) internal {
-        if (ranking == address(0) || entradoPool == 0) return;
-        // Mismo 5 % del seguro que QuatriviumFamaLib.partirSeguro; lo que queda es el neto.
-        uint256 neto = entradoPool - (entradoPool * 500) / 10000;
-        uint256 parte = (neto * HUCHA_RANKING_BP) / 10000;
-        if (parte == 0 || totalLiquidity[token] < parte) return;
-        totalLiquidity[token] -= parte;
-        huchaPremios[token] += parte;
+    /// @notice 25% of pool inflows are set aside in the ranking prize pool.
+    /// @dev Taken from accounted liquidity, so it can be neither lent nor withdrawn.
+    function _fundPrizePool(address token, uint256 enteredPool) internal {
+        if (ranking == address(0) || enteredPool == 0) return;
+        // Same 5% insurance split as QuatriviumFameLib.splitInsurance; the remainder is net.
+        uint256 net = enteredPool - (enteredPool * 500) / 10000;
+        uint256 share = (net * PRIZE_POOL_BPS) / 10000;
+        if (share == 0 || totalLiquidity[token] < share) return;
+        totalLiquidity[token] -= share;
+        prizePool[token] += share;
     }
 
-    function pagarPrestamo(address token, uint256 monto) external nonReentrant onlySupportedToken(token) {
-        require(monto > 0, "monto>0");
-        require(usuarios[msg.sender].montoActivo > 0, "no active loan");
-        require(usuarios[msg.sender].monedaActivo == token, "token mismatch");
-        _pagarComo(msg.sender, token, monto);
+    function repayLoan(address token, uint256 amount) external nonReentrant onlySupportedToken(token) {
+        require(amount > 0, "amount>0");
+        require(accounts[msg.sender].activePrincipal > 0, "no active loan");
+        require(accounts[msg.sender].activeToken == token, "token mismatch");
+        _repayFor(msg.sender, token, amount);
     }
 
-    function _pagarComo(address deudor, address token, uint256 monto) internal {
-        // La marca (y moraDesde) va antes de la quita diaria. Si no, un pago
-        // posterior a la gracia sin marca previa se salta los 10 puntos por día.
-        _aplicarMoraSiVencido(deudor);
-        _aplicarPenalizacionDiaria(deudor);
-        (uint256 principalDue, uint256 interesDue, uint256 totalDue, ) = _deudaActual(deudor);
-        PlanPago storage plan = planPago[deudor];
-        require(totalDue > plan.pagado, "already paid");
-        uint8 totales = plan.totales == 0 ? 1 : plan.totales;
-        uint256 cuota = _montoCuota(totalDue, plan.pagado, totales, plan.pagadas);
-        require(monto >= cuota, "insufficient amount");
+    function _repayFor(address borrower, address token, uint256 amount) internal {
+        // The default marker (and defaultSince) is set before the daily penalty. Otherwise a repayment
+        // after the grace period without a prior mark would skip the 10 points per day.
+        _applyDefaultIfOverdue(borrower);
+        _applyDailyPenalty(borrower);
+        (uint256 principalDue, uint256 interestDue, uint256 totalDue, ) = _currentDebt(borrower);
+        RepaymentPlan storage plan = repaymentPlans[borrower];
+        require(totalDue > plan.paid, "already paid");
+        uint8 totalInstallments = plan.totalInstallments == 0 ? 1 : plan.totalInstallments;
+        uint256 cuota = _installmentAmount(totalDue, plan.paid, totalInstallments, plan.paidInstallments);
+        require(amount >= cuota, "insufficient amount");
 
-        uint256 pagadoAntes = plan.pagado;
-        uint256 restante = totalDue - pagadoAntes;
-        uint256 pago = monto < restante ? monto : restante;
-        if (_estaVencido(deudor)) {
-            plan.enPlazo = false;
-            // La quita fija ya salió en _aplicarPenalizacionDiaria si pasó la gracia.
-            // castigoReputacionHecho impide contarla otra vez.
-            _aplicarCastigoReputacionMora(deudor);
+        uint256 paidBefore = plan.paid;
+        uint256 remainingAmount = totalDue - paidBefore;
+        uint256 payment = amount < remainingAmount ? amount : remainingAmount;
+        if (_isOverdue(borrower)) {
+            plan.onTime = false;
+            // The fixed penalty was already applied in _applyDailyPenalty if grace had elapsed.
+            // reputationPunishmentDone prevents counting it twice.
+            _applyDefaultReputationPenalty(borrower);
         }
 
-        stableTokens[token].safeTransferFrom(deudor, address(this), pago);
-        uint256 interesYa = (interesDue * pagadoAntes) / totalDue;
-        uint256 interesParte = pago == restante
-            ? interesDue - interesYa
-            : (interesDue * (pagadoAntes + pago)) / totalDue - interesYa;
-        if (interesParte > pago) interesParte = pago;
-        uint256 principalParte = pago - interesParte;
-        pagadoTotal[deudor] += principalParte;
-        uint256 enCastigo = castigado[deudor];
-        if (enCastigo > 0) {
-            uint256 vuelve = principalParte < enCastigo ? principalParte : enCastigo;
-            castigado[deudor] = enCastigo - vuelve;
-            totalLiquidity[token] += vuelve;
-            principalParte -= vuelve;
+        stableTokens[token].safeTransferFrom(borrower, address(this), payment);
+        uint256 interestAlready = (interestDue * paidBefore) / totalDue;
+        uint256 interestPart = payment == remainingAmount
+            ? interestDue - interestAlready
+            : (interestDue * (paidBefore + payment)) / totalDue - interestAlready;
+        if (interestPart > payment) interestPart = payment;
+        uint256 principalParte = payment - interestPart;
+        totalRepaid[borrower] += principalParte;
+        uint256 punishedNow = reputationPunished[borrower];
+        if (punishedNow > 0) {
+            uint256 returnsToPool = principalParte < punishedNow ? principalParte : punishedNow;
+            reputationPunished[borrower] = punishedNow - returnsToPool;
+            totalLiquidity[token] += returnsToPool;
+            principalParte -= returnsToPool;
         }
-        _reducirOutstanding(token, principalParte);
-        // slither-disable-next-line reentrancy-no-eth // pagarPrestamo ya sostiene nonReentrant durante estas llamadas
-        uint256 comisionesRed = _repartirPago(deudor, token, interesParte);
+        _reduceOutstanding(token, principalParte);
+        // repayLoan already holds nonReentrant during these calls.
+        uint256 comisionesRed = _distributePayment(borrower, token, interestPart);
 
-        plan.pagado = uint128(pagadoAntes + pago);
-        if (uint256(plan.pagado) < totalDue) {
-            plan.pagadas += 1;
-            uint256 vence = usuarios[deudor].vencimiento;
-            uint256 left = totales > plan.pagadas ? totales - plan.pagadas : 1;
-            plan.venceCuota = uint64(vence > block.timestamp ? block.timestamp + ((vence - block.timestamp) / left) : vence);
+        plan.paid = uint128(paidBefore + payment);
+        if (uint256(plan.paid) < totalDue) {
+            plan.paidInstallments += 1;
+            uint256 due = accounts[borrower].dueAt;
+            uint256 left = totalInstallments > plan.paidInstallments ? totalInstallments - plan.paidInstallments : 1;
+            plan.installmentDueAt = uint64(due > block.timestamp ? block.timestamp + ((due - block.timestamp) / left) : due);
             return;
         }
 
-        bool enPlazo = plan.enPlazo;
-        _subirNivelSiATiempo(deudor, enPlazo);
-        _limpiarPrestamo(deudor);
-        emit PrestamoPagado(deudor, principalDue, comisionesRed, token);
+        bool onTime = plan.onTime;
+        _advanceLevelIfOnTime(borrower, onTime);
+        _clearLoan(borrower);
+        emit LoanRepaid(borrower, principalDue, comisionesRed, token);
     }
 
-    function _inhabilitado(address usuario) internal view returns (bool) {
-        return esMoroso[usuario] || _estaVencido(usuario);
+    function _isBlocked(address user) internal view returns (bool) {
+        return delinquent[user] || _isOverdue(user);
     }
 
-    /// @notice Tras el mes de gracia las comisiones y bonos del usuario van al pool.
-    function dispersionCongelada(address usuario) public view returns (bool) {
-        if (usuario == fundador) return false;
-        uint256 vence = usuarios[usuario].vencimiento;
-        return vence != 0 && block.timestamp > vence + GRACIA_MORA;
+    /// @notice After the grace month, the user commissions and bonuses go to the pool.
+    function isDistributionFrozen(address user) public view returns (bool) {
+        if (user == founder) return false;
+        uint256 due = accounts[user].dueAt;
+        return due != 0 && block.timestamp > due + DEFAULT_GRACE;
     }
 
-    function _cajaLibre(address token) internal view returns (uint256) {
+    function _freeCash(address token) internal view returns (uint256) {
         uint256 liq = totalLiquidity[token];
         uint256 out = outstandingLoans[token];
         return liq > out ? liq - out : 0;
     }
 
-    function _tocarFama(address who, uint256 pts) internal {
-        QuatriviumFamaLib.tocar(famaHermano, who, pts);
+    function _addFame(address who, uint256 pts) internal {
+        QuatriviumFameLib.addFame(fameContract, who, pts);
     }
 
-    function obtenerRedReputacion(address usuario) external view returns (
-        uint256 puntos,
-        uint256 bonosCobrados,
-        uint256 umbral,
+    function referralReputation(address user) external view returns (
+        uint256 points,
+        uint256 bonusesClaimed,
+        uint256 threshold,
         uint256 bono,
-        uint256 puntosPorReferido
+        uint256 pointsPerReferral
     ) {
-        (bool ok, bytes memory raw) = famaHermano.staticcall(
-            abi.encodeWithSelector(bytes4(keccak256("famaRedEstado(address)")), usuario)
+        (bool ok, bytes memory raw) = fameContract.staticcall(
+            abi.encodeWithSelector(bytes4(keccak256("networkFameState(address)")), user)
         );
-        if (ok && raw.length >= 64) (puntos, bonosCobrados) = abi.decode(raw, (uint256, uint256));
-        umbral = UMBRAL_BONO_RED;
-        bono = BONO_RED_USDT;
-        puntosPorReferido = PUNTOS_POR_REFERIDO;
+        if (ok && raw.length >= 64) (points, bonusesClaimed) = abi.decode(raw, (uint256, uint256));
+        threshold = REFERRAL_BONUS_THRESHOLD;
+        bono = REFERRAL_BONUS;
+        pointsPerReferral = POINTS_PER_REFERRAL;
     }
 
-    function valorLp(address user, address token) public view returns (uint256) {
+    function lpValue(address user, address token) public view returns (uint256) {
         if (totalShares[token] == 0) return 0;
         return (lpShares[user][token] * totalLiquidity[token]) / totalShares[token];
     }
 
-    function _ajustarLiquidezPorInteres(address token, uint256 interes, uint256 fee) internal {
-        if (interes >= fee) {
-            totalLiquidity[token] += (interes - fee);
+    function _adjustLiquidityForInterest(address token, uint256 interest, uint256 fee) internal {
+        if (interest >= fee) {
+            totalLiquidity[token] += (interest - fee);
         } else {
-            uint256 dip = fee - interes;
+            uint256 dip = fee - interest;
             require(totalLiquidity[token] >= dip, "fee exceeds pool");
             totalLiquidity[token] -= dip;
         }
     }
 
-    /// @notice El pool es de préstamo, no un LP redimible. La UI y el contrato coinciden.
-    function retirarLiquidez(address, uint256) external pure {
+    /// @notice The pool is for lending, not a redeemable LP. The UI and the contract agree.
+    function withdrawLiquidity(address, uint256) external pure {
         revert("pool locked");
     }
 
-    function _estaVencido(address usuario) internal view returns (bool) {
-        if (usuarios[usuario].montoActivo == 0) return false;
-        uint256 vence = usuarios[usuario].vencimiento;
-        return vence > 0 && block.timestamp > vence;
+    function _isOverdue(address user) internal view returns (bool) {
+        if (accounts[user].activePrincipal == 0) return false;
+        uint256 due = accounts[user].dueAt;
+        return due > 0 && block.timestamp > due;
     }
 
-    function _aplicarPenalizacionDiaria(address usuario) internal {
-        uint256 desde = moraDesde[usuario];
-        if (!esMoroso[usuario] || desde < 1 || block.timestamp <= desde + GRACIA_MORA) return;
-        _aplicarCastigoReputacionMora(usuario);
-        uint256 dias = (block.timestamp - desde - GRACIA_MORA) / 1 days;
-        uint256 ya = moraDiasCobrados[usuario];
-        if (dias <= ya) return;
-        uint256 nivel = progresoUsuarios[usuario].nivelActual;
-        if (nivel < 1) nivel = 1;
-        uint256 quita = (dias - ya) * FAMA_POR_DIA_MORA * nivel;
-        reputacion[usuario] = reputacion[usuario] > quita ? reputacion[usuario] - quita : 0;
-        moraDiasCobrados[usuario] = dias;
-        penalizacionesAcumuladas[usuario] += quita;
-        emit ReputationUpdated(usuario, reputacion[usuario]);
+    function _applyDailyPenalty(address user) internal {
+        uint256 since = defaultSince[user];
+        if (!delinquent[user] || since < 1 || block.timestamp <= since + DEFAULT_GRACE) return;
+        _applyDefaultReputationPenalty(user);
+        uint256 elapsedDays = (block.timestamp - since - DEFAULT_GRACE) / 1 days;
+        uint256 already = defaultDaysCounted[user];
+        if (elapsedDays <= already) return;
+        uint256 level = progress[user].currentLevel;
+        if (level < 1) level = 1;
+        uint256 penalty = (elapsedDays - already) * FAME_LOST_PER_DEFAULT_DAY * level;
+        reputation[user] = reputation[user] > penalty ? reputation[user] - penalty : 0;
+        defaultDaysCounted[user] = elapsedDays;
+        penaltiesApplied[user] += penalty;
+        emit ReputationUpdated(user, reputation[user]);
     }
 
-    function _aplicarMoraSiVencido(address usuario) internal {
-        if (!_estaVencido(usuario) || esMoroso[usuario]) return;
-        esMoroso[usuario] = true;
-        usuarios[usuario].enMora = true;
-        moraDesde[usuario] = usuarios[usuario].vencimiento;
-        moraDiasCobrados[usuario] = 0;
-        prestamosMorosos[usuario] += 1;
-        emit MorosityUpdated(usuario, true);
+    function _applyDefaultIfOverdue(address user) internal {
+        if (!_isOverdue(user) || delinquent[user]) return;
+        delinquent[user] = true;
+        accounts[user].inDefault = true;
+        defaultSince[user] = accounts[user].dueAt;
+        defaultDaysCounted[user] = 0;
+        lateRepayments[user] += 1;
+        emit MorosityUpdated(user, true);
     }
 
-    /// @dev La quita fija espera a GRACIA_MORA desde el vencimiento. Una vez por mora.
-    ///      Pagar la deuda entera antes de ese plazo borra la marca y no llega a aplicarse.
-    function _aplicarCastigoReputacionMora(address usuario) internal {
-        if (castigoReputacionHecho[usuario] || !esMoroso[usuario]) return;
-        uint256 desde = moraDesde[usuario];
-        if (desde < 1 || block.timestamp <= desde + GRACIA_MORA) return;
-        castigoReputacionHecho[usuario] = true;
-        uint256 quita = penalizacionPorMora;
-        penalizacionesAcumuladas[usuario] += quita;
-        reputacion[usuario] = reputacion[usuario] > quita ? reputacion[usuario] - quita : 0;
-        emit ReputationUpdated(usuario, reputacion[usuario]);
+    /// @dev The fixed penalty waits DEFAULT_GRACE from the due date. Once per default.
+    ///      Repaying the full debt before that deadline clears the marker and skips the penalty.
+    function _applyDefaultReputationPenalty(address user) internal {
+        if (reputationPunishmentDone[user] || !delinquent[user]) return;
+        uint256 since = defaultSince[user];
+        if (since < 1 || block.timestamp <= since + DEFAULT_GRACE) return;
+        reputationPunishmentDone[user] = true;
+        uint256 penaltyAmount = defaultPenalty;
+        penaltiesApplied[user] += penaltyAmount;
+        reputation[user] = reputation[user] > penaltyAmount ? reputation[user] - penaltyAmount : 0;
+        emit ReputationUpdated(user, reputation[user]);
     }
 
-    function marcarMorosoSiVencido(address usuario) external nonReentrant {
-        require(usuarios[usuario].montoActivo > 0 && _estaVencido(usuario), "not due");
-        _aplicarMoraSiVencido(usuario);
-        _aplicarPenalizacionDiaria(usuario);
-        _aplicarCastigoReputacionMora(usuario);
+    function flagDefaultIfOverdue(address user) external nonReentrant {
+        require(accounts[user].activePrincipal > 0 && _isOverdue(user), "not due");
+        _applyDefaultIfOverdue(user);
+        _applyDailyPenalty(user);
+        _applyDefaultReputationPenalty(user);
     }
 
-    /// @dev answer 0 = sequencer arriba. La caída sale de la ronda anterior, no de un contador.
-    ///      Sin feed solo cuenta GRACIA_MORA (30 días). Un feed que revierte o trae startedAt en cero pospone.
-    function _syncSequencer(uint256 vencimiento) internal view returns (uint256 extra, bool posponer) {
+    /// @dev answer 0 = sequencer up. Downtime comes from the previous round, not from a counter.
+    ///      Without a feed only DEFAULT_GRACE (30 days) applies. A reverting feed or startedAt zero postpones.
+    function _syncSequencer(uint256 dueAt) internal view returns (uint256 extra, bool postpone) {
         if (address(sequencerFeed) == address(0)) return (0, false);
-        // slither-disable-next-line unused-return // updatedAt y answeredInRound no cambian la gracia
+        // updatedAt and answeredInRound do not affect the grace period.
         try sequencerFeed.latestRoundData() returns (
             uint80 roundId,
             int256 answer,
@@ -952,9 +952,9 @@ contract QuatriviumCredit is ReentrancyGuard {
             uint80
         ) {
             if (startedAt == 0 || startedAt > block.timestamp || answer != 0) return (0, true);
-            if (block.timestamp <= startedAt + SEQUENCER_GRACIA) return (0, true);
-            if (startedAt > vencimiento && roundId > 0) {
-                extra = _caidaPrevia(roundId, startedAt);
+            if (block.timestamp <= startedAt + SEQUENCER_GRACE) return (0, true);
+            if (startedAt > dueAt && roundId > 0) {
+                extra = _previousDowntime(roundId, startedAt);
             }
             return (extra, false);
         } catch {
@@ -962,8 +962,8 @@ contract QuatriviumCredit is ReentrancyGuard {
         }
     }
 
-    function _caidaPrevia(uint80 roundId, uint256 vuelta) internal view returns (uint256 caida) {
-        // slither-disable-next-line unused-return // de la ronda previa solo importan answer y startedAt
+    function _previousDowntime(uint80 roundId, uint256 roundIndex) internal view returns (uint256 downtime) {
+        // Only answer and startedAt matter from the previous round.
         try sequencerFeed.getRoundData(roundId - 1) returns (
             uint80,
             int256 prevAnswer,
@@ -971,205 +971,205 @@ contract QuatriviumCredit is ReentrancyGuard {
             uint256,
             uint80
         ) {
-            if (prevAnswer != 0 && prevStarted != 0 && prevStarted < vuelta) {
-                caida = vuelta - prevStarted;
+            if (prevAnswer != 0 && prevStarted != 0 && prevStarted < roundIndex) {
+                downtime = roundIndex - prevStarted;
             }
         } catch {}
     }
 
-    /// @notice Castigo contable de un impago pasada la gracia de 30 días. La deuda no se borra:
-    ///         el deudor sigue debiendo, sigue moroso y no puede pedir hasta pagarla entera.
-    ///         Quien liquida cobra el 5 % de lo que cubra el fondo de seguro. Lo que pague
-    ///         después vuelve al pool. Se puede llamar una vez por préstamo.
-    function liquidate(address deudor, address tokenAddress) external nonReentrant onlySupportedToken(tokenAddress) {
-        _soloEOA();
-        require(msg.sender != deudor, "self");
-        require(usuarios[deudor].montoActivo > 0, "no active loan");
-        require(usuarios[deudor].monedaActivo == tokenAddress, "token mismatch");
-        require(_estaVencido(deudor), "not defaulted");
-        require(castigado[deudor] == 0, "ya castigado");
-        (uint256 extra, bool posponer) = _syncSequencer(usuarios[deudor].vencimiento);
-        if (posponer) revert SequencerNoListo();
-        if (block.timestamp <= usuarios[deudor].vencimiento + GRACIA_MORA + extra) {
-            revert GraciaLiquidacion();
+    /// @notice Accounting write-down of a default after the 30-day grace period. The debt is not erased:
+    ///         the borrower still owes, stays delinquent and cannot request again until fully repaid.
+    ///         The liquidator receives 5% of what the insurance fund covers. Anything repaid
+    ///         afterwards returns to the pool. Callable once per loan.
+    function liquidate(address borrower, address tokenAddress) external nonReentrant onlySupportedToken(tokenAddress) {
+        _onlyEOA();
+        require(msg.sender != borrower, "self");
+        require(accounts[borrower].activePrincipal > 0, "no active loan");
+        require(accounts[borrower].activeToken == tokenAddress, "token mismatch");
+        require(_isOverdue(borrower), "not defaulted");
+        require(reputationPunished[borrower] == 0, "ya reputationPunished");
+        (uint256 extra, bool postpone) = _syncSequencer(accounts[borrower].dueAt);
+        if (postpone) revert SequencerUnavailable();
+        if (block.timestamp <= accounts[borrower].dueAt + DEFAULT_GRACE + extra) {
+            revert LiquidationGrace();
         }
 
-        uint256 principal = usuarios[deudor].montoActivo;
-        (, uint256 interest, uint256 totalDue, ) = _deudaActual(deudor);
-        uint256 pagado = planPago[deudor].pagado;
-        require(totalDue > pagado, "already paid");
-        uint256 restante = totalDue - pagado;
-        uint256 principalRestante = principal - (pagado - (interest * pagado) / totalDue);
-        require(principalRestante > 0, "nada que castigar");
+        uint256 principal = accounts[borrower].activePrincipal;
+        (, uint256 interest, uint256 totalDue, ) = _currentDebt(borrower);
+        uint256 paid = repaymentPlans[borrower].paid;
+        require(totalDue > paid, "already paid");
+        uint256 remainingAmount = totalDue - paid;
+        uint256 principalRestante = principal - (paid - (interest * paid) / totalDue);
+        require(principalRestante > 0, "nothing to punish");
 
-        uint256 fondo = fondoSeguro[tokenAddress];
-        uint256 cubierto = principalRestante <= fondo ? principalRestante : fondo;
-        uint256 premio = (cubierto * PREMIO_LIQUIDACION_BP) / 10000;
-        if (premio > fondo - cubierto) premio = fondo - cubierto;
+        uint256 fund = insuranceFund[tokenAddress];
+        uint256 cubierto = principalRestante <= fund ? principalRestante : fund;
+        uint256 prize = (cubierto * LIQUIDATION_REWARD_BPS) / 10000;
+        if (prize > fund - cubierto) prize = fund - cubierto;
         if (cubierto > 0) {
-            totalImpagoCubierto += cubierto;
+            coveredDefaultTotal += cubierto;
         }
-        if (cubierto + premio > 0) {
-            fondoSeguro[tokenAddress] = fondo - cubierto - premio;
+        if (cubierto + prize > 0) {
+            insuranceFund[tokenAddress] = fund - cubierto - prize;
         }
-        if (premio > 0) stableTokens[tokenAddress].safeTransfer(msg.sender, premio);
-        uint256 perdida = principalRestante - cubierto;
-        if (perdida > 0) {
-            if (totalLiquidity[tokenAddress] < perdida) revert PerdidaPool();
-            totalLiquidity[tokenAddress] -= perdida;
+        if (prize > 0) stableTokens[tokenAddress].safeTransfer(msg.sender, prize);
+        uint256 loss = principalRestante - cubierto;
+        if (loss > 0) {
+            if (totalLiquidity[tokenAddress] < loss) revert PoolLoss();
+            totalLiquidity[tokenAddress] -= loss;
         }
-        _reducirOutstanding(tokenAddress, principalRestante);
-        castigado[deudor] = principalRestante;
+        _reduceOutstanding(tokenAddress, principalRestante);
+        reputationPunished[borrower] = principalRestante;
 
-        _aplicarMoraSiVencido(deudor);
-        // La quita fija de reputación no sale en la liquidación: espera GRACIA_MORA.
-        _aplicarCastigoReputacionMora(deudor);
+        _applyDefaultIfOverdue(borrower);
+        // The fixed reputation penalty does not apply on liquidation: it waits for DEFAULT_GRACE.
+        _applyDefaultReputationPenalty(borrower);
 
-        emit LiquidationExecuted(msg.sender, deudor, tokenAddress, restante, premio);
-        emit LoanLiquidated(deudor, msg.sender, tokenAddress, restante);
+        emit LiquidationExecuted(msg.sender, borrower, tokenAddress, remainingAmount, prize);
+        emit LoanLiquidated(borrower, msg.sender, tokenAddress, remainingAmount);
     }
 
-    function calcularTasaUtilizacion(address tokenAddress) public view returns (uint256) {
+    function utilizationRate(address tokenAddress) public view returns (uint256) {
         uint256 pool = totalLiquidity[tokenAddress];
         if (pool < 1) return 0;
         return (outstandingLoans[tokenAddress] * 10000) / pool;
     }
 
-    function obtenerTasaInteresActual(address tokenAddress) public view returns (uint256) {
-        return QuatriviumFamaLib.tasaCurva(
-            calcularTasaUtilizacion(tokenAddress),
-            tasaBaseBP,
-            puntoOptimoUtilBP,
-            pendiente1BP,
-            pendiente2BP
+    function currentInterestRate(address tokenAddress) public view returns (uint256) {
+        return QuatriviumFameLib.rateCurve(
+            utilizationRate(tokenAddress),
+            baseRateBps,
+            optimalUtilBps,
+            slope1Bps,
+            slope2Bps
         );
     }
 
-    function obtenerHistorialUsuario(address usuario) external view returns (
-        uint256 puntosReputacion,
-        bool moroso,
-        uint256 pagadosATiempo,
-        uint256 morosos,
-        uint256 totalPenalizaciones
+    function loanHistory(address user) external view returns (
+        uint256 reputationPoints,
+        bool delinquentNow,
+        uint256 onTimeCount,
+        uint256 lateCount,
+        uint256 totalPenalties
     ) {
         return (
-            reputacion[usuario],
-            esMoroso[usuario],
-            prestamosPagadosATiempo[usuario],
-            prestamosMorosos[usuario],
-            penalizacionesAcumuladas[usuario]
+            reputation[user],
+            delinquent[user],
+            onTimeRepayments[user],
+            lateRepayments[user],
+            penaltiesApplied[user]
         );
     }
 
-    function obtenerProgresoUsuario(address usuario) external view returns (
-        uint256 nivelActual,
-        uint256 solicitudesCompletadas,
-        uint256 ultimoPrestamoTimestamp
+    function progressOf(address user) external view returns (
+        uint256 currentLevel,
+        uint256 completedRequests,
+        uint256 lastLoanAt
     ) {
-        ProgresoNivel storage progreso = progresoUsuarios[usuario];
-        uint256 level = progreso.nivelActual == 0 ? 1 : progreso.nivelActual;
-        return (level, progreso.solicitudesCompletadas, progreso.ultimoPrestamoTimestamp);
+        LevelProgress storage progressNow = progress[user];
+        uint256 level = progressNow.currentLevel == 0 ? 1 : progressNow.currentLevel;
+        return (level, progressNow.completedRequests, progressNow.lastLoanAt);
     }
 
-    function cobrarBonoHito(address token) external nonReentrant onlySupportedToken(token) {
-        _soloEOA();
-        require(humanosVerificados[msg.sender] && !dispersionCongelada(msg.sender));
-        uint256 nivel = progresoUsuarios[msg.sender].nivelActual;
-        if (nivel < 1) nivel = 1;
-        uint256 next = hitoCobrado[msg.sender] + 100;
-        require(next <= MAX_NIVEL_TOTAL && next <= nivel - (nivel % 100));
-        uint256 bono = QuatriviumFamaLib.bonoDeHito(next);
-        uint256 caja = _cajaLibre(token);
-        uint256 piso = (totalLiquidity[token] * BONO_RED_PISO_CAJA_BP) / 10000;
-        require(caja > piso && caja - piso >= bono);
-        hitoCobrado[msg.sender] = next;
+    function claimMilestoneBonus(address token) external nonReentrant onlySupportedToken(token) {
+        _onlyEOA();
+        require(verifiedHumans[msg.sender] && !isDistributionFrozen(msg.sender));
+        uint256 level = progress[msg.sender].currentLevel;
+        if (level < 1) level = 1;
+        uint256 next = milestoneClaimed[msg.sender] + 100;
+        require(next <= MAX_LEVEL_TOTAL && next <= level - (level % 100));
+        uint256 bono = QuatriviumFameLib.milestoneBonus(next);
+        uint256 cash = _freeCash(token);
+        uint256 floor = (totalLiquidity[token] * REFERRAL_BONUS_CASH_FLOOR_BPS) / 10000;
+        require(cash > floor && cash - floor >= bono);
+        milestoneClaimed[msg.sender] = next;
         totalLiquidity[token] -= bono;
         stableTokens[token].safeTransfer(msg.sender, bono);
-        emit BonoHitoPagado(msg.sender, next, bono, token);
+        emit MilestoneBonusPaid(msg.sender, next, bono, token);
     }
 
-    function donar(address token, uint256 amount) external nonReentrant onlySupportedToken(token) {
-        _soloEOA();
-        require(amount > 0 && fundador != address(0) && msg.sender != fundador);
-        uint256 prev = donado[msg.sender];
-        donado[msg.sender] += amount;
-        uint256 pts = QuatriviumFamaLib.ptsDonacion(prev, amount);
+    function donate(address token, uint256 amount) external nonReentrant onlySupportedToken(token) {
+        _onlyEOA();
+        require(amount > 0 && founder != address(0) && msg.sender != founder);
+        uint256 prev = donated[msg.sender];
+        donated[msg.sender] += amount;
+        uint256 pts = QuatriviumFameLib.donationPoints(prev, amount);
         if (pts != 0) {
-            reputacion[msg.sender] += pts;
+            reputation[msg.sender] += pts;
         }
-        stableTokens[token].safeTransferFrom(msg.sender, _cobrador(2), amount);
+        stableTokens[token].safeTransferFrom(msg.sender, _payee(2), amount);
         if (pts != 0) {
-            _tocarFama(msg.sender, pts);
+            _addFame(msg.sender, pts);
         }
-        emit Donacion(msg.sender, amount, token);
-        emit ReputationUpdated(msg.sender, reputacion[msg.sender]);
+        emit DonationReceived(msg.sender, amount, token);
+        emit ReputationUpdated(msg.sender, reputation[msg.sender]);
     }
 
-    /// @notice Fondo de crédito del alta (2 LUSD). Solo lo llama Alta. Sin fama ni participaciones LP.
-    function pagarVerificacion(address token, uint256 amount) external nonReentrant onlySupportedToken(token) {
-        address user = QuatriviumFamaLib.usuarioVerificacion(famaHermano, msg.sender);
-        QuatriviumFamaLib.alimentarPool(totalLiquidity, stableTokens[token], token, amount);
-        QuatriviumFamaLib.apartarSeguro(totalLiquidity, fondoSeguro, token, amount);
-        _huchaRanking(token, amount);
-        uint256 prev = verificadoAlPool[user];
-        verificadoAlPool[user] = prev + amount;
+    /// @notice Onboarding credit-pool share (2 LUSD). Only callable by Onboarding. No fame or LP shares.
+    function payVerification(address token, uint256 amount) external nonReentrant onlySupportedToken(token) {
+        address user = QuatriviumFameLib.verificationPayer(fameContract, msg.sender);
+        QuatriviumFameLib.feedPool(totalLiquidity, stableTokens[token], token, amount);
+        QuatriviumFameLib.reserveInsurance(totalLiquidity, insuranceFund, token, amount);
+        _fundPrizePool(token, amount);
+        uint256 prev = verificationToPool[user];
+        verificationToPool[user] = prev + amount;
         if (prev < 1e18 && prev + amount >= 1e18) {
-            QuatriviumFamaLib.sellarPrimera(
-                reservaPrimera,
-                reservaPrimeraExpira,
-                reservaPrimeraToken,
-                totalReservadoPrimera,
-                progresoUsuarios[user].ultimoPrestamoTimestamp,
+            QuatriviumFameLib.sealFirst(
+                firstSeal,
+                firstSealExpiry,
+                firstSealToken,
+                totalFirstSealReserved,
+                progress[user].lastLoanAt,
                 token,
                 user,
-                SELLO_PRIMERA
+                FIRST_SEAL
             );
         }
     }
 
-    /// @notice Si el sello de 7 días caducó, esa 1 LUSD vuelve a la caja general.
-    function liberarSelloPrimeraSiExpiro(address token, address user) external onlySupportedToken(token) {
-        QuatriviumFamaLib.liberarSelloSiExpiro(
-            reservaPrimera,
-            reservaPrimeraExpira,
-            reservaPrimeraToken,
-            totalReservadoPrimera,
+    /// @notice If the 7-day seal expired, that 1 LUSD returns to general cash.
+    function releaseFirstSealIfExpired(address token, address user) external onlySupportedToken(token) {
+        QuatriviumFameLib.releaseSealIfExpired(
+            firstSeal,
+            firstSealExpiry,
+            firstSealToken,
+            totalFirstSealReserved,
             token,
             user
         );
     }
 
-    function cobradorListo(address who) external view returns (bool) {
-        return l1Pagado[who] && QuatriviumFamaLib.altaRegistrada(famaHermano, who);
+    function isCommissionReady(address who) external view returns (bool) {
+        return l1Paid[who] && QuatriviumFameLib.isRegistered(fameContract, who);
     }
 
-    /// @notice Solo el contrato de la clasificación puede pagar de la hucha de premios.
-    /// @dev Sin nonReentrant: el que llama está fijado y el destino no puede volver a entrar.
-    function pagarHucha(address token, address to, uint256 amount) external {
+    /// @notice Only the ranking contract can pay from the prize pool.
+    /// @dev No nonReentrant: the caller is fixed and the destination cannot re-enter.
+    function payPrizePool(address token, address to, uint256 amount) external {
         require(
             msg.sender == ranking && supportedToken[token] && to != address(0) && amount > 0,
             "ranking"
         );
-        require(huchaPremios[token] >= amount, "hucha");
-        huchaPremios[token] -= amount;
+        require(prizePool[token] >= amount, "prizePool");
+        prizePool[token] -= amount;
         stableTokens[token].safeTransfer(to, amount);
     }
 
-    function pagarCanje(address token, address to, uint256 amount) external onlySupportedToken(token) {
-        require(msg.sender == famaHermano);
-        QuatriviumFamaLib.sacarCaja(
+    function payRedemption(address token, address to, uint256 amount) external onlySupportedToken(token) {
+        require(msg.sender == fameContract);
+        QuatriviumFameLib.withdrawFromPool(
             totalLiquidity,
             stableTokens[token],
             token,
             to,
             amount,
-            _cajaLibre(token),
-            (totalLiquidity[token] * BONO_RED_PISO_CAJA_BP) / 10000
+            _freeCash(token),
+            (totalLiquidity[token] * REFERRAL_BONUS_CASH_FLOOR_BPS) / 10000
         );
     }
 
-    function niveles(uint256 id) external view returns (uint256, uint256, uint256) {
-        Level memory L = _tier(id);
-        return (L.montoPrestamo, L.plazo, L.tasaInteresBP);
+    function loanTier(uint256 id) external view returns (uint256, uint256, uint256) {
+        Level memory L = _levelTier(id);
+        return (L.loanAmount, L.term, L.interestRateBps);
     }
 }

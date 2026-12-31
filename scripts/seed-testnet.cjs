@@ -66,7 +66,7 @@ async function main() {
   const poolAmount = ethers.parseUnits('500', 18);
   await (await token.mint(deployer.address, mintAmount)).wait();
   await (await token.approve(protocolAddr, ethers.MaxUint256)).wait();
-  await (await protocol.depositarLiquidez(tokenAddr, poolAmount)).wait();
+  await (await protocol.depositLiquidity(tokenAddr, poolAmount)).wait();
 
   const envPath = path.join(__dirname, '..', '.env');
   upsertEnvKey(envPath, 'EXPO_PUBLIC_CONTRACT_ADDRESS_TESTNET', protocolAddr);

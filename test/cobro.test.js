@@ -12,7 +12,7 @@ describe('QuatriviumCobro — turno fijo por vía', function () {
     const signers = await ethers.getSigners();
     const [owner, user, extra] = signers;
     const { token, contract, cobro, tokenAddr } = await deployProtocol({
-      cobradores: [owner.address, user.address, extra.address],
+      payees: [owner.address, user.address, extra.address],
     });
     const gift = ethers.parseUnits('1', 18);
     await token.mint(user.address, ethers.parseUnits('10', 18));
@@ -22,32 +22,32 @@ describe('QuatriviumCobro — turno fijo por vía', function () {
       user: await token.balanceOf(user.address),
       extra: await token.balanceOf(extra.address),
     };
-    expect(await cobro.actual(2)).to.equal(owner.address);
+    expect(await cobro.currentPayee(2)).to.equal(owner.address);
     for (let i = 0; i < 4; i++) {
-      await contract.connect(user).donar(tokenAddr, gift);
+      await contract.connect(user).donate(tokenAddr, gift);
     }
     // Turnos: owner, user, extra, owner.
     expect((await token.balanceOf(owner.address)) - antes.owner).to.equal(2n * gift);
     expect((await token.balanceOf(extra.address)) - antes.extra).to.equal(gift);
     expect(antes.user - (await token.balanceOf(user.address))).to.equal(3n * gift);
-    expect(await cobro.turno(2)).to.equal(1n);
-    expect(await cobro.actual(2)).to.equal(user.address);
+    expect(await cobro.turns(2)).to.equal(1n);
+    expect(await cobro.currentPayee(2)).to.equal(user.address);
   });
 
   it('paga las altas de 12 LUSD por turno (vía 0)', async () => {
     const signers = await ethers.getSigners();
     const cobradores = [signers[0], signers[1], signers[2]];
     const { token, contract, alta } = await deployProtocol({
-      cobradores: cobradores.map((s) => s.address),
+      payees: cobradores.map((s) => s.address),
     });
     const antes = [];
     for (const c of cobradores) antes.push(await token.balanceOf(c.address));
     const nuevos = signers.slice(5, 8);
     for (const nuevo of nuevos) {
-      await contract.connect(nuevo).registrarHumanoConPadre(ethers.ZeroAddress);
+      await contract.connect(nuevo).registerWithSponsor(ethers.ZeroAddress);
       await token.mint(nuevo.address, ethers.parseUnits('20', 18));
       await token.connect(nuevo).approve(await alta.getAddress(), ethers.MaxUint256);
-      await alta.connect(nuevo).pagarRegistro(ethers.ZeroAddress);
+      await alta.connect(nuevo).payRegistration(ethers.ZeroAddress);
     }
     for (let i = 0; i < 3; i++) {
       expect((await token.balanceOf(cobradores[i].address)) - antes[i]).to.equal(
@@ -60,7 +60,7 @@ describe('QuatriviumCobro — turno fijo por vía', function () {
     const signers = await ethers.getSigners();
     const [owner, user, extra] = signers;
     const { token, contract, cobro, tokenAddr } = await deployProtocol({
-      cobradores: [owner.address, user.address, extra.address],
+      payees: [owner.address, user.address, extra.address],
     });
     await seedPool(token, contract, owner, '500');
     const a = signers[5];
@@ -68,25 +68,25 @@ describe('QuatriviumCobro — turno fijo por vía', function () {
     await registerAndFund(token, contract, a);
     await registerAndFund(token, contract, b);
 
-    await contract.connect(a).solicitarPrestamo(tokenAddr, 0);
-    const deudaA = await contract.obtenerDeuda(a.address);
+    await contract.connect(a).requestLoan(tokenAddr, 0);
+    const deudaA = await contract.outstandingDebt(a.address);
     const ownerAntes = await token.balanceOf(owner.address);
-    await contract.connect(a).pagarPrestamo(tokenAddr, deudaA.total);
+    await contract.connect(a).repayLoan(tokenAddr, deudaA.total);
     // El corte de la fundadora (15 %) lo cobra el primer turno de la vía 1.
     expect((await token.balanceOf(owner.address)) - ownerAntes).to.equal(
-      (deudaA.interes * 1500n) / 10000n
+      (deudaA.interest * 1500n) / 10000n
     );
-    expect(await cobro.turno(1)).to.equal(1n);
+    expect(await cobro.turns(1)).to.equal(1n);
 
-    await contract.connect(b).solicitarPrestamo(tokenAddr, 0);
-    const deudaB = await contract.obtenerDeuda(b.address);
+    await contract.connect(b).requestLoan(tokenAddr, 0);
+    const deudaB = await contract.outstandingDebt(b.address);
     const userAntes = await token.balanceOf(user.address);
-    await contract.connect(b).pagarPrestamo(tokenAddr, deudaB.total);
+    await contract.connect(b).repayLoan(tokenAddr, deudaB.total);
     // b no cuelga de user: user solo cobra el corte del turno.
     expect((await token.balanceOf(user.address)) - userAntes).to.equal(
-      (deudaB.interes * 1500n) / 10000n
+      (deudaB.interest * 1500n) / 10000n
     );
-    expect(await cobro.turno(1)).to.equal(2n);
+    expect(await cobro.turns(1)).to.equal(2n);
   });
 
   it('el corte de Reserva va al turno de la vía 3 (desbloqueo)', async () => {
@@ -97,8 +97,8 @@ describe('QuatriviumCobro — turno fijo por vía', function () {
     const c2 = signers[10];
     const Token = await ethers.getContractFactory('ERC20Mock');
     const Mock = await ethers.getContractFactory('CreditViewMock');
-    const Reserva = await ethers.getContractFactory('QuatriviumReserva');
-    const Cobro = await ethers.getContractFactory('QuatriviumCobro');
+    const Reserva = await ethers.getContractFactory('QuatriviumReserve');
+    const Cobro = await ethers.getContractFactory('QuatriviumCollections');
     const token = await Token.deploy();
     const credit = await Mock.deploy();
     const reserva = await Reserva.deploy(
@@ -114,23 +114,23 @@ describe('QuatriviumCobro — turno fijo por vía', function () {
       [c0.address, c1.address, c2.address],
       [await credit.getAddress(), await reserva.getAddress(), extra.address]
     );
-    await credit.setCobro(await cobro.getAddress());
-    await credit.setFundador(founder.address);
+    await credit.setCollections(await cobro.getAddress());
+    await credit.setFounder(founder.address);
     await token.connect(founder).approve(await reserva.getAddress(), ethers.MaxUint256);
     await token.mint(founder.address, ethers.parseUnits('20', 18));
-    await reserva.connect(founder).aportarBote(ethers.parseUnits('10', 18));
+    await reserva.connect(founder).fundPot(ethers.parseUnits('10', 18));
 
     const lockers = [owner, user];
     for (const locker of lockers) {
-      await credit.setNivel(locker.address, 10);
+      await credit.setLevel(locker.address, 10);
       await token.mint(locker.address, ethers.parseUnits('120', 18));
       await token.connect(locker).approve(await reserva.getAddress(), ethers.MaxUint256);
-      await reserva.connect(locker).bloquear(ethers.parseUnits('100', 18));
+      await reserva.connect(locker).lock(ethers.parseUnits('100', 18));
     }
     await warp(30 * 24 * 60 * 60);
     const destinos = [c0, c1];
     for (let i = 0; i < lockers.length; i++) {
-      const tx = await reserva.connect(lockers[i]).desbloquear();
+      const tx = await reserva.connect(lockers[i]).unlock();
       const receipt = await tx.wait();
       const ev = receipt.logs
         .map((log) => {
@@ -140,23 +140,23 @@ describe('QuatriviumCobro — turno fijo por vía', function () {
             return null;
           }
         })
-        .find((row) => row && row.name === 'Desbloqueado');
+        .find((row) => row && row.name === 'Unlocked');
       const corte = ev.args[3];
       expect(corte).to.be.gt(0n);
       expect(await token.balanceOf(destinos[i].address)).to.equal(corte);
     }
     expect(await token.balanceOf(c2.address)).to.equal(0n);
-    expect(await cobro.turno(3)).to.equal(2n);
+    expect(await cobro.turns(3)).to.equal(2n);
   });
 
   it('solo los contratos que pagan pueden pedir el turno', async () => {
     const { contract, cobro, owner } = await deployProtocol();
-    expect(await cobro.pagador(await contract.getAddress())).to.equal(true);
-    await expect(cobro.connect(owner).siguiente(0)).to.be.revertedWithCustomError(
+    expect(await cobro.payer(await contract.getAddress())).to.equal(true);
+    await expect(cobro.connect(owner).nextPayee(0)).to.be.revertedWithCustomError(
       cobro,
-      'NoAutorizado'
+      'Unauthorized'
     );
-    await expect(cobro.actual(4)).to.be.revertedWithCustomError(cobro, 'ViaInvalida');
+    await expect(cobro.currentPayee(4)).to.be.revertedWithCustomError(cobro, 'InvalidChannel');
     void contract;
   });
 
@@ -164,45 +164,45 @@ describe('QuatriviumCobro — turno fijo por vía', function () {
     const signers = await ethers.getSigners();
     const [owner, user, extra] = signers;
     const { cobro } = await deployProtocol({
-      cobradores: [owner.address, user.address, extra.address],
+      payees: [owner.address, user.address, extra.address],
     });
     const stranger = signers[4];
     const nueva = [extra.address, user.address, owner.address];
 
-    await expect(cobro.connect(stranger).proponer(nueva)).to.be.revertedWithCustomError(
+    await expect(cobro.connect(stranger).propose(nueva)).to.be.revertedWithCustomError(
       cobro,
-      'NoAutorizado'
+      'Unauthorized'
     );
     await expect(
-      cobro.connect(owner).proponer([ethers.ZeroAddress, user.address, extra.address])
-    ).to.be.revertedWithCustomError(cobro, 'ListaInvalida');
+      cobro.connect(owner).propose([ethers.ZeroAddress, user.address, extra.address])
+    ).to.be.revertedWithCustomError(cobro, 'InvalidPayees');
 
-    await cobro.connect(owner).proponer(nueva);
-    expect(await cobro.cambioCount()).to.equal(1n);
-    await expect(cobro.connect(owner).confirmar(1)).to.be.revertedWithCustomError(
+    await cobro.connect(owner).propose(nueva);
+    expect(await cobro.changeCount()).to.equal(1n);
+    await expect(cobro.connect(owner).confirm(1)).to.be.revertedWithCustomError(
       cobro,
-      'YaConfirmo'
+      'AlreadyConfirmed'
     );
-    await cobro.connect(user).confirmar(1);
-    await expect(cobro.connect(owner).ejecutar(1)).to.be.revertedWithCustomError(cobro, 'AunNo');
+    await cobro.connect(user).confirm(1);
+    await expect(cobro.connect(owner).execute(1)).to.be.revertedWithCustomError(cobro, 'TooEarly');
     await warp(72 * 60 * 60);
-    await cobro.connect(owner).ejecutar(1);
-    expect(await cobro.cobradores(0)).to.equal(extra.address);
-    expect(await cobro.cobradores(1)).to.equal(user.address);
-    expect(await cobro.cobradores(2)).to.equal(owner.address);
-    await expect(cobro.connect(owner).ejecutar(1)).to.be.revertedWithCustomError(
+    await cobro.connect(owner).execute(1);
+    expect(await cobro.payees(0)).to.equal(extra.address);
+    expect(await cobro.payees(1)).to.equal(user.address);
+    expect(await cobro.payees(2)).to.equal(owner.address);
+    await expect(cobro.connect(owner).execute(1)).to.be.revertedWithCustomError(
       cobro,
-      'PropuestaCerrada'
+      'ProposalClosed'
     );
 
     // Un solo voto no cambia nada, aunque pasen las 72 h.
-    await cobro.connect(owner).proponer([owner.address, user.address, extra.address]);
+    await cobro.connect(owner).propose([owner.address, user.address, extra.address]);
     await warp(72 * 60 * 60);
-    await expect(cobro.connect(owner).ejecutar(2)).to.be.revertedWithCustomError(
+    await expect(cobro.connect(owner).execute(2)).to.be.revertedWithCustomError(
       cobro,
-      'VotosInsuficientes'
+      'InsufficientVotes'
     );
-    await cobro.connect(user).cancelar(2);
-    expect((await cobro.cambios(2)).cancelado).to.equal(true);
+    await cobro.connect(user).cancel(2);
+    expect((await cobro.changes(2)).cancelled).to.equal(true);
   });
 });

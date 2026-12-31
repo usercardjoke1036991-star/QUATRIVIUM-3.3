@@ -323,26 +323,26 @@ describe('fame rankings', () => {
       path.join(__dirname, '..', 'contracts', 'QuatriviumRanking.sol'),
       'utf8'
     );
-    expect(ranking).to.include('TAMANO = 400');
-    expect(ranking).to.include('DIVISION = 100');
-    expect(ranking).to.include('DIVISIONES = 4');
-    expect(ranking).to.include('NIVEL_MINIMO = 15');
-    expect(ranking).to.include('BOTE_BP = 50');
-    expect(ranking).to.include('PISO_BP = 2000');
-    expect(ranking).to.include('RESCATE_DIAS = 30');
-    expect(ranking).to.include('VENCE_DIAS = 60');
-    expect(ranking).to.include('COMISION_BP = 1000');
-    expect(ranking).to.include('function divisionDe(');
-    expect(ranking).to.include('function umbralBase(');
-    expect(ranking).to.include('function puntosDe(');
-    expect(ranking).to.include('function reclamarPor(');
+    expect(ranking).to.include('BOARD_SIZE = 400');
+    expect(ranking).to.include('DIVISION_SIZE = 100');
+    expect(ranking).to.include('DIVISION_COUNT = 4');
+    expect(ranking).to.include('MIN_LEVEL = 15');
+    expect(ranking).to.include('POT_BPS = 50');
+    expect(ranking).to.include('FLOOR_BPS = 2000');
+    expect(ranking).to.include('CLAIM_WINDOW_DAYS = 30');
+    expect(ranking).to.include('CLAIM_DAYS = 60');
+    expect(ranking).to.include('COMMISSION_BPS = 1000');
+    expect(ranking).to.include('function divisionOf(');
+    expect(ranking).to.include('function baseThreshold(');
+    expect(ranking).to.include('function pointsOf(');
+    expect(ranking).to.include('function claimFor(');
     const credit = fs.readFileSync(
       path.join(__dirname, '..', 'contracts', 'QuatriviumCredit.sol'),
       'utf8'
     );
-    expect(credit).to.include('HUCHA_RANKING_BP = 2500');
-    expect(credit).to.include('function pagarHucha(');
-    expect(credit).to.include('_huchaRanking(token, retenidoPool)');
+    expect(credit).to.include('PRIZE_POOL_BPS = 2500');
+    expect(credit).to.include('function payPrizePool(');
+    expect(credit).to.include('_fundPrizePool(token, retainedPool)');
     const profiles = fs.readFileSync(
       path.join(__dirname, '..', 'profile', 'ProfileContext.tsx'),
       'utf8'
@@ -417,8 +417,8 @@ describe('fame rankings', () => {
     );
     expect(service).to.include('entrarRanking');
     expect(service).to.include('cerrarPeriodoRanking');
-    expect(service).to.include('reclamarPor');
-    expect(service).to.include('liberarSelloPrimeraSiExpiro');
+    expect(service).to.include('claimFor');
+    expect(service).to.include('releaseFirstSealIfExpired');
     const loans = fs.readFileSync(
       path.join(__dirname, '..', 'components', 'LoanTierCard.tsx'),
       'utf8'

@@ -11,8 +11,8 @@ describe('Sequencer de Arbitrum y liquidaciones', function () {
     const { token, contract, owner, user, extra: liquidator, tokenAddr, contractAddr } = ctx;
     await seedPool(token, contract, owner, '50');
     await registerAndFund(token, contract, user);
-    await contract.connect(user).solicitarPrestamo(tokenAddr, 0);
-    const info = await contract.usuarios(user.address);
+    await contract.connect(user).requestLoan(tokenAddr, 0);
+    const info = await contract.accounts(user.address);
     await token.mint(liquidator.address, ethers.parseUnits('10', 18));
     await token.connect(liquidator).approve(contractAddr, ethers.MaxUint256);
     return { ...ctx, liquidator, info };
@@ -32,41 +32,41 @@ describe('Sequencer de Arbitrum y liquidaciones', function () {
     const ahora = (await ethers.provider.getBlock('latest')).timestamp;
     const viejo = ahora - 174 * DIA;
     await sequencer.setRound(2, 0, viejo, viejo, 2);
-    await en(info.vencimiento + 720n * BigInt(HORA) + 10n);
+    await en(info.dueAt + 720n * BigInt(HORA) + 10n);
     await expect(contract.connect(liquidator).liquidate(user.address, tokenAddr)).to.not.be
       .reverted;
-    expect(await contract.castigado(user.address)).to.equal(ethers.parseUnits('1', 18));
+    expect(await contract.reputationPunished(user.address)).to.equal(ethers.parseUnits('1', 18));
   });
 
   it('no liquida si answer es 1, y tras volver espera más de una hora', async () => {
     const { contract, user, liquidator, tokenAddr, sequencer, info } = await prestar();
-    const listo = info.vencimiento + 720n * BigInt(HORA) + 10n;
+    const listo = info.dueAt + 720n * BigInt(HORA) + 10n;
     await en(listo);
     const ahora = (await ethers.provider.getBlock('latest')).timestamp;
     await sequencer.setRound(2, 1, ahora - 60, ahora - 60, 2);
     await expect(
       contract.connect(liquidator).liquidate(user.address, tokenAddr)
-    ).to.be.revertedWithCustomError(contract, 'SequencerNoListo');
+    ).to.be.revertedWithCustomError(contract, 'SequencerUnavailable');
 
     await sequencer.setRound(3, 0, ahora, ahora, 3);
     await expect(
       contract.connect(liquidator).liquidate(user.address, tokenAddr)
-    ).to.be.revertedWithCustomError(contract, 'SequencerNoListo');
+    ).to.be.revertedWithCustomError(contract, 'SequencerUnavailable');
 
     await marca(BigInt(ahora) + BigInt(HORA));
     await expect(
       contract.connect(liquidator).liquidate(user.address, tokenAddr)
-    ).to.be.revertedWithCustomError(contract, 'SequencerNoListo');
+    ).to.be.revertedWithCustomError(contract, 'SequencerUnavailable');
 
     await marca(BigInt(ahora) + BigInt(HORA) + 2n);
     await expect(contract.connect(liquidator).liquidate(user.address, tokenAddr)).to.not.be
       .reverted;
-    expect(await contract.castigado(user.address)).to.equal(ethers.parseUnits('1', 18));
+    expect(await contract.reputationPunished(user.address)).to.equal(ethers.parseUnits('1', 18));
   });
 
   it('una caída de 20 h leída de la ronda anterior suma 720 h + 20 h + 1 h', async () => {
     const { contract, user, liquidator, tokenAddr, sequencer, info } = await prestar();
-    const vuelta = info.vencimiento + 720n * BigInt(HORA) + 20n * BigInt(HORA);
+    const vuelta = info.dueAt + 720n * BigInt(HORA) + 20n * BigInt(HORA);
     const caida = vuelta - 20n * BigInt(HORA);
     await sequencer.setRound(2, 1, caida, caida, 2);
     await sequencer.setRound(3, 0, vuelta, vuelta, 3);
@@ -74,41 +74,41 @@ describe('Sequencer de Arbitrum y liquidaciones', function () {
     await marca(vuelta + BigInt(HORA));
     await expect(
       contract.connect(liquidator).liquidate(user.address, tokenAddr)
-    ).to.be.revertedWithCustomError(contract, 'SequencerNoListo');
+    ).to.be.revertedWithCustomError(contract, 'SequencerUnavailable');
 
     await marca(vuelta + BigInt(HORA) + 2n);
     await expect(contract.connect(liquidator).liquidate(user.address, tokenAddr)).to.not.be
       .reverted;
-    expect(await contract.castigado(user.address)).to.equal(ethers.parseUnits('1', 18));
+    expect(await contract.reputationPunished(user.address)).to.equal(ethers.parseUnits('1', 18));
   });
 
   it('si la hora de margen ya pasó, la caída de 20 h sigue frenando con GraciaLiquidacion', async () => {
     const { contract, user, liquidator, tokenAddr, sequencer, info } = await prestar();
-    const vuelta = info.vencimiento + 2n * BigInt(HORA);
+    const vuelta = info.dueAt + 2n * BigInt(HORA);
     const caida = vuelta - 20n * BigInt(HORA);
     await sequencer.setRound(2, 1, caida, caida, 2);
     await sequencer.setRound(3, 0, vuelta, vuelta, 3);
 
-    const pronto = info.vencimiento + 720n * BigInt(HORA) + 10n;
+    const pronto = info.dueAt + 720n * BigInt(HORA) + 10n;
     await en(pronto);
     await expect(
       contract.connect(liquidator).liquidate(user.address, tokenAddr)
-    ).to.be.revertedWithCustomError(contract, 'GraciaLiquidacion');
+    ).to.be.revertedWithCustomError(contract, 'LiquidationGrace');
 
-    await en(info.vencimiento + 720n * BigInt(HORA) + 20n * BigInt(HORA) + 2n);
+    await en(info.dueAt + 720n * BigInt(HORA) + 20n * BigInt(HORA) + 2n);
     await expect(contract.connect(liquidator).liquidate(user.address, tokenAddr)).to.not.be
       .reverted;
   });
 
   it('si el feed falla o la ronda viene vacía, se pospone la liquidación y el pago sigue', async () => {
     const { contract, user, liquidator, tokenAddr, sequencer, info } = await prestar();
-    await en(info.vencimiento + 720n * BigInt(HORA) + 10n);
+    await en(info.dueAt + 720n * BigInt(HORA) + 10n);
     await sequencer.setRound(4, 0, 0, 0, 4);
     await expect(
       contract.connect(liquidator).liquidate(user.address, tokenAddr)
-    ).to.be.revertedWithCustomError(contract, 'SequencerNoListo');
-    const debt = await contract.obtenerDeuda(user.address);
-    await expect(contract.connect(user).pagarPrestamo(tokenAddr, debt.total)).to.not.be.reverted;
-    expect((await contract.usuarios(user.address)).montoActivo).to.equal(0n);
+    ).to.be.revertedWithCustomError(contract, 'SequencerUnavailable');
+    const debt = await contract.outstandingDebt(user.address);
+    await expect(contract.connect(user).repayLoan(tokenAddr, debt.total)).to.not.be.reverted;
+    expect((await contract.accounts(user.address)).activePrincipal).to.equal(0n);
   });
 });

@@ -55,11 +55,11 @@ describe('setup-safe-admin: reemplazar un admin por un Safe', function () {
     }
     expect(await contract.admins(safe.address)).to.equal(true);
     for (const x of res) {
-      await reserva.connect(owner).proponerAdmin(x.data);
+      await reserva.connect(owner).proposeAdmin(x.data);
       const id = await reserva.proposalCount();
-      await reserva.connect(user).confirmarAdmin(id);
+      await reserva.connect(user).confirmAdmin(id);
       await warp(72 * 60 * 60 + 1);
-      await reserva.connect(owner).ejecutarAdmin(id);
+      await reserva.connect(owner).executeAdmin(id);
     }
     expect(await reserva.admins(safe.address)).to.equal(true);
     expect(await reserva.admins(extra.address)).to.equal(false);

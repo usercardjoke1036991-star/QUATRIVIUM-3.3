@@ -7,7 +7,7 @@ const admin = loadTs(path.join(__dirname, '..', 'utils', 'adminProposal.ts'));
 const iface = new Interface([
   'function addAdmin(address newAdmin)',
   'function removeAdmin(address admin)',
-  'function pausarPrestamosNuevos()',
+  'function pauseNewLoans()',
 ]);
 const who = '0x' + '11'.repeat(20);
 
@@ -20,12 +20,12 @@ describe('admin proposal words', function () {
     const remove = admin.decodeAdminCalldata(iface.encodeFunctionData('removeAdmin', [who]));
     expect(remove.actionKey).to.equal('adminActionRemove');
     expect(remove.target.toLowerCase()).to.equal(who);
-    const pause = admin.decodeAdminCalldata(iface.encodeFunctionData('pausarPrestamosNuevos', []));
+    const pause = admin.decodeAdminCalldata(iface.encodeFunctionData('pauseNewLoans', []));
     expect(pause.actionKey).to.equal('adminActionPause');
     expect(pause.target).to.equal('');
-    expect(
-      admin.describeAdminCalldata(iface.encodeFunctionData('pausarPrestamosNuevos', []))
-    ).to.equal('pausarPrestamosNuevos');
+    expect(admin.describeAdminCalldata(iface.encodeFunctionData('pauseNewLoans', []))).to.equal(
+      'pauseNewLoans'
+    );
     const unknown = admin.decodeAdminCalldata('0xdeadbeef');
     expect(unknown.actionKey).to.equal('adminActionUnknown');
     expect(unknown.target.startsWith('0x')).to.equal(true);

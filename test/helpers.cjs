@@ -30,10 +30,10 @@ async function deployFamaAndCredit(
   const altaAddr = ethers.getCreateAddress({ from: owner.address, nonce: nonce + 4 });
   const rankingAddr = ethers.getCreateAddress({ from: owner.address, nonce: nonce + 5 });
   const cobradores = cobradoresOpt || [owner.address, owner.address, owner.address];
-  const Fama = await ethers.getContractFactory('QuatriviumFamaCaja');
+  const Fama = await ethers.getContractFactory('QuatriviumFame');
   const fama = await Fama.deploy(tokenAddr, creditAddr, altaAddr, reservaAddr);
   await fama.waitForDeployment();
-  const Cobro = await ethers.getContractFactory('QuatriviumCobro');
+  const Cobro = await ethers.getContractFactory('QuatriviumCollections');
   const cobro = await Cobro.deploy(creditAddr, cobradores, [creditAddr, altaAddr, reservaAddr]);
   await cobro.waitForDeployment();
   if ((await cobro.getAddress()).toLowerCase() !== cobroAddr.toLowerCase()) {
@@ -53,7 +53,7 @@ async function deployFamaAndCredit(
   if ((await contract.getAddress()).toLowerCase() !== creditAddr.toLowerCase()) {
     throw new Error('predicted Credit address mismatch');
   }
-  const Reserva = await ethers.getContractFactory('QuatriviumReserva');
+  const Reserva = await ethers.getContractFactory('QuatriviumReserve');
   const reserva = await Reserva.deploy(
     tokenAddr,
     owner.address,
@@ -63,7 +63,7 @@ async function deployFamaAndCredit(
     admins
   );
   await reserva.waitForDeployment();
-  const Alta = await ethers.getContractFactory('QuatriviumAlta');
+  const Alta = await ethers.getContractFactory('QuatriviumOnboarding');
   const alta = await Alta.deploy(tokenAddr, creditAddr, reservaAddr, famaAddr);
   await alta.waitForDeployment();
   const Ranking = await ethers.getContractFactory('QuatriviumRanking');
@@ -108,7 +108,7 @@ async function deployProtocol(opts = {}) {
     admins,
     confirms,
     undefined,
-    opts.cobradores
+    opts.payees
   );
 
   const contractAddr = await contract.getAddress();
@@ -137,34 +137,34 @@ async function seedPool(token, contract, owner, amount = '500') {
   const tokenAddr = await token.getAddress();
   await token.mint(owner.address, ethers.parseUnits('10000', 18));
   await token.connect(owner).approve(contractAddr, ethers.MaxUint256);
-  await contract.connect(owner).depositarLiquidez(tokenAddr, ethers.parseUnits(amount, 18));
+  await contract.connect(owner).depositLiquidity(tokenAddr, ethers.parseUnits(amount, 18));
 }
 
 async function qualifyCollector(token, contract, user) {
-  const fama = await ethers.getContractAt('QuatriviumFamaCaja', await contract.famaHermano());
-  const alta = await ethers.getContractAt('QuatriviumAlta', await fama.alta());
+  const fama = await ethers.getContractAt('QuatriviumFame', await contract.fameContract());
+  const alta = await ethers.getContractAt('QuatriviumOnboarding', await fama.onboarding());
   const tokenAddr = await token.getAddress();
   const contractAddr = await contract.getAddress();
-  if (!(await contract.humanosVerificados(user.address))) {
-    await contract.connect(user).registrarHumanoConPadre(ethers.ZeroAddress);
+  if (!(await contract.verifiedHumans(user.address))) {
+    await contract.connect(user).registerWithSponsor(ethers.ZeroAddress);
   }
   await token.mint(user.address, ethers.parseUnits('20', 18));
   await token.connect(user).approve(contractAddr, ethers.MaxUint256);
-  if (!(await alta.registroHecho(user.address))) {
-    const nodo = await contract.redGenealogica(user.address);
-    const padreReg = String(nodo.padre ?? nodo[0] ?? '');
-    const fundador = await contract.fundador();
+  if (!(await alta.registered(user.address))) {
+    const nodo = await contract.referralNodes(user.address);
+    const padreReg = String(nodo.parent ?? nodo[0] ?? '');
+    const fundador = await contract.founder();
     const invitador =
       padreReg && padreReg.toLowerCase() !== String(fundador).toLowerCase()
         ? padreReg
         : ethers.ZeroAddress;
     await token.connect(user).approve(await alta.getAddress(), ethers.MaxUint256);
-    await alta.connect(user).pagarRegistro(invitador);
+    await alta.connect(user).payRegistration(invitador);
   }
-  if (!(await contract.l1Pagado(user.address))) {
-    await contract.connect(user).solicitarPrestamo(tokenAddr, 1);
-    const debt = await contract.obtenerDeuda(user.address);
-    await contract.connect(user).pagarPrestamo(tokenAddr, debt.total);
+  if (!(await contract.l1Paid(user.address))) {
+    await contract.connect(user).requestLoan(tokenAddr, 1);
+    const debt = await contract.outstandingDebt(user.address);
+    await contract.connect(user).repayLoan(tokenAddr, debt.total);
     await ethers.provider.send('evm_increaseTime', [48 * 60 * 60]);
     await ethers.provider.send('evm_mine');
   }
@@ -172,19 +172,19 @@ async function qualifyCollector(token, contract, user) {
 
 async function registerAndFund(token, contract, user, amount = '50', padre = ethers.ZeroAddress) {
   const contractAddr = await contract.getAddress();
-  await contract.connect(user).registrarHumanoConPadre(padre);
+  await contract.connect(user).registerWithSponsor(padre);
   await token.mint(user.address, ethers.parseUnits(amount, 18));
   await token.connect(user).approve(contractAddr, ethers.MaxUint256);
-  const fama = await ethers.getContractAt('QuatriviumFamaCaja', await contract.famaHermano());
-  const alta = await ethers.getContractAt('QuatriviumAlta', await fama.alta());
-  if (!(await alta.registroHecho(user.address))) {
+  const fama = await ethers.getContractAt('QuatriviumFame', await contract.fameContract());
+  const alta = await ethers.getContractAt('QuatriviumOnboarding', await fama.onboarding());
+  if (!(await alta.registered(user.address))) {
     const invitador =
       padre && String(padre).toLowerCase() !== ethers.ZeroAddress.toLowerCase()
         ? padre
         : ethers.ZeroAddress;
     await token.mint(user.address, ethers.parseUnits('15', 18));
     await token.connect(user).approve(await alta.getAddress(), ethers.MaxUint256);
-    await alta.connect(user).pagarRegistro(invitador);
+    await alta.connect(user).payRegistration(invitador);
   }
 }
 
@@ -222,8 +222,8 @@ async function assertNavInvariant(token, contract, tokenAddr, contractAddr) {
   const cash = await token.balanceOf(contractAddr);
   const outstanding = await contract.outstandingLoans(tokenAddr);
   const liquidity = await contract.totalLiquidity(tokenAddr);
-  const fondo = await contract.fondoSeguro(tokenAddr);
-  const hucha = await contract.huchaPremios(tokenAddr);
+  const fondo = await contract.insuranceFund(tokenAddr);
+  const hucha = await contract.prizePool(tokenAddr);
   expectAmt(cash + outstanding, liquidity + fondo + hucha);
 }
 

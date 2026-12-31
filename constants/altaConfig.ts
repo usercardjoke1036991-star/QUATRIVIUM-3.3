@@ -3,13 +3,13 @@ import { ZERO_ADDRESS } from './arbitrum';
 import { DEPLOYED_MAINNET } from './deployedAddresses';
 
 export const ALTA_ABI = [
-  'function pagarRegistro(address invitador)',
-  'function registroHecho(address) view returns (bool)',
+  'function payRegistration(address invitador)',
+  'function registered(address) view returns (bool)',
   'function credit() view returns (address)',
-  'function reserva() view returns (address)',
-  'event RegistroPagado(address indexed usuario)',
-  'event InvitadorPagado(address indexed invitador, address indexed usuario, uint256 monto, address indexed token)',
-  'event BienvenidaPagada(address indexed usuario, uint256 monto, address indexed token)',
+  'function reserve() view returns (address)',
+  'event RegistrationPaid(address indexed user)',
+  'event SponsorPaid(address indexed invitador, address indexed user, uint256 amount, address indexed token)',
+  'event WelcomePaid(address indexed user, uint256 amount, address indexed token)',
 ];
 
 /** Registro Real de una vez: 15 LUSD. */

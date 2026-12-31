@@ -10,12 +10,12 @@ describe('security audit remediations', function () {
     await seedPool(token, contract, owner, '50');
     await token.mint(user.address, ethers.parseUnits('2', 18));
     await token.connect(user).approve(await contract.getAddress(), ethers.MaxUint256);
-    await expect(contract.connect(user).donar(tokenAddr, ethers.parseUnits('2', 18))).to.not.be
+    await expect(contract.connect(user).donate(tokenAddr, ethers.parseUnits('2', 18))).to.not.be
       .reverted;
     const fresh = await deployProtocol();
     await seedPool(fresh.token, fresh.contract, fresh.owner, '50');
     await registerAndFund(fresh.token, fresh.contract, fresh.user);
-    await expect(fresh.contract.connect(fresh.user).solicitarPrestamo(fresh.tokenAddr, 0)).to.not.be
+    await expect(fresh.contract.connect(fresh.user).requestLoan(fresh.tokenAddr, 0)).to.not.be
       .reverted;
   });
 
@@ -67,23 +67,23 @@ describe('security audit remediations', function () {
     );
     expect(funds).to.include('if (!queue.length) return false');
     const fama = fs.readFileSync(
-      path.join(__dirname, '..', 'contracts', 'libraries', 'QuatriviumFamaLib.sol'),
+      path.join(__dirname, '..', 'contracts', 'libraries', 'QuatriviumFameLib.sol'),
       'utf8'
     );
     expect(fama).to.not.include('PEG_MAX_EDAD');
-    expect(fama).to.include('function altaRegistrada');
-    expect(fama).to.include('_avisarReserva');
+    expect(fama).to.include('function isRegistered');
+    expect(fama).to.include('_notifyReserve');
     expect(fama).to.not.include('recoverAttest');
     const reserva = fs.readFileSync(
-      path.join(__dirname, '..', 'contracts', 'QuatriviumReserva.sol'),
+      path.join(__dirname, '..', 'contracts', 'QuatriviumReserve.sol'),
       'utf8'
     );
-    expect(reserva).to.include('function boostIdOf');
+    expect(reserva).to.include('function boostId');
     expect(reserva).to.not.include('function applyFamaCaja');
-    expect(reserva).to.include('BOOST_GAP');
-    expect(reserva).to.include('BOOST_DIA_TOPE');
+    expect(reserva).to.include('BOOST_COOLDOWN');
+    expect(reserva).to.include('BOOST_DAILY_CAP');
     expect(reserva).to.not.include('function addGuardian');
-    expect(reserva).to.include('function proponerAdmin');
+    expect(reserva).to.include('function proposeAdmin');
     expect(reserva).to.not.include('function proponerRetiroBote');
     expect(reserva).to.not.include('function pausarBoost');
   });

@@ -12,20 +12,20 @@ describe('Fundador nuevo y votos de admins removidos', function () {
     const { contract, owner, user, signers } = await deployProtocol();
     const next = signers[3];
     const entrante = signers[4];
-    await contract.connect(owner).proponerFundador(next.address);
-    await contract.connect(user).proponerFundador(next.address);
+    await contract.connect(owner).proposeFounder(next.address);
+    await contract.connect(user).proposeFounder(next.address);
     await warp(72 * 60 * 60 + 1);
-    await contract.connect(owner).aplicarFundador();
-    expect(await contract.fundador()).to.equal(next.address);
-    expect(await contract.humanosVerificados(next.address)).to.equal(true);
-    await contract.connect(entrante).registrarHumanoConPadre(ethers.ZeroAddress);
-    const nodo = await contract.redGenealogica(entrante.address);
-    expect(nodo.padre).to.equal(next.address);
+    await contract.connect(owner).applyFounder();
+    expect(await contract.founder()).to.equal(next.address);
+    expect(await contract.verifiedHumans(next.address)).to.equal(true);
+    await contract.connect(entrante).registerWithSponsor(ethers.ZeroAddress);
+    const nodo = await contract.referralNodes(entrante.address);
+    expect(nodo.parent).to.equal(next.address);
   });
 
   it('el voto de un admin removido deja de contar en Credit', async () => {
     const { contract, owner, user, extra } = await deployProtocol();
-    const pausa = contract.interface.encodeFunctionData('pausarPrestamosNuevos', []);
+    const pausa = contract.interface.encodeFunctionData('pauseNewLoans', []);
     const quitar = contract.interface.encodeFunctionData('removeAdmin', [user.address]);
     await contract.connect(owner).proposeAdminAction(pausa);
     await contract.connect(user).confirmAdminAction(1);
@@ -36,7 +36,7 @@ describe('Fundador nuevo y votos de admins removidos', function () {
     expect(await contract.admins(user.address)).to.equal(false);
     await expect(contract.connect(owner).executeAdminAction(1)).to.be.revertedWithCustomError(
       contract,
-      'VotosInsuficientes'
+      'InsufficientVotes'
     );
   });
 
@@ -44,16 +44,16 @@ describe('Fundador nuevo y votos de admins removidos', function () {
     const { reserva, owner, user, extra } = await deployProtocol();
     const quitarUser = reserva.interface.encodeFunctionData('removeAdmin', [user.address]);
     const quitarExtra = reserva.interface.encodeFunctionData('removeAdmin', [extra.address]);
-    await reserva.connect(owner).proponerAdmin(quitarUser);
-    await reserva.connect(extra).confirmarAdmin(1);
-    await reserva.connect(owner).proponerAdmin(quitarExtra);
-    await reserva.connect(user).confirmarAdmin(2);
+    await reserva.connect(owner).proposeAdmin(quitarUser);
+    await reserva.connect(extra).confirmAdmin(1);
+    await reserva.connect(owner).proposeAdmin(quitarExtra);
+    await reserva.connect(user).confirmAdmin(2);
     await warp(72 * 60 * 60 + 1);
-    await reserva.connect(owner).ejecutarAdmin(2);
+    await reserva.connect(owner).executeAdmin(2);
     expect(await reserva.admins(extra.address)).to.equal(false);
-    await expect(reserva.connect(owner).ejecutarAdmin(1)).to.be.revertedWithCustomError(
+    await expect(reserva.connect(owner).executeAdmin(1)).to.be.revertedWithCustomError(
       reserva,
-      'Quorum'
+      'QuorumNotReached'
     );
   });
 });

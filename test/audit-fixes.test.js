@@ -17,9 +17,7 @@ describe('audit fixes', function () {
       expect(source).to.include('CHUNK_TIMEOUT_MS');
     }
     expect(history).to.include('withTimeout(provider.getBlock(blockNumber), CHUNK_TIMEOUT_MS)');
-    expect(fame).to.include(
-      'withTimeout(contract.obtenerProgresoUsuario(address), CHUNK_TIMEOUT_MS)'
-    );
+    expect(fame).to.include('withTimeout(contract.progressOf(address), CHUNK_TIMEOUT_MS)');
   });
 
   it('does not lock reserva when the level cannot be read', function () {

@@ -67,17 +67,17 @@ describe('Fase 4 — app soberana', function () {
     const { token, contract, reserva, alta, owner, user } = ctx;
     await token.mint(user.address, ethers.parseUnits('30', 18));
     await token.connect(user).approve(await alta.getAddress(), ethers.MaxUint256);
-    await contract.connect(user).registrarHumanoConPadre(ethers.ZeroAddress);
+    await contract.connect(user).registerWithSponsor(ethers.ZeroAddress);
     const founderBefore = await token.balanceOf(owner.address);
-    await alta.connect(user).pagarRegistro(ethers.ZeroAddress);
+    await alta.connect(user).payRegistration(ethers.ZeroAddress);
     const uno = ethers.parseUnits('1', 18);
     const dos = ethers.parseUnits('2', 18);
     expect((await token.balanceOf(owner.address)) - founderBefore).to.equal(
       ethers.parseUnits('12', 18)
     );
-    expect(await reserva.bote()).to.equal(uno);
+    expect(await reserva.pot()).to.equal(uno);
     expect(await token.balanceOf(await alta.getAddress())).to.equal(0n);
-    expect(await contract.fondoSeguro(await token.getAddress())).to.equal(dos / 20n);
+    expect(await contract.insuranceFund(await token.getAddress())).to.equal(dos / 20n);
     expect(await contract.totalLiquidity(await token.getAddress())).to.equal(
       ((dos - dos / 20n) * 3n) / 4n
     );
@@ -170,7 +170,7 @@ describe('Fase 4 — app soberana', function () {
     const note = read('components/ApkIntegrityNote.tsx');
     expect(note).to.include("t('apkUnverified')");
     expect(note).to.include("t('apkHashMismatch')");
-    expect(read('contracts/QuatriviumApk.sol')).to.include('function publicar');
+    expect(read('contracts/QuatriviumReleases.sol')).to.include('function publish');
     const es = JSON.parse(read('i18n/locales/es.json'));
     expect(es.apkUnverified.toLowerCase()).to.match(/no verificada/);
   });
@@ -192,8 +192,8 @@ describe('Fase 4 — app soberana', function () {
     expect(left.referrals.get(first.toLowerCase())).to.equal(2);
     const source = read('services/fameLeaderboard.ts');
     expect(source).to.include('queryFilter');
-    expect(source).to.include('AfiliadoRegistrado');
-    expect(source).to.include('obtenerHistorialUsuario');
+    expect(source).to.include('ReferralRegistered');
+    expect(source).to.include('loanHistory');
     expect(source).to.not.include('players.json');
   });
 

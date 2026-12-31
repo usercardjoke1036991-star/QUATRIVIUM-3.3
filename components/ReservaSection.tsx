@@ -155,7 +155,7 @@ export function ReservaSection({
 
   async function confirmMove(
     kind: 'lock' | 'unlock' | 'renew',
-    method: 'bloquear' | 'desbloquear' | 'renovar',
+    method: 'lock' | 'unlock' | 'renew',
     args: unknown[],
     destination: string
   ) {
@@ -370,7 +370,7 @@ export function ReservaSection({
               void (async () => {
                 const ok = await confirmMove(
                   'lock',
-                  'bloquear',
+                  'lock',
                   [parseUnits(parsed || '0', 18)],
                   getReservaAddress()
                 );
@@ -409,7 +409,7 @@ export function ReservaSection({
               disabled={!canUnlock}
               onPress={() =>
                 void (async () => {
-                  const ok = await confirmMove('unlock', 'desbloquear', [], walletAddress);
+                  const ok = await confirmMove('unlock', 'unlock', [], walletAddress);
                   if (!ok) return;
                   await run(() => desbloquearReserva(signer as Signer), 'reservaUnlockedOk');
                 })()
@@ -431,7 +431,7 @@ export function ReservaSection({
               disabled={!canRenew}
               onPress={() =>
                 void (async () => {
-                  const ok = await confirmMove('renew', 'renovar', [], getReservaAddress());
+                  const ok = await confirmMove('renew', 'renew', [], getReservaAddress());
                   if (!ok) return;
                   await run(() => renovarReserva(signer as Signer, hasPadre), 'reservaRenewedOk');
                 })()

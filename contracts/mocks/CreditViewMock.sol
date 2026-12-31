@@ -4,94 +4,94 @@ pragma solidity ^0.8.24;
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 
 contract CreditViewMock {
-    mapping(address => address) public padreOf;
-    mapping(address => bool) public esMoroso;
+    mapping(address => address) public parentOf;
+    mapping(address => bool) public delinquent;
     mapping(address => uint256) public nivelOf;
     mapping(address => bool) public adminOf;
-    mapping(address => uint256) public montoActivoOf;
-    mapping(address => uint256) public vencimientoOf;
-    mapping(address => bool) public enMoraOf;
+    mapping(address => uint256) public activePrincipalOf;
+    mapping(address => uint256) public dueAtOf;
+    mapping(address => bool) public inDefaultOf;
     bool public paused;
     address public owner;
     IERC20 public payToken;
-    address public fundador;
-    address public cobro;
+    address public founder;
+    address public collections;
 
-    function setDeuda(address usuario, uint256 monto, uint256 vencimiento) external {
-        montoActivoOf[usuario] = monto;
-        vencimientoOf[usuario] = vencimiento;
+    function setDebt(address user, uint256 amount, uint256 dueAt) external {
+        activePrincipalOf[user] = amount;
+        dueAtOf[user] = dueAt;
     }
 
-    function setEnMora(address usuario, bool value) external {
-        enMoraOf[usuario] = value;
+    function setInDefault(address user, bool value) external {
+        inDefaultOf[user] = value;
     }
 
-    function usuarios(address usuario)
+    function accounts(address user)
         external
         view
         returns (
-            uint256 nivelActual,
-            uint256 montoActivo,
-            uint256 vencimiento,
-            bool enMora,
-            address monedaActivo,
-            uint256 tasaAplicadaBP
+            uint256 currentLevel,
+            uint256 activePrincipal,
+            uint256 dueAt,
+            bool inDefault,
+            address activeToken,
+            uint256 appliedRateBps
         )
     {
         return (
-            nivelOf[usuario],
-            montoActivoOf[usuario],
-            vencimientoOf[usuario],
-            enMoraOf[usuario],
+            nivelOf[user],
+            activePrincipalOf[user],
+            dueAtOf[user],
+            inDefaultOf[user],
             address(0),
             0
         );
     }
 
-    function setFundador(address f) external {
-        fundador = f;
+    function setFounder(address f) external {
+        founder = f;
     }
 
-    function setCobro(address c) external {
-        cobro = c;
+    function setCollections(address c) external {
+        collections = c;
     }
 
-    function redGenealogica(address usuario) external view returns (address padre, bool bonoActivacionCobrado) {
-        return (padreOf[usuario], false);
+    function referralNodes(address user) external view returns (address parent, bool activationBonusClaimed) {
+        return (parentOf[user], false);
     }
 
-    function obtenerProgresoUsuario(address usuario)
+    function progressOf(address user)
         external
         view
-        returns (uint256 nivelActual, uint256 solicitudesCompletadas, uint256 ultimoPrestamoTimestamp)
+        returns (uint256 currentLevel, uint256 completedRequests, uint256 lastLoanAt)
     {
-        uint256 n = nivelOf[usuario];
+        uint256 n = nivelOf[user];
         if (n == 0) n = 1;
         return (n, 0, 0);
     }
 
-    function admins(address cuenta) external view returns (bool) {
-        return adminOf[cuenta];
+    function admins(address account) external view returns (bool) {
+        return adminOf[account];
     }
 
-    function setPadre(address usuario, address padre) external {
-        padreOf[usuario] = padre;
+    function setParent(address user, address parent) external {
+        parentOf[user] = parent;
     }
 
-    function setMora(address usuario, bool mora) external {
-        esMoroso[usuario] = mora;
+    function setDelinquent(address user, bool mora) external {
+        delinquent[user] = mora;
     }
 
     function setPaused(bool value) external {
         paused = value;
     }
 
-    function setNivel(address usuario, uint256 nivel) external {
-        nivelOf[usuario] = nivel;
+    function setLevel(address user, uint256 level) external {
+        nivelOf[user] = level;
     }
 
-    function setAdmin(address cuenta, bool value) external {
-        adminOf[cuenta] = value;
+    function setAdmin(address account, bool value) external {
+        adminOf[account] = value;
     }
 
     function setOwner(address next) external {
@@ -102,22 +102,22 @@ contract CreditViewMock {
         payToken = IERC20(next);
     }
 
-    function pagarDesdePool(address to, uint256 amount) external {
+    function payFromPool(address to, uint256 amount) external {
         if (amount == 0 || to == address(0)) return;
         payToken.transfer(to, amount);
     }
 
     function triggerBoost(
-        address reserva,
-        address beneficiario,
-        uint256 montoBase,
+        address reserve,
+        address beneficiary,
+        uint256 baseAmount,
         bytes32 salt
     ) external {
-        (bool ok, bytes memory ret) = reserva.call(
+        (bool ok, bytes memory ret) = reserve.call(
             abi.encodeWithSignature(
-                "pagarBoostComision(address,uint256,bytes32)",
-                beneficiario,
-                montoBase,
+                "payCommissionBoost(address,uint256,bytes32)",
+                beneficiary,
+                baseAmount,
                 salt
             )
         );

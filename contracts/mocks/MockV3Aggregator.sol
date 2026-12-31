@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-/// @notice Mock fiel al aggregator de Chainlink: devuelve las marcas guardadas, no "ahora".
+/// @notice Faithful Chainlink aggregator mock: returns the stored timestamps, not "now".
 contract MockV3Aggregator {
     struct Round {
         int256 answer;

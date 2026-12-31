@@ -31,7 +31,7 @@ describe('Despliegue soberano local', function () {
         chainId: 42161,
         founder,
         admins,
-        cobradores,
+        payees: cobradores,
         sequencerFeed: '0xFdB631F5EE196F0ed6FAa767959853A9F217697D',
         confirmFounder: 'no',
         token: '0x93b346b6BC2548dA6A1E7d98E9a421B42541425b',
@@ -42,7 +42,7 @@ describe('Despliegue soberano local', function () {
         chainId: 42161,
         founder,
         admins,
-        cobradores,
+        payees: cobradores,
         sequencerFeed: ZERO,
         confirmFounder: 'yes',
         token: '0x93b346b6BC2548dA6A1E7d98E9a421B42541425b',
@@ -54,7 +54,7 @@ describe('Despliegue soberano local', function () {
         chainId: 42161,
         founder,
         admins,
-        cobradores,
+        payees: cobradores,
         sequencerFeed: other,
         confirmFounder: 'yes',
       })
@@ -64,7 +64,7 @@ describe('Despliegue soberano local', function () {
         chainId: 42161,
         founder,
         admins,
-        cobradores: cobradores.slice(0, 2),
+        payees: cobradores.slice(0, 2),
         sequencerFeed: SEQUENCER_ARBITRUM_ONE.toLowerCase(),
         confirmFounder: 'yes',
       })
@@ -74,7 +74,7 @@ describe('Despliegue soberano local', function () {
         chainId: 42161,
         founder,
         admins,
-        cobradores: [founder, founder, founder],
+        payees: [founder, founder, founder],
         sequencerFeed: SEQUENCER_ARBITRUM_ONE.toLowerCase(),
         confirmFounder: 'yes',
       })
@@ -84,7 +84,7 @@ describe('Despliegue soberano local', function () {
         chainId: 42161,
         founder,
         admins,
-        cobradores: [cobradores[1], cobradores[0], cobradores[2]],
+        payees: [cobradores[1], cobradores[0], cobradores[2]],
         sequencerFeed: SEQUENCER_ARBITRUM_ONE.toLowerCase(),
         confirmFounder: 'yes',
       })
@@ -93,7 +93,7 @@ describe('Despliegue soberano local', function () {
       chainId: 42161,
       founder,
       admins,
-      cobradores,
+      payees: cobradores,
       sequencerFeed: SEQUENCER_ARBITRUM_ONE.toLowerCase(),
       confirmFounder: 'yes',
     });
@@ -124,28 +124,28 @@ describe('Despliegue soberano local', function () {
       signer: deployer,
       founder: founder.address,
       admins,
-      cobradores,
+      payees: cobradores,
       sequencerFeed: await feed.getAddress(),
       token: await token.getAddress(),
       confirmFounder: 'no',
     });
-    expect(await out.credit.fundador()).to.equal(founder.address);
+    expect(await out.credit.founder()).to.equal(founder.address);
     expect(deployer.address.toLowerCase()).to.not.equal(founder.address.toLowerCase());
     expect(await out.credit.sequencerFeed()).to.equal(await feed.getAddress());
-    expect(await out.credit.famaHermano()).to.equal(await out.fama.getAddress());
-    expect(await out.fama.alta()).to.equal(await out.alta.getAddress());
-    expect(await out.fama.reserva()).to.equal(await out.reserva.getAddress());
-    expect(await out.reserva.altaFuente()).to.equal(await out.alta.getAddress());
+    expect(await out.credit.fameContract()).to.equal(await out.fama.getAddress());
+    expect(await out.fama.onboarding()).to.equal(await out.alta.getAddress());
+    expect(await out.fama.reserve()).to.equal(await out.reserva.getAddress());
+    expect(await out.reserva.onboardingSource()).to.equal(await out.alta.getAddress());
     expect(await out.alta.credit()).to.equal(await out.credit.getAddress());
-    expect(await out.apk.fundador()).to.equal(founder.address);
-    expect(await out.credit.ownerList(2)).to.equal(signers[2].address);
-    expect(await out.credit.cobro()).to.equal(await out.cobro.getAddress());
-    expect(await out.cobro.cobradores(0)).to.equal(founder.address);
-    expect(await out.cobro.cobradores(1)).to.equal(signers[3].address);
-    expect(await out.cobro.cobradores(2)).to.equal(signers[5].address);
-    expect(await out.cobro.pagador(await out.credit.getAddress())).to.equal(true);
-    expect(await out.cobro.pagador(await out.alta.getAddress())).to.equal(true);
-    expect(await out.cobro.pagador(await out.reserva.getAddress())).to.equal(true);
+    expect(await out.apk.founder()).to.equal(founder.address);
+    expect(await out.credit.adminList(2)).to.equal(signers[2].address);
+    expect(await out.credit.collections()).to.equal(await out.cobro.getAddress());
+    expect(await out.cobro.payees(0)).to.equal(founder.address);
+    expect(await out.cobro.payees(1)).to.equal(signers[3].address);
+    expect(await out.cobro.payees(2)).to.equal(signers[5].address);
+    expect(await out.cobro.payer(await out.credit.getAddress())).to.equal(true);
+    expect(await out.cobro.payer(await out.alta.getAddress())).to.equal(true);
+    expect(await out.cobro.payer(await out.reserva.getAddress())).to.equal(true);
   });
 
   function sequencerProvider({ code = '0x6001600055', round = `0x${'ab'.repeat(160)}` } = {}) {

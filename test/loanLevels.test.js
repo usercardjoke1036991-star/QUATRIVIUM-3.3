@@ -19,7 +19,7 @@ describe('QuatriviumCredit - 1000 loan levels', function () {
     let prevInteres = 0n;
 
     for (let id = 1; id <= 100; id += 1) {
-      const [monto, plazo, tasa] = await contract.niveles(id);
+      const [monto, plazo, tasa] = await contract.loanTier(id);
       expect(monto, `tier ${id} amount`).to.be.gt(prevMonto);
       expect(tasa, `tier ${id} rate`).to.be.lt(prevTasa);
       const interes = (monto * tasa) / 10000n;
@@ -31,20 +31,20 @@ describe('QuatriviumCredit - 1000 loan levels', function () {
     }
 
     expect(prevMonto).to.equal(ethers.parseUnits('10000', 18));
-    const first = await contract.niveles(1);
+    const first = await contract.loanTier(1);
     expect(first[0]).to.equal(ethers.parseUnits('1', 18));
     expect(first[2]).to.equal(10000n);
   });
 
   it('extends 101-1000 by formula to $1,000,000 with rising $ interest', async () => {
     const { contract } = await deployProtocol();
-    const [coreMonto, , coreTasa] = await contract.niveles(100);
+    const [coreMonto, , coreTasa] = await contract.loanTier(100);
     let prevMonto = coreMonto;
     let prevTasa = coreTasa;
     let prevInteres = (coreMonto * coreTasa) / 10000n;
 
     for (let id = 101; id <= 1000; id += 1) {
-      const [monto, plazo, tasa] = await contract.niveles(id);
+      const [monto, plazo, tasa] = await contract.loanTier(id);
       expect(monto, `tier ${id} amount`).to.equal(ethers.parseUnits(String(ladderUsd(id)), 18));
       expect(tasa, `tier ${id} rate`).to.equal(BigInt(ladderBps(id)));
       expect(monto, `tier ${id} amount up`).to.be.gt(prevMonto);
@@ -66,11 +66,11 @@ describe('QuatriviumCredit - 1000 loan levels', function () {
     const ladder = await (await ethers.getContractFactory('LoanLadder')).deploy();
     const leveling = await (await ethers.getContractFactory('QuatriviumLeveling')).deploy();
     for (const id of [101, 500, 1000]) {
-      const [monto, plazo, tasa] = await contract.niveles(id);
+      const [monto, plazo, tasa] = await contract.loanTier(id);
       const row = await ladder.params(id);
-      expect(row.monto).to.equal(monto);
-      expect(row.plazo).to.equal(plazo);
-      expect(row.tasa).to.equal(tasa);
+      expect(row.amount).to.equal(monto);
+      expect(row.term).to.equal(plazo);
+      expect(row.rate).to.equal(tasa);
     }
     for (const id of [1, 9, 10, 100, 500, 501, 1000]) {
       const need = id <= 500 ? 5n : 3n;
@@ -81,14 +81,12 @@ describe('QuatriviumCredit - 1000 loan levels', function () {
 
   it('rejects a level above 1000', async () => {
     const { contract, user, tokenAddr } = await deployProtocol();
-    await expect(
-      contract.connect(user).solicitarPrestamo(tokenAddr, 1001)
-    ).to.be.revertedWithoutReason();
+    await expect(contract.connect(user).requestLoan(tokenAddr, 1001)).to.be.revertedWithoutReason();
   });
 
   it('does not treat 101 as missing', async () => {
     const { contract } = await deployProtocol();
-    const [monto] = await contract.niveles(101);
+    const [monto] = await contract.loanTier(101);
     expect(monto).to.equal(ethers.parseUnits('11100', 18));
   });
 });

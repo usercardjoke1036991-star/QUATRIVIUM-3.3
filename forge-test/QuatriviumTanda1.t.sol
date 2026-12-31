@@ -5,11 +5,11 @@ import {Test} from "forge-std/Test.sol";
 import {console2} from "forge-std/console2.sol";
 import {QuatriviumCreditHarness} from "../contracts/test/QuatriviumCreditHarness.sol";
 import {QuatriviumCredit} from "../contracts/QuatriviumCredit.sol";
-import {QuatriviumFamaCaja} from "../contracts/QuatriviumFamaCaja.sol";
-import {QuatriviumCobro} from "../contracts/QuatriviumCobro.sol";
-import {QuatriviumReserva} from "../contracts/QuatriviumReserva.sol";
-import {QuatriviumAlta} from "../contracts/QuatriviumAlta.sol";
-import {QuatriviumApk} from "../contracts/QuatriviumApk.sol";
+import {QuatriviumFame} from "../contracts/QuatriviumFame.sol";
+import {QuatriviumCollections} from "../contracts/QuatriviumCollections.sol";
+import {QuatriviumReserve} from "../contracts/QuatriviumReserve.sol";
+import {QuatriviumOnboarding} from "../contracts/QuatriviumOnboarding.sol";
+import {QuatriviumReleases} from "../contracts/QuatriviumReleases.sol";
 import {ERC20Mock} from "../contracts/mocks/ERC20Mock.sol";
 import {MockV3Aggregator} from "../contracts/mocks/MockV3Aggregator.sol";
 
@@ -18,9 +18,9 @@ abstract contract Tanda1Base is Test {
     ERC20Mock internal token;
     MockV3Aggregator internal feed;
     QuatriviumCreditHarness internal credit;
-    QuatriviumFamaCaja internal fama;
-    QuatriviumReserva internal reserva;
-    QuatriviumAlta internal alta;
+    QuatriviumFame internal fame;
+    QuatriviumReserve internal reserve;
+    QuatriviumOnboarding internal onboarding;
     address internal owner;
     address internal adminB;
     address internal adminC;
@@ -45,8 +45,8 @@ abstract contract Tanda1Base is Test {
         address pReserva = vm.computeCreateAddress(owner, nonce + 3);
         address pAlta = vm.computeCreateAddress(owner, nonce + 4);
         vm.startPrank(owner, owner);
-        fama = new QuatriviumFamaCaja(tok, pCredit, pAlta, pReserva);
-        QuatriviumCobro cobro = new QuatriviumCobro(
+        fame = new QuatriviumFame(tok, pCredit, pAlta, pReserva);
+        QuatriviumCollections collections = new QuatriviumCollections(
             pCredit,
             [owner, owner, owner],
             [pCredit, pAlta, pReserva]
@@ -54,64 +54,64 @@ abstract contract Tanda1Base is Test {
         credit = new QuatriviumCreditHarness(
             tok,
             admins,
-            address(fama),
+            address(fame),
             withFeed ? address(feed) : address(0),
             address(0),
-            address(cobro)
+            address(collections)
         );
-        reserva = new QuatriviumReserva(tok, owner, address(credit), address(fama), pAlta, admins);
-        alta = new QuatriviumAlta(tok, address(credit), address(reserva), address(fama));
+        reserve = new QuatriviumReserve(tok, owner, address(credit), address(fame), pAlta, admins);
+        onboarding = new QuatriviumOnboarding(tok, address(credit), address(reserve), address(fame));
         vm.stopPrank();
-        require(address(credit) == pCredit && address(reserva) == pReserva && address(alta) == pAlta, "pred");
+        require(address(credit) == pCredit && address(reserve) == pReserva && address(onboarding) == pAlta, "pred");
         token.mint(owner, 1_000_000 ether);
         vm.startPrank(owner, owner);
         token.approve(address(credit), type(uint256).max);
-        token.approve(address(reserva), type(uint256).max);
+        token.approve(address(reserve), type(uint256).max);
         vm.stopPrank();
     }
 
     function _seed(uint256 amount) internal {
         vm.prank(owner, owner);
-        credit.depositarLiquidez(tok, amount);
+        credit.depositLiquidity(tok, amount);
     }
 
-    function _user(string memory name, address padre) internal returns (address who) {
+    function _user(string memory name, address parent) internal returns (address who) {
         who = makeAddr(name);
-        _onboard(who, padre);
+        _onboard(who, parent);
     }
 
-    function _onboard(address who, address padre) internal {
+    function _onboard(address who, address parent) internal {
         vm.prank(who, who);
-        credit.registrarHumanoConPadre(padre);
+        credit.registerWithSponsor(parent);
         token.mint(who, 15 ether);
         vm.startPrank(who);
         token.approve(address(credit), type(uint256).max);
-        token.approve(address(alta), type(uint256).max);
-        token.approve(address(reserva), type(uint256).max);
+        token.approve(address(onboarding), type(uint256).max);
+        token.approve(address(reserve), type(uint256).max);
         vm.stopPrank();
         vm.prank(who, who);
-        alta.pagarRegistro(padre);
+        onboarding.payRegistration(parent);
     }
 
-    function _borrow(address who, uint256 nivel) internal {
-        (,, uint256 last) = credit.obtenerProgresoUsuario(who);
+    function _borrow(address who, uint256 level) internal {
+        (,, uint256 last) = credit.progressOf(who);
         if (last != 0 && vm.getBlockTimestamp() < last + 48 hours) vm.warp(last + 48 hours + 1);
         vm.prank(who, who);
-        credit.solicitarPrestamo(tok, nivel);
+        credit.requestLoan(tok, level);
     }
 
     function _payAll(address who) internal {
-        (,, uint256 total,) = credit.obtenerDeuda(who);
-        (uint128 pagado,,,,) = credit.planPago(who);
-        uint256 rest = total - pagado;
+        (,, uint256 total,) = credit.outstandingDebt(who);
+        (uint128 paid,,,,) = credit.repaymentPlans(who);
+        uint256 rest = total - paid;
         token.mint(who, rest);
         vm.prank(who, who);
-        credit.pagarPrestamo(tok, rest);
+        credit.repayLoan(tok, rest);
     }
 
     function _nav() internal view returns (uint256 lhs, uint256 rhs) {
         lhs = token.balanceOf(address(credit)) + credit.outstandingLoans(tok);
-        rhs = credit.totalLiquidity(tok) + credit.fondoSeguro(tok);
+        rhs = credit.totalLiquidity(tok) + credit.insuranceFund(tok);
     }
 
     function _assertNav() internal view {
@@ -129,35 +129,35 @@ contract QuatriviumTanda1Test is Tanda1Base {
     /// QA-C-02: el relevo de la fundadora pide 2 de 3 admins y 72 h, y no cambia quién cobra:
     /// el corte de Reserva lo paga el turno de QuatriviumCobro (aquí, owner).
     function test_reserva_corte_sigue_rotacion_fundador() public {
-        address nuevo = makeAddr("fundador-nuevo");
+        address nuevo = makeAddr("founder-nuevo");
         vm.prank(owner);
-        credit.proponerFundador(nuevo);
+        credit.proposeFounder(nuevo);
         vm.warp(vm.getBlockTimestamp() + 72 hours);
         vm.prank(owner);
         vm.expectRevert();
-        credit.aplicarFundador();
+        credit.applyFounder();
         vm.prank(adminB);
-        credit.proponerFundador(nuevo);
+        credit.proposeFounder(nuevo);
         vm.prank(owner);
-        credit.aplicarFundador();
-        assertEq(credit.fundador(), nuevo);
+        credit.applyFounder();
+        assertEq(credit.founder(), nuevo);
 
         address ana = makeAddr("ana");
         _onboard(ana, address(0));
         vm.prank(owner, owner);
-        reserva.aportarBote(100 ether);
-        credit.forceNivel(ana, 10);
+        reserve.fundPot(100 ether);
+        credit.forceLevel(ana, 10);
         token.mint(ana, 600 ether);
         vm.prank(ana, ana);
-        reserva.bloquear(600 ether);
+        reserve.lock(600 ether);
         vm.warp(vm.getBlockTimestamp() + 30 days);
         uint256 viejoAntes = token.balanceOf(owner);
         uint256 nuevoAntes = token.balanceOf(nuevo);
         vm.prank(ana, ana);
-        reserva.desbloquear();
-        assertEq(token.balanceOf(owner) - viejoAntes, 710136986301369862, "cobra el turno de Reserva");
-        assertEq(token.balanceOf(nuevo) - nuevoAntes, 0, "el fundador nuevo no entra al cobro solo");
-        assertEq(reserva.fundador(), nuevo, "Reserva.fundador sigue a Credit");
+        reserve.unlock();
+        assertEq(token.balanceOf(owner) - viejoAntes, 710136986301369862, "cobra el turns de Reserva");
+        assertEq(token.balanceOf(nuevo) - nuevoAntes, 0, "el founder nuevo no entra al collections solo");
+        assertEq(reserve.founder(), nuevo, "Reserva.founder sigue a Credit");
     }
 
     /// QA-C-03: nivel 8 (82,8 LUSD, 3 cuotas) pagado en 3 partes fijas. Con el testigo b
@@ -169,20 +169,20 @@ contract QuatriviumTanda1Test is Tanda1Base {
         _payAll(a);
         _borrow(b, 1);
         assertEq(credit.outstandingLoans(tok), 1 ether, "testigo");
-        credit.forceNivel(a, 8);
+        credit.forceLevel(a, 8);
         _borrow(a, 8);
-        (,, uint256 total,) = credit.obtenerDeuda(a);
+        (,, uint256 total,) = credit.outstandingDebt(a);
         assertEq(total, 82800000000000000000);
         token.mint(a, total);
         vm.startPrank(a, a);
-        credit.pagarPrestamo(tok, 79096335011713081324);
-        credit.pagarPrestamo(tok, 3352767742771378858);
-        (uint128 pag,,,,) = credit.planPago(a);
-        credit.pagarPrestamo(tok, total - pag);
+        credit.repayLoan(tok, 79096335011713081324);
+        credit.repayLoan(tok, 3352767742771378858);
+        (uint128 pag,,,,) = credit.repaymentPlans(a);
+        credit.repayLoan(tok, total - pag);
         vm.stopPrank();
-        (, uint256 activo,,,,) = credit.usuarios(a);
+        (, uint256 activo,,,,) = credit.accounts(a);
         assertEq(activo, 0, "cerrado");
-        assertEq(credit.outstandingLoans(tok), 1 ether, "outstanding vuelve exacto al testigo");
+        assertEq(credit.outstandingLoans(tok), 1 ether, "outstanding returnsToPool exacto al testigo");
         _assertNav();
     }
 

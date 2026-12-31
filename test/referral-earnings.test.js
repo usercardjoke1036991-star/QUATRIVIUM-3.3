@@ -101,8 +101,6 @@ describe('referral earnings', function () {
     expect(network).to.not.include('CHUNK_CONCURRENCY');
     expect(network).to.include('withTimeout(provider.getBlock(blockNumber), CHUNK_TIMEOUT_MS)');
     expect(network).to.include('withTimeout(provider.getBlockNumber(), CHUNK_TIMEOUT_MS)');
-    expect(network).to.include(
-      'withTimeout(contract.obtenerProgresoUsuario(address), CHUNK_TIMEOUT_MS)'
-    );
+    expect(network).to.include('withTimeout(contract.progressOf(address), CHUNK_TIMEOUT_MS)');
   });
 });

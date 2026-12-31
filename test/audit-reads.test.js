@@ -21,7 +21,7 @@ describe('failed reads keep the last figure', function () {
 
   it('does not paint fame or the sponsor as empty when the node is silent', function () {
     const service = read('services/quatriviumCreditService.ts');
-    expect(service).to.not.include('fama.famaRed(userAddress).catch(() => 0n)');
+    expect(service).to.not.include('fama.networkFame(userAddress).catch(() => 0n)');
     expect(service).to.include('if (hermano === null) return null');
     const balances = read('hooks/useWeb3Balances.ts');
     expect(balances).to.include('padre === null ? prev.referral.padre : padre');

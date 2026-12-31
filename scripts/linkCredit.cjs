@@ -1,5 +1,5 @@
 /**
- * Enlaza QuatriviumFamaLib para el protocolo soberano en Arbitrum One (chainId: 42161, LUSD).
+ * Enlaza QuatriviumFameLib para el protocolo soberano en Arbitrum One (chainId: 42161, LUSD).
  * El bytecode de la librería no cuenta para el límite EIP-170 (24,576 bytes).
  *
  * Constantes Arbitrum One (42161):
@@ -9,12 +9,12 @@
  * - LUSD: 0x5f98805A4E8be255a32880FDeC7F6728C6568bA0 (18 decimales)
  */
 async function getLinkedCreditFactory(ethers, name = 'QuatriviumCredit') {
-  const FamaLib = await ethers.getContractFactory('QuatriviumFamaLib');
+  const FamaLib = await ethers.getContractFactory('QuatriviumFameLib');
   const famaLib = await FamaLib.deploy();
   await famaLib.waitForDeployment();
   const famaLibAddress = await famaLib.getAddress();
   const factory = await ethers.getContractFactory(name, {
-    libraries: { QuatriviumFamaLib: famaLibAddress },
+    libraries: { QuatriviumFameLib: famaLibAddress },
   });
   factory.famaLibAddress = famaLibAddress;
   return factory;

@@ -30,7 +30,7 @@ export interface DecodedAdminAction {
 const ACTION_KEYS: Record<string, AdminActionKey> = {
   addAdmin: 'adminActionAdd',
   removeAdmin: 'adminActionRemove',
-  pausarPrestamosNuevos: 'adminActionPause',
+  pauseNewLoans: 'adminActionPause',
 };
 
 export function decodeAdminCalldata(data: string): DecodedAdminAction {

@@ -115,7 +115,7 @@ async function main() {
     signer: deployer,
     founder: safe.proxy,
     admins: [safe.proxy, keys.owner2.address, keys.owner3.address],
-    cobradores: [safe.proxy, keys.owner1.address, keys.owner2.address],
+    payees: [safe.proxy, keys.owner1.address, keys.owner2.address],
     sequencerFeed: await feed.getAddress(),
     token: await token.getAddress(),
     confirmFounder: 'no',
@@ -128,7 +128,7 @@ async function main() {
   ).wait();
   const deposit = await out.credit
     .connect(deployer)
-    .depositarLiquidez(tokenAddr, ethers.parseEther('100'));
+    .depositLiquidity(tokenAddr, ethers.parseEther('100'));
   await deposit.wait();
 
   console.log(

@@ -3,19 +3,19 @@ import { ZERO_ADDRESS } from './arbitrum';
 import { DEPLOYED_MAINNET } from './deployedAddresses';
 
 export const RANKING_ABI = [
-  'function entrar()',
-  'function puntosDe(address usuario) view returns (uint256)',
-  'function puestoDe(address usuario, uint8 tabla) view returns (uint256)',
-  'function elegible(address usuario) view returns (bool)',
-  'function periodoActual() view returns (uint256)',
-  'function bote() view returns (uint256)',
-  'function boteFijado(uint256 periodo) view returns (uint256)',
-  'function puntosFijados(uint256 periodo) view returns (uint256)',
-  'function premioDe(address usuario, uint256 periodo) view returns (uint256)',
-  'function reclamado(uint256 periodo, address usuario) view returns (bool)',
-  'function reclamar(uint256 periodo)',
-  'function reclamarPor(address usuario, uint256 periodo)',
-  'function cerrarPeriodo(uint256 periodo)',
+  'function join()',
+  'function pointsOf(address user) view returns (uint256)',
+  'function placeOf(address user, uint8 board) view returns (uint256)',
+  'function isEligible(address user) view returns (bool)',
+  'function currentPeriod() view returns (uint256)',
+  'function pot() view returns (uint256)',
+  'function lockedPot(uint256 periodo) view returns (uint256)',
+  'function lockedPoints(uint256 periodo) view returns (uint256)',
+  'function prizeOf(address user, uint256 periodo) view returns (uint256)',
+  'function claimed(uint256 periodo, address user) view returns (bool)',
+  'function claim(uint256 periodo)',
+  'function claimFor(address user, uint256 periodo)',
+  'function closePeriod(uint256 periodo)',
 ];
 
 function envAddr(name: string): string {

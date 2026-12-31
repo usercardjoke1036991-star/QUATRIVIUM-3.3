@@ -267,13 +267,13 @@ describe('cyber hardening — PIN and secret box', function () {
       'utf8'
     );
     const slitherCfg = fs.readFileSync(path.join(__dirname, '..', 'slither.config.json'), 'utf8');
-    expect(credit).to.include('(interest * pagado) / totalDue');
+    expect(credit).to.include('(interest * paid) / totalDue');
     expect(credit).not.to.include('(interestRestante * feeBasisPoints) / 10000');
-    expect(credit).to.include('next <= nivel - (nivel % 100)');
-    expect(leveling).to.include('nivel - (nivel % HITO_PASO)');
+    expect(credit).to.include('next <= level - (level % 100)');
+    expect(leveling).to.include('level - (level % MILESTONE_STEP)');
     // El único hallazgo de Slither queda silenciado con su razón a la vista, no borrado a ciegas.
-    expect(leveling).to.include('slither-disable-next-line divide-before-multiply');
-    expect(leveling).to.match(/n\(n\+1\) siempre es par/);
+    expect(leveling).to.include('Integer division is intentional');
+    expect(leveling).to.match(/n\(n\+1\) is always even/);
     expect(slitherCfg).to.include('timestamp');
     const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
     expect(pkg.scripts['security:slither']).to.include('run-slither.mjs');
@@ -821,7 +821,7 @@ describe('credit gates', function () {
     const service = read('services', 'quatriviumCreditService.ts');
     expect(service).to.include('isAccessPaymentEnabled()');
     expect(service).to.include('access-required');
-    expect(service).to.include('credit.donado(');
+    expect(service).to.include('credit.donated(');
     expect(service).to.not.match(/donar:[\s\S]{0,80}!isDonationEnabled\(\)/);
     expect(service).to.not.include('isDemoAccount');
     expect(service).to.not.include('topUpDemoUsdtToDebt');
@@ -880,7 +880,7 @@ describe('credit gates', function () {
     const GRACE = 30 * 86400;
     function paymentDueAt(loan) {
       if (!loan) return 0;
-      const due = Number(loan.vencimiento) || 0;
+      const due = Number(loan.dueAt) || 0;
       const next = Number(loan.proximaCuota) || 0;
       if (due > 0 && next > 0) return Math.min(due, next);
       return due || next;
@@ -1067,7 +1067,7 @@ describe('credit gates', function () {
     const ctx = await deployProtocol();
     await seedPool(ctx.token, ctx.contract, ctx.owner, '50');
     await expect(
-      ctx.contract.connect(ctx.owner).retirarLiquidez(ctx.tokenAddr, ethers.parseUnits('1', 18))
+      ctx.contract.connect(ctx.owner).withdrawLiquidity(ctx.tokenAddr, ethers.parseUnits('1', 18))
     ).to.be.revertedWithoutReason();
     const fs = require('fs');
     const path = require('path');
@@ -1532,7 +1532,7 @@ describe('account entry — password, email and session', () => {
 
   it('builds a standard otpauth URL so authenticator apps can scan the QR', () => {
     function otpauthUrl(secret, account) {
-      const label = encodeURIComponent(`Quatrivium:${account || 'cuenta'}`);
+      const label = encodeURIComponent(`Quatrivium:${account || 'account'}`);
       return `otpauth://totp/${label}?secret=${secret}&issuer=Quatrivium&digits=6&period=30`;
     }
     const url = otpauthUrl('JBSWY3DPEHPK3PXP', 'ana');
@@ -1692,8 +1692,8 @@ describe('account entry — password, email and session', () => {
       path.join(__dirname, '..', 'services', 'movementHistory.ts'),
       'utf8'
     );
-    expect(historySvc).to.include("eventFilter(contract, 'Donacion'");
-    expect(historySvc).to.include("eventFilter(contract, 'BonoHitoPagado'");
+    expect(historySvc).to.include("eventFilter(contract, 'DonationReceived'");
+    expect(historySvc).to.include("eventFilter(contract, 'MilestoneBonusPaid'");
     expect(historySvc).to.include('classifyDonationKind');
     const inviteUi = fs.readFileSync(
       path.join(__dirname, '..', 'components', 'ReferralSection.tsx'),
@@ -1966,7 +1966,7 @@ describe('account entry — password, email and session', () => {
     expect(linker).to.include('linkWalletSkip');
     expect(linker).to.include('allowSkip');
     expect(linker).to.not.include('settingsAdmin');
-    expect(linker).to.not.include('fundador');
+    expect(linker).to.not.include('founder');
     const transfer = fs.readFileSync(
       path.join(__dirname, '..', 'components', 'TransferWalletsModal.tsx'),
       'utf8'
@@ -2038,7 +2038,7 @@ describe('account entry — password, email and session', () => {
       'utf8'
     );
     const famaLib = fs.readFileSync(
-      path.join(__dirname, '..', 'contracts', 'libraries', 'QuatriviumFamaLib.sol'),
+      path.join(__dirname, '..', 'contracts', 'libraries', 'QuatriviumFameLib.sol'),
       'utf8'
     );
     const deep = fs.readFileSync(path.join(__dirname, '..', 'utils', 'appDeepLink.ts'), 'utf8');
@@ -2047,9 +2047,9 @@ describe('account entry — password, email and session', () => {
       path.join(__dirname, '..', 'components', 'TransferWalletsModal.tsx'),
       'utf8'
     );
-    expect(famaLib).to.include('requireAltaPagada');
-    expect(credit).to.include('requireAltaPagada');
-    expect(famaLib).to.include('to == deudor');
+    expect(famaLib).to.include('requireOnboardingPaid');
+    expect(credit).to.include('requireOnboardingPaid');
+    expect(famaLib).to.include('to == borrower');
     expect(famaLib).to.not.include('blacklist');
     expect(deep).to.include("token === 'admin'");
     expect(deep).to.include('isAllowedAppUrl');
@@ -2097,7 +2097,7 @@ describe('account entry — password, email and session', () => {
       'utf8'
     );
     expect(sol).to.include('return 2');
-    expect(sol).to.include('ownerList.length > 2');
+    expect(sol).to.include('adminList.length > 2');
     const es = JSON.parse(
       fs.readFileSync(path.join(__dirname, '..', 'i18n', 'locales', 'es.json'), 'utf8')
     );
@@ -2374,8 +2374,8 @@ describe('account entry — password, email and session', () => {
     );
     expect(credit).to.include('GEN1_BP = 1500');
     expect(credit).to.include('GEN2_BP = 800');
-    expect(credit).to.include('MAX_LINEA = 40');
-    expect(credit).to.include('PUNTOS_POR_REFERIDO = 50');
+    expect(credit).to.include('MAX_GENERATIONS = 40');
+    expect(credit).to.include('POINTS_PER_REFERRAL = 50');
     const confirmHost = fs.readFileSync(
       path.join(__dirname, '..', 'components', 'FundsConfirmHost.tsx'),
       'utf8'
@@ -2413,7 +2413,7 @@ describe('account entry — password, email and session', () => {
       service.indexOf('altaPagada:'),
       service.indexOf('cobradorListo:')
     );
-    expect(altaRead).to.include('registroHecho');
+    expect(altaRead).to.include('registered');
     expect(altaRead).to.not.match(/catch[\s\S]{0,80}return false/);
     expect(service).to.not.include('kycExigido');
     const home = read('app', 'index.tsx');

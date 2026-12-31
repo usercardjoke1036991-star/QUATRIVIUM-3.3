@@ -31,7 +31,7 @@ function assertDeployConfig(cfg) {
   const chainId = Number(cfg.chainId);
   const founder = String(cfg.founder || '');
   const admins = cfg.admins || [];
-  const cobradores = cfg.cobradores || [];
+  const cobradores = cfg.payees || [];
   if (!ethers.isAddress(founder) || founder === ZERO) {
     throw new Error('La billetera del fundador es obligatoria.');
   }
@@ -73,7 +73,7 @@ function assertDeployConfig(cfg) {
     chainId,
     founder,
     admins,
-    cobradores,
+    payees: cobradores,
     sequencerFeed: feed || ZERO,
     token: cfg.token,
     feeCollector: cfg.feeCollector || founder,
@@ -97,15 +97,11 @@ async function deploySovereign(cfg) {
   const rankingAddr = ethers.getCreateAddress({ from: signer.address, nonce: nonce + 6 });
 
   const factory = await getLinkedCreditFactory(ethers);
-  const Fama = await ethers.getContractFactory('QuatriviumFamaCaja', signer);
+  const Fama = await ethers.getContractFactory('QuatriviumFame', signer);
   const fama = await Fama.deploy(ready.token, creditAddr, altaAddr, reservaAddr);
   await fama.waitForDeployment();
-  const Cobro = await ethers.getContractFactory('QuatriviumCobro', signer);
-  const cobro = await Cobro.deploy(creditAddr, ready.cobradores, [
-    creditAddr,
-    altaAddr,
-    reservaAddr,
-  ]);
+  const Cobro = await ethers.getContractFactory('QuatriviumCollections', signer);
+  const cobro = await Cobro.deploy(creditAddr, ready.payees, [creditAddr, altaAddr, reservaAddr]);
   await cobro.waitForDeployment();
   const credit = await factory
     .connect(signer)
@@ -118,7 +114,7 @@ async function deploySovereign(cfg) {
       cobroAddr
     );
   await credit.waitForDeployment();
-  const Reserva = await ethers.getContractFactory('QuatriviumReserva', signer);
+  const Reserva = await ethers.getContractFactory('QuatriviumReserve', signer);
   const reserva = await Reserva.deploy(
     ready.token,
     ready.founder,
@@ -128,13 +124,13 @@ async function deploySovereign(cfg) {
     ready.admins
   );
   await reserva.waitForDeployment();
-  const Alta = await ethers.getContractFactory('QuatriviumAlta', signer);
+  const Alta = await ethers.getContractFactory('QuatriviumOnboarding', signer);
   const alta = await Alta.deploy(ready.token, creditAddr, reservaAddr, famaAddr);
   await alta.waitForDeployment();
   const Ranking = await ethers.getContractFactory('QuatriviumRanking', signer);
   const ranking = await Ranking.deploy(ready.token, creditAddr, famaAddr);
   await ranking.waitForDeployment();
-  const Apk = await ethers.getContractFactory('QuatriviumApk', signer);
+  const Apk = await ethers.getContractFactory('QuatriviumReleases', signer);
   const apk = await Apk.deploy(ready.founder);
   await apk.waitForDeployment();
 

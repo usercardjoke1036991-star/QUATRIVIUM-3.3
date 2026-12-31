@@ -3,7 +3,7 @@ pragma solidity ^0.8.24;
 
 import {QuatriviumCredit} from "../QuatriviumCredit.sol";
 
-/// @dev Solo tests: fuerza el nivel de progreso para probar bonos de hito.
+/// @dev Tests only: forces progress levels to exercise milestone bonuses.
 contract QuatriviumCreditHarness is QuatriviumCredit {
     constructor(
         address usdt,
@@ -14,21 +14,21 @@ contract QuatriviumCreditHarness is QuatriviumCredit {
         address cobro_
     ) QuatriviumCredit(usdt, admins_, famaHermano_, sequencerFeed_, ranking_, cobro_) {}
 
-    function forceNivel(address usuario, uint256 nivel) external {
-        progresoUsuarios[usuario].nivelActual = nivel;
+    function forceLevel(address user, uint256 level) external {
+        progress[user].currentLevel = level;
     }
 
-    function forceHito(address usuario, uint256 hito) external {
-        hitoCobrado[usuario] = hito;
+    function forceMilestone(address user, uint256 milestone) external {
+        milestoneClaimed[user] = milestone;
     }
 
-    /// @dev Deja el préstamo al día y sube el nivel como en un pago a tiempo real.
-    function forcePagoATiempo(address deudor, uint256 solicitudes, uint256 monto, uint256 vencimiento)
+    /// @dev Marks the loan current and advances the level as a real on-time repayment would.
+    function forceOnTimePayment(address borrower, uint256 requests, uint256 amount, uint256 dueAt)
         external
     {
-        progresoUsuarios[deudor].solicitudesCompletadas = solicitudes;
-        usuarios[deudor].montoActivo = monto;
-        usuarios[deudor].vencimiento = vencimiento;
-        _subirNivelSiATiempo(deudor, true);
+        progress[borrower].completedRequests = requests;
+        accounts[borrower].activePrincipal = amount;
+        accounts[borrower].dueAt = dueAt;
+        _advanceLevelIfOnTime(borrower, true);
     }
 }

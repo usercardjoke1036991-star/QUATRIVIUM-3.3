@@ -87,7 +87,7 @@ async function quotedFunds(
 async function famaContract(): Promise<string | null> {
   try {
     const credit = new Contract(getContractAddress(), CONTRACT_ABI, getProviderWithFallback());
-    const addr = String(await credit.famaHermano());
+    const addr = String(await credit.fameContract());
     if (!/^0x[a-fA-F0-9]{40}$/.test(addr) || /^0x0{40}$/i.test(addr)) return null;
     return addr;
   } catch {
@@ -331,7 +331,7 @@ export const useHomeHandlers = ({
           {
             to: getContractAddress(),
             abi: CONTRACT_ABI,
-            method: 'solicitarPrestamoConTope',
+            method: 'requestLoanWithCap',
             args: [selectedToken.address, tier.id, tasaTopeBps],
           },
           walletAddress,
@@ -428,7 +428,7 @@ export const useHomeHandlers = ({
           String(fama / 250),
           walletAddress,
           famaRed
-            ? { to: famaRed, abi: FAMA_ABI, method: 'canjearFamaRed', args: [fama] }
+            ? { to: famaRed, abi: FAMA_ABI, method: 'redeemNetworkFame', args: [fama] }
             : undefined,
           walletAddress
         )
@@ -480,7 +480,7 @@ export const useHomeHandlers = ({
         await quotedFunds(
           String(userInfo.racha.bonoPendienteUsd),
           walletAddress,
-          rachaAddr ? { to: rachaAddr, abi: FAMA_ABI, method: 'cobrarBonoRacha' } : undefined,
+          rachaAddr ? { to: rachaAddr, abi: FAMA_ABI, method: 'claimStreakReward' } : undefined,
           walletAddress
         )
       ))
@@ -554,7 +554,7 @@ export const useHomeHandlers = ({
           {
             to: getContractAddress(),
             abi: CONTRACT_ABI,
-            method: 'pagarPrestamo',
+            method: 'repayLoan',
             args: [loanToken, payWei],
           },
           walletAddress,
@@ -642,7 +642,7 @@ export const useHomeHandlers = ({
           {
             to: getContractAddress(),
             abi: CONTRACT_ABI,
-            method: 'depositarLiquidez',
+            method: 'depositLiquidity',
             args: [selectedToken.address, parseUnits(parsed, selectedToken.decimals)],
           },
           walletAddress,
@@ -780,7 +780,7 @@ export const useHomeHandlers = ({
           {
             to: getReservaAddress(),
             abi: RESERVA_ABI,
-            method: 'aportarBote',
+            method: 'fundPot',
             args: [parseUnits(parsed, 18)],
           },
           walletAddress,
@@ -841,7 +841,7 @@ export const useHomeHandlers = ({
           {
             to: getContractAddress(),
             abi: CONTRACT_ABI,
-            method: 'donar',
+            method: 'donate',
             args: [selectedToken.address, parseUnits(parsed, selectedToken.decimals)],
           },
           walletAddress,

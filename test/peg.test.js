@@ -7,9 +7,9 @@ describe('QuatriviumCredit - LUSD fijo sin oráculo', function () {
     await seedPool(token, contract, owner, '500');
     await registerAndFund(token, contract, user);
     await feed.updateAnswer(97_000_000);
-    await expect(contract.connect(user).solicitarPrestamo(tokenAddr, 0)).to.not.be.reverted;
-    const debt = await contract.obtenerDeuda(user.address);
-    await contract.connect(user).pagarPrestamo(tokenAddr, debt.total);
+    await expect(contract.connect(user).requestLoan(tokenAddr, 0)).to.not.be.reverted;
+    const debt = await contract.outstandingDebt(user.address);
+    await contract.connect(user).repayLoan(tokenAddr, debt.total);
     expect(contract.interface.hasFunction('assertPeg')).to.equal(false);
   });
 });

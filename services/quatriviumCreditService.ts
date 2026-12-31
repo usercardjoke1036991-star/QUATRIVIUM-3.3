@@ -177,7 +177,7 @@ function asFamePoints(value: unknown): number {
 
 async function readFamaHermano(credit: Contract): Promise<string | null> {
   try {
-    const hermano = await credit.famaHermano();
+    const hermano = await credit.fameContract();
     return isFamaAddress(String(hermano || '')) ? String(hermano) : '';
   } catch (error) {
     if (isUnreadRpc(error)) return null;
@@ -249,7 +249,7 @@ export const QuatriviumCreditService = {
       if (isUnreadRpc(error)) unread = true;
     };
     try {
-      const row = await credit.niveles(CORE_LOAN_LEVEL + 1);
+      const row = await credit.loanTier(CORE_LOAN_LEVEL + 1);
       if (BigInt(row[0] ?? 0) > 0n) maxLevel = MAX_LOAN_LEVEL;
     } catch (error) {
       miss(error);
@@ -261,7 +261,7 @@ export const QuatriviumCreditService = {
       miss(error);
     }
     try {
-      await credit.donado(ZeroAddress);
+      await credit.donated(ZeroAddress);
       canDonate = true;
     } catch (error) {
       miss(error);
@@ -280,7 +280,7 @@ export const QuatriviumCreditService = {
     }
     try {
       const code = await provider.getCode(addr);
-      const sel = id('pagarVerificacion(address,uint256)').slice(2, 10).toLowerCase();
+      const sel = id('payVerification(address,uint256)').slice(2, 10).toLowerCase();
       canPagarVerificacion = Boolean(code) && code.toLowerCase().includes(sel);
     } catch (error) {
       miss(error);
@@ -315,7 +315,7 @@ export const QuatriviumCreditService = {
     const { signer } = await requireInternalSigner();
     const userAddress = await signer.getAddress();
     await asegurarAprobacionToken(signer, userAddress, tokenAddress, amountInWei);
-    const tx = await contractWith(signer).depositarLiquidez(tokenAddress, amountInWei);
+    const tx = await contractWith(signer).depositLiquidity(tokenAddress, amountInWei);
     return waitMined(tx);
   },
 
@@ -338,7 +338,7 @@ export const QuatriviumCreditService = {
       let altaPaid = false;
       try {
         const alta = new Contract(getAltaAddress(), ALTA_ABI, signer);
-        altaPaid = Boolean(await alta.registroHecho(userAddressForGate));
+        altaPaid = Boolean(await alta.registered(userAddressForGate));
       } catch {
         altaPaid = false;
       }
@@ -346,7 +346,7 @@ export const QuatriviumCreditService = {
     }
     if (!isAltaConfigured()) {
       const credit = contractWith(signer);
-      const donated = await credit.donado(userAddressForGate).catch(() => 0n);
+      const donated = await credit.donated(userAddressForGate).catch(() => 0n);
       if (BigInt(donated.toString()) < 2n * 10n ** 18n) {
         throw new Error('access-required');
       }
@@ -357,15 +357,15 @@ export const QuatriviumCreditService = {
         ? Math.round(tasaMaximaBP)
         : 0;
     if (cap > 0) {
-      await credit.solicitarPrestamoConTope.staticCall(tokenAddress, nivel, cap);
+      await credit.requestLoanWithCap.staticCall(tokenAddress, nivel, cap);
     } else {
-      await credit.solicitarPrestamo.staticCall(tokenAddress, nivel);
+      await credit.requestLoan.staticCall(tokenAddress, nivel);
     }
     await cobrarComisionIntermediario(signer, true);
     const tx =
       cap > 0
-        ? await credit.solicitarPrestamoConTope(tokenAddress, nivel, cap)
-        : await credit.solicitarPrestamo(tokenAddress, nivel);
+        ? await credit.requestLoanWithCap(tokenAddress, nivel, cap)
+        : await credit.requestLoan(tokenAddress, nivel);
     const receipt = await waitMined(tx);
     const userAddress = await signer.getAddress();
     const remaining = await agreedUintAt(credit, 'obtenerDeuda', [userAddress], 2);
@@ -395,7 +395,7 @@ export const QuatriviumCreditService = {
     await asegurarAprobacionToken(signer, userAddress, tokenAddress, amountInWei);
     const credit = contractWith(signer);
     await credit.donar.staticCall(tokenAddress, amountInWei);
-    const tx = await credit.donar(tokenAddress, amountInWei);
+    const tx = await credit.donate(tokenAddress, amountInWei);
     return waitMined(tx);
   },
 
@@ -409,8 +409,8 @@ export const QuatriviumCreditService = {
     const userAddress = await signer.getAddress();
     await asegurarAprobacionToken(signer, userAddress, tokenAddress, amountInWei);
     const credit = contractWith(signer);
-    await credit.pagarVerificacion.staticCall(tokenAddress, amountInWei);
-    const tx = await credit.pagarVerificacion(tokenAddress, amountInWei);
+    await credit.payVerification.staticCall(tokenAddress, amountInWei);
+    const tx = await credit.payVerification(tokenAddress, amountInWei);
     return waitMined(tx);
   },
 
@@ -426,7 +426,7 @@ export const QuatriviumCreditService = {
     await asegurarAprobacionToken(signer, userAddress, tokenAddress, amountInWei, getAltaAddress());
     const alta = new Contract(getAltaAddress(), ALTA_ABI, signer);
     await alta.pagarRegistro.staticCall(sponsor);
-    const tx = await alta.pagarRegistro(sponsor);
+    const tx = await alta.payRegistration(sponsor);
     return waitMined(tx);
   },
 
@@ -435,7 +435,7 @@ export const QuatriviumCreditService = {
     try {
       const { provider } = await getProviderAndSigner();
       const alta = new Contract(getAltaAddress(), ALTA_ABI, provider);
-      return Boolean(await alta.registroHecho(userAddress));
+      return Boolean(await alta.registered(userAddress));
     } catch (error) {
       throw error;
     }
@@ -477,7 +477,7 @@ export const QuatriviumCreditService = {
           reservaApyBps = 0;
         } else {
           const reserva = new Contract(getReservaAddress(), RESERVA_ABI, provider);
-          const salud = await reserva.saludReserva();
+          const salud = await reserva.reserveHealth();
           reservaBote = BigInt(salud.bote_ ?? salud[0] ?? 0n);
           reservaLocked = BigInt(salud.bloqueado_ ?? salud[1] ?? 0n);
           reservaApyBps = Number(salud.apyBps ?? salud[2] ?? 0);
@@ -525,11 +525,11 @@ export const QuatriviumCreditService = {
     try {
       const fama = new Contract(hermano, FAMA_ABI, provider);
       const [visible, red, racha, redCanjeada, redDisponible] = await Promise.all([
-        lane(fama.famaVisible(userAddress), true),
-        lane(fama.famaRed(userAddress), true),
-        lane(fama.famaRacha(userAddress), true),
-        lane(fama.famaRedCanjeada(userAddress), true),
-        lane(fama.famaRedDisponible(userAddress), true),
+        lane(fama.visibleFame(userAddress), true),
+        lane(fama.networkFame(userAddress), true),
+        lane(fama.streakFame(userAddress), true),
+        lane(fama.redeemedNetworkFame(userAddress), true),
+        lane(fama.availableNetworkFame(userAddress), true),
       ]);
       if ([visible, red, racha, redCanjeada, redDisponible].some((value) => value === null)) {
         return null;
@@ -564,7 +564,7 @@ export const QuatriviumCreditService = {
     if (!hermano) return empty;
     try {
       const fama = new Contract(hermano, FAMA_ABI, provider);
-      const row = await fama.obtenerRacha(userAddress);
+      const row = await fama.getStreak(userAddress);
       const pendingWei = BigInt(row.bonoPendiente ?? row[6] ?? 0);
       return {
         dias: Number(row.dias ?? row[0] ?? 0) || 0,
@@ -605,7 +605,7 @@ export const QuatriviumCreditService = {
     if (!hermano) throw new Error('racha-legacy');
     const caja = new Contract(hermano, FAMA_ABI, signer);
     await caja.cobrarBonoRacha.staticCall();
-    const tx = await caja.cobrarBonoRacha();
+    const tx = await caja.claimStreakReward();
     return waitMined(tx);
   },
 
@@ -619,7 +619,7 @@ export const QuatriviumCreditService = {
     if (!hermano) throw new Error('canje-legacy');
     const caja = new Contract(hermano, FAMA_ABI, signer);
     await caja.canjearFamaRed.staticCall(fama);
-    const tx = await caja.canjearFamaRed(fama);
+    const tx = await caja.redeemNetworkFame(fama);
     return waitMined(tx);
   },
 
@@ -630,17 +630,17 @@ export const QuatriviumCreditService = {
     if (!Number.isInteger(periodo) || periodo < 0) throw new Error('invalid-amount');
     const { signer } = await requireInternalSigner();
     const ranking = new Contract(rankingAddr, RANKING_ABI, signer);
-    const actual = Number(await ranking.periodoActual());
+    const actual = Number(await ranking.currentPeriod());
     if (periodo > actual) throw new Error('invalid-amount');
     const yo = (await signer.getAddress()).toLowerCase();
     const otro = paraQuien && isAddress(paraQuien) && paraQuien.toLowerCase() !== yo;
     if (otro) {
       await ranking.reclamarPor.staticCall(paraQuien, periodo);
-      const tx = await ranking.reclamarPor(paraQuien, periodo);
+      const tx = await ranking.claimFor(paraQuien, periodo);
       return waitMined(tx);
     }
     await ranking.reclamar.staticCall(periodo);
-    const tx = await ranking.reclamar(periodo);
+    const tx = await ranking.claim(periodo);
     return waitMined(tx);
   },
 
@@ -651,7 +651,7 @@ export const QuatriviumCreditService = {
     const { signer } = await requireInternalSigner();
     const ranking = new Contract(rankingAddr, RANKING_ABI, signer);
     await ranking.entrar.staticCall();
-    const tx = await ranking.entrar();
+    const tx = await ranking.join();
     return waitMined(tx);
   },
 
@@ -662,10 +662,10 @@ export const QuatriviumCreditService = {
     if (!Number.isInteger(periodo) || periodo < 0) throw new Error('invalid-amount');
     const { signer } = await requireInternalSigner();
     const ranking = new Contract(rankingAddr, RANKING_ABI, signer);
-    const actual = Number(await ranking.periodoActual());
+    const actual = Number(await ranking.currentPeriod());
     if (periodo >= actual) throw new Error('invalid-amount');
     await ranking.cerrarPeriodo.staticCall(periodo);
-    const tx = await ranking.cerrarPeriodo(periodo);
+    const tx = await ranking.closePeriod(periodo);
     return waitMined(tx);
   },
 
@@ -676,13 +676,13 @@ export const QuatriviumCreditService = {
     try {
       const provider = await assertTrustedRpc(getProviderWithFallback());
       const ranking = new Contract(rankingAddr, RANKING_ABI, provider);
-      const actual = Number(await ranking.periodoActual());
+      const actual = Number(await ranking.currentPeriod());
       const prev = actual > 0 ? actual - 1 : 0;
       const puestos = await Promise.all([0, 1, 2, 3].map((t) => ranking.puestoDe(wallet, t)));
       const entered = puestos.some((p) => Number(p) > 0);
       const [botePrev, puntosPrev] = await Promise.all([
-        ranking.boteFijado(prev),
-        ranking.puntosFijados(prev),
+        ranking.lockedPot(prev),
+        ranking.lockedPoints(prev),
       ]);
       return {
         period: actual,
@@ -703,7 +703,7 @@ export const QuatriviumCreditService = {
     try {
       const provider = await assertTrustedRpc(getProviderWithFallback());
       const ranking = new Contract(rankingAddr, RANKING_ABI, provider);
-      const actual = Number(await ranking.periodoActual());
+      const actual = Number(await ranking.currentPeriod());
       const prev = actual > 0 ? actual - 1 : 0;
       const rows = await Promise.all(
         addresses.map(
@@ -711,7 +711,7 @@ export const QuatriviumCreditService = {
             if (!isAddress(address)) return null;
             try {
               const [monto, ya] = await Promise.all([
-                ranking.premioDe(address, prev),
+                ranking.prizeOf(address, prev),
                 ranking.reclamado(prev, address),
               ]);
               return [
@@ -744,7 +744,7 @@ export const QuatriviumCreditService = {
     await cobrarComisionIntermediario(signer, true);
     // Sin gasLimit fijo. ethers estima el gas: el aviso a la Reserva revierte el pago
     // si el límite no cubre el mínimo, y la estimación incluye las 40 generaciones.
-    const tx = await credit.pagarPrestamo(tokenAddress, amountInWei);
+    const tx = await credit.repayLoan(tokenAddress, amountInWei);
     const receipt = await waitMined(tx);
     return receipt;
   },
@@ -773,7 +773,7 @@ export const QuatriviumCreditService = {
       if (amount <= 0n) break;
       await asegurarAprobacionToken(signer, userAddress, tokenAddress, amount.toString());
       await credit.pagarPrestamo.staticCall(tokenAddress, amount);
-      const tx = await credit.pagarPrestamo(tokenAddress, amount);
+      const tx = await credit.repayLoan(tokenAddress, amount);
       last = await waitMined(tx);
       if (leftover >= left || left <= 1) break;
     }
@@ -783,7 +783,7 @@ export const QuatriviumCreditService = {
   registrarHumano: async (_userAddress: string, padre?: string) => {
     const { signer } = await requireInternalSigner();
     const sponsor = padre && isAddress(padre) ? padre : ZeroAddress;
-    const tx = await contractWith(signer).registrarHumanoConPadre(sponsor);
+    const tx = await contractWith(signer).registerWithSponsor(sponsor);
     return waitMined(tx);
   },
 
@@ -802,7 +802,7 @@ export const QuatriviumCreditService = {
     const { signer } = await requireSigner();
     const credit = contractWith(signer);
     await credit.proponerFundador.staticCall(address);
-    const tx = await credit.proponerFundador(address);
+    const tx = await credit.proposeFounder(address);
     return waitMined(tx);
   },
 
@@ -810,7 +810,7 @@ export const QuatriviumCreditService = {
     const { signer } = await requireSigner();
     const credit = contractWith(signer);
     await credit.aplicarFundador.staticCall();
-    const tx = await credit.aplicarFundador();
+    const tx = await credit.applyFounder();
     return waitMined(tx);
   },
 
@@ -818,7 +818,7 @@ export const QuatriviumCreditService = {
     const { signer } = await requireSigner();
     const credit = contractWith(signer);
     await credit.cancelarFundador.staticCall();
-    const tx = await credit.cancelarFundador();
+    const tx = await credit.cancelFounder();
     return waitMined(tx);
   },
 
@@ -842,7 +842,7 @@ export const QuatriviumCreditService = {
     const { provider } = await getProviderAndSigner();
     const contract = contractWith(provider);
     try {
-      const lpValue = await contract.valorLp(userAddress, tokenAddress);
+      const lpValue = await contract.lpValue(userAddress, tokenAddress);
       return { liquidezDepositada: lpValue.toString() };
     } catch (e) {
       logWarn('valorLp falló:', e);
@@ -856,7 +856,7 @@ export const QuatriviumCreditService = {
 
   obtenerProgresoUsuario: async (userAddress: string) => {
     const { provider } = await getProviderAndSigner();
-    const progress = await contractWith(provider).obtenerProgresoUsuario(userAddress);
+    const progress = await contractWith(provider).progressOf(userAddress);
     const nivelActual = Number(progress.nivelActual ?? progress[0]);
     const solicitudesCompletadas = Number(progress.solicitudesCompletadas ?? progress[1]);
     const ultimoPrestamoTimestamp = Number(progress.ultimoPrestamoTimestamp ?? progress[2]);
@@ -874,7 +874,7 @@ export const QuatriviumCreditService = {
     }
     if (caps.canDonate) {
       try {
-        donatedWei = (await contractWith(provider).donado(userAddress)).toString();
+        donatedWei = (await contractWith(provider).donated(userAddress)).toString();
       } catch {
         donatedWei = null;
       }
@@ -937,7 +937,7 @@ export const QuatriviumCreditService = {
     const { signer } = await requireInternalSigner();
     const credit = contractWith(signer);
     const yo = await signer.getAddress();
-    const tx = await credit.liberarSelloPrimeraSiExpiro(tokenAddress, yo);
+    const tx = await credit.releaseFirstSealIfExpired(tokenAddress, yo);
     return waitMined(tx);
   },
 
