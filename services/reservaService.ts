@@ -85,10 +85,11 @@ export async function loadReservaPreview(
     reserva.unlockAt(wallet),
     reserva.reserveHealth().catch(() => null),
   ]);
-  const principal = BigInt(pos.principal || 0n);
-  const desde = Number(pos.desde || 0n);
-  const activa = Boolean(pos.activa);
-  const enRed = Boolean(pos.enRed);
+  // El Result de ethers usa los nombres de la ABI: principal, since, active, inNetwork.
+  const principal = BigInt(pos.principal ?? pos[0] ?? 0n);
+  const desde = Number(pos.since ?? pos[1] ?? 0n);
+  const activa = Boolean(pos.active ?? pos[2]);
+  const enRed = Boolean(pos.inNetwork ?? pos[3]);
   const now = Math.floor(Date.now() / 1000);
   const elapsed = activa ? now - desde : 0;
   const tramo = reservaTramoUsd(Number(formatUnits(principal || 0n, 18)));
@@ -200,24 +201,23 @@ export function reservaErrorKey(error: unknown): ReservaErrorKey {
   const raw = [err.revert?.name, err.shortMessage, err.reason, err.message, String(error || '')]
     .filter(Boolean)
     .join(' ');
-  if (raw.includes('reservaPeriodoActivo') || raw.includes('PeriodoActivo'))
-    return 'reservaPeriodoActivo';
-  if (raw.includes('reservaAunBloqueado') || raw.includes('AunBloqueado'))
-    return 'reservaAunBloqueado';
-  if (raw.includes('reservaNada') || raw.includes('NadaQueMover')) return 'reservaNada';
-  if (raw.includes('reservaMonto') || raw.includes('MontoCero')) return 'reservaMonto';
-  if (raw.includes('reservaDelinquent') || raw.includes('EnMora')) return 'reservaDelinquent';
+  // Errores con nombre de QuatriviumReserve.
+  if (raw.includes('ActivePosition')) return 'reservaPeriodoActivo';
+  if (raw.includes('StillLocked')) return 'reservaAunBloqueado';
+  if (raw.includes('NothingToMove')) return 'reservaNada';
+  if (raw.includes('ZeroAmount')) return 'reservaMonto';
+  if (raw.includes('InDefault')) return 'reservaDelinquent';
+  if (raw.includes('LevelTooLow')) return 'reservaNeedLevel';
+  if (raw.includes('OnlyAdmin') || raw.includes('Unauthorized')) return 'reservaAdminOnly';
+  if (raw.includes('TimelockActive')) return 'reservaRetiroWait';
+  if (raw.includes('SameKey')) return 'reservaRetiroSame';
+  // Errores propios del servicio.
   if (raw.includes('reserva-read')) return 'reservaReadFailed';
-  if (raw.includes('reservaNeedLevel') || raw.includes('NivelInsuficiente'))
-    return 'reservaNeedLevel';
-  if (raw.includes('reservaAdminOnly') || raw.includes('SoloAdmin')) return 'reservaAdminOnly';
-  if (raw.includes('reservaEspera') || raw.includes('EsperaTimelock')) return 'reservaRetiroWait';
-  if (raw.includes('reservaMisma') || raw.includes('MismaLlave')) return 'reservaRetiroSame';
-  if (raw.includes('CreditoPausado') || raw.includes('EnforcedPause') || raw.includes('Pausable'))
-    return 'securityPausedBanner';
-  if (raw.includes('NotEOA')) return 'error';
+  if (raw.includes('reservaNeedLevel')) return 'reservaNeedLevel';
+  if (raw.includes('reserva-not-ready')) return 'reservaNoContract';
+  if (raw.includes('reservaMonto')) return 'reservaMonto';
   if (raw.includes('insufficient') || raw.includes('ERC20InsufficientBalance'))
     return 'reservaMonto';
-  if (raw.includes('reserva-not-ready')) return 'reservaNoContract';
+  if (raw.includes('NotEOA')) return 'error';
   return 'error';
 }

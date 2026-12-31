@@ -182,7 +182,7 @@ contract QuatriviumCredit is ReentrancyGuard {
     mapping(address => LevelProgress) public progress;
     /// @notice Last 100-step milestone claimed (0, 100, 200... 1000).
     mapping(address => uint256) public milestoneClaimed;
-    /// @notice LUSD donated to the founder (not part of the pool).
+    /// @notice LUSD donated by this account. It goes to the donations channel of QuatriviumCollections.
     mapping(address => uint256) public donated;
     /// @notice Direct invitees that paid onboarding with this account code.
     mapping(address => uint32) public directReferrals;
@@ -1022,7 +1022,7 @@ contract QuatriviumCredit is ReentrancyGuard {
         reputationPunished[borrower] = principalRestante;
 
         _applyDefaultIfOverdue(borrower);
-        // The fixed reputation penalty does not apply on liquidation: it waits for DEFAULT_GRACE.
+        // Past the 30-day grace the fixed penalty lands here once (same guard as any other default).
         _applyDefaultReputationPenalty(borrower);
 
         emit LiquidationExecuted(msg.sender, borrower, tokenAddress, remainingAmount, prize);

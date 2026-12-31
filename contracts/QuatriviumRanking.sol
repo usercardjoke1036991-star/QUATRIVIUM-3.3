@@ -57,6 +57,8 @@ contract QuatriviumRanking is ReentrancyGuard {
     uint256 public constant COMMISSION_BPS = 1000;
     /// @notice The ranking month is exactly 30 days.
     uint256 public constant PERIOD = 30 days;
+    /// @notice Participants added up per transaction when closing a month (keeps gas bounded).
+    uint256 public constant PAGE_SIZE = 200;
 
     address public immutable token;
     address public immutable credit;
@@ -77,6 +79,7 @@ contract QuatriviumRanking is ReentrancyGuard {
     mapping(uint256 => uint256) public lockedPot;
     mapping(uint256 => uint256) public lockedPoints;
     mapping(uint256 => bool) private _closed;
+    mapping(uint256 => uint256) private _pageCursor;
 
     event RankingJoined(address indexed user, uint256 referidos, uint256 paid, uint256 streaks, uint256 level);
     event BoardUpdated(uint8 indexed board, address indexed user, uint256 metrica, uint256 seat);
@@ -95,6 +98,7 @@ contract QuatriviumRanking is ReentrancyGuard {
     error AlreadyClaimed();
     error NotEligible();
     error NothingToPay();
+    error NotClosed();
 
     constructor(address token_, address credit_, address fama_) {
         if (token_ == address(0) || credit_ == address(0) || fama_ == address(0)) revert ZeroAddress();
@@ -266,6 +270,11 @@ contract QuatriviumRanking is ReentrancyGuard {
         }
     }
 
+    /// @notice True once the whole month has been added up and closed.
+    function periodClosed(uint256 period) external view returns (bool) {
+        return _closed[period];
+    }
+
     /// @notice A board row, from seat 1 to 400.
     function board(uint8 t) external view returns (address[400] memory) {
         return _boards[t];
@@ -331,18 +340,33 @@ contract QuatriviumRanking is ReentrancyGuard {
         return block.timestamp / PERIOD;
     }
 
-    /// @dev Fixes the pot and points of a closed month. Anyone may call it.
+    /// @dev Fixes the pot and points of a closed month, in pages. Anyone may call it as many
+    ///      times as needed; the month is closed when the last participant page has been added up.
     function closePeriod(uint256 period) public {
         if (period >= currentPeriod()) revert InvalidPeriod();
         if (_closed[period]) return;
-        _closed[period] = true;
         lockedPot[period] = pot();
-        lockedPoints[period] = eligiblePoints();
-        emit PeriodClosed(period, lockedPot[period], lockedPoints[period]);
+        uint256 total = _participants.length;
+        uint256 from = _pageCursor[period];
+        uint256 to = from + PAGE_SIZE;
+        if (to > total) to = total;
+        uint256 acc = lockedPoints[period];
+        for (uint256 i = from; i < to; i++) {
+            address who = _participants[i];
+            if (!isEligible(who)) continue;
+            acc += pointsOf(who);
+        }
+        _pageCursor[period] = to;
+        lockedPoints[period] = acc;
+        if (to >= total) {
+            _closed[period] = true;
+            emit PeriodClosed(period, lockedPot[period], lockedPoints[period]);
+        }
     }
 
     function _potAndTotal(uint256 period) internal view returns (uint256 potP, uint256 totalP) {
         if (period == currentPeriod()) return (pot(), eligiblePoints());
+        if (!_closed[period]) return (0, 0);
         return (lockedPot[period], lockedPoints[period]);
     }
 
@@ -358,11 +382,12 @@ contract QuatriviumRanking is ReentrancyGuard {
         return amount > h ? h : amount;
     }
 
-    /// @notice Claims the monthly prize. Winner only.
+    /// @notice Claims the monthly prize of a closed month. Winner only.
     function claim(uint256 period) external nonReentrant {
-        if (period > currentPeriod()) revert InvalidPeriod();
+        if (period >= currentPeriod()) revert InvalidPeriod();
         if (block.timestamp >= (period + 1) * PERIOD + CLAIM_DAYS * 1 days) revert ClaimWindowClosed();
-        if (period < currentPeriod()) closePeriod(period);
+        if (!_closed[period]) closePeriod(period);
+        if (!_closed[period]) revert NotClosed();
         if (claimed[period][msg.sender]) revert AlreadyClaimed();
         if (!isEligible(msg.sender)) revert NotEligible();
         uint256 amount = prizeOf(msg.sender, period);
@@ -374,11 +399,12 @@ contract QuatriviumRanking is ReentrancyGuard {
 
     /// @notice Claims on someone else behalf after 30 days unclaimed. The commission comes from their prize.
     function claimFor(address who, uint256 period) external nonReentrant {
-        if (period > currentPeriod()) revert InvalidPeriod();
+        if (period >= currentPeriod()) revert InvalidPeriod();
         uint256 since = (period + 1) * PERIOD + CLAIM_WINDOW_DAYS * 1 days;
         if (block.timestamp < since) revert ClaimWindowClosed();
         if (block.timestamp >= (period + 1) * PERIOD + CLAIM_DAYS * 1 days) revert ClaimWindowClosed();
-        if (period < currentPeriod()) closePeriod(period);
+        if (!_closed[period]) closePeriod(period);
+        if (!_closed[period]) revert NotClosed();
         if (claimed[period][who]) revert AlreadyClaimed();
         uint256 amount = prizeOf(who, period);
         if (amount == 0) revert NothingToPay();

@@ -33,12 +33,12 @@ La escalera de 1000 niveles y los porcentajes de arriba no se tocan sin una orde
 | `contracts/QuatriviumCredit.sol` | Préstamos, pool, interés, liquidación, admins, sequencer, seguro y hucha. | 23.894 (682 libres) |
 | `contracts/QuatriviumCollections.sol` | Turno del cobro en tres billeteras y su gobernanza. | 3.093 |
 | `contracts/QuatriviumReserve.sol` | Bloqueos y bote. | 10.547 |
-| `contracts/QuatriviumFame.sol` | Fama, canje y racha. | 7.701 |
-| `contracts/libraries/QuatriviumFameLib.sol` | Reparto y seguro. | 6.645 |
-| `contracts/QuatriviumRanking.sol` | Clasificación: tablas, puntos, hucha y reclamo. | 8.634 |
+| `contracts/QuatriviumFame.sol` | Fama, canje y racha. | 7.506 |
+| `contracts/libraries/QuatriviumFameLib.sol` | Reparto y seguro. | 6.591 |
+| `contracts/QuatriviumRanking.sol` | Clasificación: tablas, puntos, hucha y reclamo (mes cerrado y cierre por páginas de 200). | 8.975 |
 | `contracts/QuatriviumReleases.sol` | Historial de hashes del APK. Solo el fundador publica. | 790 |
 | `contracts/QuatriviumOnboarding.sol` | Alta de 15 LUSD. | 4.358 |
-| `contracts/QuatriviumLeveling.sol`, `contracts/LoanLadder.sol` | Hitos y niveles 101–1000, fuera de Credit. | — |
+| `contracts/QuatriviumLeveling.sol`, `contracts/LoanLadder.sol` | Hitos y niveles 101–1000, fuera de Credit. No se despliegan; los premios viven en `QuatriviumRanking`. Se conservan porque los usan las pruebas. | — |
 
 Direcciones de despliegue: vacías en `constants/deployedAddresses.ts` (`contract`, `collections`, `reserva`, `fama`, `alta`, `ranking` y `apk`), salvo el LUSD y la billetera de donación `0x5023bf46dB7458B9bb9152a7ffE64f195CD1a047`. No inventar las otras.
 
@@ -57,7 +57,7 @@ Despliegue, solo con orden explícita: `CONFIRM_MAINNET=yes npm run deploy:arbit
 
 ## Estado
 
-Rama `main`. Hardhat 530 en verde. Foundry 94 en verde con `FOUNDRY_PROFILE=ci --fuzz-runs 64` (invariantes 256 / 204800 / 0 reversiones).
+Rama `main`. Hardhat 535 en verde (incluye el candado app↔contratos `test/app-contract-calls.test.js`). Foundry 94 en verde con `FOUNDRY_PROFILE=ci --fuzz-runs 64` (invariantes 256 / 204800 / 0 reversiones).
 
 Abierto, sin arreglar: NIP-17/44 sigue sin hacerse (`prepareNostrPayload` en `utils/sovereignSurface.ts` devuelve null). `image-size` sigue alto: la 2.0.3 rompe el paquete de Android. La app no lee la hucha de premios de la cadena.
 

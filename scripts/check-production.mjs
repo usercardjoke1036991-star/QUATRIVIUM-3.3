@@ -162,20 +162,6 @@ const checks = [
     need: 'ADMINS con las dos claves. El quórum de mainnet es 2.',
   },
   {
-    id: 'confirms',
-    who: 'code',
-    ok:
-      Number(get('REQUIRED_CONFIRMATIONS') || '0') >= 1 &&
-      (admins.length < 2 || Number(get('REQUIRED_CONFIRMATIONS') || '0') >= 2),
-    need: 'REQUIRED_CONFIRMATIONS=1 con una fundadora. Con 3, el contrato exige 2 firmas aunque aquí ponga 1',
-  },
-  {
-    id: 'treasury',
-    who: 'you',
-    ok: isHexAddress(get('FEE_COLLECTOR')) && !isZero(get('FEE_COLLECTOR')),
-    need: 'FEE_COLLECTOR = wallet de tesorería (explícita, no se asume el deployer)',
-  },
-  {
     id: 'rpc',
     who: 'code',
     ok:

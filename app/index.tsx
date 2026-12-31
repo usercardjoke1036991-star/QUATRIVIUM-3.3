@@ -502,7 +502,7 @@ function HomeScreenWithHooks() {
           <View>
             <WalletSection
               walletAddress={walletAddress}
-              bnbBalance={balances.bnbBalance}
+              ethBalance={balances.ethBalance}
               tokenBalance={balances.tokenBalance}
               selectedToken={selectedToken}
               isLoading={txLoading}

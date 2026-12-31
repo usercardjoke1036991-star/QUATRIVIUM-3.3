@@ -366,6 +366,11 @@ export async function clearAuthenticator(): Promise<void> {
     /* ignore */
   }
   try {
+    await SecureStore.deleteItemAsync(STEP_RUN_KEY);
+  } catch {
+    /* ignore */
+  }
+  try {
     await SecureStore.deleteItemAsync(MIG_KEY);
   } catch {
     /* ignore */

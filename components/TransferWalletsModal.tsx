@@ -13,7 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import QRCode from 'react-native-qrcode-svg';
 import { useScreenScroll } from '../hooks/useScreenScroll';
 import { Interface, parseUnits } from 'ethers';
-import { enviarBnb, enviarToken, loadAppWallet } from '../services/appWallet';
+import { enviarEth, enviarToken, loadAppWallet } from '../services/appWallet';
 import { hasLinkedExternalWallet, loadRequiredExternalWallet } from '../services/linkedWallet';
 import { recordMovement } from '../services/movementHistory';
 import { useI18n } from '../i18n/LanguageContext';
@@ -34,7 +34,7 @@ interface TransferWalletsModalProps {
   mode: 'in' | 'out';
   walletAddress: string;
   tokenBalance: string;
-  bnbBalance: string;
+  ethBalance: string;
   selectedToken: Token;
   isLoading: boolean;
   onClose: () => void;
@@ -49,7 +49,7 @@ export const TransferWalletsModal: React.FC<TransferWalletsModalProps> = ({
   mode,
   walletAddress,
   tokenBalance,
-  bnbBalance,
+  ethBalance,
   selectedToken,
   isLoading,
   onClose,
@@ -61,7 +61,7 @@ export const TransferWalletsModal: React.FC<TransferWalletsModalProps> = ({
   const { confirmFunds } = useFundsConfirm();
   const [linked, setLinked] = useState('');
   const [amount, setAmount] = useState('');
-  const [asset, setAsset] = useState<'token' | 'bnb'>('token');
+  const [asset, setAsset] = useState<'token' | 'eth'>('token');
   const [busy, setBusy] = useState(false);
   const [qrFailed, setQrFailed] = useState(false);
   useEffect(() => {
@@ -95,10 +95,10 @@ export const TransferWalletsModal: React.FC<TransferWalletsModalProps> = ({
       Alert.alert(t('linkWalletTitle'), t('linkWalletNeedFunds'));
       return;
     }
-    const decimals = asset === 'bnb' ? 18 : selectedToken.decimals;
+    const decimals = asset === 'eth' ? 18 : selectedToken.decimals;
     try {
       const available = parseUnits(
-        asset === 'bnb' ? bnbBalance || '0' : tokenBalance || '0',
+        asset === 'eth' ? ethBalance || '0' : tokenBalance || '0',
         decimals
       );
       if (parseUnits(parsed, decimals) > available) {
@@ -113,12 +113,12 @@ export const TransferWalletsModal: React.FC<TransferWalletsModalProps> = ({
     if (
       !(await confirmFunds('transfer', {
         amount: parsed,
-        symbol: asset === 'bnb' ? 'ETH' : 'LUSD',
+        symbol: asset === 'eth' ? 'ETH' : 'LUSD',
         destination: to,
         fee: await (async () => {
           try {
             const data =
-              asset === 'bnb'
+              asset === 'eth'
                 ? '0x'
                 : new Interface(ERC20_ABI).encodeFunctionData('transfer', [
                     to,
@@ -126,7 +126,7 @@ export const TransferWalletsModal: React.FC<TransferWalletsModalProps> = ({
                   ]);
             return quoteNetworkFee(getProviderWithFallback(), {
               from: walletAddress,
-              to: asset === 'bnb' ? to : selectedToken.address,
+              to: asset === 'eth' ? to : selectedToken.address,
               data,
             });
           } catch {
@@ -144,14 +144,14 @@ export const TransferWalletsModal: React.FC<TransferWalletsModalProps> = ({
         Alert.alert(t('error'), t('appWalletNotReady'));
         return;
       }
-      if (asset === 'bnb') await enviarBnb(signer, to, amountWei);
+      if (asset === 'eth') await enviarEth(signer, to, amountWei);
       else await enviarToken(signer, selectedToken.address, to, amountWei);
       await recordMovement(walletAddress, {
         kind: 'transfer_out',
         from: walletAddress,
         to,
-        amountLabel: `${parsed} ${asset === 'bnb' ? 'ETH' : selectedToken.symbol}`,
-        tokenSymbol: asset === 'bnb' ? 'ETH' : selectedToken.symbol,
+        amountLabel: `${parsed} ${asset === 'eth' ? 'ETH' : selectedToken.symbol}`,
+        tokenSymbol: asset === 'eth' ? 'ETH' : selectedToken.symbol,
         platform: 'Arbitrum One',
         timestamp: Date.now(),
       });
@@ -278,11 +278,11 @@ export const TransferWalletsModal: React.FC<TransferWalletsModalProps> = ({
           </AppText>
         </TouchableOpacity>
         <TouchableOpacity
-          onPress={() => setAsset('bnb')}
+          onPress={() => setAsset('eth')}
           style={[
             styles.chip,
             { borderColor: colors.border, backgroundColor: colors.surface },
-            asset === 'bnb' && {
+            asset === 'eth' && {
               borderColor: colors.primary,
               backgroundColor: colors.chip,
             },
@@ -296,7 +296,7 @@ export const TransferWalletsModal: React.FC<TransferWalletsModalProps> = ({
         value={amount}
         onChangeText={setAmount}
         keyboardType="decimal-pad"
-        placeholder={asset === 'bnb' ? '0.0001' : '1'}
+        placeholder={asset === 'eth' ? '0.0001' : '1'}
         placeholderTextColor={colors.textMuted}
         style={[
           styles.input,

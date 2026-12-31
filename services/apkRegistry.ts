@@ -1,6 +1,10 @@
-import { AbiCoder, id } from 'ethers';
+import { AbiCoder, Interface } from 'ethers';
+import { RELEASES_ABI } from '../constants/releasesConfig';
 
-const SELECTOR = id('certificadoFirma()').slice(0, 10);
+const RELEASES = new Interface(RELEASES_ABI);
+
+/** Lee signingCertificate() de QuatriviumReleases. La vista registra la huella del certificado de firma. */
+const SELECTOR = RELEASES.getFunction('signingCertificate')!.selector;
 
 export async function readPublishedCert(
   provider: { call: (tx: { to: string; data: string }) => Promise<string> },

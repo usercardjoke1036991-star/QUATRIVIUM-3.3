@@ -98,16 +98,6 @@ if (!env.ADMINS) {
   );
 }
 
-if (!env.REQUIRED_CONFIRMATIONS) {
-  upsert(envPath, 'REQUIRED_CONFIRMATIONS', '1');
-  done.push('REQUIRED_CONFIRMATIONS=1 (con 3 fundadoras el contrato fuerza 2)');
-}
-
-if (!env.FEE_COLLECTOR && env.EXPO_PUBLIC_FEE_COLLECTOR) {
-  upsert(envPath, 'FEE_COLLECTOR', env.EXPO_PUBLIC_FEE_COLLECTOR);
-  done.push('FEE_COLLECTOR copiado de EXPO_PUBLIC_FEE_COLLECTOR. Cámbielo si la tesorería es otra');
-}
-
 if (!env.EXPO_PUBLIC_INVITE_WEB_BASE) {
   upsert(envPath, 'EXPO_PUBLIC_INVITE_WEB_BASE', INVITE);
   done.push('Dominio del portal web de invitaciones y descarga directa de APK');

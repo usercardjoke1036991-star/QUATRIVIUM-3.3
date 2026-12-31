@@ -35,6 +35,8 @@ export const CONTRACT_ABI = [
   'function addAdmin(address newAdmin)',
   'function removeAdmin(address admin)',
   'function pauseNewLoans()',
+  'function loansPausedUntil() view returns (uint256)',
+  'function pauseCooldownUntil() view returns (uint256)',
   'function proposeFounder(address next)',
   'function cancelFounder()',
   'function applyFounder()',

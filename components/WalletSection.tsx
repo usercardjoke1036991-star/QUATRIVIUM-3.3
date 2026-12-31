@@ -13,7 +13,7 @@ import { AppText } from './AppText';
 
 interface WalletSectionProps {
   walletAddress: string;
-  bnbBalance: string;
+  ethBalance: string;
   tokenBalance: string;
   selectedToken: Token;
   isLoading: boolean;
@@ -22,7 +22,7 @@ interface WalletSectionProps {
 
 export const WalletSection: React.FC<WalletSectionProps> = ({
   walletAddress,
-  bnbBalance,
+  ethBalance,
   tokenBalance,
   selectedToken,
   isLoading,
@@ -79,12 +79,12 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
         </View>
         <View style={styles.balanceContainer}>
           <AppText style={[styles.balanceLabel, { color: colors.textMuted }]}>
-            {t('bnbBalance')}
+            {t('ethBalance')}
           </AppText>
-          <View style={styles.bnbRow}>
+          <View style={styles.ethRow}>
             <TokenLogo symbol="ETH" size={16} />
             <AppText style={[styles.balanceValue, { color: colors.connect }]}>
-              {bnbBalance} ETH
+              {ethBalance} ETH
             </AppText>
           </View>
         </View>
@@ -137,7 +137,7 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
         mode={transferMode || 'in'}
         walletAddress={walletAddress}
         tokenBalance={tokenBalance}
-        bnbBalance={bnbBalance}
+        ethBalance={ethBalance}
         selectedToken={selectedToken}
         isLoading={isLoading}
         onClose={() => setTransferMode(null)}
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
   },
-  bnbRow: {
+  ethRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,

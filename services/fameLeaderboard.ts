@@ -298,7 +298,7 @@ export async function loadFameLeaderboard(viewerAddress = ''): Promise<FameLeade
     const hermano = String(await withTimeout(contract.fameContract(), CHUNK_TIMEOUT_MS));
     if (hermano && hermano !== ZERO) {
       const caja = new Contract(hermano, FAMA_ABI, provider);
-      await withTimeout(caja.FAMA_POR_DIA_RACHA(), CHUNK_TIMEOUT_MS);
+      await withTimeout(caja.FAME_PER_STREAK_DAY(), CHUNK_TIMEOUT_MS);
       rachaCaja = caja;
     }
   } catch {
@@ -317,18 +317,18 @@ export async function loadFameLeaderboard(viewerAddress = ''): Promise<FameLeade
         try {
           const [history, closedLoans, progress, delinquent, streakDays] = await Promise.all([
             withTimeout(contract.loanHistory(address), CHUNK_TIMEOUT_MS),
-            withTimeout(contract.prestamosCerrados(address), CHUNK_TIMEOUT_MS),
+            withTimeout(contract.closedLoans(address), CHUNK_TIMEOUT_MS),
             withTimeout(contract.progressOf(address), CHUNK_TIMEOUT_MS),
-            withTimeout(contract.esMoroso(address), CHUNK_TIMEOUT_MS).catch(() => false),
+            withTimeout(contract.delinquent(address), CHUNK_TIMEOUT_MS).catch(() => false),
             rachaCaja
               ? withTimeout(rachaCaja.streakDays(address), CHUNK_TIMEOUT_MS).catch(() => 0)
               : Promise.resolve(0),
           ]);
           return {
             address,
-            fame: Number(history.puntosReputacion ?? history[0] ?? 0) || 0,
+            fame: Number(history.reputationPoints ?? history[0] ?? 0) || 0,
             closed: Number(closedLoans || 0) || 0,
-            level: Math.max(1, Number(progress.nivelActual ?? progress[0] ?? 1) || 1),
+            level: Math.max(1, Number(progress.currentLevel ?? progress[0] ?? 1) || 1),
             delinquent: Boolean(delinquent),
             streakDays: Number(streakDays || 0) || 0,
           };

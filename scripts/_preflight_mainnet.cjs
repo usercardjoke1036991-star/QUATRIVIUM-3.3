@@ -48,7 +48,6 @@ async function main() {
     .split(',')
     .map((item) => item.trim())
     .filter((item) => isHexAddress(item) && !isZero(item));
-  const collector = String(local.FEE_COLLECTOR || '');
   const confirm = String(local.CONFIRM_MAINNET || '').trim();
   const chainId = String(local.EXPO_PUBLIC_CHAIN_ID || '');
   const mainnetAddr = String(local.EXPO_PUBLIC_CONTRACT_ADDRESS_MAINNET || '').trim();
@@ -60,7 +59,6 @@ async function main() {
   console.log('APP chainId local', chainId || '(vacío)');
   console.log('Deployer', deployer || '(PRIVATE_KEY inválida)');
   console.log('ADMINS', admins.join(',') || '(vacío)');
-  console.log('FEE_COLLECTOR', collector || '(vacío)');
   console.log('MAINNET_CONTRACT', mainnetAddr || '(vacío, correcto hasta el deploy)');
 
   const checks = [];
@@ -69,7 +67,6 @@ async function main() {
     'ADMINS incluye fundadora',
     admins.some((a) => a.toLowerCase() === founderWanted.toLowerCase()),
   ]);
-  checks.push(['FEE_COLLECTOR=fundadora', collector.toLowerCase() === founderWanted.toLowerCase()]);
   checks.push(['CONFIRM no es yes', confirm !== 'yes']);
   checks.push(['teléfono sigue testnet', chainId !== '42161']);
   checks.push([

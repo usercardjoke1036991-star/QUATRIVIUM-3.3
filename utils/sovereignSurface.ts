@@ -9,7 +9,6 @@ export const ALTA_FONDO_LUSD = 2;
 export const ALTA_ORGANICO_FUNDADOR_LUSD = 12;
 export const FOUNDER_INTEREST_BP = 1500;
 export const INSURANCE_INFLOW_BP = 500;
-export const LIQUIDATION_GRACE_HOURS = 48;
 export const RESERVA_LOCK_DAYS = 30;
 export const RESERVA_MIN_LEVEL = 10;
 export const RESERVA_MAX_APY_BP = 1200;

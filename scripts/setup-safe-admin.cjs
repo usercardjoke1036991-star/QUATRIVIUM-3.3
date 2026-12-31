@@ -32,8 +32,8 @@ function main() {
   console.log('Admin saliente', saliente);
   console.log(`Credit paso 1 proposeAdminAction removeAdmin ${quitar}`);
   console.log(`Credit paso 2 proposeAdminAction addAdmin ${poner}`);
-  console.log(`Reserva paso 1 proponerAdmin removeAdmin ${quitar}`);
-  console.log(`Reserva paso 2 proponerAdmin addAdmin ${poner}`);
+  console.log(`Reserva paso 1 proposeAdmin removeAdmin ${quitar}`);
+  console.log(`Reserva paso 2 proposeAdmin addAdmin ${poner}`);
   console.log('Cada paso: un admin propone, otro confirma y, a las 72 h, se ejecuta.');
   console.log(
     'Propón el paso 2 solo después de ejecutar el paso 1; con 3 admins, addAdmin revierte.'

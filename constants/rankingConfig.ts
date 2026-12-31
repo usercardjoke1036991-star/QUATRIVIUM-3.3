@@ -16,6 +16,7 @@ export const RANKING_ABI = [
   'function claim(uint256 period)',
   'function claimFor(address user, uint256 period)',
   'function closePeriod(uint256 period)',
+  'function periodClosed(uint256 period) view returns (bool)',
 ];
 
 function envAddr(name: string): string {

@@ -195,10 +195,7 @@ library QuatriviumFameLib {
 
     function addFame(address fameContract, address who, uint256 pts) external {
         if (fameContract == address(0) || who == address(0)) return;
-        if (pts == 0) {
-            IQuatriviumFame(fameContract).wipe(who);
-            return;
-        }
+        if (pts == 0) return;
         IQuatriviumFame(fameContract).creditVisibleFame(who, pts);
     }
 

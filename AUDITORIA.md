@@ -4,7 +4,7 @@ Estado a 31 de diciembre de 2026. Este archivo resume lo que está en pie; las p
 
 ## Verificación automática
 
-- Hardhat: 530 pruebas en verde.
+- Hardhat: 535 pruebas en verde. Incluye `test/app-contract-calls.test.js`: candado que exige que todo método, cadena de método y campo de `Result` que la app usa exista en la ABI de su contrato, y que no queden nombres retirados.
 - Foundry (`FOUNDRY_PROFILE=ci --fuzz-runs 64`): 94 pruebas en verde, incluidas las invariantes de préstamos, Reserva y polvo.
 - `npm run typecheck`: `check-i18n` (17 idiomas), escáner de servicios prohibidos y `tsc --noEmit`.
 - `npm run lint` y `npm run format:check`.
@@ -18,9 +18,9 @@ Estado a 31 de diciembre de 2026. Este archivo resume lo que está en pie; las p
 | `QuatriviumCredit` | 23.894 | 682 |
 | `QuatriviumCreditHarness` (pruebas) | 24.187 | 389 |
 | `QuatriviumReserve` | 10.547 | 14.029 |
-| `QuatriviumRanking` | 8.634 | 15.942 |
-| `QuatriviumFame` | 7.701 | 16.875 |
-| `QuatriviumFameLib` | 6.645 | 17.931 |
+| `QuatriviumRanking` | 8.975 | 15.601 |
+| `QuatriviumFame` | 7.506 | 17.070 |
+| `QuatriviumFameLib` | 6.591 | 17.985 |
 | `QuatriviumOnboarding` | 4.358 | 20.218 |
 | `QuatriviumCollections` | 3.093 | 21.483 |
 | `QuatriviumReleases` | 790 | 23.786 |
@@ -40,6 +40,9 @@ Estado a 31 de diciembre de 2026. Este archivo resume lo que está en pie; las p
 ## Notas de diseño que conviene no reabrir
 
 - El pool y el fondo de seguro no tienen retiro: `withdrawLiquidity` revierte y nadie puede sacar el bote.
+- **Clasificación**: `claim` y `claimFor` solo valen para un mes vencido. `closePeriod` fija el bote y los puntos por páginas de 200 participantes (`PAGE_SIZE`) y es idempotente; `periodClosed(period)` dice si terminó. `_potAndTotal` devuelve (0,0) para meses sin cerrar.
+- **Fama**: `addFame` con 0 puntos no toca el saldo. Se retiró `wipe`.
+- `QuatriviumLeveling` y `LoanLadder` se conservan (los usan pruebas de Hardhat y Forge) pero no se despliegan: los premios viven en `QuatriviumRanking`.
 - La liquidación es un castigo contable: el fondo, y si no alcanza el pool, reconocen la pérdida; la deuda sigue hasta que el deudor paga.
 - Las entradas rechazan cuentas con código y llamadas indirectas (`msg.sender == tx.origin` y `code.length == 0`); las salidas aceptan a cualquiera y solo mueven lo de `msg.sender`.
 - En Arbitrum One, el fundador (admin 0) debe ser una billetera normal, sin código (`assertFounderWallet` en el despliegue). Los otros dos admins pueden ser contratos.
@@ -54,3 +57,13 @@ Estado a 31 de diciembre de 2026. Este archivo resume lo que está en pie; las p
 ## Depuración hecha (31 de diciembre de 2026)
 
 Se borraron: el informe de traspaso (`.md` y `.pdf`), la auditoría completa vieja, las capturas y maquetas de etapas cerradas, los scripts temporales de i18n (`tmp-i18n-add.mjs`, `apply-i18n-leftovers.mjs` y los `patch-i18n-leftovers*.mjs`), el arnés de WSL, Sonar y MobSF (`run-full-cyber-audit.sh`, `zap-health-wsl.sh`, `run-slither-wsl.sh`, `fetch-wallet-logos.py`, `run-sonar.mjs`, `scan-mobile.mjs`, `docker-compose.sonar.yml`, `sonar-project.properties`, `.sonarcloud.properties`, `tsconfig.sonar.json`) y los scripts de la prueba de Sepolia (`deploy-sepolia-trial.cjs`, `seed-testnet.cjs`). La app se sincronizó con los nombres en inglés de los contratos (ABI y llamadas) y `constants/deployedAddresses.ts` pasó de la clave `usdt` a `lusd` y estrena la de `collections`.
+
+## Segunda pasada (31 de diciembre de 2026, tarde)
+
+Auditoría completa y arreglos, con todo en verde: Hardhat 535, Foundry 94, `tsc`, `check-i18n` (17 idiomas, 849 claves), `check-external-services`, `check-production --ci`, `eslint` y `prettier`.
+
+- **App ↔ contratos**: renombrados a los nombres reales los métodos y campos viejos de `useWeb3Balances`, `useHomeHandlers`, `quatriviumCreditService`, `referralNetwork` y `fameLeaderboard`; pausa visible con `loansPausedUntil()`; `valorLp` → `lpValue`; `loan.vencimiento` (struct) → `loan.dueAt`; campos de `positions()` de Reserva (`since`, `active`, `inNetwork`); huella del APK leída con `signingCertificate()` mediante `RELEASES_ABI` (antes un selector inexistente).
+- **Textos**: `utils/txErrors.ts` reescrito con los errores reales; `reservaErrorKey` reescrita; resta de restos `bnb` → `eth`; `LIQUIDATION_GRACE_HOURS` retirado; 255 claves i18n sin uso borradas y 4 errores nuevos traducidos a los 17 idiomas.
+- **Config**: `.env.example`, `eas.json` y scripts sin `FEE_COLLECTOR` ni `REQUIRED_CONFIRMATIONS`; `EXPO_PUBLIC_RANKING_ADDRESS_MAINNET` en `eas.json`.
+- **Contratos**: Ranking exige mes cerrado y cierre paginado; `addFame` seguro; `wipe` fuera; comentarios de donaciones y liquidación corregidos.
+- **Verificación de la app**: leídos y revisados `services/appLock.ts` (bloques críticos), `components/AppLockGate.tsx`, `hooks/useWeb3Balances.ts`, `useHomeHandlers.ts`, `useWeb3Transactions.ts` y los hooks, servicios y utilidades de seguridad, vínculo y sesión. No se encontraron fallos nuevos en `appLock` ni en `AppLockGate`.

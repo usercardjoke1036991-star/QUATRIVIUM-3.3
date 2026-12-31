@@ -417,7 +417,7 @@ export async function enviarToken(
   return tx.wait();
 }
 
-export async function enviarBnb(
+export async function enviarEth(
   signer: Signer,
   to: string,
   amountWei: string,

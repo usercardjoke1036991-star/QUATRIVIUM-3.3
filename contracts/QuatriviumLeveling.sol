@@ -3,6 +3,9 @@ pragma solidity ^0.8.24;
 
 /**
  * @title QuatriviumLeveling
+ * @notice Helper contract, never deployed by the deployment script: it mirrors the request curve
+ *         and the milestone table of QuatriviumCredit. Monthly ranking prizes live in QuatriviumRanking;
+ *         the prize helpers at the bottom are kept only as a reference of the old design.
  * @notice Same request curve as the core plus milestone bonuses every 100 levels.
  *         L1-500 -> 5 requests; L501-1000 -> 3; L1000 does not advance.
  *         At L1000 requests accumulate; every 5 on-time repayments the 1000 milestone can be claimed again.

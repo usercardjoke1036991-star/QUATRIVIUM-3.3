@@ -12,7 +12,7 @@ Clasificación (`QuatriviumRanking`): cuatro tablas de cuatrocientos puestos, re
 
 Sin Rust y sin pruebas de conocimiento cero. Sin servidor y sin tienda de aplicaciones. El mensaje privado por Nostr está oculto: no hay cifrado NIP-17/44.
 
-El detalle cerrado, el mapa y lo que falta están en `HANDOFF.md`. Hardhat 530 en verde. Foundry 94 en verde con `FOUNDRY_PROFILE=ci --fuzz-runs 64`. Mismo bytecode en Forge y en Hardhat (Paris, sin CBOR): Credit 23.894 bytes, 682 libres de 24.576; Collections 3.093; Reserve 10.547; Onboarding 4.358; Fame 7.701; Ranking 8.634; Releases 790; harness 24.187, 389 libres.
+El detalle cerrado, el mapa y lo que falta están en `HANDOFF.md`. Hardhat 535 en verde (incluye el candado app↔contratos que valida cada método, cadena y campo de `Result` contra la ABI). Foundry 94 en verde con `FOUNDRY_PROFILE=ci --fuzz-runs 64`. Mismo bytecode en Forge y en Hardhat (Paris, sin CBOR): Credit 23.894 bytes, 682 libres de 24.576; Collections 3.093; Reserve 10.547; Onboarding 4.358; Fame 7.506; Ranking 8.975; Releases 790; harness 24.187, 389 libres.
 
 ## Probar
 

@@ -64,7 +64,7 @@ function persistCreditStatus(wallet: string, isRegistered: boolean, hasActiveLoa
 export type { Token, LoanTier };
 
 export interface UserBalances {
-  bnbBalance: string;
+  ethBalance: string;
   tokenBalance: string;
   poolBalance: string;
   poolOutstanding: string;
@@ -182,7 +182,7 @@ function subscribeKycDeclared(listener: () => void) {
 }
 
 const EMPTY_BALANCES: UserBalances = {
-  bnbBalance: '0.00',
+  ethBalance: '0.00',
   tokenBalance: '0.00',
   poolBalance: '0.00',
   poolOutstanding: '0.00',
@@ -334,7 +334,7 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
               isTokenSupported = isOfficialWorldToken(tokenAddress);
             }
             try {
-              curveRateRead = Number(await creditContract.obtenerTasaInteresActual(tokenAddress));
+              curveRateRead = Number(await creditContract.currentInterestRate(tokenAddress));
             } catch {
               curveRateRead = null;
             }
@@ -379,20 +379,20 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
         }
 
         try {
-          const bnbRead = await agreedBalance(publicRpcList(), walletAddress);
+          const ethRead = await agreedBalance(publicRpcList(), walletAddress);
           if (!live()) return;
-          if (bnbRead.kind === 'value') {
+          if (ethRead.kind === 'value') {
             setBalances((prev) => ({
               ...prev,
-              bnbBalance: Number(formatEther(bnbRead.value)).toFixed(4),
+              ethBalance: Number(formatEther(ethRead.value)).toFixed(4),
               moneyUnconfirmed,
               ...(poolRead ?? {}),
             }));
-          } else if (bnbRead.kind === 'mismatch') {
+          } else if (ethRead.kind === 'mismatch') {
             moneyUnconfirmed = true;
             setBalances((prev) => ({
               ...prev,
-              bnbBalance: '—',
+              ethBalance: '—',
               moneyUnconfirmed: true,
               ...(poolRead ?? {}),
             }));
@@ -522,12 +522,12 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
 
           try {
             const [loan, registeredFlag] = await Promise.all([
-              creditContract.usuarios(walletAddress).catch(() => null),
-              creditContract.humanosVerificados(walletAddress).catch(() => null),
+              creditContract.accounts(walletAddress).catch(() => null),
+              creditContract.verifiedHumans(walletAddress).catch(() => null),
             ]);
             if (!live()) return;
 
-            const principal = loan ? BigInt(loan.montoActivo) : 0n;
+            const principal = loan ? BigInt(loan.activePrincipal) : 0n;
             const hasLoan = principal > 0n;
             let activeLoan: ActiveLoan | null = null;
             let keepPreviousDebt = false;
@@ -535,7 +535,7 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
             if (loan && principal > 0n) {
               let totalDue = principal;
               let debtHidden = false;
-              const debtData = creditContract.interface.encodeFunctionData('obtenerDeuda', [
+              const debtData = creditContract.interface.encodeFunctionData('outstandingDebt', [
                 walletAddress,
               ]);
               const debtAgreed = await agreedCallData(
@@ -545,7 +545,7 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
               );
               if (debtAgreed.kind === 'value') {
                 const decoded = creditContract.interface.decodeFunctionResult(
-                  'obtenerDeuda',
+                  'outstandingDebt',
                   debtAgreed.value
                 );
                 totalDue = BigInt(decoded.total ?? decoded[2]);
@@ -558,7 +558,7 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
                 keepPreviousDebt = true;
               }
 
-              const loanToken = String(loan.monedaActivo || tokenAddress).toLowerCase();
+              const loanToken = String(loan.activeToken || tokenAddress).toLowerCase();
               const meta = getTokenMeta(loanToken);
               const loanDecimals = meta?.decimals ?? decimals;
               const loanSymbol = meta?.symbol ?? 'TOKEN';
@@ -567,10 +567,10 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
               let cuotaWei = totalDue.toString();
               let cuotasPagadas = 0;
               let cuotasTotales = 1;
-              let proximaCuota = Number(loan.vencimiento);
+              let proximaCuota = Number(loan.dueAt);
               if (!keepPreviousDebt && !debtHidden) {
                 try {
-                  const planData = creditContract.interface.encodeFunctionData('planPago', [
+                  const planData = creditContract.interface.encodeFunctionData('repaymentPlans', [
                     walletAddress,
                   ]);
                   const planAgreed = await agreedCallData(
@@ -580,19 +580,19 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
                   );
                   if (planAgreed.kind === 'value') {
                     const plan = creditContract.interface.decodeFunctionResult(
-                      'planPago',
+                      'repaymentPlans',
                       planAgreed.value
                     );
-                    const pagado = BigInt(plan.pagado);
+                    const pagado = BigInt(plan.paid);
                     const restantes = totalDue > pagado ? totalDue - pagado : 0n;
-                    const totales = Math.max(1, Number(plan.totales) || 1);
-                    const pagadas = Number(plan.pagadas);
+                    const totales = Math.max(1, Number(plan.totalInstallments) || 1);
+                    const pagadas = Number(plan.paidInstallments);
                     const left = Math.max(1, totales - pagadas);
                     remainingWei = restantes.toString();
                     cuotaWei = (left <= 1 ? restantes : restantes / BigInt(left)).toString();
                     cuotasPagadas = pagadas;
                     cuotasTotales = totales;
-                    proximaCuota = Number(plan.venceCuota) || Number(loan.vencimiento);
+                    proximaCuota = Number(plan.installmentDueAt) || Number(loan.dueAt);
                   } else if (planAgreed.kind === 'mismatch') {
                     moneyUnconfirmed = true;
                     debtHidden = true;
@@ -605,7 +605,7 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
 
               if (!keepPreviousDebt) {
                 activeLoan = {
-                  tierId: Number(loan.nivelActual || 0),
+                  tierId: Number(loan.currentLevel || 0),
                   principalWei: principal.toString(),
                   totalDueWei: totalDue.toString(),
                   totalDueLabel: debtHidden ? '—' : formatDue(totalDue, loanDecimals, loanSymbol),
@@ -622,7 +622,7 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
                   proximaCuota,
                   token: loanToken,
                   tokenSymbol: loanSymbol,
-                  vencimiento: Number(loan.vencimiento),
+                  vencimiento: Number(loan.dueAt),
                 };
               }
             }
@@ -789,7 +789,7 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
             let nextCurve = 0;
             let curveRead = false;
             try {
-              nextCurve = Number(await creditContract.obtenerTasaInteresActual(tokenAddress));
+              nextCurve = Number(await creditContract.currentInterestRate(tokenAddress));
               curveRead = true;
             } catch {
               curveRead = false;
@@ -808,7 +808,7 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
           }
 
           try {
-            const lpRead = await agreedUint(creditContract, 'valorLp', [
+            const lpRead = await agreedUint(creditContract, 'lpValue', [
               walletAddress,
               tokenAddress,
             ]);
@@ -823,7 +823,7 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
               }));
             }
           } catch (e) {
-            logWarn('valorLp failed:', e);
+            logWarn('lpValue failed:', e);
           }
 
           try {
@@ -862,12 +862,12 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
               );
               return {
                 ...prev,
-                reputation: Number(history.puntosReputacion ?? history[0]),
-                isDelinquent: Boolean(history.moroso ?? history[1]) || overdue,
+                reputation: Number(history.reputationPoints ?? history[0]),
+                isDelinquent: Boolean(history.delinquentNow ?? history[1]) || overdue,
                 creditHistory: {
-                  paidOnTime: Number(history.pagadosATiempo ?? history[2]),
-                  missedLoans: Number(history.morosos ?? history[3]),
-                  penalties: Number(history.totalPenalizaciones ?? history[4]),
+                  paidOnTime: Number(history.onTimeCount ?? history[2]),
+                  missedLoans: Number(history.lateCount ?? history[3]),
+                  penalties: Number(history.totalPenalties ?? history[4]),
                 },
               };
             });
@@ -879,13 +879,13 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
             const red = await creditContract.referralReputation(walletAddress);
             setUserInfo((prev) => ({
               ...prev,
-              networkPoints: Number(red.puntos ?? red[0] ?? 0),
-              networkBonusesPaid: Number(red.bonosCobrados ?? red[1] ?? 0),
+              networkPoints: Number(red.points ?? red[0] ?? 0),
+              networkBonusesPaid: Number(red.bonusesClaimed ?? red[1] ?? 0),
               networkBonusThreshold:
-                Number(red.umbral ?? red[2] ?? REFERRAL_BONUS_THRESHOLD) ||
+                Number(red.threshold ?? red[2] ?? REFERRAL_BONUS_THRESHOLD) ||
                 REFERRAL_BONUS_THRESHOLD,
               referralPoints:
-                Number(red.puntosPorReferido ?? red[4] ?? REFERRAL_REPUTATION_POINTS) ||
+                Number(red.pointsPerReferral ?? red[4] ?? REFERRAL_REPUTATION_POINTS) ||
                 REFERRAL_REPUTATION_POINTS,
             }));
           } catch {
@@ -900,18 +900,25 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
             } catch {
               isAdmin = walletAddress.toLowerCase() === String(ownerAddress).toLowerCase();
             }
+            let pausedNow = false;
+            try {
+              const until = Number(await creditContract.loansPausedUntil());
+              pausedNow = until > 0 && until * 1000 > Date.now();
+            } catch {
+              pausedNow = false;
+            }
             setUserInfo((prev) => ({
               ...prev,
               isOwner: walletAddress.toLowerCase() === String(ownerAddress).toLowerCase(),
               isAdmin:
                 isAdmin || walletAddress.toLowerCase() === String(ownerAddress).toLowerCase(),
-              paused: false,
+              paused: pausedNow,
               ownerAddress: String(ownerAddress || ''),
             }));
             const roster: string[] = [];
             for (let i = 0; i < 3; i += 1) {
               try {
-                const item = String(await creditContract.ownerList(i));
+                const item = String(await creditContract.adminList(i));
                 if (item && !/^0x0+$/i.test(item)) roster.push(item);
               } catch {
                 break;
@@ -976,9 +983,9 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
             let padre: string | null = null;
             let bonoActivacionCobrado: boolean | null = null;
             try {
-              const nodo = await creditContract.redGenealogica(walletAddress);
-              padre = String(nodo.padre ?? nodo[0] ?? '');
-              bonoActivacionCobrado = Boolean(nodo.bonoActivacionCobrado ?? nodo[1]);
+              const nodo = await creditContract.referralNodes(walletAddress);
+              padre = String(nodo.parent ?? nodo[0] ?? '');
+              bonoActivacionCobrado = Boolean(nodo.activationBonusClaimed ?? nodo[1]);
             } catch {
               padre = null;
               bonoActivacionCobrado = null;

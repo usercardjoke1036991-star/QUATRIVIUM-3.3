@@ -76,7 +76,6 @@ function assertDeployConfig(cfg) {
     payees: cobradores,
     sequencerFeed: feed || ZERO,
     token: cfg.token,
-    feeCollector: cfg.feeCollector || founder,
   };
 }
 

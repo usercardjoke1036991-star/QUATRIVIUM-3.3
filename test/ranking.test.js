@@ -6,6 +6,18 @@ const REFERIDOS = 0;
 const PRESTAMOS = 1;
 const RACHA = 2;
 const NIVEL = 3;
+const PERIOD = 30 * 24 * 60 * 60;
+
+/** Salta al primer segundo del periodo siguiente: el mes queda cerrado y la ventana de rescate aún no abre. */
+async function jumpToNextPeriod(periodo) {
+  const latest = await ethers.provider.getBlock('latest');
+  const target = (Number(periodo) + 1) * PERIOD + 1;
+  const delta = target - Number(latest.timestamp);
+  if (delta > 0) {
+    await ethers.provider.send('evm_increaseTime', [delta]);
+    await ethers.provider.send('evm_mine');
+  }
+}
 
 describe('QuatriviumRanking - tablas, puntos, hucha y reclamo', function () {
   it('anota las métricas por el puesto y no cuenta dos veces a la misma persona', async () => {
@@ -94,6 +106,12 @@ describe('QuatriviumRanking - tablas, puntos, hucha y reclamo', function () {
     const periodo = await ranking.currentPeriod();
     expect(await ranking.isEligible(user.address)).to.equal(false);
     expect(await ranking.prizeOf(user.address, periodo)).to.equal(0n);
+    // El mes en curso no se reclama: primero tiene que cerrar.
+    await expect(ranking.connect(user).claim(periodo)).to.be.revertedWithCustomError(
+      ranking,
+      'InvalidPeriod'
+    );
+    await jumpToNextPeriod(periodo);
     await expect(ranking.connect(user).claim(periodo)).to.be.revertedWithCustomError(
       ranking,
       'NotEligible'
@@ -112,6 +130,9 @@ describe('QuatriviumRanking - tablas, puntos, hucha y reclamo', function () {
     expect(await ranking.isEligible(user.address)).to.equal(true);
 
     const periodo = await ranking.currentPeriod();
+    // El mes se cierra antes de reclamar: en curso no se paga.
+    await jumpToNextPeriod(periodo);
+    await ranking.closePeriod(periodo);
     const premio = await ranking.prizeOf(user.address, periodo);
     expect(premio).to.be.greaterThan(0n);
 
@@ -128,19 +149,14 @@ describe('QuatriviumRanking - tablas, puntos, hucha y reclamo', function () {
       'AlreadyClaimed'
     );
 
-    // Cerrado el mes, el rescate todavía no abre: son 30 días de margen para el ganador.
+    // Pasados 30 días del cierre, el rescate ya puede entrar y encuentra el premio cobrado.
     await ethers.provider.send('evm_increaseTime', [30 * 24 * 60 * 60 + 1]);
-    await ethers.provider.send('evm_mine');
-    await expect(
-      ranking.connect(extra).claimFor(user.address, periodo)
-    ).to.be.revertedWithCustomError(ranking, 'ClaimWindowClosed');
-
-    await ethers.provider.send('evm_increaseTime', [30 * 24 * 60 * 60]);
     await ethers.provider.send('evm_mine');
     await expect(
       ranking.connect(extra).claimFor(user.address, periodo)
     ).to.be.revertedWithCustomError(ranking, 'AlreadyClaimed');
 
+    // A los 60 días el premio caduca y la ventana se cierra.
     await ethers.provider.send('evm_increaseTime', [30 * 24 * 60 * 60]);
     await ethers.provider.send('evm_mine');
     await expect(

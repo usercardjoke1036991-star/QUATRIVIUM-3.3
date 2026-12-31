@@ -164,15 +164,6 @@ contract QuatriviumFame is ReentrancyGuard {
         // The founder already receives 15% of interest in money and does not earn network fame.
     }
 
-    function wipe(address who) external onlyCredit {
-        visibleFame[who] = 0;
-        networkFame[who] = 0;
-        streakFame[who] = 0;
-        redeemedNetworkFame[who] = 0;
-        delete streaks[who];
-        emit FameCleared(who);
-    }
-
     function currentDay() public view returns (uint32) {
         return uint32(block.timestamp / 1 days);
     }

@@ -631,7 +631,7 @@ export const QuatriviumCreditService = {
     const { signer } = await requireInternalSigner();
     const ranking = new Contract(rankingAddr, RANKING_ABI, signer);
     const actual = Number(await ranking.currentPeriod());
-    if (periodo > actual) throw new Error('invalid-amount');
+    if (periodo >= actual) throw new Error('invalid-amount');
     const yo = (await signer.getAddress()).toLowerCase();
     const otro = paraQuien && isAddress(paraQuien) && paraQuien.toLowerCase() !== yo;
     if (otro) {
@@ -664,9 +664,16 @@ export const QuatriviumCreditService = {
     const ranking = new Contract(rankingAddr, RANKING_ABI, signer);
     const actual = Number(await ranking.currentPeriod());
     if (periodo >= actual) throw new Error('invalid-amount');
-    await ranking.closePeriod.staticCall(periodo);
-    const tx = await ranking.closePeriod(periodo);
-    return waitMined(tx);
+    // El cierre va por paginas (200 participantes por transaccion): se insiste hasta que el mes quede cerrado.
+    let receipt: unknown = null;
+    for (let i = 0; i < 12; i += 1) {
+      const closed = await ranking.periodClosed(periodo).catch(() => null);
+      if (closed === true) break;
+      await ranking.closePeriod.staticCall(periodo);
+      receipt = await waitMined(await ranking.closePeriod(periodo));
+    }
+    if (receipt === null) throw new Error('ranking-no-publicado');
+    return receipt;
   },
 
   /** Lectura: periodo actual, si la billetera está anotada y si el mes anterior quedó sin cerrar. */
@@ -680,15 +687,19 @@ export const QuatriviumCreditService = {
       const prev = actual > 0 ? actual - 1 : 0;
       const puestos = await Promise.all([0, 1, 2, 3].map((t) => ranking.placeOf(wallet, t)));
       const entered = puestos.some((p) => Number(p) > 0);
-      const [botePrev, puntosPrev] = await Promise.all([
+      const [botePrev, puntosPrev, closedPrev] = await Promise.all([
         ranking.lockedPot(prev),
         ranking.lockedPoints(prev),
+        ranking.periodClosed(prev).catch(() => null),
       ]);
+      const needsClose =
+        actual > 0 &&
+        (closedPrev === null ? Number(botePrev) === 0 && Number(puntosPrev) === 0 : !closedPrev);
       return {
         period: actual,
         previousPeriod: prev,
         entered,
-        needsClose: actual > 0 && Number(botePrev) === 0 && Number(puntosPrev) === 0,
+        needsClose,
       };
     } catch {
       return null;
@@ -845,7 +856,7 @@ export const QuatriviumCreditService = {
       const lpValue = await contract.lpValue(userAddress, tokenAddress);
       return { liquidezDepositada: lpValue.toString() };
     } catch (e) {
-      logWarn('valorLp falló:', e);
+      logWarn('lpValue falló:', e);
       return { liquidezDepositada: '0' };
     }
   },
@@ -866,7 +877,7 @@ export const QuatriviumCreditService = {
     const caps = await QuatriviumCreditService.detectarCapacidadProtocolo();
     if (caps.canClaimHitos) {
       try {
-        lastHito = Number(await contractWith(provider).hitoCobrado(userAddress));
+        lastHito = Number(await contractWith(provider).milestoneClaimed(userAddress));
         hitoSupported = true;
       } catch {
         lastHito = 0;

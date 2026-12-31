@@ -115,7 +115,7 @@ async function tokenBalanceOf(token: string, wallet: string): Promise<bigint | n
 export interface HomeHandlersParams {
   walletAddress: string | null | undefined;
   userInfo: UserInfo;
-  balances: { tokenBalance: string; bnbBalance: string };
+  balances: { tokenBalance: string; ethBalance: string };
   selectedToken: Token;
   appSigner: Signer | null | undefined;
   confirmFunds: (
@@ -198,7 +198,7 @@ export const useHomeHandlers = ({
     if (!walletAddress) return false;
     let onChain = await readOnChainEth(walletAddress);
     if (onChain === null) {
-      const parsed = Number.parseFloat(balances.bnbBalance);
+      const parsed = Number.parseFloat(balances.ethBalance);
       onChain = Number.isFinite(parsed) && parsed > 0 ? parseEther(parsed.toFixed(6)) : 0n;
     }
     if (onChain < MIN_GAS_WEI) {
@@ -688,7 +688,7 @@ export const useHomeHandlers = ({
         try {
           if (await QuatriviumCreditService.altaPagada(walletAddress)) return;
         } catch {
-          // La lectura no llegó. pagarRegistro vuelve a consultar el contrato antes de firmar.
+          // La lectura no llegó. payRegistration vuelve a consultar el contrato antes de firmar.
         }
       }
       if (!isAltaConfigured() && !userInfo.canDonate) {
@@ -720,7 +720,7 @@ export const useHomeHandlers = ({
             {
               to: accessTo,
               abi: isAltaConfigured() ? ALTA_ABI : CONTRACT_ABI,
-              method: isAltaConfigured() ? 'pagarRegistro' : 'pagarVerificacion',
+              method: isAltaConfigured() ? 'payRegistration' : 'payVerification',
               args: isAltaConfigured() ? [invitador] : [selectedToken.address, amountWei],
             },
             walletAddress,

@@ -450,7 +450,7 @@ async function readLevel(contract: Contract, address: string, deadline: number):
   if (deadline > 0 && Date.now() > deadline) return 1;
   try {
     const progress = await withTimeout(contract.progressOf(address), CHUNK_TIMEOUT_MS);
-    return Math.min(100, Math.max(1, Number(progress.nivelActual ?? progress[0] ?? 1) || 1));
+    return Math.min(100, Math.max(1, Number(progress.currentLevel ?? progress[0] ?? 1) || 1));
   } catch {
     return 1;
   }
@@ -466,8 +466,8 @@ async function parentOf(
   if (cache.has(key)) return cache.get(key) || '';
   if (deadline > 0 && Date.now() > deadline) return '';
   try {
-    const node = await withTimeout(contract.redGenealogica(wallet), CHUNK_TIMEOUT_MS);
-    const padre = normalizeAddress(String(node.padre ?? node[0] ?? ''));
+    const node = await withTimeout(contract.referralNodes(wallet), CHUNK_TIMEOUT_MS);
+    const padre = normalizeAddress(String(node.parent ?? node[0] ?? ''));
     cache.set(key, padre);
     return padre;
   } catch {
