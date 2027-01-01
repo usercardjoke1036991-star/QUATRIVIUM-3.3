@@ -94,7 +94,7 @@ En el primer run real quedaron en verde Hardhat, Foundry, TypeScript, Slither, S
 | Herramienta | Resultado del run | Lectura |
 | --- | --- | --- |
 | **Snyk** (CI, `QUATRIVIUMSNYK`) | 51 avisos altos, 49 IDs de Snyk no cubiertos | Son los mismos paquetes de Expo 54 (`tar`, `node-forge`, `undici`, `image-size`, `js-yaml`, `minimatch`, `css-select`, `domutils`, `open`, `plist`). La política `.snyk` tenía IDs viejos; se añadieron los 49 con caducidad 30-09-2027 y se quitaron 3 ignores de scripts ya borrados. |
-| **SonarCloud** (CI, `QUATRIVIUMSONARQUBECLOUD`) | Token y proyecto correctos (`BOUND`), rechaza el escaneo desde CI | El proyecto tiene activado el Análisis Automático y SonarCloud no admite las dos cosas a la vez. El paso queda condicionado a la variable del repositorio `SONAR_CI_SCAN=1`, que se crea cuando se desactive Automatic Analysis (Administration > Analysis Method). Mientras tanto, el análisis automático de SonarCloud es el que publica. |
+| **SonarCloud** (CI, `QUATRIVIUMSONARQUBECLOUD`) | Token y proyecto correctos (`BOUND`), rechaza el escaneo desde CI | El proyecto tiene activado el Análisis Automático y SonarCloud no admite las dos cosas a la vez. El paso queda condicionado a la variable del repositorio `SONAR_CI_SCAN=1`, que se crea cuando se desactive Automatic Analysis (Administration > Analysis Method). Jose desactivó Automatic Analysis y creó la variable `SONAR_CI_SCAN=1` (1 de enero de 2027); desde entonces el escaneo lo hace el CI con `sonar-project.properties`. |
 
 **Arreglo de esta pasada**: `.gitignore` ignora ya los reportes de auditoría (`mobsf-report.json` incluido), con lo que `npm run security:check` vuelve a pasar (antes fallaba).
 
@@ -107,3 +107,18 @@ Se revisaron las capturas de SonarCloud (41 issues, Quality Gate en rojo) y de S
 - **`.github/workflows/ci.yml`**: los `curl` del OSV exigen HTTPS también en redirecciones (`--proto '=https' --proto-redir '=https' --tlsv1.2`); `npx --yes` sustituido por instalación local con `npm i --no-save --no-package-lock --ignore-scripts` (Solhint, Snyk, `@sonar/scan`) y el binario de `node_modules/.bin`; el escáner de SonarCloud se salta hasta que exista `vars.SONAR_CI_SCAN=1`.
 - **Resto de SonarCloud**: `lib/forge-std` (3 avisos) es librería vendorizada y queda fuera con `sonar-project.properties`; `test/cobro.test.js` y los tests sin aserción son falsos positivos (`expectAmt` y comparaciones BigInt); `test/app-tasa-canje-frase.test.js:36` es el `expect(section, key)` intencional.
 - **Snyk**: las 29 abiertas son de Expo SDK 54 (`tar@7.5.22`, `glob@14.0.9`, `undici`, `node-forge`…), sin arreglo compatible hasta Expo 55; siguen cubiertas por `.snyk`.
+
+### Reparto de los 41 avisos de SonarCloud
+
+Tras los arreglos, 31 quedan en `Fixed` (24 de `i18n/gap-translations.json`, 4 de `npx` y 2 de `curl` en `ci.yml`, 1 de `components/UsernameSection.tsx`). Los 10 que seguían en `Open`:
+
+- 2 en `lib/forge-std/scripts/vm.py` (líneas 41 y 128): librería de tests versionada; queda fuera con `sonar.exclusions` (`lib/**`) al escanear desde CI.
+- 4 en `test/cobro.test.js` (líneas 30, 32, 76, 86): falso positivo de tipos (`bigint` contra `bigint`).
+- 1 en `test/app-tasa-canje-frase.test.js:36`: el `expect(section, key)` con mensaje es intencional.
+- 3 en `test/alta-invitacion.test.js:123`, `test/alta-registro.test.js:43` y `test/ranking.test.js:89`: falso positivo de «sin aserción»; usan el helper `expectAmt` de `test/helpers.cjs`.
+
+Ninguno es un fallo real ni toca contratos. Los `Fixed` y los 2 de `forge-std` caen al reanalizar desde CI; los 8 de tests se dejan como `Accepted` en SonarCloud.
+
+### README
+
+Las secciones «Abierto», «Pendiente antes de dinero real», «Pendiente cuando Jose lo ordene» y «Pendiente de despliegue» se fundieron en una sola lista «Lo que falta para terminar la app» (7 puntos) con las condiciones de dinero real debajo. Lo aceptado remite a `HANDOFF.md`, sección 5.

@@ -29,30 +29,23 @@ npm run format:check
 
 `npm run typecheck` revisa los 17 idiomas y rechaza servicios que esta app ya no usa. Foundry necesita `lib/forge-std`, que está versionado en este repositorio.
 
-## Abierto
+## Lo que falta para terminar la app
 
-- Bajo: una segunda cuenta puede nombrar a la primera como invitadora y pagarle 10 LUSD de sus 15. Cuesta los otros 5 LUSD del alta más el interés del nivel 1. No es ganancia.
-- Bajo: algunos tests de dinero todavía leen texto en vez de ejecutar el contrato.
-- Alto, aceptado: `image-size` sigue en la versión que trae Metro (la 2.0.3 rompe el empaquetado de Android). `npm audit` se vuelve a medir antes de citarlo.
-- Medio: el cifrado NIP-17/44 no está implementado.
-- La tabla de la app muestra el tope del bote con el 0,5 % del excedente; el tope real lo pone la hucha, que la app todavía no lee de la cadena.
+Nada de esto está hecho todavía; se hace cuando Jose lo ordene, en este orden:
 
-## Pendiente antes de dinero real
+1. Compilar el APK firmado y calcular su SHA-256.
+2. Desplegar en Arbitrum One: Fame, Collections, Credit, Reserve, Onboarding, Ranking y Releases; escribir las direcciones en `constants/deployedAddresses.ts` y en las variables `EXPO_PUBLIC_*`. Las direcciones siguen vacías; la app lee la del ranking de `EXPO_PUBLIC_RANKING_ADDRESS_MAINNET` o de esa constante y, mientras esté vacía, muestra la tabla calculada y avisa de que nadie cobra.
+3. Publicar la huella del certificado y el hash del APK en `QuatriviumReleases`. La app compara la huella con la que está firmada; mientras el registro esté vacío o la lectura falle dice «versión no verificable». Cualquiera puede comparar a mano el SHA-256 del archivo descargado con la red.
+4. Subir el APK a IPFS.
+5. Registrar el nombre en ENS.
+6. Auditoría externa de los contratos, antes de dinero real.
+7. Pasar el repositorio a privado.
 
-Auditoría externa de los contratos. La billetera del fundador (admin 0) tiene que ser una billetera normal, sin código, con respaldo; el despliegue lo exige con `CONFIRM_FOUNDER_WALLET=yes`.
+Antes de dinero real, además:
 
-El 25 % de la hucha baja el colchón del fondo: a nivel 15 el acumulado pasa de ~0,99× a ~0,74× el préstamo medio. El bote está taponado por la hucha y por el 0,5 % del excedente sobre el 20 %, así que no se come el capital, pero conviene mirarlo con los números del despliegue.
+- La billetera del fundador (admin 0) tiene que ser una billetera normal, sin código y con respaldo; el despliegue no sigue sin `CONFIRM_FOUNDER_WALLET=yes`. Si esa llave se pierde, nadie publica hashes ni cobra su parte.
+- Las cinco billeteras acordadas en `plans/fundadoras.md` (fuera del repo) se pasan al `.env` del despliegue: B1 fundadora y admin, B2 y B3 admins, B4 y B5 cobran; turno B1 → B4 → B5. El repo no guarda esas direcciones.
+- El 25 % de la hucha baja el colchón del fondo de seguro: a nivel 15 el acumulado pasa de ~0,99× a ~0,74× el préstamo medio. El bote está taponado por la hucha y por el 0,5 % del excedente sobre el 20 %, así que no se come el capital, pero conviene mirarlo con los números del despliegue.
+- La clave que estuvo en el historial (commits `10553d4` y `dc40f15`, archivo `.env.worker.example`) ya fue revocada. El valor no se copia.
 
-## Pendiente cuando Jose lo ordene
-
-Nada de esto se ha hecho. El orden es: 1) compilar el APK y calcular su SHA-256, 2) desplegar en Arbitrum One (Fame, Collections, Credit, Reserve, Onboarding, Ranking y Releases) y escribir las direcciones en `constants/deployedAddresses.ts`, 3) publicar la huella del certificado y el hash en `QuatriviumReleases`, 4) IPFS, 5) ENS.
-
-La clave que estuvo en el historial (commits `10553d4` y `dc40f15`, archivo `.env.worker.example`) ya fue revocada. El valor no se copia.
-
-## Pendiente de despliegue
-
-Los contratos no están desplegados. En `constants/deployedAddresses.ts` las direcciones de Credit, Collections, Reserva, Fame, Onboarding, Ranking y Releases siguen vacías. La app lee la del ranking de `EXPO_PUBLIC_RANKING_ADDRESS_MAINNET` o de esa constante; mientras esté vacía, la tabla muestra el cálculo y avisa de que nadie cobra.
-
-Si la llave del fundador se pierde, nadie publica hashes ni cobra su parte. El despliegue lo avisa y no sigue sin `CONFIRM_FOUNDER_WALLET=yes`.
-
-La app compara la huella del certificado con el que está firmada contra el publicado en `QuatriviumReleases`. Esa lectura nativa se prueba al compilar el APK. Mientras tanto, cualquier persona puede comparar a mano el hash del archivo descargado con el registro de la red. Si el registro está vacío o la lectura falla, la app dice «versión no verificable / no verificada».
+Lo aceptado que no bloquea (mensaje privado NIP-17/44 sin cifrar, `image-size` en la versión que trae Metro, tests que todavía leen texto en vez de ejecutar el contrato, la tabla de clasificación sin leer la hucha de premios, la segunda cuenta que se nombra invitadora) está detallado en `HANDOFF.md`, sección 5.
