@@ -113,14 +113,10 @@ const NETWORK_XML = `<?xml version="1.0" encoding="utf-8"?>
       <certificates src="system" />
     </trust-anchors>
   </base-config>
+  <!-- Sin pin-set: ese dominio solo sirve la web de invitacion y los pines de Cloudflare
+       caducaban (2027-10-01) y rotan. Aqui solo se exige HTTPS. -->
   <domain-config cleartextTrafficPermitted="false">
     <domain includeSubdomains="true">quatriviumcredit.app</domain>
-    <pin-set expiration="2027-10-01">
-      <pin digest="SHA-256">hxqRlPTu1bMS/0DITB1SSu0vd4u/8l8TjPgfaAp63Gc=</pin>
-      <pin digest="SHA-256">Vfd95BwDeSQo+NUYxVEEIlvkOlWY2SalKK1lPhzOx78=</pin>
-      <pin digest="SHA-256">QXnt2YHvdHR3tJYmQIr0PaFZRMdIT8j0E5L/+G5kQcE=</pin>
-      <pin digest="SHA-256">mEflZT5enoR1FuXLgYYGqnVEoZvmf9c2bVBpiOjYQ0c=</pin>
-    </pin-set>
     <trust-anchors>
       <certificates src="system" />
     </trust-anchors>
@@ -334,13 +330,22 @@ function withQuatriviumAndroidSecurity(config) {
       if (fs.existsSync(gradlePath)) {
         let gradle = fs.readFileSync(gradlePath, 'utf8');
         gradle = gradle.replace(/versionName\s+"[^"]+"/, `versionName "${versionName}"`);
-        if (!gradle.includes("abiFilters 'armeabi-v7a', 'arm64-v8a'")) {
-          gradle = gradle.replace(
-            /(signingConfig signingConfigs\.release\.storeFile \? signingConfigs\.release : signingConfigs\.debug\r?\n)/,
-            `$1            ndk {\n                abiFilters 'armeabi-v7a', 'arm64-v8a'\n            }\n`
-          );
+        // Solo telefonos: fuera x86 y x86_64 (solo sirven en emulador y son la mitad del APK).
+        if (!gradle.includes('QUATRIVIUM_ABI_FILTERS')) {
+          gradle += `\n// QUATRIVIUM_ABI_FILTERS\nandroid {\n    defaultConfig {\n        ndk {\n            abiFilters "arm64-v8a", "armeabi-v7a"\n        }\n    }\n}\n`;
         }
         fs.writeFileSync(gradlePath, gradle, 'utf8');
+      }
+      const gradlePropsPath = path.join(androidRoot, 'gradle.properties');
+      if (fs.existsSync(gradlePropsPath)) {
+        let props = fs.readFileSync(gradlePropsPath, 'utf8');
+        const abis = 'reactNativeArchitectures=arm64-v8a,armeabi-v7a';
+        if (/^reactNativeArchitectures=.*$/m.test(props)) {
+          props = props.replace(/^reactNativeArchitectures=.*$/m, abis);
+        } else if (!props.includes('reactNativeArchitectures=')) {
+          props = props + (props.endsWith('\n') ? '' : '\n') + abis + '\n';
+        }
+        fs.writeFileSync(gradlePropsPath, props, 'utf8');
       }
 
       const proguardPath = path.join(androidRoot, 'app/proguard-rules.pro');

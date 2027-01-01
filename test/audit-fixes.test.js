@@ -66,8 +66,9 @@ describe('audit fixes', function () {
     expect(es.referralEarnFirst).to.include('{bonus}');
     expect(es.referralEarnFirst).to.match(/cuando paga el alta/i);
     expect(es.referralEarnFirst).to.not.match(/al registrarse/i);
-    expect(es.liquidarLead).to.match(/5 % de lo que cubra el seguro/i);
-    expect(es.liquidarLead).to.match(/no paga el principal/i);
+    expect(es.liquidarLead).to.match(/5 %/);
+    expect(es.liquidarLead).to.match(/no paga el usuario principal/i);
+    expect(es.liquidarLead).to.match(/recompensa del fondo de crédito/i);
     expect(es.liquidarConfirm).to.match(/no transferirá el principal/i);
     expect(es.liquidarConfirm).to.match(/5 % de lo que cubra el seguro/i);
     expect(es.liquidarDone).to.match(/comisión del seguro/i);

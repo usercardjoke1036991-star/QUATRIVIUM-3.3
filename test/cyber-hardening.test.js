@@ -382,8 +382,9 @@ describe('cyber hardening — PIN and secret box', function () {
     );
     expect(plugin).to.include('usesCleartextTraffic');
     expect(plugin).to.include('network_security_config');
-    expect(plugin).to.include('pin-set expiration="2027-10-01"');
-    expect(plugin).to.include('mEflZT5enoR1FuXLgYYGqnVEoZvmf9c2bVBpiOjYQ0c=');
+    expect(plugin).to.include('cleartextTrafficPermitted="false"');
+    expect(plugin).to.include('<domain includeSubdomains="true">quatriviumcredit.app</domain>');
+    expect(plugin).to.not.include('<pin-set');
     expect(plugin).to.include('CropImageActivity');
     expect(plugin).to.include('DevLauncherActivity');
     expect(plugin).to.include('exp+quatrivium-credit');
@@ -443,7 +444,8 @@ describe('cyber hardening — PIN and secret box', function () {
     expect(plugin).to.include('FirebaseInstanceIdReceiver');
     expect(plugin).to.include('ProfileInstallReceiver');
     expect(plugin).to.include('android.enableMinifyInReleaseBuilds');
-    expect(plugin).to.include("abiFilters 'armeabi-v7a', 'arm64-v8a'");
+    expect(plugin).to.include('abiFilters "arm64-v8a", "armeabi-v7a"');
+    expect(plugin).to.include('reactNativeArchitectures=arm64-v8a,armeabi-v7a');
     expect(plugin).to.include('public static *** *(...)');
   });
 
@@ -2344,7 +2346,9 @@ describe('account entry — password, email and session', () => {
     );
     const links = JSON.parse(read('web', '.well-known', 'assetlinks.json'));
     expect(links[0].target.package_name).to.equal('com.quatrivium.sovereign');
-    expect(links[0].target.sha256_cert_fingerprints[0]).to.match(/^DF:EF:CC:D0/);
+    expect(links[0].target.sha256_cert_fingerprints[0]).to.equal(
+      '97:0D:3F:4E:BD:9A:97:D6:53:63:DA:7D:FD:55:A3:C5:74:22:9D:1F:CA:98:10:52:9A:AE:22:73:1B:6F:11:69'
+    );
     const fr = JSON.parse(read('i18n', 'locales', 'fr.json'));
     expect(fr.liveCreditNotReady).to.not.include('est ouvert');
   });
@@ -2399,5 +2403,31 @@ describe('account entry — password, email and session', () => {
     const appJson = JSON.parse(read('app.json'));
     expect(appJson.expo.splash.image).to.equal('./assets/splash-blank.png');
     expect(read('plugins', 'withQuatriviumAndroidSecurity.js')).to.include('hideNativeSplashMark');
+  });
+});
+
+describe('unlock gate — fingerprint at cold start and the password escape', function () {
+  const fs = require('fs');
+  const path = require('path');
+  const gate = fs.readFileSync(path.join(__dirname, '..', 'components', 'AppLockGate.tsx'), 'utf8');
+
+  it('no longer hides the fingerprint behind a fixed false flag on boot', function () {
+    expect(gate).to.not.include('bioReadyNow');
+    expect(gate).to.include('bioEnabled: enabled,');
+  });
+
+  it('always offers the password and PIN escape, even with a single chosen method', function () {
+    expect(gate).to.not.include("unlockChoices.includes('password')");
+    expect(gate).to.not.include("unlockChoices.includes('pin')");
+    expect(gate).to.match(/hasPassword &&\s*\n\s*unlockMode !== 'password'/);
+    expect(gate).to.match(/hasPin &&\s*\n\s*!pinBlocked &&\s*\n\s*unlockMode !== 'pin'/);
+  });
+
+  it('says in every language that the password cannot be removed', function () {
+    const dir = path.join(__dirname, '..', 'i18n', 'locales');
+    const es = JSON.parse(fs.readFileSync(path.join(dir, 'es.json'), 'utf8'));
+    const en = JSON.parse(fs.readFileSync(path.join(dir, 'en.json'), 'utf8'));
+    expect(es.authMethodsLead).to.include('no se puede eliminar');
+    expect(en.authMethodsLead).to.include('cannot be removed');
   });
 });

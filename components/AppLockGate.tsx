@@ -448,7 +448,6 @@ export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
     setBioReady(false);
     setBioKinds([]);
     setBioOn(false);
-    const bioReadyNow = false;
     setTimeout(() => {
       void getBiometricStatus().then((bioStatus) => {
         const enrolled = bioStatus.available;
@@ -503,7 +502,7 @@ export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
         passwordSet,
         pinSet,
         authOn,
-        bioEnabled: bioReadyNow,
+        bioEnabled: enabled,
       });
       setAskingSignIn(false);
       if (!asked) setUnlockMode('password');
@@ -586,7 +585,18 @@ export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
       }
       setNeedsSetup(false);
       if (entry === 'unlock') {
-        setUnlockMode('password');
+        const [authOnNow, bioOnPref, bioStatus] = await Promise.all([
+          isAuthenticatorEnabled().catch(() => false),
+          isBiometricEnabled().catch(() => false),
+          getBiometricStatus().catch(() => null),
+        ]);
+        const asked = await startMethodQueue('unlock', {
+          passwordSet: passwordProbe === true,
+          pinSet: pinProbe === true,
+          authOn: authOnNow,
+          bioEnabled: Boolean(bioOnPref && bioStatus && bioStatus.available),
+        });
+        if (!asked) setUnlockMode('password');
         lockNow();
         setAskingSignIn(false);
         setLocked(true);
@@ -609,6 +619,8 @@ export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
       settled = true;
       clearTimeout(watchdog);
     };
+    // startMethodQueue se crea en cada render; incluirlo reabriría la puerta.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [boot]);
 
   useEffect(() => {
@@ -1831,8 +1843,6 @@ export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
           !sessionReady &&
           !methodQueue.length &&
           (!askingSignIn || signInExtra) &&
-          !unlockPrimaryOnly &&
-          unlockChoices.includes('password') &&
           hasPassword &&
           unlockMode !== 'password' ? (
             <TouchableOpacity
@@ -1853,8 +1863,6 @@ export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
           !sessionReady &&
           !methodQueue.length &&
           (!askingSignIn || signInExtra) &&
-          !unlockPrimaryOnly &&
-          unlockChoices.includes('pin') &&
           hasPin &&
           !pinBlocked &&
           unlockMode !== 'pin' ? (
