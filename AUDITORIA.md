@@ -117,7 +117,9 @@ Tras los arreglos, 31 quedan en `Fixed` (24 de `i18n/gap-translations.json`, 4 d
 - 1 en `test/app-tasa-canje-frase.test.js:36`: el `expect(section, key)` con mensaje es intencional.
 - 3 en `test/alta-invitacion.test.js:123`, `test/alta-registro.test.js:43` y `test/ranking.test.js:89`: falso positivo de «sin aserción»; usan el helper `expectAmt` de `test/helpers.cjs`.
 
-Ninguno es un fallo real ni toca contratos. Los `Fixed` y los 2 de `forge-std` caen al reanalizar desde CI; los 8 de tests se dejan como `Accepted` en SonarCloud.
+Ninguno es un fallo real ni toca contratos. Al reanalizar desde CI (commit `10d89ce`) cayeron los 31 `Fixed` y los 2 de `forge-std` y quedaron 8. Los 8 de tests se corrigieron en el commit `e7098c6`: las comparaciones de BigInt se hacen como texto, el mensaje de `expect(section, ...)` es una plantilla y los tres tests usan `expect` directo en vez de solo `expectAmt`.
+
+Resultado en SonarCloud el 1 de enero de 2027 (revisión `e7098c6`): 0 violaciones, 0 bugs, 0 code smells, 0 vulnerabilidades, Security/Reliability/Maintainability en A, hotspots revisados 100 %, líneas 34.504 (antes ~57k, por excluir `lib/` y `contracts/`), Quality Gate **en verde**. La cobertura de la app no se mide (0 %) y no hay reporte LCOV: la condición de cobertura solo se evaluará cuando entre código nuevo sin tests.
 
 ### README
 
