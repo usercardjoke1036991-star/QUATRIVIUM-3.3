@@ -78,7 +78,9 @@ function boardPoints(board, place, metric) {
   const base = placePoints(place);
   if (base <= 0) return 0;
   if ((Number(metric) || 0) <= 0) return 0;
-  return Math.round(base * boardMultiplier(metric, board, divisionOfPlace(place)));
+  // Trunca como QuatriviumRanking.pointsOf: bps enteros y division entera.
+  const bps = Math.round(boardMultiplier(metric, board, divisionOfPlace(place)) * 10000);
+  return Math.floor((base * bps) / 10000);
 }
 
 function monthlyPrizeBudgetUsd(cash, nav, hucha) {
@@ -217,9 +219,9 @@ describe('fame rankings', () => {
     expect(boardMultiplier(1000, 'referrals')).to.equal(3);
     expect(boardMultiplier(50000, 'loans')).to.equal(3);
     expect(boardPoints('referrals', 5, 25)).to.equal(594);
-    expect(boardPoints('loans', 20, 500)).to.equal(572);
-    expect(boardPoints('streak', 10, 30)).to.equal(587);
-    expect(boardPoints('level', 6, 30)).to.equal(593);
+    expect(boardPoints('loans', 20, 500)).to.equal(571);
+    expect(boardPoints('streak', 10, 30)).to.equal(586);
+    expect(boardPoints('level', 6, 30)).to.equal(592);
     expect(boardPoints('referrals', 105, 25)).to.equal(370);
     expect(boardPoints('referrals', 305, 25)).to.equal(96);
   });

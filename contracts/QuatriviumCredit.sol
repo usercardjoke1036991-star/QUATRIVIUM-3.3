@@ -863,7 +863,8 @@ contract QuatriviumCredit is ReentrancyGuard {
         );
         if (ok && raw.length >= 64) (points, bonusesClaimed) = abi.decode(raw, (uint256, uint256));
         threshold = REFERRAL_BONUS_THRESHOLD;
-        bono = REFERRAL_BONUS;
+        // El 0,5 LUSD de bonificacion no se paga: la vista no anuncia algo que nadie cobra.
+        bono = 0;
         pointsPerReferral = POINTS_PER_REFERRAL;
     }
 

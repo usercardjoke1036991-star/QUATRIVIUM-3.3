@@ -29,10 +29,6 @@ export function moraFameLost(penaltyDays: number, level: number): number {
   return Math.max(0, Math.floor(penaltyDays)) * FAMA_PER_MORA_DAY * safeLevel;
 }
 
-export function moraBenefitsBlocked(penaltyDays: number): boolean {
-  return penaltyDays > 0;
-}
-
 export function gen1ShareWei(interestWei: bigint): bigint {
   if (interestWei <= 0n) return 0n;
   return (interestWei * GEN1_BP) / 10_000n;

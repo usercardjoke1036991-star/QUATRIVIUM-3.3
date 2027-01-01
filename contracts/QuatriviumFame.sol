@@ -35,7 +35,7 @@ interface ICreditFame {
 /**
  * @title QuatriviumFame
  * @notice Credit sibling: cash fame, redemption and daily streak.
- *         100 fame per USDT donated or provided, from the first. Onboarding does not pass through donate.
+ *         100 fame per LUSD donated or provided, from the first. Onboarding does not pass through donate.
  *         Network fame: generations 2-40 and the founder cut, same scale as money.
  *         Redemption: 500 network fame = 1 LUSD. Profile fame never decreases.
  *         Streak: a referral that borrows and repays adds one day; 1 grace day;

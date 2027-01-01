@@ -32,6 +32,7 @@ import {
   isPhraseBackedUp,
   markPhraseBackedUp,
 } from '../services/appWallet';
+import { signOutAccountOnDevice } from '../services/signOut';
 import type { TranslationKey } from '../i18n/translations';
 import { AppText } from './AppText';
 import { PhraseQuiz } from './PhraseQuiz';
@@ -144,6 +145,21 @@ export const SecuritySettings: React.FC = () => {
     setQuizStage(false);
     setQuizOk(false);
     Alert.alert(t('ready'), t('seedSavedAck'));
+  };
+
+  const askSignOut = () => {
+    Alert.alert(t('signOutRow'), t('signOutBody'), [
+      { text: t('cancel'), style: 'cancel' },
+      {
+        text: t('signOutConfirm'),
+        style: 'destructive',
+        onPress: () => {
+          void signOutAccountOnDevice()
+            .then(() => Alert.alert(t('signOutRow'), t('signOutDone')))
+            .catch(() => Alert.alert(t('error'), t('lockUnexpected')));
+        },
+      },
+    ]);
   };
 
   const Row = ({
@@ -364,6 +380,13 @@ export const SecuritySettings: React.FC = () => {
         hint={authOn ? t('authenticatorOn') : t('authenticatorOff')}
         status={authOn ? 'done' : 'todo'}
         onPress={() => setPanel('authenticator')}
+      />
+      <Row
+        icon="unlock"
+        label={t('signOutRow')}
+        hint={t('signOutRowHint')}
+        status="warn"
+        onPress={askSignOut}
       />
     </View>
   );

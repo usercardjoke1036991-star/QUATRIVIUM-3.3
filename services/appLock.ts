@@ -1142,6 +1142,26 @@ export async function clearBiometricWrap(): Promise<void> {
   }
 }
 
+/** Al salir de la cuenta: borra los candados locales (contraseña, PIN, huella y bloqueo al abrir). */
+export async function wipeLockRecords(): Promise<void> {
+  const slots = [PASSWORD_KEY, PIN_KEY, PIN_WRAP_KEY, PIN_WRAP_NEXT, BIO_KEY, LOCK_OPEN_KEY];
+  for (const slot of slots) {
+    try {
+      await SecureStore.deleteItemAsync(slot);
+    } catch {
+      // ignore
+    }
+  }
+  try {
+    await AsyncStorage.removeItem(PASSWORD_FALLBACK);
+  } catch {
+    // ignore
+  }
+  notePasswordKey(null);
+  applyWrap(null);
+  await clearLockAfterSuccess().catch(() => undefined);
+}
+
 async function forgetLegacyRecoveryWrap(): Promise<void> {
   const slot = storeSlot(['quatrivium', 'lock', 'recoveryWrap']);
   const gate = storeSlot(['quatrivium', 'lock', 'recoveryWrap', 'gate']);

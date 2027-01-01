@@ -13,10 +13,6 @@ export function getWalletWrapKey(): string | null {
   return wrapKey;
 }
 
-export function hasWalletSession(): boolean {
-  return Boolean(wrapKey);
-}
-
 export function clearWalletSession(): void {
   wrapKey = null;
 }

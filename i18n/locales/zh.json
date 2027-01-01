@@ -847,5 +847,11 @@
   "errLiquidationGrace": "尚不能清算：宽限期未过。",
   "errSequencer": "序列器数据源无响应；清算被推迟。",
   "errPauseCooldown": "尚不能对暂停进行投票：仍有休息日。",
+  "poolNoWithdrawNote": "您的出资留在出借池中，不能取回。作为回报，您会在个人资料中获得现金声望。",
+  "signOutRow": "退出此账户",
+  "signOutRowHint": "从此手机删除此账户及其会话。",
+  "signOutBody": "将从此手机删除此账户及其会话。要返回，您需要 12 或 24 个单词的助记词和密码。继续吗？",
+  "signOutConfirm": "退出",
+  "signOutDone": "已从此手机删除账户。",
   "rtlNeedsRestart": "阿拉伯语和乌尔都语会将界面从右到左排列。请关闭并重新打开应用以应用布局。"
 }

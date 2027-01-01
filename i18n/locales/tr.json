@@ -847,5 +847,11 @@
   "errLiquidationGrace": "Henüz tasfiye edilemez: ek süre dolmadı.",
   "errSequencer": "Sıralayıcı beslemesi yanıt vermiyor; tasfiyeler ertelenir.",
   "errPauseCooldown": "Duraklama için henüz oylama yapılamaz: dinlenme günleri kaldı.",
+  "poolNoWithdrawNote": "Katkınız kredi havuzunda kalır ve geri çekilemez. Karşılığında profilinizde nakit şöhret alırsınız.",
+  "signOutRow": "Bu hesaptan çıkış yap",
+  "signOutRowHint": "Bu hesabı ve oturumunu bu telefondan siler.",
+  "signOutBody": "Bu hesap ve oturumu bu telefondan silinecek. Geri dönmek için 12 veya 24 kelimelik ifadeniz ve şifreniz gerekecek. Devam?",
+  "signOutConfirm": "Çıkış",
+  "signOutDone": "Hesap bu telefondan silindi.",
   "rtlNeedsRestart": "Arapça ve Urduca ekranı sağdan sola dizer. Düzeni uygulamak için uygulamayı kapatıp yeniden açın."
 }

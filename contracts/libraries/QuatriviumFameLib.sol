@@ -30,7 +30,7 @@ library QuatriviumFameLib {
     uint256 internal constant LARGE_UTIL_NUM = 7000;
     uint256 internal constant LARGE_UTIL_DEN = 8000;
 
-    /// @notice Small tier if the loan does not exceed max(50 USDT, 0.5% of general cash).
+    /// @notice Small tier if the loan does not exceed max(50 LUSD, 0.5% of general cash).
     function smallTierThreshold(uint256 cash) public pure returns (uint256 u) {
         u = (cash * REFERRAL_TIER_BPS) / 200000;
         if (u < SMALL_TIER_FLOOR) u = SMALL_TIER_FLOOR;
@@ -187,7 +187,7 @@ library QuatriviumFameLib {
     event InterestRetained(address indexed token, uint256 amount);
     event ReserveBoostFailed(address indexed reserve, address indexed beneficiary, uint256 amount);
 
-    /// @notice Donations and liquidity: 100 fame per 1 USDT, from the first.
+    /// @notice Donations and liquidity: 100 fame per 1 LUSD, from the first.
     function donationPoints(uint256, uint256 amount) external pure returns (uint256) {
         if (amount == 0) return 0;
         return (amount * 100) / 1e18;

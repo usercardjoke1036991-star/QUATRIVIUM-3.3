@@ -847,5 +847,11 @@
   "errLiquidationGrace": "Ainda não pode ser liquidado: o prazo de carência não passou.",
   "errSequencer": "O feed do sequenciador não responde; as liquidações são adiadas.",
   "errPauseCooldown": "A pausa ainda não pode ser votada: restam dias de descanso.",
+  "poolNoWithdrawNote": "Sua contribuição fica no fundo de empréstimos e não pode ser retirada. Em troca você recebe fama de caixa no seu perfil.",
+  "signOutRow": "Sair desta conta",
+  "signOutRowHint": "Apaga esta conta e sua sessão deste telefone.",
+  "signOutBody": "Esta conta e sua sessão serão apagadas deste telefone. Para voltar você precisará da sua frase de 12 ou 24 palavras e da sua senha. Continuar?",
+  "signOutConfirm": "Sair",
+  "signOutDone": "Conta apagada deste telefone.",
   "rtlNeedsRestart": "Árabe e urdu alinham a tela da direita para a esquerda. Feche e abra o app para aplicar o layout."
 }

@@ -18,17 +18,6 @@ export function liveCreditReady(flags: LiveCreditFlags): boolean {
   return !liveNeedsPhrase(flags.phraseBackedUp);
 }
 
-export type LoanGateBannerRow = 'phrase';
-
-/** Con wallet soberana solo queda la frase de 24 palabras. */
-export function loanGateBannerRows(input: { phraseDone: boolean }): LoanGateBannerRow[] {
-  return input.phraseDone ? [] : ['phrase'];
-}
-
-export function liveCreditBlockReason(flags: LiveCreditFlags): 'phrase' | null {
-  return liveNeedsPhrase(flags.phraseBackedUp) ? 'phrase' : null;
-}
-
 export function creditNeedsPhrase(phraseBackedUp: boolean): boolean {
   return liveNeedsPhrase(phraseBackedUp);
 }
@@ -39,7 +28,6 @@ export function identityUnlocked(paidUsd: number, altaPaid = false): boolean {
 }
 
 export const CREDIT_ACCESS_LEGACY_LUSD = 2;
-export const CREDIT_ACCESS_LUSD = CREDIT_ALTA_LUSD;
 
 export function isHiddenVerificationDonation(_usdAmount: number): boolean {
   return false;
@@ -47,13 +35,6 @@ export function isHiddenVerificationDonation(_usdAmount: number): boolean {
 
 export function accessPayUsdt(): number {
   return isAltaConfigured() ? CREDIT_ALTA_LUSD : CREDIT_ACCESS_LEGACY_LUSD;
-}
-
-export function creditAccessPaidUsd(donatedUsd: number, altaPaid = false): number {
-  const donated = Number(donatedUsd);
-  const gift = Number.isFinite(donated) && donated > 0 ? donated : 0;
-  if (altaPaid) return Math.max(gift, CREDIT_ALTA_LUSD);
-  return gift;
 }
 
 /** Alta nueva = `registroHecho`. Una donación no sustituye el alta. El legado acepta 2. */

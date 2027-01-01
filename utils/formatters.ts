@@ -79,16 +79,3 @@ export const parsePositiveDecimal = (input: string): string | null => {
   if (Number(normalized) <= 0) return null;
   return normalized;
 };
-
-/**
- * Calculates loan amount with interest
- * @param principal - Original loan amount
- * @param interestRate - Interest rate as decimal (e.g., 0.3 for 30%)
- * @returns Total amount with interest
- */
-export const calculateLoanWithInterest = (
-  principal: number,
-  interestRate: number = 0.3
-): number => {
-  return principal * (1 + interestRate);
-};

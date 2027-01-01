@@ -55,6 +55,9 @@ export const PoolSupportSection: React.FC<PoolSupportSectionProps> = ({
         <AppText style={[styles.locked, { color: colors.textMuted }]}>
           {t('supportPoolBenefit', { points: String(FAMA_PER_LUSD), symbol: tokenSymbol })}
         </AppText>
+        <AppText style={[styles.warn, { color: colors.warnText }]}>
+          {t('poolNoWithdrawNote')}
+        </AppText>
         {showNav ? (
           <AppText
             style={[

@@ -84,14 +84,8 @@ export const FundsConfirmHost: React.FC<{ children: React.ReactNode }> = ({ chil
           setAckOnly(false);
           const queue = await listSecurityConfirmMethods();
           if (!queue.length) return false;
-          for (const chosen of queue) {
-            if (chosen === 'biometric') {
-              if (await loadWrapFromBiometric()) return true;
-              continue;
-            }
-            return askSecret(chosen);
-          }
-          return false;
+          // Seguridad pide el primer metodo en la ventana visible (sin atajo silencioso de huella).
+          return askSecret(queue[0]);
         }
         const slot: AuthPurpose =
           nextPurpose === 'transfer' || nextPurpose === 'movement' ? 'funds' : nextPurpose;

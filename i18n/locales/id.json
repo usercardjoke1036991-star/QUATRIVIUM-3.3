@@ -847,5 +847,11 @@
   "errLiquidationGrace": "Belum dapat dilikuidasi: masa tenggang belum lewat.",
   "errSequencer": "Umpan sequencer tidak merespons; likuidasi ditunda.",
   "errPauseCooldown": "Jeda belum dapat dipilih: masih ada hari istirahat.",
+  "poolNoWithdrawNote": "Setoran Anda tetap di dana pinjaman dan tidak dapat ditarik. Sebagai gantinya Anda menerima fama kas di profil.",
+  "signOutRow": "Keluar dari akun ini",
+  "signOutRowHint": "Menghapus akun ini dan sesinya dari ponsel ini.",
+  "signOutBody": "Akun ini dan sesinya akan dihapus dari ponsel ini. Untuk kembali Anda perlu frasa 12 atau 24 kata dan kata sandi. Lanjutkan?",
+  "signOutConfirm": "Keluar",
+  "signOutDone": "Akun dihapus dari ponsel ini.",
   "rtlNeedsRestart": "Arab dan Urdu menata layar dari kanan ke kiri. Tutup dan buka lagi aplikasi untuk menerapkan tata letak."
 }

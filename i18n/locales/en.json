@@ -847,5 +847,11 @@
   "errLiquidationGrace": "It cannot be liquidated yet: the grace period has not passed.",
   "errSequencer": "The sequencer feed is unavailable; liquidations are postponed.",
   "errPauseCooldown": "The pause cannot be voted yet: rest days are still pending.",
+  "poolNoWithdrawNote": "Your contribution stays in the lending pool and cannot be withdrawn. In return you receive cash fame on your profile.",
+  "signOutRow": "Sign out of this account",
+  "signOutRowHint": "Erases this account and its session from this phone.",
+  "signOutBody": "This account and its session will be erased from this phone. To come back you will need your 12 or 24 word phrase and your password. Continue?",
+  "signOutConfirm": "Sign out",
+  "signOutDone": "Account erased from this phone.",
   "rtlNeedsRestart": "Close and reopen the app to apply right-to-left layout."
 }

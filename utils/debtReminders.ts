@@ -62,18 +62,6 @@ export function canSendMidReminder(windows: DebtReminderWindows): boolean {
   return windows.mid < windows.cutoffAt - 3600;
 }
 
-export function shouldSendDebtReminder(
-  windows: DebtReminderWindows,
-  kind: DebtReminderKind,
-  now = Math.floor(Date.now() / 1000)
-): boolean {
-  if (kind === 'mid') {
-    if (!canSendMidReminder(windows)) return false;
-    return now >= windows.mid && now < windows.cutoffAt;
-  }
-  return now >= windows.cutoffAt && now <= windows.due + 3600;
-}
-
 export function upcomingReminderTriggers(
   windows: DebtReminderWindows | null,
   now = Math.floor(Date.now() / 1000)

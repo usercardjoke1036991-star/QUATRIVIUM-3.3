@@ -2,8 +2,8 @@
 pragma solidity ^0.8.24;
 
 contract ERC20Mock {
-    string public name = "Tether USD";
-    string public symbol = "USDT";
+    string public name = "LUSD Mock";
+    string public symbol = "LUSD";
     uint8 public decimals = 18;
     mapping(address => uint256) public balanceOf;
     mapping(address => mapping(address => uint256)) public allowance;

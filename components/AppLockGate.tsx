@@ -82,6 +82,7 @@ import {
   markSessionSaved,
   purgePersistedWrap,
   restoreSavedSessionWrap,
+  subscribeSessionCleared,
 } from '../services/savedSession';
 import { subscribeWalletOpenEscape } from '../services/walletOpenEscape';
 import {
@@ -519,6 +520,17 @@ export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
     // startMethodQueue se crea en cada render; incluirlo reabriría el desbloqueo.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Cerrar sesión desde Ajustes devuelve el candado a la pantalla de entrada.
+  useEffect(() => {
+    return subscribeSessionCleared(() => {
+      setSessionReady(false);
+      setLocked(false);
+      setNeedsSetup(false);
+      setAskingSignIn(false);
+      void boot();
+    });
+  }, [boot]);
 
   const beginPasswordSetup = async (pinValue: string) => {
     setPendingPin(pinValue);

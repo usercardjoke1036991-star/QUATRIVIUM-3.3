@@ -32,7 +32,7 @@ describe('QuatriviumCredit - Sovereign wallet-only onboarding (no attester / pho
     }
   });
 
-  it('requires Alta (15 LUSD) when QuatriviumAlta is linked before borrowing', async () => {
+  it('requires onboard (15 LUSD) when QuatriviumOnboarding is linked before borrowing', async () => {
     const { token, contract, owner, user, tokenAddr, alta } = await deployProtocol();
     await seedPool(token, contract, owner, '500');
 

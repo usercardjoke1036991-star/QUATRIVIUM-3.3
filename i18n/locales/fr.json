@@ -847,5 +847,11 @@
   "errLiquidationGrace": "Il ne peut pas encore être liquidé : le délai de grâce n'est pas écoulé.",
   "errSequencer": "Le flux du séquenceur ne répond pas ; les liquidations sont reportées.",
   "errPauseCooldown": "La pause ne peut pas encore être votée : il reste des jours de repos.",
+  "poolNoWithdrawNote": "Votre apport reste dans le fonds de prêt et ne peut pas être retiré. En échange, vous recevez de la fama de caisse sur votre profil.",
+  "signOutRow": "Se déconnecter de ce compte",
+  "signOutRowHint": "Efface ce compte et sa session de ce téléphone.",
+  "signOutBody": "Ce compte et sa session seront effacés de ce téléphone. Pour revenir, il vous faudra votre phrase de 12 ou 24 mots et votre mot de passe. Continuer ?",
+  "signOutConfirm": "Se déconnecter",
+  "signOutDone": "Compte effacé de ce téléphone.",
   "rtlNeedsRestart": "L’arabe et l’ourdou disposent l’écran de droite à gauche. Fermez et rouvrez l’app pour appliquer la mise en page."
 }

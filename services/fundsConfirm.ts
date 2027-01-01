@@ -1,6 +1,6 @@
 import { isPasswordSet, isPinSet } from './appLock';
 import { isAuthenticatorEnabled } from './authenticator';
-import { getAuthMethods, isAuthEnabled, isMethodReady, type AuthMethod } from './authPrefs';
+import { getAuthMethods, isMethodReady, type AuthMethod } from './authPrefs';
 
 export type FundsConfirmPurpose =
   | 'transfer'
@@ -30,23 +30,4 @@ export async function listSecurityConfirmMethods(): Promise<AuthMethod[]> {
 
 export async function hasSecurityConfirmMethod(): Promise<boolean> {
   return (await listSecurityConfirmMethods()).length > 0;
-}
-
-export async function isFundsConfirmEnabled(): Promise<boolean> {
-  return isAuthEnabled('funds');
-}
-
-export async function isLoanConfirmEnabled(kind: LoanConfirmKind): Promise<boolean> {
-  return isAuthEnabled(kind);
-}
-
-export async function setFundsConfirmEnabled(_enabled: boolean): Promise<void> {
-  // Los interruptores viven en Cómo confirma (authPrefs).
-}
-
-export async function setLoanConfirmEnabled(
-  _kind: LoanConfirmKind,
-  _enabled: boolean
-): Promise<void> {
-  // Los interruptores viven en Cómo confirma (authPrefs).
 }

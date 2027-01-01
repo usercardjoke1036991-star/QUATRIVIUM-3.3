@@ -119,7 +119,9 @@ export function boardPoints(board: ScoringBoard, place: number, metric: number):
   const base = placePoints(place);
   if (base <= 0) return 0;
   if (asNumber(metric) <= 0) return 0;
-  return Math.round(base * boardMultiplier(metric, board, divisionOfPlace(place)));
+  // Mismo cálculo que QuatriviumRanking.pointsOf: (401 - puesto) x bps / 10000, truncado.
+  const bps = Math.round(boardMultiplier(metric, board, divisionOfPlace(place)) * 10000);
+  return Math.floor((base * bps) / 10000);
 }
 
 export function eligibleForPrize(player: FamePlayer): boolean {

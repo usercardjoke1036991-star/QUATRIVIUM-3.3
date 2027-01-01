@@ -189,3 +189,18 @@ Revisión end-to-end de contratos, app, scripts, textos y matemática con todo e
 8. **`utils/creditGates.ts`**: queda la puerta vieja de «acceso 2 LUSD legado» y `isHiddenVerificationDonation` (siempre `false`), sin uso en pantalla.
 9. **Comentarios desactualizados con «USDT»** en `QuatriviumFameLib` (líneas 33 y 190) y `QuatriviumFame` (línea 38); `ERC20Mock` usa el símbolo `USDT`. `test/identity.test.js` nombra `QuatriviumAlta` (hoy `QuatriviumOnboarding`).
 10. **Textos**: 849 claves por idioma, 0 claves usadas sin definir y 1 sola clave definida sin uso (`rtlNeedsRestart`). Sin `TODO` ni `FIXME` en el código.
+
+### Cierre: decisiones tomadas y lo aplicado (misma tarde)
+
+Jose ordenó aplicar la Tanda 1 (contratos, textos y comentarios) y la Tanda 2 (app), con pruebas nuevas.
+
+1. **Bono de 0,5 LUSD**: no se paga. `referralReputation()` devuelve `bono = 0`; la constante `REFERRAL_BONUS` se queda porque se usa para el anti-sybil del nivel 1 y para el suelo de caja del 20 %.
+2. **Aporte al fondo**: se quedan `lpShares` y `lpValue` (la app los muestra como «su posición») y se añade el aviso `poolNoWithdrawNote` en la pantalla del fondo, en los 17 idiomas: el aporte queda en el fondo y no se retira; a cambio se recibe fama de caja. `withdrawLiquidity` sigue con su `revert`.
+3. **Puntos del ranking**: `boardPoints` de `utils/rankingPoints.ts` trunca igual que `QuatriviumRanking.pointsOf` (bps enteros y división entera, sin `Math.round`). Casos de prueba actualizados: 571, 586 y 592.
+4. **«Salir de esta cuenta»** (nuevo): `services/signOut.ts` con `signOutAccountOnDevice()` borra la huella, los candados locales (`wipeLockRecords()` en `appLock`), la bóveda (`wipeAppWallet`), el usuario reclamado, el perfil propio y las cachés, y al final avisa con `signOutSavedSession()`. Fila con confirmación destructiva en Ajustes → Seguridad y `AppLockGate` escuchando `subscribeSessionCleared` para volver a la pantalla de entrada. Para regresar hacen falta la frase de 12/24 palabras y la contraseña.
+5. **Confirmación de fondos**: se quitó el atajo silencioso de huella del propósito «seguridad» (ahora pide el primer método disponible en la ventana visible). Transferir, Pedir y Pagar ya pedían todos los métodos marcados en serie; queda sellado con prueba.
+6. **Código muerto retirado**: `creditAccessPaidUsd`, `loanGateBannerRows`, `liveCreditBlockReason`, `CREDIT_ACCESS_LUSD`; los cuatro envoltorios vacíos de `fundsConfirm.ts`; `formatPoolBonus`, `referralsForNextBonus`, `founderFamePoints`, `REFERRAL_NETWORK_POINTS`; `rachaBonusUsd`, `nextRachaHito`; `calculateLoanWithInterest`; `shouldSendDebtReminder`; `moraBenefitsBlocked`; `hasWalletSession`. Se conservan a propósito las constantes del dinero (`CREDIT_ALTA_*`, `CREDIT_SELLO_LUSD`, `POOL_FLOOR_BP`, `MAX_LOAN_USD`, `MAX_LEVEL_BONUS_USD`, `MILESTONE_BONUS_TOTAL_USD`, `famaFromUsd`, `reservaExtraComisionWei`) como espejo de las reglas del contrato.
+7. **Textos de los contratos**: «USDT» pasa a «LUSD» en `QuatriviumFame` y `QuatriviumFamaLib`; `ERC20Mock` usa el símbolo `LUSD`; `test/identity.test.js` nombra `QuatriviumOnboarding`.
+8. **`rtlNeedsRestart` se conserva**: lo usa `LanguageContext` por variable (`lookup(next, 'rtlNeedsRestart')`), así que el escáner de claves no lo veía. Igual pasó con `isHiddenVerificationDonation`, que usa `movementHistory`. Los dos avisos se detectaron con `tsc` y se restauraron.
+
+**Verificación de cierre**: `typecheck` OK (855 claves × 17 idiomas, 0 copiadas), ESLint 0, Prettier OK, Hardhat **554** (538 + 16 nuevas en `test/auditoria-cierre.test.js`), Foundry **94**, Slither 64 avisos con 0 altos, `security:check` OK.
