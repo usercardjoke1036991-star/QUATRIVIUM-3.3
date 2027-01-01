@@ -134,3 +134,58 @@ Las secciones «Abierto», «Pendiente antes de dinero real», «Pendiente cuand
 - **Recuperación**: si se olvida el PIN, a los 10 fallos queda bloqueado y la pantalla pasa a contraseña; si tampoco se recuerda, «Recuperar cuenta» (frase de 12/24 palabras + usuario + contraseña nueva) restaura la cuenta.
 - **Textos**: `liquidarLead` pasa a «No paga el usuario principal, quien liquida recibe 5 % como recompensa del fondo de crédito.» y `canjeCondBlocked` a «Aún faltan requisitos para canjear.», en los 17 idiomas.
 - **Tests**: 538 en verde (535 + 3 nuevos que sellan el arreglo del desbloqueo).
+
+## Auditoría completa del repositorio (1 de enero de 2027, tarde)
+
+Revisión end-to-end de contratos, app, scripts, textos y matemática con todo el arsenal que no es de APK.
+
+### Herramientas y resultado
+
+| Herramienta | Resultado |
+| --- | --- |
+| `npm run typecheck` (check-i18n + check-external-services + tsc) | OK. 849 claves en 17 idiomas, 0 copiadas de `en`, 0 servicios prohibidos. |
+| ESLint y Prettier | 0 avisos. |
+| Solhint 6.2.5 | 0 avisos. |
+| Semgrep 1.190.0 (`p/typescript`, `p/javascript`, `p/github-actions`, `p/secrets`) | 0 hallazgos (123 reglas, 304 archivos). |
+| OSV-Scanner 2.8.1 | 0 (72 avisos filtrados por decisión documentada en `osv-scanner.toml`). |
+| Trivy fs | 30 (8 altas, 13 medias, 9 bajas), todas en herramientas de desarrollo: `js-yaml`, `node-forge`, `glob`, `minimatch`, `tar`. Ninguna se empaqueta en el APK. |
+| `npm audit` | 27 en dependencias declaradas de producción y 30 con las de desarrollo; mismo origen (CLI de Expo, Metro, Hardhat). |
+| Gitleaks | 54 commits, 7,62 MB, 0 secretos. |
+| TruffleHog 3.97.9 | 0 en el repo (se excluyó `node_modules`). |
+| Slither 0.11.6 | 62 avisos, 0 altos (`fail_on: high` no dispara): 14 `unused-return`, 10 `incorrect-equality`, 10 `calls-loop`, 8 `immutable-states`, 4 `reentrancy-benign`, 3 `shadowing-local`, 3 `missing-zero-check`, 3 `reentrancy-events`, 2 `divide-before-multiply`, 2 `reentrancy-no-eth`, 2 `constable-states`, 1 `return-bomb`. Ya clasificados. |
+| Hardhat | 538 pruebas en verde (≈10 min). |
+| Foundry (`FOUNDRY_PROFILE=ci`) | 94 pruebas en verde, incluidas las invariantes (256 corridas, 204.800 llamadas, 0 revertidas). |
+| `security:check` | OK. |
+| `production:check` | 1/6: solo `eas-store`. Faltan despliegue, admins, quórum, dominio de invitación y RPC. |
+| SonarCloud | Quality Gate en verde (último análisis de CI). |
+
+### Matemática y matemática financiera: comprobación cruzada
+
+- **Escalera L1–L100**: `LoanTierSeed.sol` y `constants/loanTiers.ts` coinciden en los 100 niveles (importe, tasa y plazo) y en las cuotas (50 / 60 / 25 000 / 100 000 LUSD). 0 diferencias.
+- **L101–L1000**: `LoanLadder.params` es la misma fórmula que la app: 10 000 + 1 100·t, tasa 800 − min(t, 394) pb, plazo 90 + t/10 días.
+- **Solicitudes**: 5 por nivel hasta 500 y 3 de 501 a 1000; el bono del nivel 1000 se repite cada 5 pagos a tiempo. Igual en app y contrato.
+- **Comisiones**: 15 / 8 / 6 / 4 / 2 / 0,8 / 0,4 % en `QuatriviumFameLib.generationBps` y en `constants/commissions.ts`. La fama de red por generación (100·bps/1500 → 0, 53, 40, 26, 13, 5, 2) coincide en `QuatriviumFame.fameForGeneration` y en `constants/reputation.ts`.
+- **Reparto del interés**: 15 % fundador, 35 % generaciones 1–5 y, desde la 6, solo lo que sobre por encima del 40 % reservado al fondo. El fondo retiene siempre ≥ 40 % del interés y las comisiones no pasan del 60 %. Cuadra con `POOL_FLOOR_BP = 4000`.
+- **Interés retenido**: 5 % al seguro de crédito (`splitInsurance`), 25 % del neto a la hucha de premios (`PRIZE_POOL_BPS = 2500`) y el resto al fondo. La app usa los mismos números.
+- **Alta**: 10 invitador + 2 fondo + 1 fundador + 1 bienvenida + 1 Reserva = 15 LUSD; orgánico 12 + 2 + 1 = 15 LUSD. Contrato y `constants/altaConfig.ts` iguales.
+- **Fama**: 100 por LUSD donado o aportado, canje 500 de red por 1 LUSD, racha 100 por día con hitos 7 / 30 / 100 / 365 → 5 / 25 / 100 / 500 LUSD. Igual en contrato y app.
+- **Reserva**: 30 días, techo 12 % anual, tramos 50 y 500, extra 10 % / 20 % con corte del fundador 5 % / 8 % / 12 %, nivel mínimo 10. Igual.
+- **Ranking**: 400 puestos en 4 divisiones de 100, nivel mínimo 15, base (401 − puesto) por multiplicador de 1,00 a 3,00 (pasos 0,25 / 0,25 / 0,5 / 0,5 / 0,5) y umbrales que doblan por división (referidos 5/25/100/400/1000, préstamos 100…50 000, racha 7/30/100/200/365, nivel 15/30/60/100/200). Igual en `QuatriviumRanking` y `utils/rankingPoints.ts`. Bote 0,5 % sobre el suelo del 20 %, hucha 25 %, reclamo ajeno a los 30 días con 10 % para quien reclama y caducidad a los 60.
+- **Hitos de nivel**: 400 / 4 000 / 7 000 / 8 500 / 9 000 / 11 500 / 13 500 / 16 000 / 18 000 / 20 000 = 107 900 LUSD (igual que `QuatriviumLeveling.TOTAL_MILESTONE_BONUS`).
+- **Mora**: 30 días de gracia, luego 10 de fama por día y por nivel, más la quita fija de 200 al marcar moroso. La app usa 30 y 10·nivel.
+- **Curva de tasa**: base 100 pb, óptimo 8 000 pb, pendientes 400 y 2 000 → del 1 % al 5 % hasta el 80 % de utilización y hasta el 9 % al 100 %; se aplica el máximo entre curva y tasa del nivel, con tope global del 80 % y del 70 % en préstamos grandes.
+- **Liquidación**: 5 % de lo que cubre el fondo de seguro (`LIQUIDATION_REWARD_BPS = 500`).
+- **Redondeo**: `utils/rankingPoints.ts` redondea (`Math.round`) y el contrato trunca (`/10000`). Puede diferir en 1 punto de pantalla; no toca dinero.
+
+### Hallazgos abiertos (sin tocar)
+
+1. **No hay cerrar sesión ni cambio de cuenta en el mismo teléfono**: `signOutSavedSession`, `clearSavedSession` y `hasWalletSession` no se usan en ninguna pantalla y no existe texto de cerrar sesión. «Recuperar cuenta» tampoco sirve para cambiar de cuenta, porque `restorePasswordForPhrase` rechaza otra billetera en el mismo aparato (`wallet-other-app`). Decidir: agregar «Salir» o documentar que hay que borrar los datos de la app.
+2. **`QuatriviumLeveling.sol` no se despliega ni lo usa la app**: solo lo usan las pruebas. Sus constantes duplican lo que ya hace `QuatriviumCredit`. Decidir si queda como documentación o se retira.
+3. **`REFERRAL_BONUS` (0,5 LUSD)**: se expone en `referralReputation()` pero ninguna transferencia la paga; solo se usa para el anti-sybil de L1 y como suelo de caja del 20 %. La app muestra 0 y el contrato devuelve 0,5. Unificar.
+4. **`withdrawLiquidity` siempre revierte** y `lpShares`/`totalShares` se acumulan sin poder canjearse nunca. Es coherente con «el fondo no es un LP», pero el aporte es a fondo perdido y el texto debería decirlo.
+5. **`FundsConfirmHost` con huella corta la cola** de métodos en Transferir / Pedir / Pagar (`return true`), mientras la pantalla dice que se piden todos. Pendiente de decisión.
+6. **70 exportados de la app sin un solo uso**, entre ellos los trozos del alta (`CREDIT_ALTA_*`, `CREDIT_SELLO_LUSD`), `formatPoolBonus`, `referralsForNextBonus`, `founderFamePoints`, `famaFromUsd`, `reservaExtraComisionWei`, `rachaBonusUsd`, `nextRachaHito`, `POOL_FLOOR_BP`, `MAX_LOAN_USD`, `MAX_LEVEL_BONUS_USD`, `MILESTONE_BONUS_TOTAL_USD`, `APP_ENV`, `isStoreProduction`, `CREDIT_ACCESS_LUSD`, `creditAccessPaidUsd`, `liveCreditBlockReason`, `loanGateBannerRows`, `calculateLoanWithInterest`, `shouldSendDebtReminder`, `generateMasterPassword`, `setBiometricEnabled`, `biometricAvailable`, `anchorLockAttempt`, `isLockOnOpenEnabled`, `getAuthMethod`, `setAuthMethod`, `setAuthMethods`, `clearOwnProfile`, `rememberProfile`, `initialsFromName`, `avatarColorForWallet`, `PUBLIC_PROFILE_BATCH`, `checkUsernameAvailable`, `clearClaimedUsername`, `cachedProtocolCaps`, `getWalletSigner`, `setTxErrorLang`, `moraBenefitsBlocked`, `RANKING_RESCUE_BP`, `IconBadge`, `RANK_LADDER`, `startWait`, `PIN_SPLIT_WIDE`, `extractInviteNameFromUrl`, `takeDeviceRetry`, `getConfigurableStables`, `isZeroAddress`, `getKnownFamaAddress`, `withCurrentRpc`, `clearFameLeaderboardCache`, `clearReferralNetworkCache`, `setInterReady`, `getDeviceHash`, `claimDeviceWallet`, `signOutSavedSession`, `subscribeSessionCleared`, `hasWalletSession`.
+7. **`services/fundsConfirm.ts`**: los cuatro envoltorios de interruptores son funciones vacías con parámetro `_enabled` sin usar; nadie las llama porque los interruptores viven en `authPrefs`.
+8. **`utils/creditGates.ts`**: queda la puerta vieja de «acceso 2 LUSD legado» y `isHiddenVerificationDonation` (siempre `false`), sin uso en pantalla.
+9. **Comentarios desactualizados con «USDT»** en `QuatriviumFameLib` (líneas 33 y 190) y `QuatriviumFame` (línea 38); `ERC20Mock` usa el símbolo `USDT`. `test/identity.test.js` nombra `QuatriviumAlta` (hoy `QuatriviumOnboarding`).
+10. **Textos**: 849 claves por idioma, 0 claves usadas sin definir y 1 sola clave definida sin uso (`rtlNeedsRestart`). Sin `TODO` ni `FIXME` en el código.
