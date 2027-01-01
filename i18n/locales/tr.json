@@ -849,9 +849,9 @@
   "errPauseCooldown": "Duraklama için henüz oylama yapılamaz: dinlenme günleri kaldı.",
   "poolNoWithdrawNote": "Katkınız kredi havuzunda kalır ve geri çekilemez. Karşılığında profilinizde nakit şöhret alırsınız.",
   "signOutRow": "Bu hesaptan çıkış yap",
-  "signOutRowHint": "Bu hesabı ve oturumunu bu telefondan siler.",
-  "signOutBody": "Bu hesap ve oturumu bu telefondan silinecek. Geri dönmek için 12 veya 24 kelimelik ifadeniz ve şifreniz gerekecek. Devam?",
+  "signOutRowHint": "Bu telefondaki oturumunuzu kapatın.",
+  "signOutBody": "Bu telefondan çıkış yapın. Geri dönmek için 12 veya 24 kelimelik ifadeniz ve şifreniz gerekecek. Devam?",
   "signOutConfirm": "Çıkış",
-  "signOutDone": "Hesap bu telefondan silindi.",
+  "signOutDone": "Bu telefondan çıkış yaptınız.",
   "rtlNeedsRestart": "Arapça ve Urduca ekranı sağdan sola dizer. Düzeni uygulamak için uygulamayı kapatıp yeniden açın."
 }

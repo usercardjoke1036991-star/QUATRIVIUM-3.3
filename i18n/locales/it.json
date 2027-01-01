@@ -849,9 +849,9 @@
   "errPauseCooldown": "La pausa non può ancora essere votata: restano giorni di riposo.",
   "poolNoWithdrawNote": "Il tuo apporto resta nel fondo prestiti e non si ritira. In cambio ricevi fama di cassa nel profilo.",
   "signOutRow": "Esci da questo account",
-  "signOutRowHint": "Cancella questo account e la sua sessione da questo telefono.",
-  "signOutBody": "Questo account e la sua sessione saranno cancellati da questo telefono. Per tornare le servirà la frase di 12 o 24 parole e la password. Continuare?",
+  "signOutRowHint": "Chiudi la tua sessione su questo telefono.",
+  "signOutBody": "Esci su questo telefono. Per tornare le servirà la frase di 12 o 24 parole e la password. Continuare?",
   "signOutConfirm": "Esci",
-  "signOutDone": "Account cancellato da questo telefono.",
+  "signOutDone": "Hai effettuato l’uscita su questo telefono.",
   "rtlNeedsRestart": "Arabo e urdu allineano lo schermo da destra a sinistra. Chiudi e riapri l’app per applicare il layout."
 }

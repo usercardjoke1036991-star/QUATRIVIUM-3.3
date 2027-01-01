@@ -849,9 +849,9 @@
   "errPauseCooldown": "Die Pause kann noch nicht abgestimmt werden: Es bleiben Ruhetage.",
   "poolNoWithdrawNote": "Ihr Beitrag bleibt im Kreditpool und kann nicht abgezogen werden. Dafür erhalten Sie Bargeld-Ruhm in Ihrem Profil.",
   "signOutRow": "Aus diesem Konto abmelden",
-  "signOutRowHint": "Löscht dieses Konto und seine Sitzung von diesem Telefon.",
-  "signOutBody": "Dieses Konto und seine Sitzung werden von diesem Telefon gelöscht. Um zurückzukehren, brauchen Sie Ihre 12- oder 24-Wort-Phrase und Ihr Passwort. Weiter?",
+  "signOutRowHint": "Ihre Sitzung auf diesem Telefon schließen.",
+  "signOutBody": "Auf diesem Telefon abmelden. Um zurückzukehren, brauchen Sie Ihre 12- oder 24-Wort-Phrase und Ihr Passwort. Weiter?",
   "signOutConfirm": "Abmelden",
-  "signOutDone": "Konto von diesem Telefon gelöscht.",
+  "signOutDone": "Sie haben sich auf diesem Telefon abgemeldet.",
   "rtlNeedsRestart": "Arabisch und Urdu legen den Bildschirm von rechts nach links. Schließen und öffnen Sie die App erneut, um das Layout anzuwenden."
 }

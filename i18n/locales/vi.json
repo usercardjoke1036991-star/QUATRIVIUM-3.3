@@ -849,9 +849,9 @@
   "errPauseCooldown": "Chưa thể bỏ phiếu tạm dừng: vẫn còn ngày nghỉ.",
   "poolNoWithdrawNote": "Khoản góp của bạn ở lại quỹ cho vay và không thể rút. Đổi lại bạn nhận fama tiền mặt trong hồ sơ.",
   "signOutRow": "Đăng xuất khỏi tài khoản này",
-  "signOutRowHint": "Xóa tài khoản này và phiên của nó khỏi điện thoại này.",
-  "signOutBody": "Tài khoản này và phiên của nó sẽ bị xóa khỏi điện thoại này. Để quay lại bạn cần cụm 12 hoặc 24 từ và mật khẩu. Tiếp tục?",
+  "signOutRowHint": "Đóng phiên của bạn trên điện thoại này.",
+  "signOutBody": "Đăng xuất trên điện thoại này. Để quay lại bạn cần cụm 12 hoặc 24 từ và mật khẩu. Tiếp tục?",
   "signOutConfirm": "Đăng xuất",
-  "signOutDone": "Đã xóa tài khoản khỏi điện thoại này.",
+  "signOutDone": "Bạn đã đăng xuất trên điện thoại này.",
   "rtlNeedsRestart": "Tiếng Ả Rập và Urdu xếp màn hình phải sang trái. Đóng rồi mở lại ứng dụng để áp dụng bố cục."
 }

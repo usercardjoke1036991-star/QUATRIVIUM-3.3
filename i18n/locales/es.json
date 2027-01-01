@@ -849,9 +849,9 @@
   "errPauseCooldown": "La pausa no puede votarse todavía: quedan días de descanso.",
   "poolNoWithdrawNote": "Su aporte queda en el fondo para prestar: no se retira. A cambio recibe fama de caja en su perfil.",
   "signOutRow": "Salir de esta cuenta",
-  "signOutRowHint": "Borra esta cuenta y su sesión de este teléfono.",
-  "signOutBody": "Se borrarán esta cuenta y su sesión de este teléfono. Para volver necesitará su frase de 12 o 24 palabras y su contraseña. ¿Continuar?",
+  "signOutRowHint": "Cerrar su sesión de este teléfono.",
+  "signOutBody": "Cerrar sesión en este teléfono. Para volver necesitará su frase de 12 o 24 palabras y su contraseña. ¿Continuar?",
   "signOutConfirm": "Salir",
-  "signOutDone": "Cuenta borrada de este teléfono.",
+  "signOutDone": "Ha cerrado sesión en este teléfono.",
   "rtlNeedsRestart": "Cierre y abra la aplicación para aplicar el diseño de derecha a izquierda."
 }
