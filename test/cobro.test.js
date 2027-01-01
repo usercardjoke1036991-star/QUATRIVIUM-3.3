@@ -27,9 +27,12 @@ describe('QuatriviumCobro — turno fijo por vía', function () {
       await contract.connect(user).donate(tokenAddr, gift);
     }
     // Turnos: owner, user, extra, owner.
-    expect((await token.balanceOf(owner.address)) - antes.owner).to.equal(2n * gift);
-    expect((await token.balanceOf(extra.address)) - antes.extra).to.equal(gift);
-    expect(antes.user - (await token.balanceOf(user.address))).to.equal(3n * gift);
+    const deltaOwner = (await token.balanceOf(owner.address)) - antes.owner;
+    const deltaExtra = (await token.balanceOf(extra.address)) - antes.extra;
+    const deltaUser = antes.user - (await token.balanceOf(user.address));
+    expect(String(deltaOwner)).to.equal(String(2n * gift));
+    expect(String(deltaExtra)).to.equal(String(gift));
+    expect(String(deltaUser)).to.equal(String(3n * gift));
     expect(await cobro.turns(2)).to.equal(1n);
     expect(await cobro.currentPayee(2)).to.equal(user.address);
   });
@@ -73,9 +76,8 @@ describe('QuatriviumCobro — turno fijo por vía', function () {
     const ownerAntes = await token.balanceOf(owner.address);
     await contract.connect(a).repayLoan(tokenAddr, deudaA.total);
     // El corte de la fundadora (15 %) lo cobra el primer turno de la vía 1.
-    expect((await token.balanceOf(owner.address)) - ownerAntes).to.equal(
-      (deudaA.interest * 1500n) / 10000n
-    );
+    const corteFundadoraA = (await token.balanceOf(owner.address)) - ownerAntes;
+    expect(String(corteFundadoraA)).to.equal(String((deudaA.interest * 1500n) / 10000n));
     expect(await cobro.turns(1)).to.equal(1n);
 
     await contract.connect(b).requestLoan(tokenAddr, 0);
@@ -83,9 +85,8 @@ describe('QuatriviumCobro — turno fijo por vía', function () {
     const userAntes = await token.balanceOf(user.address);
     await contract.connect(b).repayLoan(tokenAddr, deudaB.total);
     // b no cuelga de user: user solo cobra el corte del turno.
-    expect((await token.balanceOf(user.address)) - userAntes).to.equal(
-      (deudaB.interest * 1500n) / 10000n
-    );
+    const corteTurnoB = (await token.balanceOf(user.address)) - userAntes;
+    expect(String(corteTurnoB)).to.equal(String((deudaB.interest * 1500n) / 10000n));
     expect(await cobro.turns(1)).to.equal(2n);
   });
 

@@ -137,6 +137,7 @@ describe('Alta: invitación, sin invitación y conservación', function () {
     await contract.connect(user).repayLoan(tokenAddr, deuda.total);
 
     const comision = (deuda.interest * 1500n) / 10000n;
-    expectAmt((await token.balanceOf(padre.address)) - padreAntes, comision);
+    const pagadoAlPadre = (await token.balanceOf(padre.address)) - padreAntes;
+    expect(String(pagadoAlPadre)).to.equal(String(comision));
   });
 });

@@ -93,7 +93,8 @@ describe('QuatriviumRanking - tablas, puntos, hucha y reclamo', function () {
 
     const dos = ethers.parseUnits('2', 18);
     const hucha = (dos - dos / 20n) / 4n;
-    expectAmt(await contract.prizePool(await token.getAddress()), hucha);
+    const enCredit = await contract.prizePool(await token.getAddress());
+    expect(String(enCredit)).to.equal(String(hucha));
     expectAmt(await ranking.prizePool(), hucha);
     expectAmt(await ranking.pot(), hucha);
   });

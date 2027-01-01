@@ -57,8 +57,10 @@ describe('Alta 15 LUSD', function () {
     await alta.connect(user).payRegistration(extra.address);
 
     const dos = ethers.parseUnits('2', 18);
-    expectAmt((await token.balanceOf(extra.address)) - invitadorAntes, ethers.parseUnits('10', 18));
-    expectAmt(userAntes - (await token.balanceOf(user.address)), ethers.parseUnits('14', 18));
+    const pagadoAlInvitador = (await token.balanceOf(extra.address)) - invitadorAntes;
+    const pagadoPorElUsuario = userAntes - (await token.balanceOf(user.address));
+    expect(String(pagadoAlInvitador)).to.equal(String(ethers.parseUnits('10', 18)));
+    expect(String(pagadoPorElUsuario)).to.equal(String(ethers.parseUnits('14', 18)));
     expectAmt((await token.balanceOf(owner.address)) - fundadorAntes, UNO());
     expectAmt((await reserva.pot()) - boteAntes, UNO());
     expectAmt((await contract.totalLiquidity(tokenAddr)) - liqAntes, ((dos - dos / 20n) * 3n) / 4n);

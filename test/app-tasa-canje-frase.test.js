@@ -33,7 +33,7 @@ describe('Tope de tasa, condiciones de canje y frase en desorden', function () {
       'canjeCondFama',
       'canjeCondBlocked',
     ]) {
-      expect(section, key).to.include(key);
+      expect(section, `falta la clave ${key} en FameCanjeSection`).to.include(key);
     }
     expect(section).to.include('conditions.every');
     expect(section).to.not.include('canjeNoLevelLock');
