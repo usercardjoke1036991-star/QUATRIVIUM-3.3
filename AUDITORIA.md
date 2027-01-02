@@ -204,3 +204,27 @@ Jose ordenó aplicar la Tanda 1 (contratos, textos y comentarios) y la Tanda 2 (
 8. **`rtlNeedsRestart` se conserva**: lo usa `LanguageContext` por variable (`lookup(next, 'rtlNeedsRestart')`), así que el escáner de claves no lo veía. Igual pasó con `isHiddenVerificationDonation`, que usa `movementHistory`. Los dos avisos se detectaron con `tsc` y se restauraron.
 
 **Verificación de cierre**: `typecheck` OK (855 claves × 17 idiomas, 0 copiadas), ESLint 0, Prettier OK, Hardhat **554** (538 + 16 nuevas en `test/auditoria-cierre.test.js`), Foundry **94**, Slither 64 avisos con 0 altos, `security:check` OK.
+
+## Segunda vuelta del APK (2 de enero de 2027)
+
+APK nuevo: build EAS `afb25b0a-beab-4e7d-aa69-321f068aec11`, versión 1.0.2 (versionCode 4), **56.385.163 bytes** (antes 95.480.212), SHA-256 `9a9e2d32d512e825afb3402705e4f1634836f9227b4dae4f2ede48143297aa7d`.
+
+Arsenal ejecutado sobre ese binario:
+
+- **MobSF 4.7.2**: **48/100 (grado B)**, 2 altas, 15 medias y 1 informativa, igual que la primera vuelta. Las dos altas son (1) `https://quatriviumcredit.app/.well-known/assetlinks.json` devuelve **503** —es el pendiente de publicar la web; la huella ya es la correcta— y (2) `ClipboardFileProvider` exportado, aceptado porque solo expone `cache/.clipboard/`. Informe en `/appsec_dashboard/384d97417744341e0fe3fdaf06b69322/` y PDF en `~/Escritorio/auditoria 2.pdf`.
+- **aapt2**: paquete `com.quatrivium.sovereign`, versionCode 4, targetSdk 36; `native-code` solo `arm64-v8a` y `armeabi-v7a`.
+- **apksigner**: firma v2 con la misma llave; SHA-256 del certificado `97:0D:3F:4E…6F:11:69`, igual que `assetlinks.json`.
+- **zipalign -c -P 16 -v 4**: exit 0.
+- **apktool**: `network_security_config.xml` sin `pin-set` y con `cleartextTrafficPermitted="false"` en base y en `quatriviumcredit.app`; sin `google_app_id`, `gcm_defaultSenderId`, `google_api_key` ni `firebase_database_url`; sin cadenas `AIza…`, `BEGIN PRIVATE` ni `api_key`.
+- **Manifiesto**: `allowBackup=false`, `usesCleartextTraffic=false`, `extractNativeLibs=false`, sin `debuggable`, sin `QUERY_ALL_PACKAGES`; `autoVerify=true` en `/invite`, `/history` y `/room` más el esquema `quatrivium-sovereign`; el único proveedor exportado es `ClipboardFileProvider`.
+- **strings**: solo documentación de librerías (MDN, w3.org, react.dev), la pool de RPC de Arbitrum One, hosts de blockscout y `exp.host` de la librería de notificaciones.
+- **jadx (6.750 clases)**: 0 `setJavaScriptEnabled`, 0 `addJavascriptInterface`, 0 `TrustManager` propio, 0 `getImei`. `getDeviceId` es solo `KeyCharacterMap.getDeviceId()` (teclado); `READ_SMS` solo aparece como texto dentro del bundle; `Runtime.exec` es el `getprop metro.host` del soporte de desarrollo de React Native, inactivo en release.
+- **Textos nuevos dentro del bundle**: «Salir de esta cuenta», «Cerrar su sesión de este teléfono», «Cerrar sesión en este teléfono…», «Ha cerrado sesión en este teléfono» y «…no se retira».
+
+Hallazgos nuevos de esta vuelta (los tres son recortes, no riesgos):
+
+1. **`CAMERA` y el escáner de códigos de Google (ML Kit) viajan en el APK sin usarse**: la app solo abre la galería (`launchImageLibraryAsync` en `components/PublicIdentityForm.tsx`). El plugin de `expo-image-picker` pide el permiso con el texto «para escanear códigos QR» y arrastra `libbarhopper_v3.so` (4,9 MB arm64 + 3,2 MB armv7) y `assets/mlkit_barcode_models` (≈ 9 MB en total). Arreglo: quitar `cameraPermission` del plugin, bloquear `android.permission.CAMERA` y dejar solo galería.
+2. **`expo-dev-client` está en `dependencies`**: mete `expo.modules.devlauncher` y `devmenu` entre las clases, aunque sin actividad en el manifiesto (queda inerte). Pasarlo a `devDependencies` recorta el APK.
+3. **`expo-notifications`** arrastra `com.google.android.c2dm.permission.RECEIVE`, `RECEIVE_BOOT_COMPLETED` y clases de Firebase; sin `google-services.json` no se envía nada a Google y las notificaciones son locales (recordatorios de pago). Se queda, pero conviene saberlo.
+
+Conclusión: los arreglos de la primera vuelta (huella, sin `pin-set`, dos ABIs) y todo lo nuevo del código no añaden ningún hallazgo. Lo único real que sigue abierto es publicar `quatriviumcredit.app` con `/.well-known/assetlinks.json`.
