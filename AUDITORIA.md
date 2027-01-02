@@ -246,3 +246,55 @@ Tres arreglos salidos de las pruebas de Jose en el teléfono:
 3 pruebas nuevas en `test/auditoria-cierre.test.js` (22 en ese archivo). `typecheck`, ESLint, Prettier y **560** pruebas de Hardhat en verde.
 
 Pruebas nuevas en `test/auditoria-cierre.test.js` (3): que `CAMERA` no está en `permissions` y sí en `blockedPermissions` con `cameraPermission: false`; que la app solo abre la galería; y que `expo-dev-client` está en `devDependencies` y no en `dependencies`, con `developmentClient: true` solo en el perfil de desarrollo. `typecheck`, ESLint, Prettier y **557** pruebas de Hardhat en verde.
+
+## Ensayo en Arbitrum Sepolia (2 de enero de 2027)
+
+Antes de desplegar en Arbitrum One se hizo la prueba completa en la red de prueba **Arbitrum Sepolia**
+(chainId 421614). Firmó una billetera de prueba nueva, cuya llave vive en `.env` (fuera de git); no se
+pidió ni se copió la llave de ninguna billetera real. El fundador y las 3 admins y 3 cobradoras son las
+billeteras previstas (B1 como fundadora, `admins[0]` y `cobradores[0]`).
+
+### Direcciones (8 transacciones: librería + 7 contratos)
+| # | Contrato | Dirección |
+|---|---|---|
+| 0 | ERC20Mock (LUSD del ensayo) | `0x0d441b6a5541BB8fEfa5Bba16bFd9888a13141Bf` |
+| 1 | QuatriviumFameLib (librería enlazada) | `0x71e89680811CbE4838E9666246096c4244B7337b` |
+| 2 | QuatriviumFame | `0x471c138eC53c3a9b265435Fb34De206d020B1F1B` |
+| 3 | QuatriviumCollections | `0x0AE596300ACbdA3362d55EE3B1e20dd711F0631B` |
+| 4 | QuatriviumCredit | `0xB1f6731C3a2C2226EB3841A5A27Cb66511CC74E9` |
+| 5 | QuatriviumReserve | `0xC4Cf97b133d0Bccc924dF47e82f3f3B0FA18ca92` |
+| 6 | QuatriviumOnboarding | `0x09ECC8739a7EB4C9c6E45313E8897e55D7Ff5576` |
+| 7 | QuatriviumRanking | `0x11231ef1C71330e322E467c12FEBbEE4561CEbA9` |
+| 8 | QuatriviumReleases | `0x184df98b1415283f0dC19cAf2E328C5BB8e4E75e` |
+
+### Cableado comprobado en la cadena
+- Código presente en las 8 direcciones (790 a 23.887 bytes).
+- `Credit.founder()` = fundadora y `adminList(0..2)` = las 3 admins configuradas.
+- `Credit` apunta a Fame, Ranking y Collections; `Fame` apunta a Credit, Onboarding y Reserve; Reserve y Ranking apuntan al Credit y al token; `Releases.founder()` = fundadora.
+- `Credit.sequencerFeed()` = `0x000…000`: en Sepolia no hay feed (el contrato solo lo exige en 42161).
+- `loanTier(1)` = 1 LUSD, 7 días, 10.000 bps y `loanTier(100)` = 10.000 LUSD, 90 días, 800 bps: la escalera real quedó en el contrato.
+- `REFERRAL_BONUS` sigue en 0,5 LUSD como constante; el bono de reputación ya se paga en 0.
+
+### Recorrido funcional (20 caminos con efecto y 13 rechazos correctos)
+- Alta sin código (15 LUSD) → fondo +2, reserva +1, cobrador 0 +12. Cuadra.
+- Préstamo nivel 1 → capital 1 + interés 1 = 2 LUSD; al pagar: deuda 0, nivel 1, pagos a tiempo 1.
+- Donación de 5 LUSD → 100 de fama por LUSD (100.000 → 100.500).
+- Depósito de liquidez de 1000 LUSD → `lpValue` 950 (5 % de seguro), tasa base 100 bps, utilización 0.
+- Aporte al bote de la reserva, entrada al ranking (400 → 800 puntos).
+- Segundo usuario con código de referido: alta con código (10 al padrino, 1 de bienvenida, 1 a la fundadora, 2 al fondo, 1 a la reserva), préstamo y pago; **comisión de 0,15 LUSD al padrino** (15 % del interés).
+- Rechazos correctos: acciones de admin desde una cuenta normal, publicar versión sin ser fundadora, hito inexistente, premio de racha antes de 7 días, canje de fama de red sin tenerla, registro y alta repetidos, nivel bloqueado, segundo préstamo activo, reserva con nivel 1 (`LevelTooLow()`, `MIN_LEVEL` = 10), desbloqueo antes de 30 días (`LOCK` = 2.592.000 s) y `flagDefaultIfOverdue` sin deuda vencida (`not due`).
+- No se puede recorrer en la red lo que depende del reloj o de los admins (mora de 30 días, penalización diaria de fama, quita de 200, `liquidate`, racha de 7/30/100/365 días, hitos por nivel, desbloqueo de la reserva, `closePeriod`/`claim` del ranking, gobernanza de 2 de 3 admins con 72 h y comisiones de generaciones 2 a 5). Eso lo cubren las 560 pruebas de Hardhat y las 94 de Foundry con invariantes.
+
+### Gas del ensayo
+0,0004596 ETH de prueba gastados en los 8 despliegues (≈22,5 M de gas a 0,02 gwei). En Arbitrum One el mismo despliegue se estima en ≈0,000451 ETH.
+
+### Para Arbitrum One
+`npm run deploy:arbitrum` con `LUSD_ADDRESS=0x93b346b6BC2548dA6A1E7d98E9a421B42541425b`,
+`SEQUENCER_FEED=0xFdB631F5EE196F0ed6FAa767959853A9F217697D`, `CONFIRM_MAINNET=yes` y
+`CONFIRM_FOUNDER_WALLET=yes`. Solo hace falta ETH en Arbitrum One en la billetera que firma (no en
+Ethereum, y nada de LUSD); la firmante no tiene que ser la fundadora, y la fundadora debe ser una
+billetera normal sin código. Comprobado en Arbitrum One: el feed oficial tiene código, el LUSD oficial
+existe y las 6 billeteras tienen saldo 0 en esa red. Después: pegar las 7 direcciones en `eas.json`
+(production y preview) y `constants/deployedAddresses.ts`, y compilar el APK una sola vez.
+
+Los seis scripts temporales del ensayo se borraron; el `.env` con la llave de prueba queda fuera de git.
