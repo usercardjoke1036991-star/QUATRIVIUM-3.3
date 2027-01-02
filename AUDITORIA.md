@@ -228,3 +228,11 @@ Hallazgos nuevos de esta vuelta (los tres son recortes, no riesgos):
 3. **`expo-notifications`** arrastra `com.google.android.c2dm.permission.RECEIVE`, `RECEIVE_BOOT_COMPLETED` y clases de Firebase; sin `google-services.json` no se envía nada a Google y las notificaciones son locales (recordatorios de pago). Se queda, pero conviene saberlo.
 
 Conclusión: los arreglos de la primera vuelta (huella, sin `pin-set`, dos ABIs) y todo lo nuevo del código no añaden ningún hallazgo. Lo único real que sigue abierto es publicar `quatriviumcredit.app` con `/.well-known/assetlinks.json`.
+
+### Recortes aplicados (2 de enero de 2027)
+
+1. **Cámara fuera**: `app.json` ya no pide `CAMERA` en `android.permissions` (queda en `blockedPermissions` con prefijo completo) y el plugin de `expo-image-picker` lleva `cameraPermission: false`. La app solo usa `launchImageLibraryAsync` (galería) para la foto de perfil.
+2. **`expo-dev-client` pasa a `devDependencies`** en `package.json` (y en `package-lock.json`, con `dev: true`). Era él quien metía **ML Kit** (`com.google.mlkit:barcode-scanning` en `expo-dev-launcher/android/build.gradle`), de donde venían `libbarhopper_v3.so` (4,9 + 3,2 MB), `assets/mlkit_barcode_models` y el `CAMERA` heredado. El perfil `development` de `eas.json` conserva `developmentClient: true`; `preview` y `production` no lo piden.
+3. **`expo-notifications` se queda**: solo se usan notificaciones locales (recordatorios de pago) y, sin `google-services.json`, el permiso `c2dm` y las clases de Firebase quedan inertes.
+
+Pruebas nuevas en `test/auditoria-cierre.test.js` (3): que `CAMERA` no está en `permissions` y sí en `blockedPermissions` con `cameraPermission: false`; que la app solo abre la galería; y que `expo-dev-client` está en `devDependencies` y no en `dependencies`, con `developmentClient: true` solo en el perfil de desarrollo. `typecheck`, ESLint, Prettier y **557** pruebas de Hardhat en verde.

@@ -31,6 +31,7 @@
       "versionCode": 4,
       "allowBackup": false,
       "blockedPermissions": [
+        "android.permission.CAMERA",
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.WRITE_EXTERNAL_STORAGE",
@@ -44,8 +45,7 @@
         "USE_BIOMETRIC",
         "RECEIVE_BOOT_COMPLETED",
         "VIBRATE",
-        "READ_MEDIA_IMAGES",
-        "CAMERA"
+        "READ_MEDIA_IMAGES"
       ],
       "intentFilters": [
         {
@@ -80,7 +80,7 @@
         "expo-image-picker",
         {
           "photosPermission": "Quatrivium Finance usa sus fotos para el perfil.",
-          "cameraPermission": "Quatrivium Finance usa la cámara para escanear códigos QR.",
+          "cameraPermission": false,
           "microphonePermission": false
         }
       ],

@@ -239,3 +239,34 @@ describe('cierre de la auditoria — codigo muerto retirado', function () {
     expect(read('constants/commissions.ts')).to.include('POOL_FLOOR_BP');
   });
 });
+
+describe('cierre de la auditoria — recortes del APK (segunda vuelta)', function () {
+  const appJson = JSON.parse(read('app.json'));
+  const pkg = JSON.parse(read('package.json'));
+
+  it('quita la camara: no hace falta y se bloquea el permiso', function () {
+    const android = appJson.expo.android;
+    expect(android.permissions).to.not.include('CAMERA');
+    expect(android.permissions).to.not.include('android.permission.CAMERA');
+    expect(android.blockedPermissions).to.include('android.permission.CAMERA');
+    const picker = appJson.expo.plugins.find(
+      (row) => Array.isArray(row) && row[0] === 'expo-image-picker'
+    );
+    expect(picker[1].cameraPermission).to.equal(false);
+    expect(picker[1].photosPermission).to.include('perfil');
+  });
+
+  it('la app solo abre la galeria, nunca la camara', function () {
+    const form = read('components/PublicIdentityForm.tsx');
+    expect(form).to.include('launchImageLibraryAsync');
+    expect(form).to.not.include('launchCameraAsync');
+  });
+
+  it('expo-dev-client sale de produccion: era quien metia ML Kit y la camara', function () {
+    expect(pkg.dependencies['expo-dev-client']).to.equal(undefined);
+    expect(pkg.devDependencies['expo-dev-client']).to.be.a('string');
+    const eas = JSON.parse(read('eas.json'));
+    expect(eas.build.development.developmentClient).to.equal(true);
+    expect(eas.build.preview.developmentClient).to.equal(undefined);
+  });
+});
