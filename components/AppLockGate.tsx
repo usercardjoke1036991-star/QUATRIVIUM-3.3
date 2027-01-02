@@ -170,6 +170,28 @@ interface AppLockGateProps {
   children: React.ReactNode;
 }
 
+/** Palabras numeradas, para no tener que contarlas al anotar o al escribir la frase. */
+function PhraseWords({ phrase }: { phrase: string }) {
+  const { colors } = useTheme();
+  const words = String(phrase || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (!words.length) return null;
+  return (
+    <View
+      style={[styles.phraseGrid, { borderColor: colors.border, backgroundColor: colors.surface }]}
+    >
+      {words.map((word, index) => (
+        <View key={`${index}-${word}`} style={styles.phraseCell}>
+          <AppText style={[styles.phraseNum, { color: colors.textMuted }]}>{index + 1}</AppText>
+          <AppText style={[styles.phraseWord, { color: colors.text }]}>{word}</AppText>
+        </View>
+      ))}
+    </View>
+  );
+}
+
 export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
   const { t } = useI18n();
   const { colors } = useTheme();
@@ -1501,6 +1523,7 @@ export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
                   },
                 ]}
               />
+              <PhraseWords phrase={restorePhrase} />
               <AppTextInput
                 value={accountUsername}
                 onChangeText={(value) => setAccountUsername(normalizeUsername(value))}
@@ -1589,20 +1612,7 @@ export const AppLockGate: React.FC<AppLockGateProps> = ({ children }) => {
                 <PhraseQuiz phrase={pendingPhrase} onSolved={() => setPhraseAcked(true)} />
               ) : (
                 <>
-                  <AppTextInput
-                    value={pendingPhrase}
-                    editable={false}
-                    multiline
-                    style={[
-                      styles.passwordInput,
-                      styles.phraseInput,
-                      {
-                        backgroundColor: colors.inputBg,
-                        borderColor: colors.inputBorder,
-                        color: colors.text,
-                      },
-                    ]}
-                  />
+                  <PhraseWords phrase={pendingPhrase} />
                   <TouchableOpacity
                     onPress={() => setPhraseQuizStage(true)}
                     style={styles.switchMode}
@@ -2171,6 +2181,30 @@ const styles = StyleSheet.create({
   phraseInput: {
     minHeight: 88,
     textAlignVertical: 'top',
+  },
+  phraseGrid: {
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 10,
+    marginBottom: 10,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+  },
+  phraseCell: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: 4,
+    minWidth: '30%',
+  },
+  phraseNum: {
+    fontSize: 11,
+    minWidth: 16,
+    textAlign: 'right',
+  },
+  phraseWord: {
+    fontSize: 14,
+    fontWeight: '600',
   },
   counter: {
     marginTop: 0,

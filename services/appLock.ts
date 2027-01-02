@@ -1159,6 +1159,13 @@ export async function wipeLockRecords(): Promise<void> {
   }
   notePasswordKey(null);
   applyWrap(null);
+  try {
+    // El autenticador también es de la cuenta: secreto, wrap y sus intentos se van con ella.
+    const { clearAuthenticator } = await import('./authenticator');
+    await clearAuthenticator();
+  } catch {
+    // ignore
+  }
   await clearLockAfterSuccess().catch(() => undefined);
 }
 

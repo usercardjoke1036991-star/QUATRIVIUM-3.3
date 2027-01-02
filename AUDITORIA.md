@@ -235,4 +235,14 @@ Conclusión: los arreglos de la primera vuelta (huella, sin `pin-set`, dos ABIs)
 2. **`expo-dev-client` pasa a `devDependencies`** en `package.json` (y en `package-lock.json`, con `dev: true`). Era él quien metía **ML Kit** (`com.google.mlkit:barcode-scanning` en `expo-dev-launcher/android/build.gradle`), de donde venían `libbarhopper_v3.so` (4,9 + 3,2 MB), `assets/mlkit_barcode_models` y el `CAMERA` heredado. El perfil `development` de `eas.json` conserva `developmentClient: true`; `preview` y `production` no lo piden.
 3. **`expo-notifications` se queda**: solo se usan notificaciones locales (recordatorios de pago) y, sin `google-services.json`, el permiso `c2dm` y las clases de Firebase quedan inertes.
 
+### Portada, salida y frase numerada (2 de enero de 2027)
+
+Tres arreglos salidos de las pruebas de Jose en el teléfono:
+
+1. **La portada ya no se queda colgada.** En `useWeb3Balances`, el `finally` marca `setGatesReady(true)` siempre que la vuelta siga viva (antes solo si `accountKnown`), y sin billetera se libera de inmediato. En `app/index.tsx` hay vigilante de **8 s**: si la cadena no responde, la portada muestra **Reintentar** (`appWalletRetry`), que relanza `refetch()`.
+2. **«Salir» borra también el autenticador**: `wipeLockRecords()` llama a `clearAuthenticator()` (secreto, wrap e intentos), con `import()` dinámico para no crear ciclo con `appLock`.
+3. **Frase numerada**: nuevo componente `PhraseWords` en `AppLockGate`, que pinta las palabras como fichas con su número (1…24 o 1…12). Se usa al entregar la frase y como vista de lo que se va escribiendo en «Recuperar cuenta», para no tener que contar palabras.
+
+3 pruebas nuevas en `test/auditoria-cierre.test.js` (22 en ese archivo). `typecheck`, ESLint, Prettier y **560** pruebas de Hardhat en verde.
+
 Pruebas nuevas en `test/auditoria-cierre.test.js` (3): que `CAMERA` no está en `permissions` y sí en `blockedPermissions` con `cameraPermission: false`; que la app solo abre la galería; y que `expo-dev-client` está en `devDependencies` y no en `dependencies`, con `developmentClient: true` solo en el perfil de desarrollo. `typecheck`, ESLint, Prettier y **557** pruebas de Hardhat en verde.

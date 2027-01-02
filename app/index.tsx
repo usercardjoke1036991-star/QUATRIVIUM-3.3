@@ -1,5 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, Linking as RNLinking, ScrollView, StyleSheet, View } from 'react-native';
+import {
+  Alert,
+  Linking as RNLinking,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import * as Linking from 'expo-linking';
@@ -152,6 +159,16 @@ function HomeScreenWithHooks() {
     loanReadsReady,
     refetch,
   } = useWeb3Balances(walletAddress, selectedToken);
+  // Si la cadena no responde en 8 s se ofrece Reintentar: la portada nunca se queda colgada.
+  const [chainSlow, setChainSlow] = useState(false);
+  useEffect(() => {
+    if (gatesReady) {
+      setChainSlow(false);
+      return undefined;
+    }
+    const timer = setTimeout(() => setChainSlow(true), 8000);
+    return () => clearTimeout(timer);
+  }, [gatesReady]);
   const founderHere =
     Boolean(userInfo.referral.isFundador) ||
     isFounderWallet(walletAddress, userInfo.founderAddress);
@@ -1029,6 +1046,18 @@ function HomeScreenWithHooks() {
         {waitingChain ? (
           <View style={styles.bootCover}>
             <BrandSplash />
+            {chainSlow ? (
+              <TouchableOpacity
+                onPress={() => {
+                  setChainSlow(false);
+                  void refetch();
+                }}
+                style={[styles.bootRetry, { backgroundColor: colors.primary }]}
+                accessibilityRole="button"
+              >
+                <AppText style={styles.bootRetryText}>{t('appWalletRetry')}</AppText>
+              </TouchableOpacity>
+            ) : null}
           </View>
         ) : null}
       </SafeAreaView>
@@ -1040,6 +1069,19 @@ const styles = StyleSheet.create({
   bootCover: {
     ...StyleSheet.absoluteFillObject,
     zIndex: 30,
+  },
+  bootRetry: {
+    position: 'absolute',
+    bottom: 56,
+    alignSelf: 'center',
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    borderRadius: 12,
+  },
+  bootRetryText: {
+    color: '#111',
+    fontSize: 15,
+    fontWeight: '600',
   },
   container: {
     flex: 1,

@@ -270,3 +270,30 @@ describe('cierre de la auditoria — recortes del APK (segunda vuelta)', functio
     expect(eas.build.preview.developmentClient).to.equal(undefined);
   });
 });
+
+describe('cierre de la auditoria — portada, salida y frase numerada', function () {
+  it('la portada tiene vigilante de 8 s con Reintentar', function () {
+    const idx = read('app/index.tsx');
+    expect(idx).to.include('setTimeout(() => setChainSlow(true), 8000)');
+    expect(idx).to.include("t('appWalletRetry')");
+    expect(idx).to.include('void refetch();');
+    const hook = read('hooks/useWeb3Balances.ts');
+    expect(hook).to.not.include('if (accountKnown) setGatesReady(true);');
+    expect(hook).to.include('setGatesReady(true);');
+  });
+
+  it('salir borra tambien el autenticador de la cuenta', function () {
+    const lock = read('services/appLock.ts');
+    expect(lock).to.include("const { clearAuthenticator } = await import('./authenticator');");
+    expect(lock).to.include('await clearAuthenticator();');
+  });
+
+  it('las palabras salen numeradas al entregarlas y al escribirlas', function () {
+    const gate = read('components/AppLockGate.tsx');
+    expect(gate).to.include('function PhraseWords');
+    expect(gate).to.include('<PhraseWords phrase={pendingPhrase} />');
+    expect(gate).to.include('<PhraseWords phrase={restorePhrase} />');
+    expect(gate).to.include('{index + 1}');
+    expect(gate).to.not.include('value={pendingPhrase}');
+  });
+});

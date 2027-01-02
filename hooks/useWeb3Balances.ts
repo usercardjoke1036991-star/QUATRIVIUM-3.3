@@ -1056,8 +1056,10 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
       } finally {
         if (live()) {
           setIsLoading(false);
-          if (accountKnown) setGatesReady(true);
-          if (loanReadsSettled) setLoanReadsReady(true);
+          // La portada nunca se queda colgada: terminada la primera vuelta (con datos, sin
+          // contratos o con las lecturas fallidas) se da la cadena por conocida.
+          setGatesReady(true);
+          if (loanReadsSettled || accountKnown) setLoanReadsReady(true);
         }
       }
     },
@@ -1081,7 +1083,11 @@ export const useWeb3Balances = (walletAddress: string, selectedToken: Token) => 
     setRegistrationKnown(false);
     chainStatusReadyRef.current = false;
     onChainTiersReadyRef.current = false;
-    if (!walletAddress || !isAddress(walletAddress)) return;
+    if (!walletAddress || !isAddress(walletAddress)) {
+      // Sin billetera no hay nada que esperar de la cadena.
+      setGatesReady(true);
+      return;
+    }
     const wallet = walletAddress.toLowerCase();
     const hydrate = () => {
       if (!isContractConfigured()) return;
